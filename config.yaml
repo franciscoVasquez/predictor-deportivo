@@ -1,0 +1,27 @@
+# Configuración del predictor. Nada de parámetros hardcodeados en el código.
+
+football:
+  base_url: "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv"
+  fixtures_url: "https://www.football-data.co.uk/fixtures.csv"
+  leagues:
+    SP1: "LaLiga"
+    E0: "Premier League"
+  # Temporadas para entrenar y hacer backtest (formato football-data: 2526 = 2025/26)
+  seasons: ["2122", "2223", "2324", "2425", "2526", "2627"]
+  cache_dir: "data"
+
+model:
+  type: "dixon-coles"        # poisson | dixon-coles
+  max_goals: 10              # matriz de marcadores 0..10
+  time_decay_xi: 0.0018      # ξ del decaimiento exponencial (ajustar en el backtest)
+
+odds:
+  bookmaker: "Bet365"
+  margin_method: "proportional"   # proportional | shin
+  value_threshold: 0.05           # 5 pp
+
+# Normalización de nombres de equipos entre fuentes (se rellenará al cruzar fuentes)
+team_aliases: {}
+
+output:
+  dir: "docs/data"

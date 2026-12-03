@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+build/
+dist/
+
+# Caché de datos descargados
+data/*
+!data/.gitkeep
+
+# Secretos y entorno
+.env
+.claude/settings.local.json
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
