@@ -66,6 +66,12 @@ class FootballDataSettings:
     date_format: str = "%d/%m/%Y"
     team_aliases: Mapping[str, str] | None = None
     timeout: float = 30.0
+    league_names: Mapping[str, str] | None = None
+
+    @property
+    def leagues_named(self) -> dict[str, str]:
+        names = self.league_names or {}
+        return {lg: names.get(lg, lg) for lg in self.leagues}
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any], root: Path | None = None) -> "FootballDataSettings":
@@ -83,6 +89,7 @@ class FootballDataSettings:
             date_format=fb.get("date_format", "%d/%m/%Y"),
             team_aliases=cfg.get("team_aliases") or {},
             timeout=float(fb.get("timeout", 30)),
+            league_names=dict(fb["leagues"]),
         )
 
 

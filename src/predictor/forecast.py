@@ -1,0 +1,82 @@
+"""Ajuste del modelo con todos los datos disponibles y predicción de próximos partidos."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Mapping
+
+import numpy as np
+import pandas as pd
+
+from predictor.backtest import season_priors, time_weights
+from predictor.models import build_model
+from predictor.models.poisson import PoissonModel
+from predictor.odds import fair_probs, value
+
+
+@dataclass(frozen=True)
+class ModelSettings:
+    kind: str
+    ridge: float
+    max_goals: int
+    window_days: int
+    xi: float
+
+    @classmethod
+    def from_config(cls, cfg: Mapping[str, Any]) -> "ModelSettings":
+        m = cfg["model"]
+        return cls(kind=m["type"], ridge=float(m["ridge"]), max_goals=int(m["max_goals"]),
+                   window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]))
+
+
+def fit_current(history: pd.DataFrame, fixtures: pd.DataFrame, settings: ModelSettings,
+                ref_date: pd.Timestamp) -> PoissonModel:
+    """Ajusta el modelo con los partidos anteriores a ``ref_date`` (ventana y decaimiento)."""
+    train = history[(history.date < ref_date)
+                    & (history.date >= ref_date - pd.Timedelta(days=settings.window_days))]
+    season = history["season"].max()
+    current = history[history.season == season]
+    teams = set(current.home) | set(current.away) | set(fixtures.home) | set(fixtures.away)
+    weights = time_weights(train["date"], ref_date, settings.xi) if settings.xi else None
+    model = build_model(settings.kind, ridge=settings.ridge, max_goals=settings.max_goals)
+    return model.fit(train, weights=weights, teams=sorted(teams),
+                     priors=season_priors(history, season, teams))
+
+
+def predict_fixtures(model: PoissonModel, fixtures: pd.DataFrame, *, value_threshold: float,
+                     margin_method: str = "proportional") -> pd.DataFrame:
+    """Añade probabilidades del modelo, de Bet365 sin margen y el valor a cada partido."""
+    preds = [model.predict(r.home, r.away) for r in fixtures.itertuples(index=False)]
+    out = fixtures.copy()
+    out["p_home"] = [p.home for p in preds]
+    out["p_draw"] = [p.draw for p in preds]
+    out["p_away"] = [p.away for p in preds]
+    out["p_over25"] = [p.over25 for p in preds]
+    out["xg_home_pred"] = [p.xg_home for p in preds]
+    out["xg_away_pred"] = [p.xg_away for p in preds]
+    out["top_score"] = [p.top_score for p in preds]
+    return add_market(out, value_threshold=value_threshold, margin_method=margin_method)
+
+
+def add_market(df: pd.DataFrame, *, value_threshold: float,
+               margin_method: str = "proportional") -> pd.DataFrame:
+    """Columnas fair_* (Bet365 sin margen), value_* y flag (resultado con más valor > umbral)."""
+    out = df.copy()
+    fair = fair_probs(out[["b365_home", "b365_draw", "b365_away"]].to_numpy(float), margin_method)
+    model = out[["p_home", "p_draw", "p_away"]].to_numpy(float)
+    val = value(model, fair)
+    for k, name in enumerate(("home", "draw", "away")):
+        out[f"fair_{name}"] = fair[:, k]
+        out[f"value_{name}"] = val[:, k]
+    ou = fair_probs(out[["b365_over25", "b365_under25"]].to_numpy(float), margin_method)
+    out["fair_over25"] = ou[:, 0]
+    out["value_over25"] = out["p_over25"] - out["fair_over25"]
+
+    names = ("home", "draw", "away")
+    flags = []
+    for row in val:
+        k = int(np.argmax(np.where(np.isnan(row), -np.inf, row)))
+        flags.append(names[k] if row[k] > value_threshold else None)
+    # dtype object: pandas 3 convertiría None en NaN al inferir una columna de texto
+    out["flag"] = pd.Series(flags, index=out.index, dtype=object)
+    return out

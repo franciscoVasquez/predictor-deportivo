@@ -1,2 +1,173 @@
-body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 960px; padding: 1rem; }
-.aviso { background: #fff4d6; border-left: 4px solid #e0a800; padding: .5rem .75rem; }
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1b1f24;
+  --muted: #5d6673;
+  --border: #dde1e6;
+  --accent: #1f5fbf;
+  --home: #2f6fd0;
+  --draw: #9aa3ad;
+  --away: #d4733a;
+  --value: #1d8a4e;
+  --value-bg: #e5f5ec;
+  --warn-bg: #fff6dc;
+  --warn-border: #e0a800;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151a;
+    --surface: #1b2027;
+    --text: #e6e9ed;
+    --muted: #9aa4b1;
+    --border: #2d343e;
+    --accent: #6ea2f0;
+    --home: #5b93e8;
+    --draw: #78818c;
+    --away: #e48b55;
+    --value: #4cc785;
+    --value-bg: #183526;
+    --warn-bg: #3a3220;
+    --warn-border: #c99a1c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+a { color: var(--accent); }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1rem; }
+
+/* ---------------------------------------------------------------- cabecera */
+
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-header .wrap:first-child { padding-top: 1rem; }
+h1 { margin: 0; font-size: 1.5rem; }
+.subtitle { margin: .2rem 0 .75rem; color: var(--muted); }
+
+.aviso {
+  margin: 0 0 .75rem;
+  padding: .55rem .8rem;
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  border-radius: 4px;
+  font-size: .92rem;
+}
+
+.tabs { display: flex; gap: .25rem; overflow-x: auto; }
+.tabs button {
+  font: inherit;
+  padding: .6rem .9rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs button:disabled { cursor: not-allowed; opacity: .55; }
+.tabs small { font-size: .72rem; }
+
+main { padding-top: 1rem; padding-bottom: 2rem; }
+h2 { font-size: 1.2rem; margin: 1.2rem 0 .6rem; }
+h3 { font-size: 1rem; margin: 0 0 .4rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+
+/* ---------------------------------------------------------------- tarjetas de partido */
+
+.cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem .9rem;
+}
+.card.flagged { border-color: var(--value); box-shadow: 0 0 0 1px var(--value) inset; }
+
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.teams { font-weight: 600; font-size: 1.02rem; margin: .15rem 0 .55rem; }
+.teams .vs { color: var(--muted); font-weight: 400; margin: 0 .3rem; }
+
+.badge {
+  display: inline-block;
+  padding: .1rem .45rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  background: var(--value-bg);
+  color: var(--value);
+  white-space: nowrap;
+}
+
+.prob-row { display: grid; grid-template-columns: 4.6rem 1fr; align-items: center; gap: .5rem; margin: .25rem 0; }
+.prob-row .label { font-size: .8rem; color: var(--muted); }
+
+.bar { display: flex; height: 1.45rem; border-radius: 5px; overflow: hidden; font-size: .75rem; font-weight: 600; }
+.bar span { display: flex; align-items: center; justify-content: center; color: #fff; min-width: 0; overflow: hidden; }
+.bar .h { background: var(--home); }
+.bar .d { background: var(--draw); }
+.bar .a { background: var(--away); }
+
+.legend { display: flex; gap: .8rem; font-size: .78rem; color: var(--muted); margin: .2rem 0 .6rem; flex-wrap: wrap; }
+.legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .25rem; vertical-align: -1px; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: .6rem; font-size: .82rem; }
+.facts div { background: var(--bg); border-radius: 6px; padding: .3rem .4rem; text-align: center; }
+.facts b { display: block; font-size: .95rem; }
+
+.values { margin-top: .5rem; font-size: .8rem; color: var(--muted); }
+.values .pos { color: var(--value); font-weight: 600; }
+
+.empty {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- tablas */
+
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { padding: .45rem .6rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.better { color: var(--value); font-weight: 600; }
+
+/* ---------------------------------------------------------------- rendimiento */
+
+.kpis { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .8rem; }
+.kpi .big { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .cmp { font-size: .85rem; color: var(--muted); }
+
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: .8rem; }
+.segmented button { font: inherit; font-size: .88rem; padding: .4rem .8rem; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
+.segmented button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .8rem; position: relative; height: 340px; }
+
+.prose { max-width: 70ch; }
+.prose li { margin: .25rem 0; }
+
+.site-footer { color: var(--muted); font-size: .85rem; padding-bottom: 2rem; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.25rem; }
+  .cards { grid-template-columns: 1fr; }
+  .chart-box { height: 280px; }
+}

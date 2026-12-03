@@ -3,17 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Predictor deportivo</title>
+  <title>Predictor deportivo · LaLiga y Premier League</title>
+  <meta name="description" content="Modelo estadístico Dixon-Coles para LaLiga y Premier League comparado con las probabilidades sin margen de Bet365.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Predictor deportivo</h1>
-    <p class="aviso">Proyecto de aprendizaje y curiosidad estadística. No es asesoramiento de apuestas.</p>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Predictor deportivo</h1>
+      <p class="subtitle">Modelo estadístico de goles frente a las cuotas de Bet365 sin margen</p>
+      <p class="aviso" role="note">
+        <strong>Aviso:</strong> proyecto de aprendizaje y curiosidad estadística.
+        No es asesoramiento de apuestas. El modelo acierta menos que las casas de apuestas.
+      </p>
+    </div>
+    <nav class="tabs wrap" role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-SP1" aria-controls="view-SP1" aria-selected="true" data-view="SP1">LaLiga</button>
+      <button role="tab" id="tab-E0" aria-controls="view-E0" aria-selected="false" data-view="E0">Premier</button>
+      <button role="tab" id="tab-NBA" aria-selected="false" disabled>NBA <small>pronto</small></button>
+      <button role="tab" id="tab-perf" aria-controls="view-perf" aria-selected="false" data-view="perf">Rendimiento</button>
+    </nav>
   </header>
-  <main>
-    <p>En construcción: próximamente predicciones de LaLiga y Premier League.</p>
+
+  <main class="wrap">
+    <section id="view-SP1" class="view" role="tabpanel" aria-labelledby="tab-SP1"></section>
+    <section id="view-E0" class="view" role="tabpanel" aria-labelledby="tab-E0" hidden></section>
+    <section id="view-perf" class="view" role="tabpanel" aria-labelledby="tab-perf" hidden></section>
   </main>
-  <script src="app.js"></script>
+
+  <footer class="wrap site-footer">
+    <p>Datos: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a>.
+      Modelo: Dixon-Coles con decaimiento temporal. Código en
+      <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.</p>
+    <p id="updated"></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
