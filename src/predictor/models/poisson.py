@@ -1,0 +1,166 @@
+"""Modelo de Poisson independiente con ataque/defensa por equipo y ventaja de local.
+
+    log λ_local     = μ + h + ataque[local]     − defensa[visitante]
+    log λ_visitante = μ     + ataque[visitante] − defensa[local]
+
+Se ajusta por máxima verosimilitud ponderada (los pesos permiten el decaimiento
+temporal de Dixon-Coles) con una penalización L2 que encoge cada equipo hacia su
+prior: 0 (equipo medio) o el prior de ascendidos si el equipo acaba de subir.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Mapping, Sequence
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize
+from scipy.stats import poisson
+
+Prior = tuple[float, float]  # (ataque, defensa)
+
+
+@dataclass
+class MatchPrediction:
+    home: float
+    draw: float
+    away: float
+    over25: float
+    xg_home: float
+    xg_away: float
+    top_score: str
+
+
+@dataclass
+class PoissonModel:
+    ridge: float = 1.0
+    max_goals: int = 10
+    mu: float = 0.0
+    home_adv: float = 0.0
+    attack: dict[str, float] = field(default_factory=dict)
+    defense: dict[str, float] = field(default_factory=dict)
+    priors: dict[str, Prior] = field(default_factory=dict)
+
+    # ------------------------------------------------------------------ ajuste
+
+    def fit(
+        self,
+        matches: pd.DataFrame,
+        weights: np.ndarray | None = None,
+        teams: Sequence[str] = (),
+        priors: Mapping[str, Prior] | None = None,
+    ) -> "PoissonModel":
+        """Ajusta con ``matches`` (columnas home, away, home_goals, away_goals).
+
+        ``teams`` añade equipos sin partidos en el entrenamiento (quedan en su prior).
+        """
+        names = sorted(set(matches["home"]) | set(matches["away"]) | set(teams))
+        idx = {t: i for i, t in enumerate(names)}
+        n = len(names)
+        priors = dict(priors or {})
+        pa = np.array([priors.get(t, (0.0, 0.0))[0] for t in names])
+        pd_ = np.array([priors.get(t, (0.0, 0.0))[1] for t in names])
+
+        h = matches["home"].map(idx).to_numpy()
+        a = matches["away"].map(idx).to_numpy()
+        yh = matches["home_goals"].to_numpy(float)
+        ya = matches["away_goals"].to_numpy(float)
+        w = np.ones(len(matches)) if weights is None else np.asarray(weights, float)
+
+        x0 = np.zeros(2 + 2 * n)
+        x0[0] = np.log(max((yh @ w + ya @ w) / (2 * w.sum()), 1e-3)) if len(w) else 0.0
+        x0[2:2 + n], x0[2 + n:] = pa, pd_
+
+        res = minimize(self._objective, x0, args=(h, a, yh, ya, w, n, pa, pd_),
+                       jac=True, method="L-BFGS-B")
+        if not res.success and not np.isfinite(res.fun):
+            raise RuntimeError(f"El ajuste de Poisson no converge: {res.message}")
+        x = res.x
+        self.mu, self.home_adv = float(x[0]), float(x[1])
+        self.attack = dict(zip(names, x[2:2 + n].tolist()))
+        self.defense = dict(zip(names, x[2 + n:].tolist()))
+        self.priors = priors
+        return self
+
+    def _objective(self, x, h, a, yh, ya, w, n, pa, pd_):
+        mu, home, att, dfn = x[0], x[1], x[2:2 + n], x[2 + n:]
+        log_lh = mu + home + att[h] - dfn[a]
+        log_la = mu + att[a] - dfn[h]
+        lh, la = np.exp(log_lh), np.exp(log_la)
+        nll = np.sum(w * (lh - yh * log_lh + la - ya * log_la))
+        nll += self.ridge * (np.sum((att - pa) ** 2) + np.sum((dfn - pd_) ** 2))
+
+        gh, ga = w * (lh - yh), w * (la - ya)
+        grad = np.empty_like(x)
+        grad[0] = gh.sum() + ga.sum()
+        grad[1] = gh.sum()
+        grad[2:2 + n] = np.bincount(h, gh, n) + np.bincount(a, ga, n) + 2 * self.ridge * (att - pa)
+        grad[2 + n:] = -np.bincount(a, gh, n) - np.bincount(h, ga, n) + 2 * self.ridge * (dfn - pd_)
+        return nll, grad
+
+    # ------------------------------------------------------------------ predicción
+
+    def _team(self, team: str) -> Prior:
+        if team in self.attack:
+            return self.attack[team], self.defense[team]
+        return self.priors.get(team, (0.0, 0.0))
+
+    def expected_goals(self, home: str, away: str) -> tuple[float, float]:
+        ah, dh = self._team(home)
+        aa, da = self._team(away)
+        return (float(np.exp(self.mu + self.home_adv + ah - da)),
+                float(np.exp(self.mu + aa - dh)))
+
+    def score_matrix(self, home: str, away: str) -> np.ndarray:
+        """Matriz P[i, j] = P(local marca i, visitante marca j), i, j ∈ 0..max_goals."""
+        lh, la = self.expected_goals(home, away)
+        goals = np.arange(self.max_goals + 1)
+        m = np.outer(poisson.pmf(goals, lh), poisson.pmf(goals, la))
+        return m / m.sum()
+
+    def predict(self, home: str, away: str) -> MatchPrediction:
+        m = self.score_matrix(home, away)
+        lh, la = self.expected_goals(home, away)
+        return summarize_matrix(m, lh, la)
+
+
+def summarize_matrix(m: np.ndarray, xg_home: float, xg_away: float) -> MatchPrediction:
+    """Probabilidades 1/X/2, más de 2.5 y marcador más probable a partir de la matriz."""
+    i, j = np.indices(m.shape)
+    top = np.unravel_index(np.argmax(m), m.shape)
+    return MatchPrediction(
+        home=float(m[i > j].sum()),
+        draw=float(np.trace(m)),
+        away=float(m[i < j].sum()),
+        over25=float(m[i + j > 2].sum()),
+        xg_home=xg_home,
+        xg_away=xg_away,
+        top_score=f"{top[0]}-{top[1]}",
+    )
+
+
+def promoted_prior(history: pd.DataFrame) -> Prior | None:
+    """Prior (ataque, defensa) de un recién ascendido, estimado con ``history``.
+
+    Para cada temporada con temporada anterior disponible, los ascendidos son los
+    equipos que no estaban en la anterior. Se compara su media de goles a favor y
+    en contra por partido con la media de la liga (en escala log, como el modelo).
+    """
+    seasons = sorted(history["season"].unique())
+    scored, conceded, games, league_goals, league_games = 0.0, 0.0, 0, 0.0, 0
+    for prev, cur in zip(seasons, seasons[1:]):
+        prev_df, cur_df = history[history.season == prev], history[history.season == cur]
+        promoted = (set(cur_df.home) | set(cur_df.away)) - (set(prev_df.home) | set(prev_df.away))
+        for side, opp, gf, ga in (("home", "away", "home_goals", "away_goals"),
+                                  ("away", "home", "away_goals", "home_goals")):
+            sel = cur_df[cur_df[side].isin(promoted)]
+            scored += sel[gf].sum()
+            conceded += sel[ga].sum()
+            games += len(sel)
+        league_goals += (cur_df.home_goals + cur_df.away_goals).sum()
+        league_games += 2 * len(cur_df)
+    if games == 0 or league_games == 0 or scored == 0 or conceded == 0:
+        return None
+    avg = league_goals / league_games
+    return float(np.log(scored / games / avg)), float(-np.log(conceded / games / avg))

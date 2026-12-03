@@ -15,9 +15,17 @@ football:
   cache_dir: "data"
 
 model:
-  type: "dixon-coles"        # poisson | dixon-coles
+  type: "poisson"            # poisson | dixon-coles
   max_goals: 10              # matriz de marcadores 0..10
-  time_decay_xi: 0.0018      # ξ del decaimiento exponencial (ajustar en el backtest)
+  ridge: 3.0                 # penalización L2 hacia el prior de cada equipo
+  train_window_days: 730     # ventana de entrenamiento hacia atrás
+  time_decay_xi: 0.0         # ξ por día del decaimiento exponencial (0 = sin decaimiento)
+
+backtest:
+  seasons: ["2324", "2425", "2526", "2627"]
+  refit_days: 7              # se reentrena cada semana (≈ una jornada)
+  min_train_matches: 200
+  calibration_bins: 10
 
 odds:
   bookmaker: "Bet365"
