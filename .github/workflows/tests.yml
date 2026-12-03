@@ -1,8 +1,12 @@
 name: tests
 
 on:
+  # Los commits del bot de update.yml solo tocan docs/data: no hace falta pasar los tests
+  # (además, los push hechos con GITHUB_TOKEN no lanzan otros workflows).
   push:
+    paths-ignore: ["docs/data/**"]
   pull_request:
+    paths-ignore: ["docs/data/**"]
 
 permissions:
   contents: read

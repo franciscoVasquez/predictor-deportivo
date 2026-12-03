@@ -1,0 +1,58 @@
+name: update
+
+# Descarga datos de football-data.co.uk, reajusta el modelo, predice, hace el
+# backtest y publica los JSON de docs/data (GitHub Pages se sirve desde /docs).
+on:
+  workflow_dispatch:
+  schedule:
+    # Lunes 06:00 UTC: resultados del fin de semana.
+    # Viernes 06:00 UTC (en lugar del jueves que propone CLAUDE.md): fixtures.csv
+    # suele publicar la jornada del fin de semana tarde y el jueves por la mañana
+    # normalmente aún no está.
+    - cron: "0 6 * * 1,5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # data/ está en .gitignore. La caché solo ahorra descargas de temporadas
+      # cerradas: el pipeline vuelve a descargar siempre la temporada en curso
+      # y fixtures.csv.
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: football-raw-${{ github.run_id }}
+          restore-keys: football-raw-
+
+      - run: pip install -e .
+
+      # Si falla una fuente, el pipeline sale con código 1 y el job falla.
+      - run: python scripts/run_pipeline.py
+
+      - name: Commit de docs/data si hay cambios
+        run: |
+          git add docs/data
+          if git diff --cached --quiet; then
+            echo "Sin cambios en docs/data; no se hace commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza predicciones ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push
