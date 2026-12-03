@@ -11,15 +11,15 @@ football:
     SP1: "LaLiga"
     E0: "Premier League"
   # Temporadas para entrenar y hacer backtest (formato football-data: 2526 = 2025/26)
-  seasons: ["2122", "2223", "2324", "2425", "2526", "2627"]
+  seasons: ["1920", "2021", "2122", "2223", "2324", "2425", "2526", "2627"]
   cache_dir: "data"
 
 model:
-  type: "poisson"            # poisson | dixon-coles
+  type: "dixon-coles"        # poisson | dixon-coles
   max_goals: 10              # matriz de marcadores 0..10
   ridge: 3.0                 # penalización L2 hacia el prior de cada equipo
-  train_window_days: 730     # ventana de entrenamiento hacia atrás
-  time_decay_xi: 0.0         # ξ por día del decaimiento exponencial (0 = sin decaimiento)
+  train_window_days: 1460    # ventana de entrenamiento hacia atrás (4 temporadas)
+  time_decay_xi: 0.002       # ξ por día: un partido de hace 1 año pesa ≈ 0,48
 
 backtest:
   seasons: ["2324", "2425", "2526", "2627"]

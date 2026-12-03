@@ -68,36 +68,69 @@ class PoissonModel:
         ya = matches["away_goals"].to_numpy(float)
         w = np.ones(len(matches)) if weights is None else np.asarray(weights, float)
 
-        x0 = np.zeros(2 + 2 * n)
+        x0 = np.zeros(2 + 2 * n + self.n_extra)
         x0[0] = np.log(max((yh @ w + ya @ w) / (2 * w.sum()), 1e-3)) if len(w) else 0.0
-        x0[2:2 + n], x0[2 + n:] = pa, pd_
+        x0[2:2 + n], x0[2 + n:2 + 2 * n] = pa, pd_
+        x0[2 + 2 * n:] = self._extra_init()
+        bounds = [(None, None)] * (2 + 2 * n) + self._extra_bounds()
 
         res = minimize(self._objective, x0, args=(h, a, yh, ya, w, n, pa, pd_),
-                       jac=True, method="L-BFGS-B")
-        if not res.success and not np.isfinite(res.fun):
-            raise RuntimeError(f"El ajuste de Poisson no converge: {res.message}")
+                       jac=True, method="L-BFGS-B", bounds=bounds)
+        if not np.isfinite(res.fun):
+            raise RuntimeError(f"El ajuste de {type(self).__name__} no converge: {res.message}")
         x = res.x
         self.mu, self.home_adv = float(x[0]), float(x[1])
         self.attack = dict(zip(names, x[2:2 + n].tolist()))
-        self.defense = dict(zip(names, x[2 + n:].tolist()))
+        self.defense = dict(zip(names, x[2 + n:2 + 2 * n].tolist()))
+        self._set_extra(x[2 + 2 * n:])
         self.priors = priors
         return self
 
     def _objective(self, x, h, a, yh, ya, w, n, pa, pd_):
-        mu, home, att, dfn = x[0], x[1], x[2:2 + n], x[2 + n:]
+        mu, home = x[0], x[1]
+        att, dfn, extra = x[2:2 + n], x[2 + n:2 + 2 * n], x[2 + 2 * n:]
         log_lh = mu + home + att[h] - dfn[a]
         log_la = mu + att[a] - dfn[h]
         lh, la = np.exp(log_lh), np.exp(log_la)
         nll = np.sum(w * (lh - yh * log_lh + la - ya * log_la))
         nll += self.ridge * (np.sum((att - pa) ** 2) + np.sum((dfn - pd_) ** 2))
-
         gh, ga = w * (lh - yh), w * (la - ya)
+
+        # Término adicional de log-verosimilitud (p. ej. la corrección τ de Dixon-Coles)
+        ll_add, d_lh, d_la, d_extra = self._extra_loglik(extra, lh, la, yh, ya)
+        nll -= np.sum(w * ll_add)
+        gh, ga = gh - w * d_lh, ga - w * d_la
+
         grad = np.empty_like(x)
         grad[0] = gh.sum() + ga.sum()
         grad[1] = gh.sum()
         grad[2:2 + n] = np.bincount(h, gh, n) + np.bincount(a, ga, n) + 2 * self.ridge * (att - pa)
-        grad[2 + n:] = -np.bincount(a, gh, n) - np.bincount(h, ga, n) + 2 * self.ridge * (dfn - pd_)
+        grad[2 + n:2 + 2 * n] = (-np.bincount(a, gh, n) - np.bincount(h, ga, n)
+                                 + 2 * self.ridge * (dfn - pd_))
+        grad[2 + 2 * n:] = -(d_extra @ w) if self.n_extra else []
         return nll, grad
+
+    # ------------------------------------------------------------------ extensiones
+    # Subclases (Dixon-Coles) añaden parámetros y términos de verosimilitud aquí.
+
+    n_extra = 0
+
+    def _extra_init(self) -> np.ndarray:
+        return np.zeros(0)
+
+    def _extra_bounds(self) -> list[tuple[float | None, float | None]]:
+        return []
+
+    def _set_extra(self, extra: np.ndarray) -> None:
+        pass
+
+    def _extra_loglik(self, extra, lh, la, yh, ya):
+        """Devuelve (ll por partido, ∂ll/∂log λ_local, ∂ll/∂log λ_visit., ∂ll/∂extra (n_extra, n))."""
+        zero = np.zeros_like(lh)
+        return zero, zero, zero, np.zeros((0, len(lh)))
+
+    def _adjust_matrix(self, m: np.ndarray, lh: float, la: float) -> np.ndarray:
+        return m
 
     # ------------------------------------------------------------------ predicción
 
@@ -117,6 +150,7 @@ class PoissonModel:
         lh, la = self.expected_goals(home, away)
         goals = np.arange(self.max_goals + 1)
         m = np.outer(poisson.pmf(goals, lh), poisson.pmf(goals, la))
+        m = self._adjust_matrix(m, lh, la)
         return m / m.sum()
 
     def predict(self, home: str, away: str) -> MatchPrediction:

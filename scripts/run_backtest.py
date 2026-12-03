@@ -1,6 +1,6 @@
 """Backtest walk-forward del modelo de goles para cada liga configurada.
 
-Uso: python scripts/run_backtest.py [--ridge 1.0] [--xi 0.0] [--window 730]
+Uso: python scripts/run_backtest.py [--model dixon-coles] [--ridge 3] [--xi 0.002] [--window 730]
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data.football_data import FootballDataSettings, load_history
-from predictor.models.poisson import PoissonModel
+from predictor.models import build_model
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,6 +24,7 @@ def main() -> None:
     cfg = load_config()
     m, b = cfg["model"], cfg["backtest"]
     ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default=m["type"])
     ap.add_argument("--ridge", type=float, default=m["ridge"])
     ap.add_argument("--xi", type=float, default=m["time_decay_xi"])
     ap.add_argument("--window", type=int, default=m["train_window_days"])
@@ -35,7 +36,8 @@ def main() -> None:
     bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=args.window,
                           refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
                           xi=args.xi)
-    factory = lambda: PoissonModel(ridge=args.ridge, max_goals=m["max_goals"])  # noqa: E731
+    factory = lambda: build_model(args.model, ridge=args.ridge, max_goals=m["max_goals"])  # noqa: E731
+    print(f"Modelo {args.model} | ridge={args.ridge} xi={args.xi} ventana={args.window} días")
 
     out_dir = ROOT / "data" / "backtest"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -45,7 +47,7 @@ def main() -> None:
         all_preds.append(preds)
         report(league, preds, cfg)
     report("TOTAL", pd.concat(all_preds, ignore_index=True), cfg)
-    pd.concat(all_preds).to_csv(out_dir / "predictions.csv", index=False)
+    pd.concat(all_preds).to_csv(out_dir / f"predictions_{args.model}.csv", index=False)
 
 
 def report(name: str, preds: pd.DataFrame, cfg: dict) -> None:

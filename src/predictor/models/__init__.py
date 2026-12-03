@@ -1,0 +1,19 @@
+"""Modelos de goles. ``build_model`` crea el configurado en ``config.yaml``."""
+
+from __future__ import annotations
+
+from predictor.models.dixon_coles import DixonColesModel
+from predictor.models.poisson import PoissonModel
+
+MODELS: dict[str, type[PoissonModel]] = {
+    "poisson": PoissonModel,
+    "dixon-coles": DixonColesModel,
+}
+
+
+def build_model(kind: str, *, ridge: float, max_goals: int) -> PoissonModel:
+    try:
+        cls = MODELS[kind]
+    except KeyError:
+        raise ValueError(f"Modelo desconocido {kind!r}; opciones: {sorted(MODELS)}") from None
+    return cls(ridge=ridge, max_goals=max_goals)
