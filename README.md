@@ -1,8 +1,8 @@
 # Predictor deportivo
 
-Modelo estadístico (Poisson / Dixon-Coles para fútbol, Elo para NBA) que calcula probabilidades para los próximos partidos de **LaLiga**, **Premier League** y **NBA**, y las compara con las probabilidades implícitas (sin margen) en las cuotas de Bet365.
+Modelo estadístico (Poisson / Dixon-Coles para fútbol, Elo para NBA) que calcula probabilidades para los próximos partidos de **LaLiga**, **Premier League** y **NBA**, y las compara con las probabilidades implícitas (sin margen) en las cuotas de Bet365 (fútbol) y Pinnacle (NBA; Bet365 no está disponible para la NBA en The Odds API).
 
-Los resultados se publican en GitHub Pages (carpeta `docs/`) y se actualizan con GitHub Actions.
+Los resultados se publican en GitHub Pages (carpeta `docs/`) y se actualizan a diario con GitHub Actions (`update.yml`).
 
 > ⚠️ Proyecto de aprendizaje y curiosidad estadística. **No es asesoramiento de apuestas.**
 
@@ -17,4 +17,12 @@ python scripts/run_pipeline.py
 python -m http.server -d docs
 ```
 
-Datos de fútbol: [football-data.co.uk](https://www.football-data.co.uk/). Detalles de diseño en [CLAUDE.md](CLAUDE.md).
+La NBA necesita dos claves gratuitas: `BALLDONTLIE_API_KEY` ([balldontlie](https://www.balldontlie.io/)) y
+`ODDS_API_KEY` ([The Odds API](https://the-odds-api.com/)). En local van en un fichero `.env` en la raíz
+(`CLAVE=valor`, ignorado por git); en Actions, en GitHub Secrets. Sin ellas el pipeline omite la NBA con
+un aviso y actualiza solo el fútbol.
+
+`data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
+no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
+
+Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).

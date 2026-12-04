@@ -1,15 +1,19 @@
 name: update
 
-# Descarga datos de football-data.co.uk, reajusta el modelo, predice, hace el
-# backtest y publica los JSON de docs/data (GitHub Pages se sirve desde /docs).
+# Descarga datos de football-data.co.uk (fútbol) y de balldontlie + The Odds API
+# (NBA), reajusta los modelos, predice, hace el backtest y publica los JSON de
+# docs/data (GitHub Pages se sirve desde /docs). Las cuotas NBA consultadas se
+# guardan en data/nba/odds_history.csv dentro del repo: The Odds API no da
+# histórico gratis, así que ese fichero ES el histórico y debe persistir.
 on:
   workflow_dispatch:
   schedule:
-    # Lunes 06:00 UTC: resultados del fin de semana.
-    # Viernes 06:00 UTC (en lugar del jueves que propone CLAUDE.md): fixtures.csv
-    # suele publicar la jornada del fin de semana tarde y el jueves por la mañana
-    # normalmente aún no está.
-    - cron: "0 6 * * 1,5"
+    # Todos los días a las 06:00 UTC (madrugada en EE. UU., con los partidos NBA ya
+    # terminados). Antes era lunes y viernes, pero The Odds API solo ofrece las cuotas
+    # de Pinnacle de la NBA ~1 día antes de cada partido: para guardarlas hay que
+    # consultar a diario (1 crédito por ejecución, ~30 de los 500 mensuales gratis).
+    # Para el fútbol no cambia nada: fixtures.csv se relee y el backtest tarda < 1 min.
+    - cron: "0 6 * * *"
 
 permissions:
   contents: write
@@ -21,7 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -41,14 +45,27 @@ jobs:
 
       - run: pip install -e .
 
-      # Si falla una fuente, el pipeline sale con código 1 y el job falla.
+      # Si falla la fuente de fútbol, el pipeline sale con código 1 y el job falla.
+      # Si faltan las claves NBA o falla su fuente, la NBA se omite con un aviso
+      # (anotación en el resumen del run) y se conserva su último JSON.
       - run: python scripts/run_pipeline.py
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
 
-      - name: Commit de docs/data si hay cambios
+      # Además de docs/data se guardan el histórico de cuotas NBA y los partidos de
+      # temporadas NBA cerradas (la temporada en curso se descarga en cada ejecución).
+      - name: Commit de docs/data y datos NBA si hay cambios
         run: |
           git add docs/data
+          if [ -f data/nba/odds_history.csv ]; then git add data/nba/odds_history.csv; fi
+          current=$(python -c "import yaml; print(yaml.safe_load(open('config.yaml', encoding='utf-8'))['nba']['seasons'][-1])")
+          for f in data/nba/games_*.csv; do
+            [ -e "$f" ] || continue
+            [ "$f" = "data/nba/games_${current}.csv" ] || git add "$f"
+          done
           if git diff --cached --quiet; then
-            echo "Sin cambios en docs/data; no se hace commit."
+            echo "Sin cambios en docs/data ni en data/nba; no se hace commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T18:16:37Z",
+ "generated_at": "2026-12-04T19:24:16Z",
  "model": {
   "type": "dixon-coles",
   "ridge": 3.0,
@@ -609,5 +609,153 @@
     }
    ]
   }
+ },
+ "nba": {
+  "model": {
+   "games": 4287,
+   "log_loss": 0.6069,
+   "brier": 0.2099,
+   "accuracy": 0.6662,
+   "calibration": [
+    {
+     "bin_low": 0.0,
+     "bin_high": 0.1,
+     "mean_pred": 0.0804,
+     "freq": 0.0909,
+     "n": 11
+    },
+    {
+     "bin_low": 0.1,
+     "bin_high": 0.2,
+     "mean_pred": 0.1629,
+     "freq": 0.104,
+     "n": 125
+    },
+    {
+     "bin_low": 0.2,
+     "bin_high": 0.3,
+     "mean_pred": 0.2522,
+     "freq": 0.2334,
+     "n": 317
+    },
+    {
+     "bin_low": 0.3,
+     "bin_high": 0.4,
+     "mean_pred": 0.3496,
+     "freq": 0.3414,
+     "n": 539
+    },
+    {
+     "bin_low": 0.4,
+     "bin_high": 0.5,
+     "mean_pred": 0.4525,
+     "freq": 0.452,
+     "n": 666
+    },
+    {
+     "bin_low": 0.5,
+     "bin_high": 0.6,
+     "mean_pred": 0.5495,
+     "freq": 0.5534,
+     "n": 824
+    },
+    {
+     "bin_low": 0.6,
+     "bin_high": 0.7,
+     "mean_pred": 0.6497,
+     "freq": 0.6397,
+     "n": 766
+    },
+    {
+     "bin_low": 0.7,
+     "bin_high": 0.8,
+     "mean_pred": 0.7477,
+     "freq": 0.7528,
+     "n": 631
+    },
+    {
+     "bin_low": 0.8,
+     "bin_high": 0.9,
+     "mean_pred": 0.8401,
+     "freq": 0.8457,
+     "n": 350
+    },
+    {
+     "bin_low": 0.9,
+     "bin_high": 1.0,
+     "mean_pred": 0.9193,
+     "freq": 0.931,
+     "n": 58
+    }
+   ]
+  },
+  "baseline_home_rate": {
+   "games": 4287,
+   "log_loss": 0.6891,
+   "brier": 0.248,
+   "accuracy": 0.5468,
+   "calibration": [
+    {
+     "bin_low": 0.5,
+     "bin_high": 0.6,
+     "mean_pred": 0.5592,
+     "freq": 0.5468,
+     "n": 4287
+    }
+   ]
+  },
+  "baseline_coin": {
+   "log_loss": 0.6931,
+   "brier": 0.25
+  },
+  "by_season": [
+   {
+    "season": 2023,
+    "games": 1319,
+    "model_log_loss": 0.6091,
+    "model_brier": 0.2108,
+    "accuracy": 0.6603
+   },
+   {
+    "season": 2024,
+    "games": 1321,
+    "model_log_loss": 0.6073,
+    "model_brier": 0.2104,
+    "accuracy": 0.6609
+   },
+   {
+    "season": 2025,
+    "games": 1322,
+    "model_log_loss": 0.5999,
+    "model_brier": 0.2065,
+    "accuracy": 0.6815
+   },
+   {
+    "season": 2026,
+    "games": 325,
+    "model_log_loss": 0.6247,
+    "model_brier": 0.2179,
+    "accuracy": 0.6492
+   }
+  ],
+  "name": "NBA",
+  "seasons": [
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "params": {
+   "type": "elo",
+   "k": 20,
+   "home_adv": 40,
+   "carryover": 0.6,
+   "b2b_penalty": 50,
+   "points_per_elo": 21,
+   "value_threshold": 0.05,
+   "margin_method": "proportional",
+   "bookmaker": "Pinnacle"
+  },
+  "odds_since": "2026-12-04"
  }
 }

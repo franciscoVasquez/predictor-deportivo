@@ -176,3 +176,17 @@ def test_append_history_keeps_latest_snapshot(tmp_path):
         {"name": "Boston Celtics", "price": 1.40}, {"name": "Los Angeles Clippers", "price": 3.00}]}]}]
     hist = oa.append_history(oa.parse_odds(moved, "pinnacle", pd.Timestamp("2026-12-04T20:00Z")), path)
     assert len(hist) == 1 and hist.iloc[0]["odds_home"] == 1.40
+
+
+def test_fix_dates_uses_new_york_day_of_tipoff():
+    df = pd.DataFrame({"date": pd.to_datetime(["2021-12-19", "2026-12-04", "2022-12-02"]),
+                       "datetime": ["2022-03-31T23:30:00.000Z", "2026-12-05T00:00:00.000Z", None]})
+    out = nba.fix_dates(df)
+    # aplazado: se jugó el 31 de marzo; 00:00 UTC del 5 = 19:00 del 4 en NY; sin hora se conserva
+    assert list(out["date"].dt.strftime("%Y-%m-%d")) == ["2022-03-31", "2026-12-04", "2022-12-02"]
+    assert nba.fix_dates(out)["date"].equals(out["date"])
+
+
+def test_parse_odds_drops_started_events():
+    # A las 00:45 UTC el partido de las 00:30 ya ha empezado: serían cuotas en directo
+    assert oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-05T00:45Z")).empty

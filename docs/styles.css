@@ -171,3 +171,16 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .cards { grid-template-columns: 1fr; }
   .chart-box { height: 280px; }
 }
+
+/* ---------------------------------------------------------------- NBA */
+
+.nota {
+  margin: 0 0 .6rem;
+  padding: .5rem .75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  max-width: 80ch;
+}
+.facts .muted { display: block; font-size: .72rem; }

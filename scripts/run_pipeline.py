@@ -1,12 +1,18 @@
 """Punto de entrada: descarga → entrena → predice → backtest → exporta JSON para la web.
 
-Uso: python scripts/run_pipeline.py [--today AAAA-MM-DD] [--skip-backtest] [--no-refresh]
+Fútbol (football-data.co.uk) y NBA (balldontlie + Pinnacle vía The Odds API). La NBA
+necesita las claves BALLDONTLIE_API_KEY y ODDS_API_KEY; si faltan o falla su fuente,
+se omite con un aviso y se conserva su último JSON, sin romper el fútbol.
+
+Uso: python scripts/run_pipeline.py [--today AAAA-MM-DD] [--skip-backtest] [--no-refresh] [--skip-nba]
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import os
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -16,11 +22,17 @@ import pandas as pd
 
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
+from predictor.data import nba as nba_data
+from predictor.data import odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, load_fixtures,
                                           load_history)
 from predictor.export import iso, league_payload, write_json
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
+from predictor.env import MissingApiKeyError, require_key
 from predictor.models import build_model
+from predictor.models.elo import EloModel
+from predictor.nba_backtest import evaluate_nba
+from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 
 ROOT = Path(__file__).resolve().parents[1]
 log = logging.getLogger("pipeline")
@@ -34,6 +46,7 @@ def parse_args() -> argparse.Namespace:
                     help="no recalcular el backtest (conserva backtest_summary.json)")
     ap.add_argument("--no-refresh", action="store_true",
                     help="usar la caché también para la temporada actual")
+    ap.add_argument("--skip-nba", action="store_true", help="no actualizar la NBA")
     return ap.parse_args()
 
 
@@ -93,12 +106,82 @@ def main() -> int:
                    league_payload(league, name, model_info, upcoming, recent, now))
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
 
+    summary_path = out_dir / "backtest_summary.json"
+    previous = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
     if all_bt:
         summary["leagues"]["ALL"] = league_summary("Total", pd.concat(all_bt, ignore_index=True),
                                                    threshold, margin, b)
-        write_json(out_dir / "backtest_summary.json", summary)
-        log.info("Backtest exportado")
+    else:
+        # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
+        summary = previous or summary
+
+    nba_summary = None if args.skip_nba else run_nba(cfg, now, out_dir, refresh=not args.no_refresh)
+    if nba_summary is not None:
+        summary["nba"] = nba_summary
+    elif "nba" in previous:
+        summary["nba"] = previous["nba"]
+    if all_bt or nba_summary is not None:
+        write_json(summary_path, summary)
+        log.info("Resumen de rendimiento exportado")
     return 0
+
+
+def warn(msg: str) -> None:
+    """Aviso en el log y, en GitHub Actions, como anotación visible en el resumen del run."""
+    log.warning(msg)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::warning title=NBA::{msg}", flush=True)
+
+
+def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool) -> dict[str, Any] | None:
+    """Actualiza la NBA. Devuelve su resumen de backtest o None si se ha omitido."""
+    n = cfg["nba"]
+    try:
+        bdl_key = require_key("BALLDONTLIE_API_KEY")
+    except MissingApiKeyError as exc:
+        warn(f"NBA omitida: {exc}")
+        return None
+    settings = nba_data.NbaSettings.from_config(cfg, root=ROOT)
+    try:
+        games = nba_data.load_history(nba_data.BalldontlieClient(settings, bdl_key), refresh_current=refresh)
+    except nba_data.NbaDataError as exc:
+        warn(f"NBA omitida: fallo en balldontlie: {exc}")
+        return None
+
+    o = odds_api.OddsSettings.from_config(cfg, root=ROOT)
+    try:
+        events = odds_api.fetch_odds(o, require_key("ODDS_API_KEY"))
+        snap = odds_api.parse_odds(events, o.bookmaker, pd.Timestamp(now), o.team_aliases)
+        odds_history = odds_api.append_history(snap, o.history_path)
+        log.info("NBA: %d eventos con cuotas de %s guardados (%d en el histórico)",
+                 len(snap), o.bookmaker, len(odds_history))
+    except (MissingApiKeyError, odds_api.OddsApiError) as exc:
+        warn(f"NBA sin cuotas nuevas de {o.bookmaker}: {exc}")
+        odds_history = (pd.read_csv(o.history_path) if o.history_path and o.history_path.is_file()
+                        else pd.DataFrame(columns=odds_api.ODDS_COLUMNS))
+    unknown = (set(odds_history.home) | set(odds_history.away)) - (set(games.home) | set(games.away))
+    if unknown:
+        warn(f"Equipos de las cuotas sin equivalente en balldontlie (añadir a nba.team_aliases): "
+             f"{sorted(unknown)}")
+
+    threshold = float(cfg["odds"]["value_threshold"])
+    margin = cfg["odds"]["margin_method"]
+    model = EloModel.from_config(cfg)
+    preds, upcoming, recent = predict_nba(
+        games, odds_history, model, pd.Timestamp(now), days_ahead=int(n["upcoming_days"]),
+        n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin)
+    model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
+                                                              "b2b_penalty", "points_per_elo")},
+                  "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
+    write_json(out_dir / "predictions_NBA.json",
+               nba_payload(model_info, upcoming, recent, odds_history, now))
+    log.info("NBA: %d próximos partidos exportados", len(upcoming))
+
+    bt = n["backtest"]
+    res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold)
+    res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
+               odds_since=odds_since(odds_history))
+    return res
 
 
 def league_summary(name: str, preds: pd.DataFrame, threshold: float, margin: str,

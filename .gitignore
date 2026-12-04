@@ -12,6 +12,12 @@ dist/
 # Caché de datos descargados
 data/*
 !data/.gitkeep
+# NBA: el histórico de cuotas y las temporadas cerradas van al repo (los guarda update.yml);
+# la temporada en curso se vuelve a descargar en cada ejecución.
+!data/nba/
+data/nba/*
+!data/nba/odds_history.csv
+!data/nba/games_*.csv
 
 # Secretos y entorno
 .env

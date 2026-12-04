@@ -41,17 +41,27 @@ output:
 
 nba:
   games_url: "https://api.balldontlie.io/v1/games"
-  requests_per_minute: 5        # límite del plan gratuito de balldontlie
+  # El plan gratuito permite 5/min, pero a ese ritmo exacto responde 429 cada ~2 min
+  # (cada 429 cuesta 60 s de espera); se usa 4/min para dejar margen.
+  requests_per_minute: 4
   # Año de inicio de cada temporada (2026 = 2026-27). La última es la temporada en curso.
   seasons: [2021, 2022, 2023, 2024, 2025, 2026]
   cache_dir: "data/nba"
+  # Próximos partidos que se muestran: hoy (hora de Nueva York) y los N días siguientes.
+  # El workflow corre a diario y Pinnacle publica cuotas ~1 día antes, así que más allá
+  # de 2 días casi ningún partido tendría con qué compararse.
+  upcoming_days: 2
   elo:
+    # Elegidos con una rejilla sobre el backtest 2023-24 a 2026-27 (log loss 0,6069 frente a
+    # 0,6241 con k=20, ventaja 100, arrastre 0,75 y sin b2b). Como se eligen con el mismo
+    # backtest que se publica, las métricas son algo optimistas. La superficie es muy plana
+    # (k 18-25, ventaja 25-55, arrastre 0,5-0,6 dan casi lo mismo).
     k: 20
-    home_adv: 100               # puntos Elo de ventaja de campo
-    carryover: 0.75             # fracción del Elo que se conserva entre temporadas
+    home_adv: 40                # puntos Elo de ventaja de campo (≈ 55 % de victorias locales)
+    carryover: 0.6              # fracción del Elo que se conserva entre temporadas
     mean: 1505
-    b2b_penalty: 0              # puntos Elo que resta jugar el segundo día seguido (ajustar en el backtest)
-    points_per_elo: 28          # diferencia de puntos esperada = diferencia Elo / 28
+    b2b_penalty: 50             # puntos Elo que resta jugar el segundo día seguido
+    points_per_elo: 21          # diferencia de puntos esperada = diferencia Elo / 21 (ajustado por mínimos cuadrados)
     use_mov: true               # multiplicador por margen de victoria
   backtest:
     seasons: [2023, 2024, 2025, 2026]
@@ -62,5 +72,7 @@ nba:
     bookmaker: "pinnacle"
     market: "h2h"
     history_path: "data/nba/odds_history.csv"
-  # balldontlie y The Odds API pueden nombrar distinto algunos equipos (se completa al cruzarlas)
+  # Nombres de equipo de The Odds API → balldontlie. Verificado con datos reales (dic. 2026):
+  # los 30 coinciden (ambas usan "LA Clippers"), así que de momento no hace falta ninguno.
+  # El pipeline avisa si aparece un equipo de las cuotas que no esté en balldontlie.
   team_aliases: {}

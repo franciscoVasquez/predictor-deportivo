@@ -100,7 +100,11 @@ def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.T
     for side in ("home", "away"):
         if aliases:
             df[side] = df[side].replace(dict(aliases))
-    return df.dropna(subset=["odds_home", "odds_away"]).reset_index(drop=True)
+    # The Odds API también devuelve cuotas en directo de partidos ya empezados: fuera.
+    started = df["commence_time"] <= pd.Timestamp(fetched_at)
+    if started.any():
+        log.info("The Odds API: %d eventos ya empezados descartados (cuotas en directo)", int(started.sum()))
+    return df[~started].dropna(subset=["odds_home", "odds_away"]).reset_index(drop=True)
 
 
 def append_history(snapshot: pd.DataFrame, path: Path) -> pd.DataFrame:

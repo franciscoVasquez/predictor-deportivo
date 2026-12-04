@@ -136,12 +136,27 @@ def parse_games(raw: list[Mapping[str, Any]], aliases: Mapping[str, str] | None 
             raise NbaDataError(f"Partido con formato inesperado (falta {exc}): {str(g)[:200]}") from exc
     df = pd.DataFrame(rows, columns=GAME_COLUMNS)
     df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d")
+    df = fix_dates(df)
     for side in ("home", "away"):
         df[side] = df[side].str.strip()
         if aliases:
             df[side] = df[side].replace(dict(aliases))
     df[["home_score", "away_score"]] = df[["home_score", "away_score"]].apply(pd.to_numeric, errors="coerce")
     return df.drop_duplicates("game_id").sort_values(["date", "game_id"]).reset_index(drop=True)
+
+
+def fix_dates(df: pd.DataFrame) -> pd.DataFrame:
+    """Fecha del partido = día en Nueva York de ``datetime`` (la hora real de inicio).
+
+    En los partidos aplazados (p. ej. por la COVID en 2021-22) balldontlie conserva en
+    ``date`` la fecha programada original, hasta meses antes de cuando se jugaron. Si no
+    hay ``datetime`` se deja ``date``. Es idempotente.
+    """
+    tip = pd.to_datetime(df["datetime"], utc=True, errors="coerce")
+    ny = tip.dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
+    out = df.copy()
+    out["date"] = ny.where(ny.notna(), pd.to_datetime(df["date"])).astype("datetime64[ns]")
+    return out
 
 
 def is_final(df: pd.DataFrame) -> pd.Series:
@@ -158,7 +173,7 @@ def load_season(client: BalldontlieClient, season: int, *, refresh: bool) -> pd.
     """Temporada completa (regular, play-in y playoffs), desde caché si es posible."""
     path = season_cache_path(client.s, season)
     if path.is_file() and not refresh:
-        df = pd.read_csv(path, parse_dates=["date"])
+        df = fix_dates(pd.read_csv(path, parse_dates=["date"]))
         log.info("NBA %s: %d partidos (caché)", season, len(df))
         return df
     raw = list(client.iter_games(**{"seasons[]": season}))
