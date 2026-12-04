@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:41:21Z",
+ "generated_at": "2026-12-04T14:24:40Z",
  "model": {
   "type": "dixon-coles",
   "ridge": 3.0,
@@ -214,11 +214,11 @@
    ]
   },
   "E0": {
-   "matches": 1269,
+   "matches": 1270,
    "model": {
-    "log_loss": 0.9834,
-    "brier": 0.5861,
-    "log_loss_over25": 0.6818,
+    "log_loss": 0.9837,
+    "brier": 0.5862,
+    "log_loss_over25": 0.6817,
     "calibration": [
      {
       "bin_low": 0.0,
@@ -238,22 +238,22 @@
       "bin_low": 0.2,
       "bin_high": 0.3,
       "mean_pred": 0.2472,
-      "freq": 0.2632,
-      "n": 1535
+      "freq": 0.2637,
+      "n": 1536
      },
      {
       "bin_low": 0.3,
       "bin_high": 0.4,
-      "mean_pred": 0.3482,
-      "freq": 0.3322,
-      "n": 566
+      "mean_pred": 0.3481,
+      "freq": 0.3316,
+      "n": 567
      },
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4475,
-      "freq": 0.4273,
-      "n": 461
+      "mean_pred": 0.4474,
+      "freq": 0.4264,
+      "n": 462
      },
      {
       "bin_low": 0.5,
@@ -292,15 +292,15 @@
      }
     ],
     "roi_value_bets": {
-     "bets": 575,
-     "profit": -43.33,
-     "roi": -0.0754
+     "bets": 576,
+     "profit": -44.33,
+     "roi": -0.077
     }
    },
    "bet365_open": {
-    "log_loss": 0.9721,
-    "brier": 0.5785,
-    "log_loss_over25": 0.6735,
+    "log_loss": 0.9723,
+    "brier": 0.5787,
+    "log_loss_over25": 0.6736,
     "calibration": [
      {
       "bin_low": 0.0,
@@ -312,16 +312,16 @@
      {
       "bin_low": 0.1,
       "bin_high": 0.2,
-      "mean_pred": 0.1586,
-      "freq": 0.1637,
-      "n": 623
+      "mean_pred": 0.1587,
+      "freq": 0.1635,
+      "n": 624
      },
      {
       "bin_low": 0.2,
       "bin_high": 0.3,
       "mean_pred": 0.2523,
-      "freq": 0.2568,
-      "n": 1503
+      "freq": 0.2573,
+      "n": 1504
      },
      {
       "bin_low": 0.3,
@@ -340,9 +340,9 @@
      {
       "bin_low": 0.5,
       "bin_high": 0.6,
-      "mean_pred": 0.5502,
-      "freq": 0.5079,
-      "n": 315
+      "mean_pred": 0.5501,
+      "freq": 0.5063,
+      "n": 316
      },
      {
       "bin_low": 0.6,
@@ -368,8 +368,8 @@
     ]
    },
    "bet365_close": {
-    "log_loss": 0.9664,
-    "brier": 0.5743
+    "log_loss": 0.9667,
+    "brier": 0.5746
    },
    "baseline_uniform": {
     "log_loss": 1.0986,
@@ -403,19 +403,19 @@
     },
     {
      "season": "2627",
-     "matches": 129,
-     "model_log_loss": 1.0219,
-     "bet365_log_loss": 1.024,
-     "model_brier": 0.6099,
-     "bet365_brier": 0.6146
+     "matches": 130,
+     "model_log_loss": 1.0238,
+     "bet365_log_loss": 1.0264,
+     "model_brier": 0.6112,
+     "bet365_brier": 0.6166
     }
    ]
   },
   "ALL": {
-   "matches": 2550,
+   "matches": 2551,
    "model": {
-    "log_loss": 0.9765,
-    "brier": 0.5808,
+    "log_loss": 0.9766,
+    "brier": 0.5809,
     "log_loss_over25": 0.675,
     "calibration": [
      {
@@ -436,22 +436,22 @@
       "bin_low": 0.2,
       "bin_high": 0.3,
       "mean_pred": 0.2508,
-      "freq": 0.2632,
-      "n": 3002
+      "freq": 0.2634,
+      "n": 3003
      },
      {
       "bin_low": 0.3,
       "bin_high": 0.4,
       "mean_pred": 0.3435,
-      "freq": 0.3193,
-      "n": 1284
+      "freq": 0.3191,
+      "n": 1285
      },
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
       "mean_pred": 0.4468,
-      "freq": 0.4373,
-      "n": 949
+      "freq": 0.4368,
+      "n": 950
      },
      {
       "bin_low": 0.5,
@@ -490,14 +490,14 @@
      }
     ],
     "roi_value_bets": {
-     "bets": 1048,
-     "profit": -123.23,
-     "roi": -0.1176
+     "bets": 1049,
+     "profit": -124.23,
+     "roi": -0.1184
     }
    },
    "bet365_open": {
-    "log_loss": 0.9621,
-    "brier": 0.5712,
+    "log_loss": 0.9622,
+    "brier": 0.5713,
     "log_loss_over25": 0.6667,
     "calibration": [
      {
@@ -511,15 +511,15 @@
       "bin_low": 0.1,
       "bin_high": 0.2,
       "mean_pred": 0.1588,
-      "freq": 0.1454,
-      "n": 1176
+      "freq": 0.1453,
+      "n": 1177
      },
      {
       "bin_low": 0.2,
       "bin_high": 0.3,
       "mean_pred": 0.2557,
-      "freq": 0.2522,
-      "n": 2871
+      "freq": 0.2524,
+      "n": 2872
      },
      {
       "bin_low": 0.3,
@@ -539,8 +539,8 @@
       "bin_low": 0.5,
       "bin_high": 0.6,
       "mean_pred": 0.5501,
-      "freq": 0.5317,
-      "n": 600
+      "freq": 0.5308,
+      "n": 601
      },
      {
       "bin_low": 0.6,
@@ -566,8 +566,8 @@
     ]
    },
    "bet365_close": {
-    "log_loss": 0.9586,
-    "brier": 0.5687
+    "log_loss": 0.9588,
+    "brier": 0.5689
    },
    "baseline_uniform": {
     "log_loss": 1.0986,
@@ -601,11 +601,11 @@
     },
     {
      "season": "2627",
-     "matches": 270,
-     "model_log_loss": 0.9886,
-     "bet365_log_loss": 0.9756,
-     "model_brier": 0.5873,
-     "bet365_brier": 0.5796
+     "matches": 271,
+     "model_log_loss": 0.9897,
+     "bet365_log_loss": 0.9769,
+     "model_brier": 0.588,
+     "bet365_brier": 0.5807
     }
    ]
   }
