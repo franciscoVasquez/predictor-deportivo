@@ -1,0 +1,178 @@
+import os
+from pathlib import Path
+
+import pandas as pd
+import pytest
+import requests
+
+from predictor import env
+from predictor.data import nba
+from predictor.data import odds_api as oa
+
+
+class Resp:
+    def __init__(self, status=200, payload=None, headers=None, text=""):
+        self.status_code, self._payload, self.headers, self.text = status, payload, headers or {}, text
+
+    def json(self):
+        if isinstance(self._payload, Exception):
+            raise self._payload
+        return self._payload
+
+
+def game(i, date, home, away, hs, as_, status="Final", season=2025, post=False):
+    return {"id": i, "date": date, "datetime": f"{date}T00:00:00Z", "season": season, "status": status,
+            "postseason": post, "home_team_score": hs, "visitor_team_score": as_,
+            "home_team": {"full_name": home}, "visitor_team": {"full_name": away}}
+
+
+def settings(tmp_path: Path, **kw) -> nba.NbaSettings:
+    return nba.NbaSettings(games_url="http://x/games", seasons=(2024, 2025), cache_dir=tmp_path, **kw)
+
+
+class FakeClock:
+    def __init__(self):
+        self.t, self.sleeps = 0.0, []
+
+    def sleep(self, s):
+        self.sleeps.append(s)
+        self.t += s
+
+    def now(self):
+        return self.t
+
+
+# ------------------------------------------------------------------ env
+
+def test_require_key_reads_dotenv_without_overriding(tmp_path, monkeypatch):
+    f = tmp_path / ".env"
+    f.write_text("# comentario\nFOO_KEY = 'abc'\nBAR_KEY=xyz\n", encoding="utf-8")
+    monkeypatch.delenv("FOO_KEY", raising=False)
+    monkeypatch.setenv("BAR_KEY", "del-entorno")
+    monkeypatch.setattr(env, "DEFAULT_ENV_PATH", f)
+    env.load_dotenv(f)
+    assert os.environ["FOO_KEY"] == "abc"
+    assert os.environ["BAR_KEY"] == "del-entorno"
+
+
+def test_require_key_missing_gives_instructions(tmp_path, monkeypatch):
+    monkeypatch.delenv("NOPE_KEY", raising=False)
+    monkeypatch.setattr(env, "DEFAULT_ENV_PATH", tmp_path / "no.env")
+    with pytest.raises(env.MissingApiKeyError, match="gh secret set NOPE_KEY"):
+        env.require_key("NOPE_KEY")
+
+
+# ------------------------------------------------------------------ balldontlie
+
+def test_iter_games_paginates_throttles_and_sends_key(tmp_path):
+    pages = [Resp(payload={"data": [game(1, "2025-10-21", "A", "B", 100, 90)], "meta": {"next_cursor": 7}}),
+             Resp(payload={"data": [game(2, "2025-10-22", "B", "A", 99, 101)], "meta": {}})]
+    calls, clock = [], FakeClock()
+
+    def get(url, params, timeout, headers):
+        calls.append((params, headers))
+        return pages[len(calls) - 1]
+
+    client = nba.BalldontlieClient(settings(tmp_path), "KEY", http_get=get, sleep=clock.sleep, clock=clock.now)
+    games = list(client.iter_games(**{"seasons[]": 2025}))
+    assert [g["id"] for g in games] == [1, 2]
+    assert calls[1][0]["cursor"] == 7 and calls[0][0]["per_page"] == 100
+    assert calls[0][1] == {"Authorization": "KEY"}
+    assert clock.sleeps == [pytest.approx(12.0)]  # 5 peticiones/min
+
+
+def test_retries_on_429_and_fails_on_401(tmp_path):
+    seq = [Resp(429), Resp(payload={"data": [], "meta": {}})]
+    clock = FakeClock()
+    client = nba.BalldontlieClient(settings(tmp_path), "K", http_get=lambda *a, **k: seq.pop(0),
+                                   sleep=clock.sleep, clock=clock.now)
+    assert list(client.iter_games()) == []
+    assert 60.0 in clock.sleeps
+
+    bad = nba.BalldontlieClient(settings(tmp_path), "K", http_get=lambda *a, **k: Resp(401),
+                                sleep=clock.sleep, clock=clock.now)
+    with pytest.raises(nba.NbaDataError, match="BALLDONTLIE_API_KEY"):
+        list(bad.iter_games())
+
+
+def test_parse_games_and_final_filter():
+    raw = [game(2, "2025-10-22", "LA Clippers", "B", None, None, status="7:30 pm ET"),
+           game(1, "2025-10-21T00:00:00.000Z", "A", "B", 100, 90),
+           game(1, "2025-10-21", "A", "B", 100, 90)]
+    df = nba.parse_games(raw, aliases={"LA Clippers": "Los Angeles Clippers"})
+    assert list(df.game_id) == [1, 2]
+    assert df.loc[0, "date"] == pd.Timestamp("2025-10-21")
+    assert df.loc[1, "home"] == "Los Angeles Clippers"
+    assert list(nba.is_final(df)) == [True, False]
+    with pytest.raises(nba.NbaDataError, match="formato inesperado"):
+        nba.parse_games([{"id": 3}])
+
+
+def test_load_history_caches_past_seasons(tmp_path):
+    calls = []
+
+    def get(url, params, timeout, headers):
+        calls.append(params["seasons[]"])
+        s = params["seasons[]"]
+        return Resp(payload={"data": [game(s, f"{s}-11-01", "A", "B", 100, 90, season=s)], "meta": {}})
+
+    clock = FakeClock()
+    client = nba.BalldontlieClient(settings(tmp_path), "K", http_get=get, sleep=clock.sleep, clock=clock.now)
+    df = nba.load_history(client)
+    assert calls == [2024, 2025] and len(df) == 2
+    calls.clear()
+    nba.load_history(client)
+    assert calls == [2025]
+
+
+# ------------------------------------------------------------------ The Odds API
+
+EVENTS = [
+    {"id": "e1", "commence_time": "2026-12-05T00:30:00Z", "home_team": "Boston Celtics",
+     "away_team": "Los Angeles Clippers",
+     "bookmakers": [{"key": "pinnacle", "last_update": "2026-12-04T10:00:00Z",
+                     "markets": [{"key": "h2h", "outcomes": [{"name": "Boston Celtics", "price": 1.50},
+                                                              {"name": "Los Angeles Clippers", "price": 2.70}]}]}]},
+    {"id": "e2", "commence_time": "2026-12-05T01:00:00Z", "home_team": "X", "away_team": "Y",
+     "bookmakers": [{"key": "betfair_ex_eu", "markets": []}]},
+]
+
+
+def test_parse_odds_picks_bookmaker():
+    df = oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-04T12:00Z"),
+                       aliases={"Los Angeles Clippers": "LA Clippers"})
+    assert len(df) == 1
+    r = df.iloc[0]
+    assert (r.home, r.away, r.odds_home, r.odds_away) == ("Boston Celtics", "LA Clippers", 1.5, 2.7)
+
+
+def test_fetch_odds_params_and_errors():
+    seen = {}
+
+    def get(url, params, timeout):
+        seen.update(params)
+        return Resp(payload=EVENTS, headers={"x-requests-remaining": "499"})
+
+    s = oa.OddsSettings(url="http://x/odds", bookmaker="pinnacle")
+    assert len(oa.fetch_odds(s, "K", http_get=get)) == 2
+    assert seen["bookmakers"] == "pinnacle" and seen["markets"] == "h2h" and seen["oddsFormat"] == "decimal"
+    with pytest.raises(oa.OddsApiError, match="ODDS_API_KEY"):
+        oa.fetch_odds(s, "K", http_get=lambda *a, **k: Resp(401))
+    with pytest.raises(oa.OddsApiError, match="créditos"):
+        oa.fetch_odds(s, "K", http_get=lambda *a, **k: Resp(429))
+
+    def boom(*a, **k):
+        raise requests.ConnectionError("sin red")
+    with pytest.raises(oa.OddsApiError, match="conectar"):
+        oa.fetch_odds(s, "K", http_get=boom)
+
+
+def test_append_history_keeps_latest_snapshot(tmp_path):
+    path = tmp_path / "odds.csv"
+    first = oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-04T08:00Z"))
+    oa.append_history(first, path)
+    moved = [dict(EVENTS[0])]
+    moved[0]["bookmakers"] = [{"key": "pinnacle", "markets": [{"key": "h2h", "outcomes": [
+        {"name": "Boston Celtics", "price": 1.40}, {"name": "Los Angeles Clippers", "price": 3.00}]}]}]
+    hist = oa.append_history(oa.parse_odds(moved, "pinnacle", pd.Timestamp("2026-12-04T20:00Z")), path)
+    assert len(hist) == 1 and hist.iloc[0]["odds_home"] == 1.40

@@ -38,3 +38,29 @@ team_aliases: {}
 output:
   dir: "docs/data"
   recent_matches: 10        # últimos partidos jugados que se muestran con su predicción
+
+nba:
+  games_url: "https://api.balldontlie.io/v1/games"
+  requests_per_minute: 5        # límite del plan gratuito de balldontlie
+  # Año de inicio de cada temporada (2026 = 2026-27). La última es la temporada en curso.
+  seasons: [2021, 2022, 2023, 2024, 2025, 2026]
+  cache_dir: "data/nba"
+  elo:
+    k: 20
+    home_adv: 100               # puntos Elo de ventaja de campo
+    carryover: 0.75             # fracción del Elo que se conserva entre temporadas
+    mean: 1505
+    b2b_penalty: 0              # puntos Elo que resta jugar el segundo día seguido (ajustar en el backtest)
+    points_per_elo: 28          # diferencia de puntos esperada = diferencia Elo / 28
+    use_mov: true               # multiplicador por margen de victoria
+  backtest:
+    seasons: [2023, 2024, 2025, 2026]
+    calibration_bins: 10
+  odds:
+    # Bet365 no está disponible para la NBA en The Odds API; la referencia es Pinnacle (región eu).
+    url: "https://api.the-odds-api.com/v4/sports/basketball_nba/odds/"
+    bookmaker: "pinnacle"
+    market: "h2h"
+    history_path: "data/nba/odds_history.csv"
+  # balldontlie y The Odds API pueden nombrar distinto algunos equipos (se completa al cruzarlas)
+  team_aliases: {}
