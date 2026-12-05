@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T19:27:45Z",
+ "generated_at": "2026-12-05T15:04:04Z",
  "model": {
   "type": "dixon-coles",
   "ridge": 3.0,
@@ -612,10 +612,10 @@
  },
  "nba": {
   "model": {
-   "games": 4287,
-   "log_loss": 0.6069,
+   "games": 4289,
+   "log_loss": 0.6068,
    "brier": 0.2099,
-   "accuracy": 0.6662,
+   "accuracy": 0.6664,
    "calibration": [
     {
      "bin_low": 0.0,
@@ -634,9 +634,9 @@
     {
      "bin_low": 0.2,
      "bin_high": 0.3,
-     "mean_pred": 0.2522,
-     "freq": 0.2334,
-     "n": 317
+     "mean_pred": 0.2523,
+     "freq": 0.2327,
+     "n": 318
     },
     {
      "bin_low": 0.3,
@@ -655,9 +655,9 @@
     {
      "bin_low": 0.5,
      "bin_high": 0.6,
-     "mean_pred": 0.5495,
-     "freq": 0.5534,
-     "n": 824
+     "mean_pred": 0.5494,
+     "freq": 0.5539,
+     "n": 825
     },
     {
      "bin_low": 0.6,
@@ -690,17 +690,17 @@
    ]
   },
   "baseline_home_rate": {
-   "games": 4287,
+   "games": 4289,
    "log_loss": 0.6891,
    "brier": 0.248,
-   "accuracy": 0.5468,
+   "accuracy": 0.5467,
    "calibration": [
     {
      "bin_low": 0.5,
      "bin_high": 0.6,
      "mean_pred": 0.5592,
-     "freq": 0.5468,
-     "n": 4287
+     "freq": 0.5467,
+     "n": 4289
     }
    ]
   },
@@ -732,12 +732,64 @@
    },
    {
     "season": 2026,
-    "games": 325,
-    "model_log_loss": 0.6247,
-    "model_brier": 0.2179,
-    "accuracy": 0.6492
+    "games": 327,
+    "model_log_loss": 0.6238,
+    "model_brier": 0.2175,
+    "accuracy": 0.6514
    }
   ],
+  "vs_pinnacle": {
+   "games": 2,
+   "model": {
+    "games": 2,
+    "log_loss": 0.478,
+    "brier": 0.1479,
+    "accuracy": 1.0,
+    "calibration": [
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.3,
+      "mean_pred": 0.278,
+      "freq": 0.0,
+      "n": 1
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6,
+      "mean_pred": 0.5325,
+      "freq": 1.0,
+      "n": 1
+     }
+    ]
+   },
+   "pinnacle": {
+    "games": 2,
+    "log_loss": 0.5065,
+    "brier": 0.1634,
+    "accuracy": 0.5,
+    "calibration": [
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.3,
+      "mean_pred": 0.2604,
+      "freq": 0.0,
+      "n": 1
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_pred": 0.491,
+      "freq": 1.0,
+      "n": 1
+     }
+    ]
+   },
+   "roi_value_bets": {
+    "bets": 0,
+    "profit": 0.0,
+    "roi": null
+   }
+  },
   "name": "NBA",
   "seasons": [
    2023,
