@@ -25,4 +25,10 @@ un aviso y actualiza solo el fútbol.
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
 
+La pestaña **Matriz de valor** (`docs/data/value_matrix.json`, `src/predictor/value_matrix.py`) se calcula
+de forma determinista en el pipeline: más/menos 2,5 goles del Dixon-Coles frente a Bet365 sin margen (EV,
+estado VALOR / REVISAR / SIN VALOR y stake de 1/4 de Kelly con tope, reglas en `config.yaml` →
+`value_matrix`), una segunda proyección por xG y córners esperados con binomial negativa (sin cuotas). Debajo
+muestra el historial de cada estado en el backtest y la calibración de la proyección de córners.
+
 Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).

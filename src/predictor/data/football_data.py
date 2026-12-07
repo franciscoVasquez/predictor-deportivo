@@ -4,6 +4,8 @@ Formato verificado con datos reales (temporadas 2021/22 a 2026/27):
 - Fechas ``dd/mm/yyyy``; algunos ficheros traen BOM UTF-8 (leer con ``utf-8-sig``).
 - Entre 105 y 132 columnas según la temporada: solo se seleccionan las que usamos.
 - ``fixtures.csv`` mezcla ligas y puede incluir partidos ya jugados.
+- Córners por partido (``HC``/``AC``) en todas las temporadas descargadas (desde 2019/20), sin cuotas
+  de córners; xG (``HxG``/``AxG``) solo desde 2026/27.
 """
 
 from __future__ import annotations
@@ -52,6 +54,8 @@ OPTIONAL_COLUMNS: dict[str, str] = {
     "B365C<2.5": "b365c_under25",
     "HxG": "home_xg",
     "AxG": "away_xg",
+    "HC": "home_corners",
+    "AC": "away_corners",
 }
 
 

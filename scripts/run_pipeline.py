@@ -33,6 +33,7 @@ from predictor.models import build_model
 from predictor.models.elo import EloModel
 from predictor.nba_backtest import evaluate_nba
 from predictor.nba_forecast import nba_payload, odds_since, predict_nba
+from predictor import value_matrix as vm
 
 ROOT = Path(__file__).resolve().parents[1]
 log = logging.getLogger("pipeline")
@@ -84,6 +85,7 @@ def main() -> int:
     summary: dict[str, Any] = {"generated_at": iso(now), "model": model_info,
                                "seasons": list(bt.seasons), "leagues": {}}
     all_bt = []
+    upcoming_by_league: dict[str, pd.DataFrame] = {}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
         fx = fixtures[fixtures.league == league]
@@ -91,6 +93,7 @@ def main() -> int:
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
         upcoming = predict_fixtures(model, fx, value_threshold=threshold, margin_method=margin)
+        upcoming_by_league[league] = upcoming
 
         recent = pd.DataFrame()
         if not args.skip_backtest:
@@ -115,6 +118,8 @@ def main() -> int:
         # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
         summary = previous or summary
 
+    run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir)
+
     nba_summary = None if args.skip_nba else run_nba(cfg, now, out_dir, refresh=not args.no_refresh)
     if nba_summary is not None:
         summary["nba"] = nba_summary
@@ -126,11 +131,11 @@ def main() -> int:
     return 0
 
 
-def warn(msg: str) -> None:
+def warn(msg: str, title: str = "NBA") -> None:
     """Aviso en el log y, en GitHub Actions, como anotación visible en el resumen del run."""
     log.warning(msg)
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        print(f"::warning title=NBA::{msg}", flush=True)
+        print(f"::warning title={title}::{msg}", flush=True)
 
 
 def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool) -> dict[str, Any] | None:
@@ -182,6 +187,53 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
                odds_since=odds_since(odds_history))
     return res
+
+
+def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],
+                     upcoming: dict[str, pd.DataFrame], bt_preds: list[pd.DataFrame],
+                     summary: dict[str, Any], now: datetime, out_dir: Path) -> None:
+    """Exporta value_matrix.json. Cada parte va por separado: si una falla (o se omite el
+    backtest), se conserva esa parte del JSON anterior y el resto se actualiza."""
+    path = out_dir / "value_matrix.json"
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    prev_leagues = previous.get("leagues", {})
+    rules = vm.ValueRules.from_config(cfg)
+    ps = vm.ProjectionSettings.from_config(cfg)
+    margin = cfg["odds"]["margin_method"]
+    out: dict[str, Any] = {"generated_at": iso(now), "rules": dict(rules.__dict__),
+                           "projection": {k: v for k, v in ps.__dict__.items()},
+                           "leagues": {}, "history": previous.get("history")}
+
+    for league, name in fd.leagues_named.items():
+        hist, prev = histories[league], prev_leagues.get(league, {})
+        entry: dict[str, Any] = {"name": name}
+        try:
+            entry["goals"] = vm.league_goals(hist, upcoming[league], rules, ps, margin)
+        except Exception as exc:  # noqa: BLE001 - una parte rota no debe tumbar el resto
+            warn(f"Matriz de valor {league}: fallo en goles ({exc}); se conserva la anterior", "Matriz")
+            entry["goals"] = prev.get("goals", [])
+        try:
+            entry["corners"], entry["corners_backtest"] = vm.league_corners(hist, upcoming[league], ps)
+        except Exception as exc:  # noqa: BLE001
+            warn(f"Matriz de valor {league}: fallo en córners ({exc}); se conserva la anterior", "Matriz")
+            entry["corners"] = prev.get("corners", [])
+            entry["corners_backtest"] = prev.get("corners_backtest")
+        out["leagues"][league] = entry
+
+    if bt_preds:
+        try:
+            hist_out = vm.status_history(pd.concat(bt_preds, ignore_index=True), rules, margin)
+            total = summary["leagues"].get("ALL", {})
+            hist_out.update(
+                seasons=summary.get("seasons"),
+                roi_1x2_value=total.get("model", {}).get("roi_value_bets"),
+                ou_log_loss={"model": total.get("model", {}).get("log_loss_over25"),
+                             "bet365": total.get("bet365_open", {}).get("log_loss_over25")})
+            out["history"] = hist_out
+        except Exception as exc:  # noqa: BLE001
+            warn(f"Matriz de valor: fallo en el historial ({exc}); se conserva el anterior", "Matriz")
+    write_json(path, out)
+    log.info("Matriz de valor exportada")
 
 
 def league_summary(name: str, preds: pd.DataFrame, threshold: float, margin: str,

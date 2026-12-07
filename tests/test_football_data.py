@@ -157,3 +157,12 @@ def test_settings_from_project_config() -> None:
     assert s.leagues == ("SP1", "E0")
     assert s.encoding == "utf-8-sig"
     assert fd.season_url(s.base_url, "SP1", "2526").endswith("/mmz4281/2526/SP1.csv")
+
+
+def test_parse_results_reads_corners_when_present() -> None:
+    csv = ("Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HC,AC\n"
+           "SP1,16/08/2026,Sevilla,Betis,2,1,H,7,3\n").encode()
+    df = fd.parse_results(csv, "2627")
+    assert df.loc[0, ["home_corners", "away_corners"]].tolist() == [7, 3]
+    old = fd.parse_results(OLD_SEASON_CSV, "2122")
+    assert old[["home_corners", "away_corners"]].isna().all().all()

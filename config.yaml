@@ -32,6 +32,30 @@ odds:
   margin_method: "proportional"   # proportional | shin
   value_threshold: 0.05           # 5 pp
 
+# Pestaña "Matriz de valor": más/menos 2.5 goles frente a Bet365 y proyección de córners (sin cuotas).
+value_matrix:
+  ev_min: 0.03               # VALOR si EV > +3 %...
+  edge_min: 0.03             # ...y la diferencia con la prob. justa está entre 3...
+  edge_max: 0.12             # ...y 12 puntos. Por encima de 12 → REVISAR
+  review_model_min: 0.75     # REVISAR también si P_modelo > 75 %...
+  review_market_max: 0.65    # ...donde el mercado da < 65 %
+  kelly_fraction: 0.25       # stake = 1/4 de Kelly...
+  stake_cap: 0.02            # ...con tope del 2 % del bankroll
+  projection:                # esquema multiplicativo (ataque/defensa frente a la media de la liga)
+    min_matches: 10          # partidos mínimos por equipo y condición (casa/fuera) en la temporada actual;
+                             # si hay menos, se completan con los últimos de la temporada anterior
+    min_league_matches: 60   # si la temporada actual tiene menos, la media de la liga incluye la anterior
+    # Partidos ficticios en la media de la liga que encogen cada factor hacia 1. Sin encoger
+    # (0), la proyección de córners era peor que la frecuencia base (log loss Over 9.5: 0,73
+    # frente a 0,69). Elegido con una rejilla (min_matches 5/10 × prior 5/10/20/40) sobre el
+    # mismo backtest que se publica, así que sus métricas son algo optimistas.
+    prior_matches: 40
+  corners:
+    lines: [8.5, 9.5, 10.5]
+    backtest_line: 9.5
+    backtest_seasons: ["2324", "2425", "2526", "2627"]
+    refit_days: 7
+
 # Normalización de nombres de equipos entre fuentes (se rellenará al cruzar fuentes)
 team_aliases: {}
 

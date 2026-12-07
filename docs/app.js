@@ -2,12 +2,12 @@
 
 const LEAGUES = { SP1: "LaLiga", E0: "Premier League" };
 const SOURCES = [...Object.keys(LEAGUES), "NBA"];
-const VIEWS = [...SOURCES, "perf"];
+const VIEWS = [...SOURCES, "vm", "perf"];
 const SIDE_TEXT = { home: "local", away: "visitante" };
 const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };
 const OUTCOME_TEXT = { home: "victoria local", draw: "empate", away: "victoria visitante" };
 
-const state = { data: {}, summary: null, perfScope: "ALL", chart: null };
+const state = { data: {}, summary: null, vm: null, perfScope: "ALL", chart: null };
 
 // ------------------------------------------------------------------ utilidades
 
@@ -230,6 +230,177 @@ function renderNBA() {
     ${nbaRecentTable(d.recent)}`;
 }
 
+
+// ------------------------------------------------------------------ matriz de valor
+
+const STATUS_CLASS = { "VALOR": "st-value", "REVISAR": "st-review", "SIN VALOR": "st-none",
+  "SIN DATOS": "st-na", "SIN CUOTA": "st-na" };
+const SIDE_LABEL = { over: "Más de", under: "Menos de" };
+const dec = (v, d = 2) => (v == null ? "–" : v.toFixed(d).replace(".", ","));
+const evText = (v) => (v == null ? "–" : `${signed(v * 100, 1)} %`);
+
+function statusBadge(s) {
+  return `<span class="status ${STATUS_CLASS[s] || "st-na"}">${esc(s)}</span>`;
+}
+
+function matchCell(m) {
+  return `<td class="match"><span class="muted small">${esc(formatDate(m.date, m.time))}</span>
+    <span class="t">${esc(m.home)}</span><span class="t">${esc(m.away)}</span></td>`;
+}
+
+function goalsTable(rows) {
+  if (!rows.length) return `<p class="empty">No hay próximos partidos publicados todavía. football-data.co.uk
+    publica cada jornada con unos días de antelación.</p>`;
+  const body = rows.map((m) => {
+    const side = m.pick;
+    const pr = m.projection || {};
+    const proj = `${dec(pr.model_total)} <span class="muted">/ ${dec(pr.xg_total)}</span>`;
+    if (!side) {
+      return `<tr>${matchCell(m)}<td>Más/menos</td><td class="num">2,5</td><td class="num">–</td>
+        <td class="num">${proj}</td><td class="num">${pct(m.p_model?.over)} <span class="muted small">más</span></td>
+        <td class="num">–</td><td class="num">–</td><td>${statusBadge(m.status)}</td><td class="num">–</td></tr>`;
+    }
+    return `<tr class="${m.status === "VALOR" ? "row-value" : m.status === "REVISAR" ? "row-review" : ""}">
+      ${matchCell(m)}
+      <td>${SIDE_LABEL[side]}</td>
+      <td class="num">2,5</td>
+      <td class="num">${dec(m.odds[side])}<span class="sub">margen ${pct(m.margin, 1)}</span></td>
+      <td class="num">${proj}</td>
+      <td class="num">${pct(m.p_model[side], 1)}</td>
+      <td class="num">${pct(m.p_fair[side], 1)}</td>
+      <td class="num ${m.ev[side] > 0 ? "pos" : ""}">${evText(m.ev[side])}</td>
+      <td>${statusBadge(m.status)}</td>
+      <td class="num">${m.stake ? pct(m.stake, 1) : "–"}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="table-scroll"><table class="vm-table">
+    <thead><tr><th>Partido</th><th>Mercado</th><th class="num">Línea</th><th class="num">Cuota (Bet365)</th>
+      <th class="num">Proyección<span class="sub">modelo / xG</span></th><th class="num">P. modelo</th>
+      <th class="num">P. justa mercado</th><th class="num">EV</th><th>Estado</th><th class="num">Stake</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+
+function cornersTable(rows) {
+  if (!rows.length) return "";
+  const body = rows.map((m) => (m.lines || []).map((l, i) => `<tr${i === 0 ? ' class="group-start"' : ""}>
+      ${i === 0 ? matchCell(m).replace("<td", `<td rowspan="${m.lines.length}"`) : ""}
+      <td class="num">${dec(l.line, 1)}</td>
+      ${i === 0 ? `<td class="num" rowspan="${m.lines.length}">${dec(m.projection.total, 1)}
+        <span class="sub">${dec(m.projection.home, 1)} + ${dec(m.projection.away, 1)}</span></td>` : ""}
+      <td class="num">${pct(l.p_over)}</td>
+      <td class="num">${pct(l.p_under)}</td>
+      ${i === 0 ? `<td rowspan="${m.lines.length}">${statusBadge(m.status)}</td>` : ""}
+    </tr>`).join("")).join("");
+  return `<div class="table-scroll"><table class="vm-table">
+    <thead><tr><th>Partido</th><th class="num">Línea</th><th class="num">Proyección<span class="sub">local + visitante</span></th>
+      <th class="num">P. más</th><th class="num">P. menos</th><th>Estado</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+
+function whyBlock(leagues) {
+  const all = leagues.flatMap(([, e]) => (e.goals || []).map((g) => ({ ...g, league: e.name })));
+  const value = all.filter((g) => g.status === "VALOR" && g.why);
+  const review = all.filter((g) => g.status === "REVISAR" && g.why);
+  const item = (g) => `<li><b>${esc(g.home)} – ${esc(g.away)}</b> <span class="muted">(${esc(g.league)},
+    ${SIDE_LABEL[g.pick].toLowerCase()} 2,5)</span>: ${esc(g.why)}</li>`;
+  return `
+    <h2>El porqué</h2>
+    ${value.length ? `<ul class="prose why">${value.map(item).join("")}</ul>`
+      : `<p class="muted">Ningún partido cumple ahora las condiciones de VALOR.</p>`}
+    <h3>¿Qué significa REVISAR?</h3>
+    <p class="prose">Cuando el modelo se separa del mercado más de 12 puntos, o da más de un 75 % a algo que el
+      mercado deja por debajo del 65 %, lo más probable es que al modelo le falte información (bajas, rotaciones,
+      motivación, el tiempo…) que la casa sí tiene. No se propone stake: hay que mirar qué pasa antes de fiarse.</p>
+    ${review.length ? `<ul class="prose why">${review.map(item).join("")}</ul>` : ""}`;
+}
+
+function historyBlock(h) {
+  if (!h) return `<h2>Historial</h2><p class="empty">Todavía no hay historial calculado.</p>`;
+  const order = ["VALOR", "SIN VALOR", "REVISAR"];
+  const rows = order.map((s) => {
+    const r = h.by_status[s];
+    return `<tr><td>${statusBadge(s)}</td>
+      <td class="num ${r.roi > 0 ? "pos" : r.roi < 0 ? "neg" : ""}"><b>${evText(r.roi)}</b></td>
+      <td class="num">${r.picks}</td><td class="num">${r.hits}</td><td class="num">${pct(r.hit_rate, 1)}</td></tr>`;
+  }).join("");
+  const seasons = (h.seasons || []).map(seasonLabel);
+  const ll = h.ou_log_loss || {};
+  const roi12 = h.roi_1x2_value;
+  const v = h.by_status["VALOR"], rv = h.by_status["REVISAR"];
+  return `
+    <h2>Historial (backtest ${seasons.length ? `${seasons[0]} a ${seasons[seasons.length - 1]}` : ""})</h2>
+    <div class="table-scroll narrow"><table>
+      <thead><tr><th>Estado</th><th class="num">ROI<span class="sub">plano</span></th><th class="num">Picks</th>
+        <th class="num">Aciertos</th><th class="num">%</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <div class="prose">
+      <p>Cada partido del backtest de LaLiga y Premier con cuotas de más/menos 2,5 se ha clasificado con las mismas
+        reglas que la tabla, con predicciones hechas solo con datos anteriores a cada jornada y apostando 1 unidad al
+        lado elegido. Ningún grupo da beneficios fiables: los picks VALOR pierden un ${pct(Math.abs(v.roi ?? 0), 1)}
+        por apuesta, prácticamente lo mismo que los SIN VALOR, es decir, aproximadamente el margen de la casa.
+        ${rv.roi > 0 ? `Los REVISAR salen en positivo, pero son solo ${rv.picks} picks: con esa muestra el resultado es
+        compatible con el azar y no conviene leer nada en él.` : ""}</p>
+      <p>En el backtest el modelo queda algo por detrás de Bet365 en más/menos 2,5 (log loss ${num(ll.model, 3)} frente a
+        ${num(ll.bet365, 3)}; más bajo es mejor), y las "valuebets" de 1X2 dieron un ROI de
+        ${roi12 ? evText(roi12.roi) : "–"}${roi12 ? ` en ${roi12.bets} apuestas` : ""}. Que el modelo vea "valor" casi
+        siempre significa que el modelo se equivoca, no la casa.</p>
+    </div>`;
+}
+
+function cornersBacktestBlock(leagues) {
+  const rows = leagues.filter(([, e]) => e.corners_backtest?.matches).map(([, e]) => {
+    const b = e.corners_backtest;
+    const best = b.log_loss_nb < b.log_loss_base;
+    return `<tr><td>${esc(e.name)}</td><td class="num">${b.matches}</td>
+      <td class="num ${best ? "better" : ""}">${num(b.log_loss_nb)}</td>
+      <td class="num ${best ? "" : "better"}">${num(b.log_loss_base)}</td>
+      <td class="num">${num(b.log_loss_poisson)}</td><td class="num">${dec(b.dispersion, 0)}</td>
+      <td class="num">${pct(b.mean_pred, 1)} / ${pct(b.freq, 1)}</td></tr>`;
+  }).join("");
+  if (!rows) return "";
+  const line = leagues.find(([, e]) => e.corners_backtest)?.[1].corners_backtest.line ?? 9.5;
+  return `
+    <h2>¿Funciona la proyección de córners?</h2>
+    <div class="table-scroll narrow"><table>
+      <thead><tr><th>Liga</th><th class="num">Partidos</th><th class="num">Log loss BN</th>
+        <th class="num">Frecuencia base</th><th class="num">Poisson</th><th class="num">Dispersión r</th>
+        <th class="num">Media prevista / real</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="prose muted small">Backtest walk-forward de P(más de ${dec(line, 1)} córners): cada semana se proyecta solo
+      con partidos anteriores. Se compara con la frecuencia base (el porcentaje de partidos con más de ${dec(line, 1)} en
+      temporadas anteriores) y con una Poisson de la misma media; más bajo es mejor. La mejora es pequeña o nula:
+      la proyección apenas añade información a "lo normal en la liga". La dispersión r alta (varianza = μ + μ²/r)
+      indica que los córners totales están cerca de una Poisson una vez se conoce la media. Para que la proyección
+      no empeore a la frecuencia base hay que encoger mucho los factores de cada equipo hacia la media; esos
+      parámetros se eligieron con este mismo backtest, así que las cifras son algo optimistas.
+      No hay cuotas de córners en la fuente, así que aquí no se calcula valor (SIN CUOTA).</p>`;
+}
+
+function renderVM() {
+  const el = document.getElementById("view-vm");
+  const d = state.vm;
+  if (!d) { el.innerHTML = `<p class="empty">No se ha podido cargar la matriz de valor.</p>`; return; }
+  const r = d.rules;
+  const leagues = Object.entries(d.leagues);
+  const sections = leagues.map(([, e]) => `
+    <h2>${esc(e.name)} · más/menos 2,5 goles</h2>
+    ${goalsTable(e.goals || [])}
+    ${(e.corners || []).length ? `<h3 class="sub-h">${esc(e.name)} · córners (sin cuotas)</h3>${cornersTable(e.corners)}` : ""}`).join("");
+  el.innerHTML = `
+    <p class="nota small">Matriz calculada de forma automática y determinista a partir de los modelos y las cuotas de
+      Bet365 (sin margen). <b>VALOR</b>: EV &gt; ${pct(r.ev_min)} y el modelo entre ${Math.round(r.edge_min * 100)} y
+      ${Math.round(r.edge_max * 100)} puntos por encima del mercado. <b>REVISAR</b>: diferencia &gt; ${Math.round(r.edge_max * 100)}
+      puntos, o modelo &gt; ${pct(r.review_model_min)} con mercado &lt; ${pct(r.review_market_max)}.
+      <b>Stake</b>: 1/4 de Kelly con tope del ${pct(r.stake_cap)} del bankroll. No es asesoramiento de apuestas: en el
+      backtest estas señales no han ganado dinero (ver el historial más abajo).</p>
+    <div class="legend"><span>EV = P. modelo × cuota − 1</span><span>Proyección: goles esperados del modelo / por xG de la
+      temporada (— si no hay xG)</span><span>Desliza la tabla en horizontal en el móvil</span></div>
+    ${sections}
+    ${whyBlock(leagues)}
+    ${historyBlock(d.history)}
+    ${cornersBacktestBlock(leagues)}`;
+}
+
 // ------------------------------------------------------------------ rendimiento
 
 function renderPerf() {
@@ -441,16 +612,19 @@ async function init() {
   const results = await Promise.allSettled([
     ...SOURCES.map((c) => fetchJSON(`data/predictions_${c}.json`)),
     fetchJSON("data/backtest_summary.json"),
+    fetchJSON("data/value_matrix.json"),
   ]);
   SOURCES.forEach((c, i) => {
     if (results[i].status === "fulfilled") state.data[c] = results[i].value;
     else console.error(results[i].reason);
   });
-  const last = results[results.length - 1];
-  if (last.status === "fulfilled") state.summary = last.value; else console.error(last.reason);
+  const [sum, vmRes] = results.slice(SOURCES.length);
+  if (sum.status === "fulfilled") state.summary = sum.value; else console.error(sum.reason);
+  if (vmRes.status === "fulfilled") state.vm = vmRes.value; else console.error(vmRes.reason);
 
   Object.keys(LEAGUES).forEach(renderLeague);
   renderNBA();
+  renderVM();
   const gen = Object.values(state.data)[0]?.generated_at;
   if (gen) {
     document.getElementById("updated").textContent =
