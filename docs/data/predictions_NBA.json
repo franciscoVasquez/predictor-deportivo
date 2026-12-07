@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-06T15:04:19Z",
+ "generated_at": "2026-12-07T18:12:38Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -18,147 +18,228 @@
  "odds_since": "2026-12-04",
  "matches": [
   {
-   "date": "2026-12-06",
-   "tipoff": "2026-12-06T20:30:00.000Z",
-   "home": "Houston Rockets",
-   "away": "Phoenix Suns",
+   "date": "2026-12-07",
+   "tipoff": "2026-12-08T00:00:00.000Z",
+   "home": "Indiana Pacers",
+   "away": "Miami Heat",
    "postseason": false,
    "model": {
-    "home": 0.74,
-    "away": 0.26,
-    "spread": 8.6523,
-    "elo_home": 1643.4885,
-    "elo_away": 1501.7912,
+    "home": 0.339,
+    "away": 0.661,
+    "spread": -5.5243,
+    "elo_home": 1419.0014,
+    "elo_away": 1575.0109,
     "b2b_home": false,
     "b2b_away": false
    },
    "pinnacle": {
     "odds": {
-     "home": 1.23,
-     "away": 4.52
+     "home": 1.77,
+     "away": 2.16
     },
     "fair_prob": {
-     "home": 0.7861,
-     "away": 0.2139
+     "home": 0.5496,
+     "away": 0.4504
     }
    },
    "value": {
-    "home": -0.0461,
-    "away": 0.0461
+    "home": -0.2106,
+    "away": 0.2106
+   },
+   "flag": "away"
+  },
+  {
+   "date": "2026-12-07",
+   "tipoff": "2026-12-08T00:30:00.000Z",
+   "home": "Toronto Raptors",
+   "away": "Charlotte Hornets",
+   "postseason": false,
+   "model": {
+    "home": 0.6459,
+    "away": 0.3541,
+    "spread": 4.972,
+    "elo_home": 1497.9979,
+    "elo_away": 1433.5856,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": {
+    "odds": {
+     "home": 1.41,
+     "away": 3.07
+    },
+    "fair_prob": {
+     "home": 0.6853,
+     "away": 0.3147
+    }
+   },
+   "value": {
+    "home": -0.0394,
+    "away": 0.0394
    },
    "flag": null
   },
   {
-   "date": "2026-12-06",
-   "tipoff": "2026-12-06T22:00:00.000Z",
-   "home": "Utah Jazz",
-   "away": "Milwaukee Bucks",
+   "date": "2026-12-07",
+   "tipoff": "2026-12-08T01:00:00.000Z",
+   "home": "Chicago Bulls",
+   "away": "Brooklyn Nets",
    "postseason": false,
    "model": {
-    "home": 0.5481,
-    "away": 0.4519,
-    "spread": 1.5972,
-    "elo_home": 1374.2164,
-    "elo_away": 1380.6748,
+    "home": 0.6674,
+    "away": 0.3326,
+    "spread": 5.7628,
+    "elo_home": 1437.064,
+    "elo_away": 1356.0462,
     "b2b_home": false,
     "b2b_away": false
    },
    "pinnacle": {
     "odds": {
-     "home": 1.74,
-     "away": 2.22
+     "home": 1.65,
+     "away": 2.39
     },
     "fair_prob": {
-     "home": 0.5606,
-     "away": 0.4394
+     "home": 0.5916,
+     "away": 0.4084
     }
    },
    "value": {
-    "home": -0.0125,
-    "away": 0.0125
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "tipoff": "2026-12-06T23:00:00.000Z",
-   "home": "Cleveland Cavaliers",
-   "away": "Orlando Magic",
-   "postseason": false,
-   "model": {
-    "home": 0.5468,
-    "away": 0.4532,
-    "spread": 1.5547,
-    "elo_home": 1507.4423,
-    "elo_away": 1514.7932,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 1.92,
-     "away": 1.97
-    },
-    "fair_prob": {
-     "home": 0.5064,
-     "away": 0.4936
-    }
-   },
-   "value": {
-    "home": 0.0404,
-    "away": -0.0404
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "tipoff": "2026-12-06T23:00:00.000Z",
-   "home": "New York Knicks",
-   "away": "Washington Wizards",
-   "postseason": false,
-   "model": {
-    "home": 0.8435,
-    "away": 0.1565,
-    "spread": 13.9364,
-    "elo_home": 1600.6352,
-    "elo_away": 1347.9705,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 1.22,
-     "away": 4.52
-    },
-    "fair_prob": {
-     "home": 0.7875,
-     "away": 0.2125
-    }
-   },
-   "value": {
-    "home": 0.0561,
-    "away": -0.0561
+    "home": 0.0759,
+    "away": -0.0759
    },
    "flag": "home"
   },
   {
-   "date": "2026-12-06",
-   "tipoff": "2026-12-07T00:00:00.000Z",
-   "home": "Minnesota Timberwolves",
-   "away": "LA Clippers",
+   "date": "2026-12-07",
+   "tipoff": "2026-12-08T01:00:00.000Z",
+   "home": "New Orleans Pelicans",
+   "away": "Golden State Warriors",
    "postseason": false,
    "model": {
-    "home": 0.8074,
-    "away": 0.1926,
-    "spread": 11.8579,
-    "elo_home": 1631.3234,
-    "elo_away": 1422.3083,
+    "home": 0.4483,
+    "away": 0.5517,
+    "spread": -1.7163,
+    "elo_home": 1387.9231,
+    "elo_away": 1463.9664,
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 2.34,
+     "away": 1.67
+    },
+    "fair_prob": {
+     "home": 0.4165,
+     "away": 0.5835
+    }
+   },
+   "value": {
+    "home": 0.0319,
+    "away": -0.0319
+   },
    "flag": null
+  },
+  {
+   "date": "2026-12-08",
+   "tipoff": "2026-12-09T00:00:00.000Z",
+   "home": "Atlanta Hawks",
+   "away": "Boston Celtics",
+   "postseason": false,
+   "model": {
+    "home": 0.4564,
+    "away": 0.5436,
+    "spread": -1.4474,
+    "elo_home": 1571.8574,
+    "elo_away": 1642.2526,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": {
+    "odds": {
+     "home": 2.48,
+     "away": 1.59
+    },
+    "fair_prob": {
+     "home": 0.3907,
+     "away": 0.6093
+    }
+   },
+   "value": {
+    "home": 0.0657,
+    "away": -0.0657
+   },
+   "flag": "home"
+  },
+  {
+   "date": "2026-12-08",
+   "tipoff": "2026-12-09T02:30:00.000Z",
+   "home": "Memphis Grizzlies",
+   "away": "San Antonio Spurs",
+   "postseason": false,
+   "model": {
+    "home": 0.3379,
+    "away": 0.6621,
+    "spread": -5.5652,
+    "elo_home": 1534.5699,
+    "elo_away": 1691.4386,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": {
+    "odds": {
+     "home": 3.43,
+     "away": 1.34
+    },
+    "fair_prob": {
+     "home": 0.2809,
+     "away": 0.7191
+    }
+   },
+   "value": {
+    "home": 0.057,
+    "away": -0.057
+   },
+   "flag": "home"
+  }
+ ],
+ "recent": [
+  {
+   "date": "2026-12-06",
+   "tipoff": "2026-12-07T02:00:00.000Z",
+   "home": "Denver Nuggets",
+   "away": "Sacramento Kings",
+   "postseason": false,
+   "model": {
+    "home": 0.8183,
+    "away": 0.1817,
+    "spread": 12.4496,
+    "elo_home": 1524.7268,
+    "elo_away": 1303.285,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": {
+    "odds": {
+     "home": 1.12,
+     "away": 7.36
+    },
+    "fair_prob": {
+     "home": 0.8679,
+     "away": 0.1321
+    }
+   },
+   "value": {
+    "home": -0.0496,
+    "away": 0.0496
+   },
+   "flag": null,
+   "result": {
+    "home_score": 115,
+    "away_score": 102,
+    "outcome": "home"
+   }
   },
   {
    "date": "2026-12-06",
@@ -189,155 +270,181 @@
     "home": -0.0442,
     "away": 0.0442
    },
-   "flag": null
+   "flag": null,
+   "result": {
+    "home_score": 113,
+    "away_score": 117,
+    "outcome": "away"
+   }
   },
   {
    "date": "2026-12-06",
-   "tipoff": "2026-12-07T02:00:00.000Z",
-   "home": "Denver Nuggets",
-   "away": "Sacramento Kings",
+   "tipoff": "2026-12-07T00:00:00.000Z",
+   "home": "Minnesota Timberwolves",
+   "away": "LA Clippers",
    "postseason": false,
    "model": {
-    "home": 0.8183,
-    "away": 0.1817,
-    "spread": 12.4496,
-    "elo_home": 1524.7268,
-    "elo_away": 1303.285,
+    "home": 0.8074,
+    "away": 0.1926,
+    "spread": 11.8579,
+    "elo_home": 1631.3234,
+    "elo_away": 1422.3083,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null,
+   "result": {
+    "home_score": 105,
+    "away_score": 104,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "tipoff": "2026-12-06T23:00:00.000Z",
+   "home": "New York Knicks",
+   "away": "Washington Wizards",
+   "postseason": false,
+   "model": {
+    "home": 0.8435,
+    "away": 0.1565,
+    "spread": 13.9364,
+    "elo_home": 1600.6352,
+    "elo_away": 1347.9705,
     "b2b_home": false,
     "b2b_away": false
    },
    "pinnacle": {
     "odds": {
-     "home": 1.12,
-     "away": 7.36
+     "home": 1.22,
+     "away": 4.52
     },
     "fair_prob": {
-     "home": 0.8679,
-     "away": 0.1321
+     "home": 0.7875,
+     "away": 0.2125
     }
    },
    "value": {
-    "home": -0.0496,
-    "away": 0.0496
+    "home": 0.0561,
+    "away": -0.0561
    },
-   "flag": null
+   "flag": "home",
+   "result": {
+    "home_score": 112,
+    "away_score": 115,
+    "outcome": "away"
+   }
   },
   {
-   "date": "2026-12-07",
-   "tipoff": "2026-12-08T00:00:00.000Z",
-   "home": "Indiana Pacers",
-   "away": "Miami Heat",
+   "date": "2026-12-06",
+   "tipoff": "2026-12-06T23:00:00.000Z",
+   "home": "Cleveland Cavaliers",
+   "away": "Orlando Magic",
    "postseason": false,
    "model": {
-    "home": 0.339,
-    "away": 0.661,
-    "spread": -5.5243,
-    "elo_home": 1419.0014,
-    "elo_away": 1575.0109,
+    "home": 0.5468,
+    "away": 0.4532,
+    "spread": 1.5547,
+    "elo_home": 1507.4423,
+    "elo_away": 1514.7932,
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
+   "pinnacle": {
+    "odds": {
+     "home": 1.92,
+     "away": 1.97
+    },
+    "fair_prob": {
+     "home": 0.5064,
+     "away": 0.4936
+    }
+   },
+   "value": {
+    "home": 0.0404,
+    "away": -0.0404
+   },
+   "flag": null,
+   "result": {
+    "home_score": 105,
+    "away_score": 118,
+    "outcome": "away"
+   }
   },
   {
-   "date": "2026-12-07",
-   "tipoff": "2026-12-08T00:30:00.000Z",
-   "home": "Toronto Raptors",
-   "away": "Charlotte Hornets",
+   "date": "2026-12-06",
+   "tipoff": "2026-12-06T22:00:00.000Z",
+   "home": "Utah Jazz",
+   "away": "Milwaukee Bucks",
    "postseason": false,
    "model": {
-    "home": 0.6459,
-    "away": 0.3541,
-    "spread": 4.972,
-    "elo_home": 1497.9979,
-    "elo_away": 1433.5856,
+    "home": 0.5481,
+    "away": 0.4519,
+    "spread": 1.5972,
+    "elo_home": 1374.2164,
+    "elo_away": 1380.6748,
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
+   "pinnacle": {
+    "odds": {
+     "home": 1.74,
+     "away": 2.22
+    },
+    "fair_prob": {
+     "home": 0.5606,
+     "away": 0.4394
+    }
+   },
+   "value": {
+    "home": -0.0125,
+    "away": 0.0125
+   },
+   "flag": null,
+   "result": {
+    "home_score": 136,
+    "away_score": 109,
+    "outcome": "home"
+   }
   },
   {
-   "date": "2026-12-07",
-   "tipoff": "2026-12-08T01:00:00.000Z",
-   "home": "Chicago Bulls",
-   "away": "Brooklyn Nets",
+   "date": "2026-12-06",
+   "tipoff": "2026-12-06T20:30:00.000Z",
+   "home": "Houston Rockets",
+   "away": "Phoenix Suns",
    "postseason": false,
    "model": {
-    "home": 0.6674,
-    "away": 0.3326,
-    "spread": 5.7628,
-    "elo_home": 1437.064,
-    "elo_away": 1356.0462,
+    "home": 0.74,
+    "away": 0.26,
+    "spread": 8.6523,
+    "elo_home": 1643.4885,
+    "elo_away": 1501.7912,
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
-  },
-  {
-   "date": "2026-12-07",
-   "tipoff": "2026-12-08T01:00:00.000Z",
-   "home": "New Orleans Pelicans",
-   "away": "Golden State Warriors",
-   "postseason": false,
-   "model": {
-    "home": 0.4483,
-    "away": 0.5517,
-    "spread": -1.7163,
-    "elo_home": 1387.9231,
-    "elo_away": 1463.9664,
-    "b2b_home": false,
-    "b2b_away": false
+   "pinnacle": {
+    "odds": {
+     "home": 1.23,
+     "away": 4.52
+    },
+    "fair_prob": {
+     "home": 0.7861,
+     "away": 0.2139
+    }
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
-  },
-  {
-   "date": "2026-12-08",
-   "tipoff": "2026-12-09T00:00:00.000Z",
-   "home": "Atlanta Hawks",
-   "away": "Boston Celtics",
-   "postseason": false,
-   "model": {
-    "home": 0.4564,
-    "away": 0.5436,
-    "spread": -1.4474,
-    "elo_home": 1571.8574,
-    "elo_away": 1642.2526,
-    "b2b_home": false,
-    "b2b_away": false
+   "value": {
+    "home": -0.0461,
+    "away": 0.0461
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
+   "flag": null,
+   "result": {
+    "home_score": 121,
+    "away_score": 110,
+    "outcome": "home"
+   }
   },
-  {
-   "date": "2026-12-08",
-   "tipoff": "2026-12-09T02:30:00.000Z",
-   "home": "Memphis Grizzlies",
-   "away": "San Antonio Spurs",
-   "postseason": false,
-   "model": {
-    "home": 0.3379,
-    "away": 0.6621,
-    "spread": -5.5652,
-    "elo_home": 1534.5699,
-    "elo_away": 1691.4386,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
-  }
- ],
- "recent": [
   {
    "date": "2026-12-05",
    "tipoff": "2026-12-06T03:00:00.000Z",
@@ -443,186 +550,6 @@
    "result": {
     "home_score": 122,
     "away_score": 129,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-04",
-   "tipoff": "2026-12-05T00:00:00.000Z",
-   "home": "Atlanta Hawks",
-   "away": "Philadelphia 76ers",
-   "postseason": false,
-   "model": {
-    "home": 0.5325,
-    "away": 0.4675,
-    "spread": 1.0776,
-    "elo_home": 1562.9185,
-    "elo_away": 1580.2894,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 1.99,
-     "away": 1.92
-    },
-    "fair_prob": {
-     "home": 0.491,
-     "away": 0.509
-    }
-   },
-   "value": {
-    "home": 0.0415,
-    "away": -0.0415
-   },
-   "flag": null,
-   "result": {
-    "home_score": 107,
-    "away_score": 98,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-03",
-   "tipoff": "2026-12-04T03:00:00.000Z",
-   "home": "Portland Trail Blazers",
-   "away": "Utah Jazz",
-   "postseason": false,
-   "model": {
-    "home": 0.8168,
-    "away": 0.1832,
-    "spread": 12.3661,
-    "elo_home": 1596.8577,
-    "elo_away": 1377.1692,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null,
-   "result": {
-    "home_score": 118,
-    "away_score": 109,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-03",
-   "tipoff": "2026-12-04T01:00:00.000Z",
-   "home": "Chicago Bulls",
-   "away": "Cleveland Cavaliers",
-   "postseason": false,
-   "model": {
-    "home": 0.4888,
-    "away": 0.5112,
-    "spread": -0.3698,
-    "elo_home": 1448.3699,
-    "elo_away": 1496.1364,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null,
-   "result": {
-    "home_score": 104,
-    "away_score": 116,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-03",
-   "tipoff": "2026-12-04T00:30:00.000Z",
-   "home": "Miami Heat",
-   "away": "Washington Wizards",
-   "postseason": false,
-   "model": {
-    "home": 0.8199,
-    "away": 0.1801,
-    "spread": 12.537,
-    "elo_home": 1573.129,
-    "elo_away": 1349.8524,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null,
-   "result": {
-    "home_score": 125,
-    "away_score": 121,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-02",
-   "tipoff": "2026-12-03T01:00:00.000Z",
-   "home": "San Antonio Spurs",
-   "away": "Toronto Raptors",
-   "postseason": false,
-   "model": {
-    "home": 0.8281,
-    "away": 0.1719,
-    "spread": 13.0046,
-    "elo_home": 1684.2008,
-    "elo_away": 1501.1052,
-    "b2b_home": false,
-    "b2b_away": true
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null,
-   "result": {
-    "home_score": 120,
-    "away_score": 109,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-02",
-   "tipoff": "2026-12-03T01:00:00.000Z",
-   "home": "Atlanta Hawks",
-   "away": "Indiana Pacers",
-   "postseason": false,
-   "model": {
-    "home": 0.7783,
-    "away": 0.2217,
-    "spread": 10.3885,
-    "elo_home": 1580.0396,
-    "elo_away": 1401.8803,
-    "b2b_home": true,
-    "b2b_away": true
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null,
-   "result": {
-    "home_score": 119,
-    "away_score": 127,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-02",
-   "tipoff": "2026-12-03T03:30:00.000Z",
-   "home": "LA Clippers",
-   "away": "Minnesota Timberwolves",
-   "postseason": false,
-   "model": {
-    "home": 0.2798,
-    "away": 0.7202,
-    "spread": -7.8207,
-    "elo_home": 1424.6983,
-    "elo_away": 1628.9334,
-    "b2b_home": true,
-    "b2b_away": true
-   },
-   "pinnacle": null,
-   "value": null,
-   "flag": null,
-   "result": {
-    "home_score": 122,
-    "away_score": 124,
     "outcome": "away"
    }
   }

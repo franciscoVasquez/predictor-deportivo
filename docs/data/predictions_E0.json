@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-06T15:04:19Z",
+ "generated_at": "2026-12-07T18:12:38Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -11,119 +11,7 @@
   "value_threshold": 0.05,
   "margin_method": "proportional"
  },
- "matches": [
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "home": "Everton",
-   "away": "Fulham",
-   "model": {
-    "home": 0.3928,
-    "draw": 0.31,
-    "away": 0.2972,
-    "over25": 0.3793,
-    "xg_home": 1.199,
-    "xg_away": 1.0085,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.35,
-     "draw": 3.3,
-     "away": 3.1,
-     "over25": 1.91,
-     "under25": 1.91
-    },
-    "fair_prob": {
-     "home": 0.4048,
-     "draw": 0.2883,
-     "away": 0.3069,
-     "over25": 0.5
-    }
-   },
-   "value": {
-    "home": -0.0121,
-    "draw": 0.0217,
-    "away": -0.0097,
-    "over25": -0.1207
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "home": "Newcastle",
-   "away": "Sunderland",
-   "model": {
-    "home": 0.5316,
-    "draw": 0.2628,
-    "away": 0.2056,
-    "over25": 0.482,
-    "xg_home": 1.6564,
-    "xg_away": 0.9453,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.73,
-     "draw": 3.9,
-     "away": 4.33,
-     "over25": 1.8,
-     "under25": 2.0
-    },
-    "fair_prob": {
-     "home": 0.5426,
-     "draw": 0.2407,
-     "away": 0.2168,
-     "over25": 0.5263
-    }
-   },
-   "value": {
-    "home": -0.0109,
-    "draw": 0.0221,
-    "away": -0.0112,
-    "over25": -0.0443
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:30",
-   "home": "Tottenham",
-   "away": "Arsenal",
-   "model": {
-    "home": 0.191,
-    "draw": 0.2617,
-    "away": 0.5473,
-    "over25": 0.4692,
-    "xg_home": 0.8886,
-    "xg_away": 1.6622,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 4.1,
-     "draw": 3.5,
-     "away": 1.91,
-     "over25": 1.91,
-     "under25": 1.91
-    },
-    "fair_prob": {
-     "home": 0.2316,
-     "draw": 0.2713,
-     "away": 0.4971,
-     "over25": 0.5
-    }
-   },
-   "value": {
-    "home": -0.0406,
-    "draw": -0.0096,
-    "away": 0.0501,
-    "over25": -0.0308
-   },
-   "flag": "away"
-  }
- ],
+ "matches": [],
  "recent": [
   {
    "date": "2026-12-03",

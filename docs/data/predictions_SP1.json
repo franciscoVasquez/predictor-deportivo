@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2026-12-06T15:04:19Z",
+ "generated_at": "2026-12-07T18:12:38Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -13,165 +13,17 @@
  },
  "matches": [
   {
-   "date": "2026-12-06",
-   "time": "13:00",
-   "home": "Osasuna",
-   "away": "Elche",
-   "model": {
-    "home": 0.4259,
-    "draw": 0.2673,
-    "away": 0.3068,
-    "over25": 0.4909,
-    "xg_home": 1.4471,
-    "xg_away": 1.1905,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.0,
-     "draw": 3.5,
-     "away": 3.6,
-     "over25": 2.1,
-     "under25": 1.73
-    },
-    "fair_prob": {
-     "home": 0.4701,
-     "draw": 0.2687,
-     "away": 0.2612,
-     "over25": 0.4517
-    }
-   },
-   "value": {
-    "home": -0.0442,
-    "draw": -0.0013,
-    "away": 0.0456,
-    "over25": 0.0393
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:15",
-   "home": "Ath Bilbao",
-   "away": "Real Madrid",
-   "model": {
-    "home": 0.2295,
-    "draw": 0.2505,
-    "away": 0.52,
-    "over25": 0.5073,
-    "xg_home": 1.0312,
-    "xg_away": 1.6727,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 5.0,
-     "draw": 4.5,
-     "away": 1.57,
-     "over25": 1.5,
-     "under25": 2.63
-    },
-    "fair_prob": {
-     "home": 0.1888,
-     "draw": 0.2098,
-     "away": 0.6014,
-     "over25": 0.6368
-    }
-   },
-   "value": {
-    "home": 0.0407,
-    "draw": 0.0407,
-    "away": -0.0814,
-    "over25": -0.1295
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:30",
-   "home": "Getafe",
-   "away": "Valencia",
-   "model": {
-    "home": 0.3708,
-    "draw": 0.3384,
-    "away": 0.2908,
-    "over25": 0.2644,
-    "xg_home": 0.9637,
-    "xg_away": 0.8177,
-    "top_score": "0-0"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.45,
-     "draw": 2.9,
-     "away": 3.25,
-     "over25": 2.75,
-     "under25": 1.44
-    },
-    "fair_prob": {
-     "home": 0.3848,
-     "draw": 0.3251,
-     "away": 0.2901,
-     "over25": 0.3437
-    }
-   },
-   "value": {
-    "home": -0.014,
-    "draw": 0.0133,
-    "away": 0.0007,
-    "over25": -0.0793
-   },
-   "flag": null
-  },
-  {
-   "date": "2026-12-06",
-   "time": "20:00",
-   "home": "Ath Madrid",
-   "away": "Betis",
-   "model": {
-    "home": 0.5687,
-    "draw": 0.2331,
-    "away": 0.1982,
-    "over25": 0.5418,
-    "xg_home": 1.8473,
-    "xg_away": 1.0001,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.62,
-     "draw": 4.33,
-     "away": 4.75,
-     "over25": 1.53,
-     "under25": 2.5
-    },
-    "fair_prob": {
-     "home": 0.583,
-     "draw": 0.2181,
-     "away": 0.1988,
-     "over25": 0.6203
-    }
-   },
-   "value": {
-    "home": -0.0143,
-    "draw": 0.015,
-    "away": -0.0007,
-    "over25": -0.0786
-   },
-   "flag": null
-  },
-  {
    "date": "2026-12-07",
    "time": "20:00",
    "home": "Sevilla",
    "away": "Malaga",
    "model": {
-    "home": 0.6565,
+    "home": 0.6564,
     "draw": 0.2029,
-    "away": 0.1406,
+    "away": 0.1407,
     "over25": 0.5713,
-    "xg_home": 2.1079,
-    "xg_away": 0.8675,
+    "xg_home": 2.1077,
+    "xg_away": 0.8676,
     "top_score": "2-0"
    },
    "bet365": {
@@ -190,10 +42,10 @@
     }
    },
    "value": {
-    "home": -0.008,
+    "home": -0.0081,
     "draw": -0.0068,
-    "away": 0.0148,
-    "over25": 0.045
+    "away": 0.0149,
+    "over25": 0.0449
    },
    "flag": null
   }
