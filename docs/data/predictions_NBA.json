@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-08T14:08:52Z",
+ "generated_at": "2026-12-08T14:28:54Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -34,17 +34,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.61,
-     "away": 1.56
+     "home": 2.62,
+     "away": 1.55
     },
     "fair_prob": {
-     "home": 0.3741,
-     "away": 0.6259
+     "home": 0.3717,
+     "away": 0.6283
     }
    },
    "value": {
-    "home": 0.0823,
-    "away": -0.0823
+    "home": 0.0847,
+    "away": -0.0847
    },
    "flag": "home"
   },
@@ -559,8 +559,20 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.28,
+     "away": 4.04
+    },
+    "fair_prob": {
+     "home": 0.7594,
+     "away": 0.2406
+    }
+   },
+   "value": {
+    "home": 0.048,
+    "away": -0.048
+   },
    "flag": null,
    "result": {
     "home_score": 105,
