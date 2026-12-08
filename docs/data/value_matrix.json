@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T18:12:38Z",
+ "generated_at": "2026-12-08T14:08:52Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -30,85 +30,16 @@
  "leagues": {
   "SP1": {
    "name": "LaLiga",
-   "goals": [
-    {
-     "date": "2026-12-07",
-     "time": "20:00",
-     "home": "Sevilla",
-     "away": "Malaga",
-     "market": "over_under",
-     "line": 2.5,
-     "projection": {
-      "model_home": 2.1077,
-      "model_away": 0.8676,
-      "model_total": 2.9753,
-      "xg_home": 1.5363,
-      "xg_away": 1.2099,
-      "xg_total": 2.7462
-     },
-     "pick": "over",
-     "status": "SIN VALOR",
-     "odds": {
-      "over": 1.8,
-      "under": 2.0
-     },
-     "margin": 0.0556,
-     "p_model": {
-      "over": 0.5713,
-      "under": 0.4287
-     },
-     "p_fair": {
-      "over": 0.5263,
-      "under": 0.4737
-     },
-     "ev": {
-      "over": 0.0283,
-      "under": -0.1425
-     },
-     "edge": 0.0449,
-     "stake": 0.0,
-     "why": null
-    }
-   ],
-   "corners": [
-    {
-     "date": "2026-12-07",
-     "time": "20:00",
-     "home": "Sevilla",
-     "away": "Malaga",
-     "status": "SIN CUOTA",
-     "projection": {
-      "home": 5.2947,
-      "away": 4.1069,
-      "total": 9.4016
-     },
-     "lines": [
-      {
-       "line": 8.5,
-       "p_over": 0.5845,
-       "p_under": 0.4155
-      },
-      {
-       "line": 9.5,
-       "p_over": 0.4618,
-       "p_under": 0.5382
-      },
-      {
-       "line": 10.5,
-       "p_over": 0.3471,
-       "p_under": 0.6529
-      }
-     ]
-    }
-   ],
+   "goals": [],
+   "corners": [],
    "corners_backtest": {
     "line": 9.5,
-    "matches": 1281,
-    "log_loss_nb": 0.6838,
-    "log_loss_poisson": 0.6837,
-    "log_loss_base": 0.6924,
-    "mean_pred": 0.4798,
-    "freq": 0.4746,
+    "matches": 1291,
+    "log_loss_nb": 0.6836,
+    "log_loss_poisson": 0.6835,
+    "log_loss_base": 0.6927,
+    "mean_pred": 0.4801,
+    "freq": 0.4764,
     "calibration": [
      {
       "bin_low": 0.3,
@@ -120,23 +51,23 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4608,
-      "freq": 0.4296,
-      "n": 810
+      "mean_pred": 0.4609,
+      "freq": 0.4305,
+      "n": 813
      },
      {
       "bin_low": 0.5,
       "bin_high": 0.6,
       "mean_pred": 0.5289,
-      "freq": 0.5672,
-      "n": 409
+      "freq": 0.5687,
+      "n": 415
      },
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.6126,
-      "freq": 0.8333,
-      "n": 6
+      "mean_pred": 0.6118,
+      "freq": 0.8571,
+      "n": 7
      }
     ],
     "by_season": [
@@ -166,14 +97,14 @@
      },
      {
       "season": "2627",
-      "matches": 141,
+      "matches": 151,
       "dispersion": 76.1938,
-      "log_loss_nb": 0.6798,
-      "log_loss_poisson": 0.6786,
-      "log_loss_base": 0.7001
+      "log_loss_nb": 0.6788,
+      "log_loss_poisson": 0.6774,
+      "log_loss_base": 0.7019
      }
     ],
-    "dispersion": 66.3117
+    "dispersion": 65.2984
    }
   },
   "E0": {
@@ -182,12 +113,12 @@
    "corners": [],
    "corners_backtest": {
     "line": 9.5,
-    "matches": 1270,
-    "log_loss_nb": 0.6821,
-    "log_loss_poisson": 0.6826,
+    "matches": 1280,
+    "log_loss_nb": 0.6822,
+    "log_loss_poisson": 0.6827,
     "log_loss_base": 0.6808,
-    "mean_pred": 0.5761,
-    "freq": 0.5811,
+    "mean_pred": 0.5755,
+    "freq": 0.5813,
     "calibration": [
      {
       "bin_low": 0.3,
@@ -199,16 +130,16 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4747,
-      "freq": 0.5649,
-      "n": 154
+      "mean_pred": 0.4746,
+      "freq": 0.5625,
+      "n": 160
      },
      {
       "bin_low": 0.5,
       "bin_high": 0.6,
-      "mean_pred": 0.5526,
-      "freq": 0.566,
-      "n": 636
+      "mean_pred": 0.5524,
+      "freq": 0.5672,
+      "n": 640
      },
      {
       "bin_low": 0.6,
@@ -252,42 +183,42 @@
      },
      {
       "season": "2627",
-      "matches": 130,
+      "matches": 140,
       "dispersion": 84.4166,
-      "log_loss_nb": 0.7038,
-      "log_loss_poisson": 0.7053,
-      "log_loss_base": 0.7092
+      "log_loss_nb": 0.7033,
+      "log_loss_poisson": 0.7045,
+      "log_loss_base": 0.7067
      }
     ],
-    "dispersion": 84.0003
+    "dispersion": 82.9521
    }
   }
  },
  "history": {
   "by_status": {
    "VALOR": {
-    "picks": 1160,
-    "hits": 525,
-    "hit_rate": 0.4526,
-    "profit": -65.05,
-    "roi": -0.0561
+    "picks": 1168,
+    "hits": 528,
+    "hit_rate": 0.4521,
+    "profit": -67.02,
+    "roi": -0.0574
    },
    "SIN VALOR": {
-    "picks": 1237,
-    "hits": 625,
-    "hit_rate": 0.5053,
-    "profit": -70.61,
-    "roi": -0.0571
+    "picks": 1246,
+    "hits": 630,
+    "hit_rate": 0.5056,
+    "profit": -70.86,
+    "roi": -0.0569
    },
    "REVISAR": {
-    "picks": 154,
-    "hits": 78,
-    "hit_rate": 0.5065,
-    "profit": 11.95,
-    "roi": 0.0776
+    "picks": 157,
+    "hits": 80,
+    "hit_rate": 0.5096,
+    "profit": 13.88,
+    "roi": 0.0884
    }
   },
-  "matches": 2551,
+  "matches": 2571,
   "seasons": [
    "2324",
    "2425",
@@ -295,13 +226,13 @@
    "2627"
   ],
   "roi_1x2_value": {
-   "bets": 1049,
-   "profit": -124.23,
-   "roi": -0.1184
+   "bets": 1056,
+   "profit": -119.08,
+   "roi": -0.1128
   },
   "ou_log_loss": {
-   "model": 0.675,
-   "bet365": 0.6667
+   "model": 0.6748,
+   "bet365": 0.6666
   }
  }
 }
