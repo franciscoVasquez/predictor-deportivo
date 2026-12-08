@@ -1,4 +1,4 @@
-"""Matriz de valor: más/menos 2.5 goles frente a Bet365 y proyección de córners.
+"""Matriz de valor: más/menos 2.5 goles frente a Bet365, córners y ganador NBA frente a Pinnacle.
 
 Todo es determinista y sale de los mismos datos que el resto del proyecto:
 
@@ -9,6 +9,8 @@ Todo es determinista y sale de los mismos datos que el resto del proyecto:
   media de la liga, el local con sus partidos en casa y el visitante con los de fuera.
 - **Córners**: total esperado → binomial negativa con dispersión estimada por máxima verosimilitud
   sobre las proyecciones walk-forward. football-data no trae cuotas de córners: estado SIN CUOTA.
+- **NBA (ganador del partido)**: probabilidad del Elo frente a Pinnacle sin margen, con las mismas
+  reglas de estado y stake. Los partidos sin cuotas guardadas quedan como SIN CUOTA.
 """
 
 from __future__ import annotations
@@ -95,18 +97,30 @@ def ou_pick(p_over: float, odds_over: float, odds_under: float, rules: ValueRule
     Los dos lados suman 1 en modelo y mercado, así que sus diferencias son opuestas: el lado
     elegido es el de diferencia ≥ 0 (el único que puede tener valor).
     """
-    p_model = {"over": p_over, "under": 1.0 - p_over}
-    odds = {"over": odds_over, "under": odds_under}
-    fair = fair_probs(np.array([[odds_over, odds_under]], float), margin_method)[0]
-    if _missing(p_over) or np.isnan(fair).any():
-        return {"pick": None, "status": NO_DATA, "odds": odds, "margin": None, "p_model": p_model,
-                "p_fair": None, "ev": None, "edge": None, "stake": 0.0}
-    p_fair = {"over": float(fair[0]), "under": float(fair[1])}
+    return two_way_pick(p_over, odds_over, odds_under, ("over", "under"), rules, margin_method)
+
+
+def two_way_pick(p_first: float, odds_first: float, odds_second: float, sides: tuple[str, str],
+                 rules: ValueRules, margin_method: str = "proportional",
+                 missing_status: str = NO_DATA) -> dict[str, Any]:
+    """Evalúa un mercado de dos resultados (``sides``) y elige el lado con diferencia ≥ 0.
+
+    ``p_first`` es la probabilidad del modelo para ``sides[0]``. Sin probabilidad o sin cuotas
+    válidas no hay selección y el estado es ``missing_status``.
+    """
+    a, b = sides
+    p_model = {a: p_first, b: 1.0 - p_first}
+    odds = {a: odds_first, b: odds_second}
+    fair = fair_probs(np.array([[odds_first, odds_second]], float), margin_method)[0]
+    if _missing(p_first) or np.isnan(fair).any():
+        return {"pick": None, "status": missing_status, "odds": odds, "margin": None,
+                "p_model": p_model, "p_fair": None, "ev": None, "edge": None, "stake": 0.0}
+    p_fair = {a: float(fair[0]), b: float(fair[1])}
     ev = {k: expected_value(p_model[k], odds[k]) for k in odds}
-    side = "over" if p_model["over"] >= p_fair["over"] else "under"
+    side = a if p_model[a] >= p_fair[a] else b
     status = classify(p_model[side], p_fair[side], ev[side], rules)
     return {"pick": side, "status": status, "odds": odds,
-            "margin": float(margin(np.array([odds_over, odds_under]))),
+            "margin": float(margin(np.array([odds_first, odds_second]))),
             "p_model": p_model, "p_fair": p_fair, "ev": ev,
             "edge": p_model[side] - p_fair[side],
             "stake": stake(p_model[side], odds[side], status, rules)}
@@ -364,15 +378,21 @@ def explain(row: Mapping[str, Any], rules: ValueRules) -> str | None:
     status, side = row.get("status"), row.get("pick")
     if status not in (VALUE, REVIEW) or side is None:
         return None
-    pm, pf = row["p_model"][side], row["p_fair"][side]
-    odds, ev = row["odds"][side], row["ev"][side]
     proj = row["projection"]
-    market = f"{SIDE_TEXT[side]} 2,5 goles"
     xg = (f" y la de xG de esta temporada, {_num(proj['xg_total'])}"
           if proj.get("xg_total") is not None else "")
-    base = (f"El modelo da un {_pct(pm)} a {market} y Bet365 sin margen un {_pct(pf)} "
-            f"({_signed((pm - pf) * 100)} puntos). La proyección del modelo es de "
-            f"{_num(proj['model_total'])} goles{xg}.")
+    return _why(row, rules, f"{SIDE_TEXT[side]} 2,5 goles", "Bet365",
+                f"La proyección del modelo es de {_num(proj['model_total'])} goles{xg}.")
+
+
+def _why(row: Mapping[str, Any], rules: ValueRules, market: str, bookmaker: str,
+         context: str) -> str:
+    """Texto común de VALOR / REVISAR para cualquier mercado de dos resultados."""
+    status, side = row["status"], row["pick"]
+    pm, pf = row["p_model"][side], row["p_fair"][side]
+    odds, ev = row["odds"][side], row["ev"][side]
+    base = (f"El modelo da un {_pct(pm)} a {market} y {bookmaker} sin margen un {_pct(pf)} "
+            f"({_signed((pm - pf) * 100)} puntos). {context}")
     if status == VALUE:
         return (f"{base} Con cuota {_num(odds)}, el valor esperado es {_signed(ev * 100)} % por unidad; "
                 f"1/4 de Kelly sugiere un {_num(row['stake'] * 100, 1)} % del bankroll "
@@ -402,6 +422,10 @@ def status_history(preds: pd.DataFrame, rules: ValueRules,
         hit = over if pick["pick"] == "over" else not over
         rows.append({"status": pick["status"], "hit": hit,
                      "profit": pick["odds"][pick["pick"]] - 1 if hit else -1.0})
+    return {"by_status": _by_status(rows), "matches": int(len(preds))}
+
+
+def _by_status(rows: list[dict[str, Any]]) -> dict[str, Any]:
     df = pd.DataFrame(rows, columns=["status", "hit", "profit"])
     out = {}
     for status in STATUSES:
@@ -411,7 +435,67 @@ def status_history(preds: pd.DataFrame, rules: ValueRules,
                        "hit_rate": float(g.hit.mean()) if n else None,
                        "profit": float(g.profit.sum()),
                        "roi": float(g.profit.sum() / n) if n else None}
-    return {"by_status": out, "matches": int(len(preds))}
+    return out
+
+
+# --------------------------------------------------------------------------- NBA (ganador)
+
+
+def nba_rows(upcoming: pd.DataFrame, rules: ValueRules, margin_method: str = "proportional",
+             bookmaker: str = "Pinnacle") -> list[dict[str, Any]]:
+    """Filas de ganador del partido para los próximos partidos NBA (``upcoming`` de ``predict_nba``).
+
+    Mismas reglas que más/menos 2.5, con el Elo frente a la casa de referencia sin margen.
+    Un partido sin cuotas guardadas queda como SIN CUOTA.
+    """
+    out = []
+    for m in upcoming.to_dict("records"):
+        pick = two_way_pick(m.get("p_home", float("nan")), m.get("odds_home", float("nan")),
+                            m.get("odds_away", float("nan")), ("home", "away"), rules,
+                            margin_method, missing_status=NO_ODDS)
+        tipoff = m.get("datetime")
+        row = {"date": m["date"], "tipoff": None if _missing(tipoff) or pd.isna(tipoff) else str(tipoff),
+               "home": m["home"], "away": m["away"], "market": "moneyline",
+               "projection": {"spread": m.get("spread_pred"), "b2b_home": bool(m.get("b2b_home", False)),
+                              "b2b_away": bool(m.get("b2b_away", False))}, **pick}
+        row["why"] = explain_nba(row, rules, bookmaker)
+        out.append(row)
+    return out
+
+
+def explain_nba(row: Mapping[str, Any], rules: ValueRules, bookmaker: str = "Pinnacle") -> str | None:
+    """Texto "El porqué" de un partido NBA (solo VALOR y REVISAR)."""
+    status, side = row.get("status"), row.get("pick")
+    if status not in (VALUE, REVIEW) or side is None:
+        return None
+    proj = row["projection"]
+    spread = proj.get("spread")
+    context = ""
+    if not _missing(spread):
+        fav = row["home"] if spread >= 0 else row["away"]
+        context = f"El Elo espera que gane {fav} por {_num(abs(spread), 1)} puntos."
+    b2b = [row[k] for k in ("home", "away") if proj.get(f"b2b_{k}")]
+    if b2b:
+        context += f" Juega el segundo día seguido: {' y '.join(b2b)}."
+    return _why(row, rules, f"la victoria de {row[side]}", bookmaker, context.strip())
+
+
+def nba_status_history(preds: pd.DataFrame, rules: ValueRules,
+                       margin_method: str = "proportional") -> dict[str, Any]:
+    """Picks de ganador por estado en los partidos NBA terminados que tienen cuotas guardadas."""
+    done = preds[preds["final"] & preds["odds_home"].notna() & preds["odds_away"].notna()]
+    rows = []
+    for m in done.itertuples(index=False):
+        pick = two_way_pick(m.p_home, m.odds_home, m.odds_away, ("home", "away"), rules, margin_method)
+        if pick["status"] not in STATUSES:
+            continue
+        winner = "home" if m.home_score > m.away_score else "away"
+        hit = pick["pick"] == winner
+        rows.append({"status": pick["status"], "hit": hit,
+                     "profit": pick["odds"][pick["pick"]] - 1 if hit else -1.0})
+    since = done["date"].min() if len(done) else None
+    return {"by_status": _by_status(rows), "matches": int(len(done)),
+            "since": None if since is None else str(pd.Timestamp(since).date())}
 
 
 # --------------------------------------------------------------------------- alto nivel

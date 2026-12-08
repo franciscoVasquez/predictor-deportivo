@@ -33,6 +33,7 @@ odds:
   value_threshold: 0.05           # 5 pp
 
 # Pestaña "Matriz de valor": más/menos 2.5 goles frente a Bet365 y proyección de córners (sin cuotas).
+# Las mismas reglas se aplican al ganador de los partidos NBA frente a Pinnacle.
 value_matrix:
   ev_min: 0.03               # VALOR si EV > +3 %...
   edge_min: 0.03             # ...y la diferencia con la prob. justa está entre 3...
@@ -97,6 +98,8 @@ nba:
     market: "h2h"
     history_path: "data/nba/odds_history.csv"
   # Nombres de equipo de The Odds API → balldontlie. Verificado con datos reales (dic. 2026):
-  # los 30 coinciden (ambas usan "LA Clippers"), así que de momento no hace falta ninguno.
+  # coinciden todos salvo los Clippers: The Odds API devuelve "Los Angeles Clippers" (visto por
+  # primera vez en la consulta del 6-dic-2026) y balldontlie "LA Clippers".
   # El pipeline avisa si aparece un equipo de las cuotas que no esté en balldontlie.
-  team_aliases: {}
+  team_aliases:
+    "Los Angeles Clippers": "LA Clippers"

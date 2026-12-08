@@ -228,3 +228,51 @@ def test_status_history_counts_hits_and_roi() -> None:
                            "roi": pytest.approx(-0.05)}
     assert h[vm.NO_VALUE]["picks"] == 1 and h[vm.NO_VALUE]["roi"] == pytest.approx(0.9)
     assert h[vm.REVIEW]["hits"] == 0 and h[vm.REVIEW]["roi"] == -1.0
+
+
+# ------------------------------------------------------------------ NBA
+
+
+def _nba(p_home: float, odds_home: float, odds_away: float, **extra) -> pd.DataFrame:
+    return pd.DataFrame([{"date": pd.Timestamp("2026-12-09"), "datetime": "2026-12-10T00:00:00.000Z",
+                          "home": "A", "away": "B", "p_home": p_home, "p_away": 1 - p_home,
+                          "odds_home": odds_home, "odds_away": odds_away, "spread_pred": -2.0,
+                          "b2b_home": False, "b2b_away": True, **extra}])
+
+
+def test_nba_rows_pick_the_side_above_the_market() -> None:
+    # Mercado 50/50 (1,9 – 1,9); el Elo da un 42 % al local → valor en el visitante (58 %)
+    row = vm.nba_rows(_nba(0.42, 1.9, 1.9), RULES)[0]
+    assert row["pick"] == "away" and row["status"] == vm.VALUE
+    assert row["p_fair"]["away"] == pytest.approx(0.5)
+    assert row["ev"]["away"] == pytest.approx(0.58 * 1.9 - 1)
+    assert row["stake"] == 0.02                                  # 1/4 de Kelly ≈ 2,8 % → tope
+    assert row["tipoff"] == "2026-12-10T00:00:00.000Z" and row["market"] == "moneyline"
+    assert "la victoria de B" in row["why"] and "Pinnacle" in row["why"]
+    assert "gane B por 2,0 puntos" in row["why"] and "segundo día seguido: B" in row["why"]
+
+
+def test_nba_rows_review_and_missing_odds() -> None:
+    review = vm.nba_rows(_nba(0.70, 1.9, 1.9), RULES)[0]
+    assert review["status"] == vm.REVIEW and review["stake"] == 0.0 and "revisar" in review["why"]
+    no_odds = vm.nba_rows(_nba(0.6, np.nan, np.nan), RULES)[0]
+    assert no_odds["status"] == vm.NO_ODDS and no_odds["pick"] is None and no_odds["why"] is None
+    assert no_odds["p_model"]["home"] == pytest.approx(0.6)
+
+
+def test_nba_status_history_only_counts_finished_games_with_odds() -> None:
+    base = {"odds_home": 1.9, "odds_away": 1.9, "final": True, "date": pd.Timestamp("2026-12-05")}
+    preds = pd.DataFrame([
+        {**base, "p_home": 0.58, "home_score": 110, "away_score": 100},          # VALOR local, acierta
+        {**base, "p_home": 0.42, "home_score": 110, "away_score": 100},          # VALOR visitante, falla
+        {**base, "p_home": 0.51, "home_score": 90, "away_score": 100},           # SIN VALOR, falla
+        {**base, "p_home": 0.58, "odds_home": np.nan, "odds_away": np.nan,
+         "home_score": 110, "away_score": 100},                                   # sin cuotas
+        {**base, "p_home": 0.58, "final": False, "home_score": np.nan, "away_score": np.nan},
+    ])
+    h = vm.nba_status_history(preds, RULES)
+    assert h["matches"] == 3 and h["since"] == "2026-12-05"
+    assert h["by_status"][vm.VALUE] == {"picks": 2, "hits": 1, "hit_rate": 0.5,
+                                        "profit": pytest.approx(-0.1), "roi": pytest.approx(-0.05)}
+    assert h["by_status"][vm.NO_VALUE]["roi"] == -1.0
+    assert h["by_status"][vm.REVIEW]["picks"] == 0 and h["by_status"][vm.REVIEW]["roi"] is None

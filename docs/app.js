@@ -244,7 +244,8 @@ function statusBadge(s) {
 }
 
 function matchCell(m) {
-  return `<td class="match"><span class="muted small">${esc(formatDate(m.date, m.time))}</span>
+  const when = m.tipoff ? formatTipoff(m.tipoff) : formatDate(m.date, m.time);
+  return `<td class="match"><span class="muted small">${esc(when)}</span>
     <span class="t">${esc(m.home)}</span><span class="t">${esc(m.away)}</span></td>`;
 }
 
@@ -280,6 +281,65 @@ function goalsTable(rows) {
     <tbody>${body}</tbody></table></div>`;
 }
 
+function nbaSpread(m) {
+  const sp = m.projection?.spread;
+  if (sp == null) return "–";
+  const fav = sp >= 0 ? m.home : m.away;
+  const b2b = [m.projection.b2b_home && m.home, m.projection.b2b_away && m.away].filter(Boolean);
+  return `${esc(fav)} ${dec(Math.abs(sp), 1)}${b2b.length
+    ? `<span class="sub">2.º día seguido: ${esc(b2b.join(", "))}</span>` : ""}`;
+}
+
+function nbaVmTable(rows, bookmaker) {
+  if (!rows.length) return `<p class="empty">No hay partidos de la NBA en los próximos días.</p>`;
+  const body = rows.map((m) => {
+    const side = m.pick;
+    if (!side) {
+      const fav = m.p_model?.home >= 0.5 ? "home" : "away";
+      return `<tr>${matchCell(m)}<td class="muted">${esc(m[fav])} <span class="small">(favorito)</span></td>
+        <td class="num">–</td><td class="num">${nbaSpread(m)}</td><td class="num">${pct(m.p_model?.[fav], 1)}</td>
+        <td class="num">–</td><td class="num">–</td><td>${statusBadge(m.status)}</td><td class="num">–</td></tr>`;
+    }
+    return `<tr class="${m.status === "VALOR" ? "row-value" : m.status === "REVISAR" ? "row-review" : ""}">
+      ${matchCell(m)}
+      <td>${esc(m[side])}</td>
+      <td class="num">${dec(m.odds[side])}<span class="sub">margen ${pct(m.margin, 1)}</span></td>
+      <td class="num">${nbaSpread(m)}</td>
+      <td class="num">${pct(m.p_model[side], 1)}</td>
+      <td class="num">${pct(m.p_fair[side], 1)}</td>
+      <td class="num ${m.ev[side] > 0 ? "pos" : ""}">${evText(m.ev[side])}</td>
+      <td>${statusBadge(m.status)}</td>
+      <td class="num">${m.stake ? pct(m.stake, 1) : "–"}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="table-scroll"><table class="vm-table">
+    <thead><tr><th>Partido</th><th>Ganador</th><th class="num">Cuota (${esc(bookmaker)})</th>
+      <th class="num">Dif. esperada<span class="sub">favorito del Elo, puntos</span></th><th class="num">P. modelo</th>
+      <th class="num">P. justa mercado</th><th class="num">EV</th><th>Estado</th><th class="num">Stake</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+
+function nbaHistoryBlock(nba) {
+  const h = nba?.history;
+  if (!h || !h.matches) return "";
+  const rows = ["VALOR", "SIN VALOR", "REVISAR"].map((s) => {
+    const r = h.by_status[s];
+    return `<tr><td>${statusBadge(s)}</td>
+      <td class="num ${r.roi > 0 ? "pos" : r.roi < 0 ? "neg" : ""}"><b>${evText(r.roi)}</b></td>
+      <td class="num">${r.picks}</td><td class="num">${r.hits}</td><td class="num">${pct(r.hit_rate, 1)}</td></tr>`;
+  }).join("");
+  return `
+    <h3 class="sub-h">NBA · ganador frente a ${esc(nba.bookmaker)}</h3>
+    <div class="table-scroll narrow"><table>
+      <thead><tr><th>Estado</th><th class="num">ROI<span class="sub">plano</span></th><th class="num">Picks</th>
+        <th class="num">Aciertos</th><th class="num">%</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="prose muted small">Solo ${h.matches} partidos terminados con cuotas guardadas${h.since
+      ? ` (desde el ${esc(formatDate(h.since))})` : ""}: no hay cuotas históricas gratis de la NBA, así que este
+      historial empieza cuando el proyecto empezó a guardarlas. Con tan pocos partidos las cifras son puro ruido y no
+      dicen nada todavía sobre si las señales funcionan; irán ganando sentido con los meses.</p>`;
+}
+
 function cornersTable(rows) {
   if (!rows.length) return "";
   const body = rows.map((m) => (m.lines || []).map((l, i) => `<tr${i === 0 ? ' class="group-start"' : ""}>
@@ -297,12 +357,14 @@ function cornersTable(rows) {
     <tbody>${body}</tbody></table></div>`;
 }
 
-function whyBlock(leagues) {
-  const all = leagues.flatMap(([, e]) => (e.goals || []).map((g) => ({ ...g, league: e.name })));
+function whyBlock(leagues, nba) {
+  const all = leagues.flatMap(([, e]) => (e.goals || []).map((g) => ({ ...g, league: e.name })))
+    .concat((nba?.moneyline || []).map((g) => ({ ...g, league: "NBA" })));
   const value = all.filter((g) => g.status === "VALOR" && g.why);
   const review = all.filter((g) => g.status === "REVISAR" && g.why);
   const item = (g) => `<li><b>${esc(g.home)} – ${esc(g.away)}</b> <span class="muted">(${esc(g.league)},
-    ${SIDE_LABEL[g.pick].toLowerCase()} 2,5)</span>: ${esc(g.why)}</li>`;
+    ${g.market === "moneyline" ? `gana ${esc(g[g.pick])}` : `${SIDE_LABEL[g.pick].toLowerCase()} 2,5`})</span>:
+    ${esc(g.why)}</li>`;
   return `
     <h2>El porqué</h2>
     ${value.length ? `<ul class="prose why">${value.map(item).join("")}</ul>`
@@ -310,7 +372,8 @@ function whyBlock(leagues) {
     <h3>¿Qué significa REVISAR?</h3>
     <p class="prose">Cuando el modelo se separa del mercado más de 12 puntos, o da más de un 75 % a algo que el
       mercado deja por debajo del 65 %, lo más probable es que al modelo le falte información (bajas, rotaciones,
-      motivación, el tiempo…) que la casa sí tiene. No se propone stake: hay que mirar qué pasa antes de fiarse.</p>
+      motivación, el tiempo…) que la casa sí tiene. En la NBA pasa a menudo: el Elo no sabe quién está lesionado ni
+      quién descansa. No se propone stake: hay que mirar qué pasa antes de fiarse.</p>
     ${review.length ? `<ul class="prose why">${review.map(item).join("")}</ul>` : ""}`;
 }
 
@@ -382,13 +445,19 @@ function renderVM() {
   if (!d) { el.innerHTML = `<p class="empty">No se ha podido cargar la matriz de valor.</p>`; return; }
   const r = d.rules;
   const leagues = Object.entries(d.leagues);
+  const nba = d.nba;
+  const nbaSection = nba ? `
+    <h2>NBA · ganador del partido</h2>
+    ${nbaVmTable(nba.moneyline || [], nba.bookmaker)}
+    <p class="muted small">${esc(nba.bookmaker)} publica las cuotas de la NBA más o menos un día antes de cada
+      partido; hasta entonces el partido aparece como SIN CUOTA y solo se muestra el favorito del Elo.</p>` : "";
   const sections = leagues.map(([, e]) => `
     <h2>${esc(e.name)} · más/menos 2,5 goles</h2>
     ${goalsTable(e.goals || [])}
     ${(e.corners || []).length ? `<h3 class="sub-h">${esc(e.name)} · córners (sin cuotas)</h3>${cornersTable(e.corners)}` : ""}`).join("");
   el.innerHTML = `
-    <p class="nota small">Matriz calculada de forma automática y determinista a partir de los modelos y las cuotas de
-      Bet365 (sin margen). <b>VALOR</b>: EV &gt; ${pct(r.ev_min)} y el modelo entre ${Math.round(r.edge_min * 100)} y
+    <p class="nota small">Matriz calculada de forma automática y determinista a partir de los modelos y las cuotas sin
+      margen de Bet365 (fútbol)${nba ? ` y ${esc(nba.bookmaker)} (NBA)` : ""}. <b>VALOR</b>: EV &gt; ${pct(r.ev_min)} y el modelo entre ${Math.round(r.edge_min * 100)} y
       ${Math.round(r.edge_max * 100)} puntos por encima del mercado. <b>REVISAR</b>: diferencia &gt; ${Math.round(r.edge_max * 100)}
       puntos, o modelo &gt; ${pct(r.review_model_min)} con mercado &lt; ${pct(r.review_market_max)}.
       <b>Stake</b>: 1/4 de Kelly con tope del ${pct(r.stake_cap)} del bankroll. No es asesoramiento de apuestas: en el
@@ -396,8 +465,10 @@ function renderVM() {
     <div class="legend"><span>EV = P. modelo × cuota − 1</span><span>Proyección: goles esperados del modelo / por xG de la
       temporada (— si no hay xG)</span><span>Desliza la tabla en horizontal en el móvil</span></div>
     ${sections}
-    ${whyBlock(leagues)}
+    ${nbaSection}
+    ${whyBlock(leagues, nba)}
     ${historyBlock(d.history)}
+    ${nbaHistoryBlock(nba)}
     ${cornersBacktestBlock(leagues)}`;
 }
 

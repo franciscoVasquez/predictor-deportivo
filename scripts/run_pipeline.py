@@ -16,7 +16,7 @@ import os
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import pandas as pd
 
@@ -118,9 +118,10 @@ def main() -> int:
         # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
         summary = previous or summary
 
-    run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir)
+    nba = None if args.skip_nba else run_nba(cfg, now, out_dir, refresh=not args.no_refresh)
+    nba_summary = nba.summary if nba is not None else None
+    run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
 
-    nba_summary = None if args.skip_nba else run_nba(cfg, now, out_dir, refresh=not args.no_refresh)
     if nba_summary is not None:
         summary["nba"] = nba_summary
     elif "nba" in previous:
@@ -138,8 +139,15 @@ def warn(msg: str, title: str = "NBA") -> None:
         print(f"::warning title={title}::{msg}", flush=True)
 
 
-def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool) -> dict[str, Any] | None:
-    """Actualiza la NBA. Devuelve su resumen de backtest o None si se ha omitido."""
+class NbaRun(NamedTuple):
+    """Lo que deja la NBA para el resto del pipeline."""
+    summary: dict[str, Any]     # resumen de backtest
+    upcoming: pd.DataFrame      # próximos partidos con cuotas cruzadas
+    preds: pd.DataFrame         # todas las predicciones previas a cada partido
+
+
+def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool) -> NbaRun | None:
+    """Actualiza la NBA. Devuelve su resumen y predicciones, o None si se ha omitido."""
     n = cfg["nba"]
     try:
         bdl_key = require_key("BALLDONTLIE_API_KEY")
@@ -186,14 +194,15 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold)
     res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
                odds_since=odds_since(odds_history))
-    return res
+    return NbaRun(res, upcoming, preds)
 
 
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],
                      upcoming: dict[str, pd.DataFrame], bt_preds: list[pd.DataFrame],
-                     summary: dict[str, Any], now: datetime, out_dir: Path) -> None:
+                     summary: dict[str, Any], now: datetime, out_dir: Path,
+                     nba: NbaRun | None = None) -> None:
     """Exporta value_matrix.json. Cada parte va por separado: si una falla (o se omite el
-    backtest), se conserva esa parte del JSON anterior y el resto se actualiza."""
+    backtest o la NBA), se conserva esa parte del JSON anterior y el resto se actualiza."""
     path = out_dir / "value_matrix.json"
     previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     prev_leagues = previous.get("leagues", {})
@@ -232,6 +241,15 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
             out["history"] = hist_out
         except Exception as exc:  # noqa: BLE001
             warn(f"Matriz de valor: fallo en el historial ({exc}); se conserva el anterior", "Matriz")
+
+    out["nba"] = previous.get("nba")
+    if nba is not None:
+        try:
+            out["nba"] = {"name": "NBA", "bookmaker": nba.summary["params"]["bookmaker"],
+                          "moneyline": vm.nba_rows(nba.upcoming, rules, margin),
+                          "history": vm.nba_status_history(nba.preds, rules, margin)}
+        except Exception as exc:  # noqa: BLE001
+            warn(f"Matriz de valor NBA: fallo ({exc}); se conserva la anterior", "Matriz")
     write_json(path, out)
     log.info("Matriz de valor exportada")
 
