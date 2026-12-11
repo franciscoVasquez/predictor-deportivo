@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T16:01:53Z",
+ "generated_at": "2026-12-11T22:45:46Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -1520,7 +1520,7 @@
      {
       "season": "2526",
       "matches": 380,
-      "dispersion": 79.6018,
+      "dispersion": 79.6021,
       "log_loss_nb": 0.695,
       "log_loss_poisson": 0.6947,
       "log_loss_base": 0.6856
@@ -1597,25 +1597,25 @@
     "pick": "home",
     "status": "VALOR",
     "odds": {
-     "home": 2.15,
-     "away": 1.79
+     "home": 2.16,
+     "away": 1.78
     },
-    "margin": 0.0238,
+    "margin": 0.0248,
     "p_model": {
      "home": 0.4897,
      "away": 0.5103
     },
     "p_fair": {
-     "home": 0.4543,
-     "away": 0.5457
+     "home": 0.4518,
+     "away": 0.5482
     },
     "ev": {
-     "home": 0.0529,
-     "away": -0.0866
+     "home": 0.0578,
+     "away": -0.0917
     },
-    "edge": 0.0354,
+    "edge": 0.038,
     "stake": 0.012,
-    "why": "El modelo da un 49 % a la victoria de Boston Celtics y Pinnacle sin margen un 45 % (+3,5 puntos). El Elo espera que gane San Antonio Spurs por 0,3 puntos. Con cuota 2,15, el valor esperado es +5,3 % por unidad; 1/4 de Kelly sugiere un 1,2 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 49 % a la victoria de Boston Celtics y Pinnacle sin margen un 45 % (+3,8 puntos). El Elo espera que gane San Antonio Spurs por 0,3 puntos. Con cuota 2,16, el valor esperado es +5,8 % por unidad; 1/4 de Kelly sugiere un 1,2 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-12",
