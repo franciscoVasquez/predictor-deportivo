@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T22:45:46Z",
+ "generated_at": "2026-12-12T21:27:28Z",
  "model": {
   "type": "dixon-coles",
   "ridge": 3.0,
@@ -612,10 +612,10 @@
  },
  "nba": {
   "model": {
-   "games": 4317,
+   "games": 4318,
    "log_loss": 0.6079,
    "brier": 0.2103,
-   "accuracy": 0.6655,
+   "accuracy": 0.6654,
    "calibration": [
     {
      "bin_low": 0.0,
@@ -649,8 +649,8 @@
      "bin_low": 0.4,
      "bin_high": 0.5,
      "mean_pred": 0.4525,
-     "freq": 0.4517,
-     "n": 673
+     "freq": 0.4525,
+     "n": 674
     },
     {
      "bin_low": 0.5,
@@ -690,17 +690,17 @@
    ]
   },
   "baseline_home_rate": {
-   "games": 4317,
+   "games": 4318,
    "log_loss": 0.6893,
    "brier": 0.2481,
-   "accuracy": 0.546,
+   "accuracy": 0.5461,
    "calibration": [
     {
      "bin_low": 0.5,
      "bin_high": 0.6,
      "mean_pred": 0.5592,
-     "freq": 0.546,
-     "n": 4317
+     "freq": 0.5461,
+     "n": 4318
     }
    ]
   },
@@ -732,19 +732,19 @@
    },
    {
     "season": 2026,
-    "games": 355,
-    "model_log_loss": 0.6356,
-    "model_brier": 0.2224,
-    "accuracy": 0.6423
+    "games": 356,
+    "model_log_loss": 0.6358,
+    "model_brier": 0.2225,
+    "accuracy": 0.6404
    }
   ],
   "vs_pinnacle": {
-   "games": 30,
+   "games": 31,
    "model": {
-    "games": 30,
-    "log_loss": 0.7532,
-    "brier": 0.2713,
-    "accuracy": 0.5667,
+    "games": 31,
+    "log_loss": 0.7519,
+    "brier": 0.2709,
+    "accuracy": 0.5484,
     "calibration": [
      {
       "bin_low": 0.1,
@@ -770,9 +770,9 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4534,
-      "freq": 0.4286,
-      "n": 7
+      "mean_pred": 0.458,
+      "freq": 0.5,
+      "n": 8
      },
      {
       "bin_low": 0.5,
@@ -805,10 +805,10 @@
     ]
    },
    "pinnacle": {
-    "games": 30,
-    "log_loss": 0.6758,
-    "brier": 0.2407,
-    "accuracy": 0.5667,
+    "games": 31,
+    "log_loss": 0.6796,
+    "brier": 0.2426,
+    "accuracy": 0.5484,
     "calibration": [
      {
       "bin_low": 0.2,
@@ -827,9 +827,9 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4538,
-      "freq": 0.6,
-      "n": 5
+      "mean_pred": 0.4534,
+      "freq": 0.6667,
+      "n": 6
      },
      {
       "bin_low": 0.5,

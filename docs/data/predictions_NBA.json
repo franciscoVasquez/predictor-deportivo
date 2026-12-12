@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-11T22:45:46Z",
+ "generated_at": "2026-12-12T21:27:28Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -18,37 +18,6 @@
  "odds_since": "2026-12-04",
  "matches": [
   {
-   "date": "2026-12-11",
-   "tipoff": "2026-12-12T01:00:00.000Z",
-   "home": "Boston Celtics",
-   "away": "San Antonio Spurs",
-   "postseason": false,
-   "model": {
-    "home": 0.4897,
-    "away": 0.5103,
-    "spread": -0.3399,
-    "elo_home": 1653.7133,
-    "elo_away": 1700.8508,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 2.16,
-     "away": 1.78
-    },
-    "fair_prob": {
-     "home": 0.4518,
-     "away": 0.5482
-    }
-   },
-   "value": {
-    "home": 0.038,
-    "away": -0.038
-   },
-   "flag": null
-  },
-  {
    "date": "2026-12-12",
    "tipoff": "2026-12-12T22:00:00.000Z",
    "home": "Memphis Grizzlies",
@@ -63,8 +32,20 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.34,
+     "away": 3.64
+    },
+    "fair_prob": {
+     "home": 0.7309,
+     "away": 0.2691
+    }
+   },
+   "value": {
+    "home": 0.0388,
+    "away": -0.0388
+   },
    "flag": null
   },
   {
@@ -82,8 +63,20 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 2.04,
+     "away": 1.89
+    },
+    "fair_prob": {
+     "home": 0.4809,
+     "away": 0.5191
+    }
+   },
+   "value": {
+    "home": -0.005,
+    "away": 0.005
+   },
    "flag": null
   },
   {
@@ -101,9 +94,21 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
+   "pinnacle": {
+    "odds": {
+     "home": 1.76,
+     "away": 2.21
+    },
+    "fair_prob": {
+     "home": 0.5567,
+     "away": 0.4433
+    }
+   },
+   "value": {
+    "home": 0.0553,
+    "away": -0.0553
+   },
+   "flag": "home"
   },
   {
    "date": "2026-12-12",
@@ -120,8 +125,20 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.73,
+     "away": 2.26
+    },
+    "fair_prob": {
+     "home": 0.5664,
+     "away": 0.4336
+    }
+   },
+   "value": {
+    "home": -0.0328,
+    "away": 0.0328
+   },
    "flag": null
   },
   {
@@ -139,8 +156,20 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.76,
+     "away": 2.18
+    },
+    "fair_prob": {
+     "home": 0.5533,
+     "away": 0.4467
+    }
+   },
+   "value": {
+    "home": -0.0363,
+    "away": 0.0363
+   },
    "flag": null
   },
   {
@@ -158,9 +187,21 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
+   "pinnacle": {
+    "odds": {
+     "home": 2.09,
+     "away": 1.85
+    },
+    "fair_prob": {
+     "home": 0.4695,
+     "away": 0.5305
+    }
+   },
+   "value": {
+    "home": -0.1084,
+    "away": 0.1084
+   },
+   "flag": "away"
   },
   {
    "date": "2026-12-12",
@@ -177,9 +218,21 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
-   "flag": null
+   "pinnacle": {
+    "odds": {
+     "home": 2.91,
+     "away": 1.47
+    },
+    "fair_prob": {
+     "home": 0.3356,
+     "away": 0.6644
+    }
+   },
+   "value": {
+    "home": 0.0688,
+    "away": -0.0688
+   },
+   "flag": "home"
   },
   {
    "date": "2026-12-12",
@@ -196,8 +249,20 @@
     "b2b_home": false,
     "b2b_away": false
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.89,
+     "away": 2.04
+    },
+    "fair_prob": {
+     "home": 0.5191,
+     "away": 0.4809
+    }
+   },
+   "value": {
+    "home": 0.0246,
+    "away": -0.0246
+   },
    "flag": null
   },
   {
@@ -207,11 +272,11 @@
    "away": "Boston Celtics",
    "postseason": false,
    "model": {
-    "home": 0.2182,
-    "away": 0.7818,
-    "spread": -10.5583,
+    "home": 0.2079,
+    "away": 0.7921,
+    "spread": -11.0655,
     "elo_home": 1391.9891,
-    "elo_away": 1653.7133,
+    "elo_away": 1664.3648,
     "b2b_home": false,
     "b2b_away": false
    },
@@ -283,10 +348,10 @@
    "away": "LA Clippers",
    "postseason": false,
    "model": {
-    "home": 0.8669,
-    "away": 0.1331,
-    "spread": 15.5007,
-    "elo_home": 1700.8508,
+    "home": 0.8597,
+    "away": 0.1403,
+    "spread": 14.9935,
+    "elo_home": 1690.1993,
     "elo_away": 1415.3363,
     "b2b_home": false,
     "b2b_away": false
@@ -313,9 +378,254 @@
    "pinnacle": null,
    "value": null,
    "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T00:00:00.000Z",
+   "home": "Charlotte Hornets",
+   "away": "Toronto Raptors",
+   "postseason": false,
+   "model": {
+    "home": 0.5021,
+    "away": 0.4979,
+    "spread": 0.0682,
+    "elo_home": 1421.8164,
+    "elo_away": 1510.3849,
+    "b2b_home": false,
+    "b2b_away": true
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T00:00:00.000Z",
+   "home": "Detroit Pistons",
+   "away": "Brooklyn Nets",
+   "postseason": false,
+   "model": {
+    "home": 0.82,
+    "away": 0.18,
+    "spread": 12.542,
+    "elo_home": 1615.3706,
+    "elo_away": 1391.9891,
+    "b2b_home": true,
+    "b2b_away": true
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T00:00:00.000Z",
+   "home": "Orlando Magic",
+   "away": "Philadelphia 76ers",
+   "postseason": false,
+   "model": {
+    "home": 0.5013,
+    "away": 0.4987,
+    "spread": 0.0416,
+    "elo_home": 1516.9664,
+    "elo_away": 1556.0922,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T00:30:00.000Z",
+   "home": "Boston Celtics",
+   "away": "Washington Wizards",
+   "postseason": false,
+   "model": {
+    "home": 0.8409,
+    "away": 0.1591,
+    "spread": 13.7754,
+    "elo_home": 1664.3648,
+    "elo_away": 1365.0821,
+    "b2b_home": true,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T01:00:00.000Z",
+   "home": "Chicago Bulls",
+   "away": "Miami Heat",
+   "postseason": false,
+   "model": {
+    "home": 0.2869,
+    "away": 0.7131,
+    "spread": -7.5306,
+    "elo_home": 1418.7076,
+    "elo_away": 1566.8496,
+    "b2b_home": true,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T01:00:00.000Z",
+   "home": "Dallas Mavericks",
+   "away": "Milwaukee Bucks",
+   "postseason": false,
+   "model": {
+    "home": 0.7509,
+    "away": 0.2491,
+    "spread": 9.1277,
+    "elo_home": 1507.1926,
+    "elo_away": 1355.5104,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T01:00:00.000Z",
+   "home": "Memphis Grizzlies",
+   "away": "Golden State Warriors",
+   "postseason": false,
+   "model": {
+    "home": 0.609,
+    "away": 0.391,
+    "spread": 3.6666,
+    "elo_home": 1525.1577,
+    "elo_away": 1488.1598,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T01:30:00.000Z",
+   "home": "Houston Rockets",
+   "away": "New York Knicks",
+   "postseason": false,
+   "model": {
+    "home": 0.5702,
+    "away": 0.4298,
+    "spread": 2.3394,
+    "elo_home": 1654.1617,
+    "elo_away": 1595.0351,
+    "b2b_home": true,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T02:00:00.000Z",
+   "home": "Phoenix Suns",
+   "away": "Atlanta Hawks",
+   "postseason": false,
+   "model": {
+    "home": 0.4438,
+    "away": 0.5562,
+    "spread": -1.8665,
+    "elo_home": 1481.2008,
+    "elo_away": 1560.3968,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T02:00:00.000Z",
+   "home": "Utah Jazz",
+   "away": "Minnesota Timberwolves",
+   "postseason": false,
+   "model": {
+    "home": 0.2621,
+    "away": 0.7379,
+    "spread": -8.5634,
+    "elo_home": 1400.466,
+    "elo_away": 1620.298,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
+  },
+  {
+   "date": "2026-12-14",
+   "tipoff": "2026-12-15T03:00:00.000Z",
+   "home": "Los Angeles Lakers",
+   "away": "New Orleans Pelicans",
+   "postseason": false,
+   "model": {
+    "home": 0.863,
+    "away": 0.137,
+    "spread": 15.2276,
+    "elo_home": 1608.1816,
+    "elo_away": 1378.4012,
+    "b2b_home": false,
+    "b2b_away": true
+   },
+   "pinnacle": null,
+   "value": null,
+   "flag": null
   }
  ],
  "recent": [
+  {
+   "date": "2026-12-11",
+   "tipoff": "2026-12-12T01:00:00.000Z",
+   "home": "Boston Celtics",
+   "away": "San Antonio Spurs",
+   "postseason": false,
+   "model": {
+    "home": 0.4897,
+    "away": 0.5103,
+    "spread": -0.3399,
+    "elo_home": 1653.7133,
+    "elo_away": 1700.8508,
+    "b2b_home": false,
+    "b2b_away": false
+   },
+   "pinnacle": {
+    "odds": {
+     "home": 2.16,
+     "away": 1.78
+    },
+    "fair_prob": {
+     "home": 0.4518,
+     "away": 0.5482
+    }
+   },
+   "value": {
+    "home": 0.038,
+    "away": -0.038
+   },
+   "flag": null,
+   "result": {
+    "home_score": 94,
+    "away_score": 84,
+    "outcome": "home"
+   }
+  },
   {
    "date": "2026-12-10",
    "tipoff": "2026-12-11T01:00:00.000Z",
@@ -637,42 +947,6 @@
    "result": {
     "home_score": 139,
     "away_score": 89,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-10",
-   "tipoff": "2026-12-11T00:30:00.000Z",
-   "home": "Brooklyn Nets",
-   "away": "New Orleans Pelicans",
-   "postseason": false,
-   "model": {
-    "home": 0.5596,
-    "away": 0.4404,
-    "spread": 1.9804,
-    "elo_home": 1385.9897,
-    "elo_away": 1384.4006,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 1.97,
-     "away": 1.93
-    },
-    "fair_prob": {
-     "home": 0.4949,
-     "away": 0.5051
-    }
-   },
-   "value": {
-    "home": 0.0647,
-    "away": -0.0647
-   },
-   "flag": "home",
-   "result": {
-    "home_score": 121,
-    "away_score": 116,
     "outcome": "home"
    }
   }
