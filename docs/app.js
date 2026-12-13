@@ -141,6 +141,26 @@ function spreadText(spread, home, away) {
   return `${esc(fav.split(" ").slice(-1)[0])} +${Math.abs(spread).toFixed(1).replace(".", ",")}`;
 }
 
+const INJURY_STATUS = { "Out": "baja", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" };
+
+function injuryItem(p) {
+  const st = INJURY_STATUS[p.status] ?? p.status;
+  const extra = [p.position, p.injury].filter(Boolean).join(", ");
+  const title = [p.comment, p.return_date && `Vuelta estimada: ${formatDate(p.return_date)}`].filter(Boolean).join(" · ");
+  return `<li class="${p.status === "Out" ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
+    `${esc(p.player)}${extra ? ` <span class="muted">(${esc(extra)})</span>` : ""} · ${esc(st)}</li>`;
+}
+
+function injuriesBlock(m) {
+  if (!m.injuries) return "";
+  const side = (k, team) => {
+    const list = m.injuries[k] || [];
+    return `<div><span class="muted">${esc(team.split(" ").slice(-1)[0])}</span>` +
+      (list.length ? `<ul>${list.map(injuryItem).join("")}</ul>` : ` <span class="muted">sin bajas</span>`) + "</div>";
+  };
+  return `<div class="injuries"><b>Bajas</b>${side("home", m.home)}${side("away", m.away)}</div>`;
+}
+
 function nbaCard(m) {
   const flag = m.flag;
   const fair = m.pinnacle?.fair_prob;
@@ -167,6 +187,7 @@ function nbaCard(m) {
         <div title="Equipos que jugaron el día anterior">Back-to-back<b>${b2b.length ? esc(b2b.join(" y ")) : "no"}</b></div>
       </div>
       ${values}
+      ${injuriesBlock(m)}
     </article>`;
 }
 
@@ -225,7 +246,12 @@ function renderNBA() {
     ${Math.round(threshold * 100)} puntos por encima de Pinnacle. Pinnacle es de las casas más afinadas: lo
     normal es que la diferencia sea un error del modelo (lesiones, descansos, rotaciones), no una oportunidad.
     <b>Dif. esperada</b>: puntos por los que se espera que gane el favorito. <b>Back-to-back</b>: equipo que jugó
-    el día anterior (el Elo le resta ${d.model_params?.b2b_penalty ?? 0} puntos).</p>
+    el día anterior (el Elo le resta ${d.model_params?.b2b_penalty ?? 0} puntos).
+    ${d.injuries_source
+      ? `<b>Bajas</b>: lesionados y descansos según ${esc(d.injuries_source)}${d.injuries_updated
+        ? ` (actualizado ${esc(formatTipoff(d.injuries_updated))})` : ""}. Son informativas: el Elo todavía no
+        las tiene en cuenta. Pasa el ratón (o mantén pulsado) sobre un jugador para ver el detalle.`
+      : "No se han podido descargar las bajas en esta actualización."}</p>
     <h2>Últimos resultados</h2>
     ${nbaRecentTable(d.recent)}`;
 }

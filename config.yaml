@@ -97,6 +97,12 @@ nba:
     bookmaker: "pinnacle"
     market: "h2h"
     history_path: "data/nba/odds_history.csv"
+  # Bajas (lesiones y descansos) para las tarjetas de próximos partidos. balldontlie solo las
+  # da en planes de pago; ESPN las ofrece sin clave, pero no es una API oficial ni documentada:
+  # si falla, la NBA se publica sin bajas y el run lo avisa. Formato verificado el 13-dic-2026.
+  injuries:
+    url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    timeout: 30
   # Nombres de equipo de The Odds API → balldontlie. Verificado con datos reales (dic. 2026):
   # coinciden todos salvo los Clippers: The Odds API devuelve "Los Angeles Clippers" (visto por
   # primera vez en la consulta del 6-dic-2026) y balldontlie "LA Clippers".

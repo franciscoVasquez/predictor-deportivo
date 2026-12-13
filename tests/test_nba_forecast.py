@@ -64,3 +64,20 @@ def test_records_and_payload_are_json_ready():
     assert payload["odds_since"] == "2026-12-04"
     assert payload["reference"] == "Pinnacle"
     assert payload["matches"][0]["date"] == "2026-12-04"
+
+
+def test_injuries_only_in_upcoming_matches():
+    now = pd.Timestamp("2026-12-04T12:00:00Z")
+    _, up, recent = predict_nba(games(), odds(), EloModel(), now, days_ahead=4, n_recent=10, threshold=0.05)
+    out = [{"player": "X", "position": "G", "status": "Out", "injury": "Knee", "return_date": None,
+            "comment": None}]
+    payload = nba_payload({"type": "elo"}, up, recent, odds(), now.to_pydatetime(),
+                          {"B": out}, "2026-12-04T11:00:00Z")
+    m = payload["matches"][0]
+    assert (m["home"], m["away"]) == ("A", "B")
+    assert m["injuries"] == {"home": [], "away": out}
+    assert "injuries" not in payload["recent"][0]
+    assert (payload["injuries_source"], payload["injuries_updated"]) == ("ESPN", "2026-12-04T11:00:00Z")
+    # Si ESPN falla, no hay clave injuries en los partidos y la fuente es None
+    none = nba_payload({"type": "elo"}, up, recent, odds(), now.to_pydatetime())
+    assert "injuries" not in none["matches"][0] and none["injuries_source"] is None

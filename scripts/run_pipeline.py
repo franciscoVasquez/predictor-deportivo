@@ -23,7 +23,7 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
-from predictor.data import odds_api
+from predictor.data import espn_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, load_fixtures,
                                           load_history)
 from predictor.export import iso, league_payload, write_json
@@ -186,8 +186,13 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
                   "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
+    injuries, injuries_updated = load_injuries(cfg)
+    unknown = set(injuries or {}) - (set(games.home) | set(games.away))
+    if unknown:
+        warn(f"Equipos de las bajas de ESPN sin equivalente en balldontlie (añadir a nba.team_aliases): "
+             f"{sorted(unknown)}")
     write_json(out_dir / "predictions_NBA.json",
-               nba_payload(model_info, upcoming, recent, odds_history, now))
+               nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated))
     log.info("NBA: %d próximos partidos exportados", len(upcoming))
 
     bt = n["backtest"]
@@ -195,6 +200,20 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
                odds_since=odds_since(odds_history))
     return NbaRun(res, upcoming, preds)
+
+
+def load_injuries(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]] | None, str | None]:
+    """Bajas por equipo desde ESPN y la hora de la consulta, o (None, None) si falla."""
+    settings = espn_injuries.InjurySettings.from_config(cfg)
+    try:
+        data = espn_injuries.fetch_injuries(settings)
+        df = espn_injuries.parse_injuries(data, settings.team_aliases)
+    except espn_injuries.InjuryDataError as exc:
+        warn(f"NBA sin bajas: fallo en el JSON de lesiones de ESPN: {exc}")
+        return None, None
+    log.info("NBA: %d bajas de %d equipos (ESPN)", len(df), df["team"].nunique())
+    stamp = data.get("timestamp")
+    return espn_injuries.injuries_by_team(df), stamp if isinstance(stamp, str) else None
 
 
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],

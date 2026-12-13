@@ -61,8 +61,13 @@ def _num(row: Mapping[str, Any], key: str) -> Any:
     return None if v is None or pd.isna(v) else v
 
 
-def nba_record(row: Mapping[str, Any]) -> dict[str, Any]:
-    """Un partido NBA para la web (2 resultados, diferencia de puntos y Pinnacle si hay cuotas)."""
+def nba_record(row: Mapping[str, Any],
+               injuries: Mapping[str, list[dict[str, Any]]] | None = None) -> dict[str, Any]:
+    """Un partido NBA para la web (2 resultados, diferencia de puntos y Pinnacle si hay cuotas).
+
+    Con ``injuries`` (bajas por equipo) se añaden las bajas de cada lado; sin él, no se
+    incluye la clave ``injuries`` (p. ej. en los resultados pasados o si ESPN falla).
+    """
     tipoff = row.get("datetime")
     rec: dict[str, Any] = {
         "date": row["date"],
@@ -84,6 +89,9 @@ def nba_record(row: Mapping[str, Any]) -> dict[str, Any]:
     if row.get("final"):
         hs, as_ = int(row["home_score"]), int(row["away_score"])
         rec["result"] = {"home_score": hs, "away_score": as_, "outcome": "home" if hs > as_ else "away"}
+    if injuries is not None:
+        rec["injuries"] = {"home": list(injuries.get(row["home"], [])),
+                           "away": list(injuries.get(row["away"], []))}
     return clean(rec)
 
 
@@ -95,7 +103,10 @@ def odds_since(odds_history: pd.DataFrame) -> str | None:
 
 
 def nba_payload(model_info: Mapping[str, Any], upcoming: pd.DataFrame, recent: pd.DataFrame,
-                odds_history: pd.DataFrame, generated_at: datetime) -> dict[str, Any]:
+                odds_history: pd.DataFrame, generated_at: datetime,
+                injuries: Mapping[str, list[dict[str, Any]]] | None = None,
+                injuries_updated: str | None = None) -> dict[str, Any]:
+    """JSON de la NBA. ``injuries`` None = no se pudieron descargar las bajas."""
     return {
         "league": "NBA",
         "name": "NBA",
@@ -104,6 +115,8 @@ def nba_payload(model_info: Mapping[str, Any], upcoming: pd.DataFrame, recent: p
         "model_params": clean(dict(model_info)),
         "reference": "Pinnacle",
         "odds_since": odds_since(odds_history),
-        "matches": [nba_record(r) for r in upcoming.to_dict("records")],
+        "injuries_source": "ESPN" if injuries is not None else None,
+        "injuries_updated": injuries_updated if injuries is not None else None,
+        "matches": [nba_record(r, injuries) for r in upcoming.to_dict("records")],
         "recent": [nba_record(r) for r in recent.to_dict("records")],
     }
