@@ -110,7 +110,7 @@ function renderLeague(code) {
     : `<p class="empty">No hay próximos partidos publicados todavía. football-data.co.uk publica cada jornada
        con unos días de antelación; la web se actualiza automáticamente.</p>`;
   el.innerHTML = `
-    <h2>Próximos partidos · ${esc(d.name)}</h2>
+    <h2>Próximos partidos de ${esc(d.name)}</h2>
     <div class="legend">
       <span><i style="background:var(--home)"></i>1 local</span>
       <span><i style="background:var(--draw)"></i>X empate</span>
@@ -239,7 +239,7 @@ function renderNBA() {
     ? `<div class="cards">${d.matches.map(nbaCard).join("")}</div>`
     : `<p class="empty">No hay partidos de la NBA en los próximos días.</p>`;
   el.innerHTML = `
-    <h2>Próximos partidos · NBA</h2>
+    <h2>Próximos partidos de la NBA</h2>
     <p class="nota small">La referencia es <b>Pinnacle</b> sin margen: Bet365 no está disponible para la NBA en
       The Odds API. No hay cuotas históricas gratuitas, así que la comparación con Pinnacle solo cubre los
       partidos con cuotas guardadas ${oddsSinceText(d.odds_since)}.</p>
@@ -668,6 +668,7 @@ function drawCalibration(series) {
   const css = getComputedStyle(document.documentElement);
   const color = (v) => css.getPropertyValue(v).trim();
   const pts = (cal) => cal.map((r) => ({ x: r.mean_pred * 100, y: r.freq * 100, n: r.n }));
+  Chart.defaults.font.family = color("--body") || "sans-serif";
   if (state.chart) state.chart.destroy();
   state.chart = new Chart(canvas, {
     type: "scatter",
@@ -695,6 +696,21 @@ function drawCalibration(series) {
       },
     },
   });
+}
+
+// ------------------------------------------------------------------ resumen de cabecera
+
+function renderSummary() {
+  const el = document.getElementById("resumen");
+  const all = SOURCES.flatMap((c) => state.data[c]?.matches ?? []);
+  if (!el || !all.length) return;
+  const flagged = all.filter((m) => m.flag).length;
+  const thr = Object.values(state.data).find((d) => d?.model_params?.value_threshold)?.model_params.value_threshold ?? 0.05;
+  const per = SOURCES.filter((c) => state.data[c]?.matches?.length)
+    .map((c) => `${state.data[c].matches.length} ${c === "NBA" ? "NBA" : LEAGUES[c]}`).join(", ");
+  el.innerHTML = `
+    <li><b>${all.length}</b> partidos por jugar <span class="small">(${esc(per)})</span></li>
+    <li class="marcados"><b>${flagged}</b> con el modelo a más de ${Math.round(thr * 100)} puntos de la casa</li>`;
 }
 
 // ------------------------------------------------------------------ navegación
@@ -730,6 +746,7 @@ async function init() {
   Object.keys(LEAGUES).forEach(renderLeague);
   renderNBA();
   renderVM();
+  renderSummary();
   const gen = Object.values(state.data)[0]?.generated_at;
   if (gen) {
     document.getElementById("updated").textContent =
