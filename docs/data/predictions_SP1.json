@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2026-12-13T12:08:06Z",
+ "generated_at": "2026-12-13T14:01:54Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -11,6 +11,8 @@
   "value_threshold": 0.05,
   "margin_method": "proportional"
  },
+ "injuries_source": null,
+ "injuries_ok": false,
  "matches": [
   {
    "date": "2026-12-13",

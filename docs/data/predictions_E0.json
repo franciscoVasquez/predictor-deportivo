@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-13T12:08:06Z",
+ "generated_at": "2026-12-13T14:01:54Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -11,6 +11,8 @@
   "value_threshold": 0.05,
   "margin_method": "proportional"
  },
+ "injuries_source": "Fantasy Premier League",
+ "injuries_ok": true,
  "matches": [
   {
    "date": "2026-12-13",
@@ -47,7 +49,53 @@
     "away": -0.0103,
     "over25": -0.0321
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Saka",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Thigh injury",
+      "comment": "Thigh injury - Expected back 27 Dec",
+      "chance": null
+     },
+     {
+      "player": "Zubimendi",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - 75% chance of playing",
+      "chance": 75.0
+     }
+    ],
+    "away": [
+     {
+      "player": "J.Araujo",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Thigh injury",
+      "comment": "Thigh injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Sanchez",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Ankle injury",
+      "comment": "Ankle injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Tóth.A",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Unknown return date",
+      "chance": null
+     }
+    ]
+   }
   },
   {
    "date": "2026-12-13",
@@ -84,7 +132,77 @@
     "away": 0.0148,
     "over25": -0.0948
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Andrés",
+      "position": "MED",
+      "status": "Suspended",
+      "injury": null,
+      "comment": "Suspended until 20 Dec",
+      "chance": null
+     },
+     {
+      "player": "Dunk",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Hip injury",
+      "comment": "Hip injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Ferguson",
+      "position": "DEL",
+      "status": "Out",
+      "injury": "Ankle injury",
+      "comment": "Ankle injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Mitoma",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Yalcouyé",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Yohanna",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Unspecified injury",
+      "comment": "Unspecified injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Tzimas",
+      "position": "DEL",
+      "status": "Doubtful",
+      "injury": "Lack of match fitness",
+      "comment": "Lack of match fitness - 50% chance of playing",
+      "chance": 50.0
+     }
+    ],
+    "away": [
+     {
+      "player": "Nørgaard",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Achilles injury",
+      "comment": "Achilles injury - Unknown return date",
+      "chance": null
+     }
+    ]
+   }
   },
   {
    "date": "2026-12-13",
@@ -121,7 +239,101 @@
     "away": -0.1023,
     "over25": -0.0357
    },
-   "flag": "home"
+   "flag": "home",
+   "injuries": {
+    "home": [
+     {
+      "player": "Ballard",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "E.Le Fée",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Meunier",
+      "position": "DEF",
+      "status": "Suspended",
+      "injury": null,
+      "comment": "Suspended until 20 Dec",
+      "chance": null
+     },
+     {
+      "player": "Mundle",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Xhaka",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Calf injury",
+      "comment": "Calf injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Alderete",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0
+     },
+     {
+      "player": "Sadiki",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Calf injury",
+      "comment": "Calf injury - 75% chance of playing",
+      "chance": 75.0
+     }
+    ],
+    "away": [
+     {
+      "player": "Dominguez",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Muscular injury",
+      "comment": "Muscular injury - Expected back 30 Dec",
+      "chance": null
+     },
+     {
+      "player": "McAtee",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Expected back 2 Jan",
+      "chance": null
+     },
+     {
+      "player": "Savona",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Igor Jesus",
+      "position": "DEL",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0
+     }
+    ]
+   }
   },
   {
    "date": "2026-12-13",
@@ -158,7 +370,69 @@
     "away": 0.04,
     "over25": 0.03
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Awoniyi",
+      "position": "DEL",
+      "status": "Out",
+      "injury": "Ankle injury",
+      "comment": "Ankle injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Eccles",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Ankle injury",
+      "comment": "Ankle injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Woolfenden",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Wright",
+      "position": "DEL",
+      "status": "Out",
+      "injury": "Lack of match fitness",
+      "comment": "Lack of match fitness - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Amenda",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Calf injury",
+      "comment": "Calf injury - 75% chance of playing",
+      "chance": 75.0
+     },
+     {
+      "player": "Yirenkyi",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Unspecified injury",
+      "comment": "Unspecified injury - 75% chance of playing",
+      "chance": 75.0
+     }
+    ],
+    "away": [
+     {
+      "player": "Onana",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     }
+    ]
+   }
   },
   {
    "date": "2026-12-13",
@@ -195,7 +469,101 @@
     "away": -0.0572,
     "over25": -0.0182
    },
-   "flag": "home"
+   "flag": "home",
+   "injuries": {
+    "home": [
+     {
+      "player": "Chadi Riad",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Sarr",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Groin injury",
+      "comment": "Groin injury - Expected back 13 Dec",
+      "chance": null
+     },
+     {
+      "player": "Chilwell",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0
+     },
+     {
+      "player": "Mitchell",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Knee injury",
+      "comment": "Knee injury - 75% chance of playing",
+      "chance": 75.0
+     }
+    ],
+    "away": [
+     {
+      "player": "Baleba",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Expected back 1 Feb",
+      "chance": null
+     },
+     {
+      "player": "Ugarte",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Yoro",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Šeško",
+      "position": "DEL",
+      "status": "Out",
+      "injury": "Shin injury",
+      "comment": "Shin injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Mainoo",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0
+     },
+     {
+      "player": "Martinez",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Unspecified injury",
+      "comment": "Unspecified injury - 25% chance of playing",
+      "chance": 25.0
+     },
+     {
+      "player": "Rashford",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Hip injury",
+      "comment": "Hip injury - 75% chance of playing",
+      "chance": 75.0
+     }
+    ]
+   }
   },
   {
    "date": "2026-12-14",
@@ -232,7 +600,101 @@
     "away": -0.2731,
     "over25": -0.0614
    },
-   "flag": "home"
+   "flag": "home",
+   "injuries": {
+    "home": [
+     {
+      "player": "Iroegbunam",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Matazo",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Morita",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Groin injury",
+      "comment": "Groin injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Stroud",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Calf injury",
+      "comment": "Calf injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Targett",
+      "position": "DEF",
+      "status": "Out",
+      "injury": "Ankle injury",
+      "comment": "Ankle injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Gelhardt",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Thigh injury",
+      "comment": "Thigh injury - 50% chance of playing",
+      "chance": 50.0
+     },
+     {
+      "player": "Gyabi",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Thigh injury",
+      "comment": "Thigh injury - 75% chance of playing",
+      "chance": 75.0
+     }
+    ],
+    "away": [
+     {
+      "player": "Mudryk",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Ankle injury",
+      "comment": "Ankle injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Odobert",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Sávio",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - Unknown return date",
+      "chance": null
+     },
+     {
+      "player": "Xavi",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Knee injury",
+      "comment": "Knee injury - Unknown return date",
+      "chance": null
+     }
+    ]
+   }
   }
  ],
  "recent": [
