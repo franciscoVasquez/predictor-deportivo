@@ -13,7 +13,13 @@ on:
     # de Pinnacle de la NBA ~1 día antes de cada partido: para guardarlas hay que
     # consultar a diario (1 crédito por ejecución, ~30 de los 500 mensuales gratis).
     # Para el fútbol no cambia nada: fixtures.csv se relee y el backtest tarda < 1 min.
-    - cron: "0 6 * * *"
+    #
+    # GitHub no garantiza la hora de los cron: a las 06:00 en punto (hora punta) llegó
+    # a arrancar con 8–17 h de retraso. Por eso se usan minutos poco habituales y una
+    # segunda ejecución de respaldo por la tarde; si no hay cambios no se hace commit.
+    # Cada ejecución gasta 1 crédito de The Odds API (~60 al mes de los 500 gratis).
+    - cron: "23 5 * * *"
+    - cron: "41 14 * * *"
 
 permissions:
   contents: write
