@@ -13,6 +13,23 @@ football:
   # Temporadas para entrenar y hacer backtest (formato football-data: 2526 = 2025/26)
   seasons: ["1920", "2021", "2122", "2223", "2324", "2425", "2526", "2627"]
   cache_dir: "data"
+  # Bajas (lesionados, dudosos y sancionados) para las tarjetas de próximos partidos, por liga.
+  # ESPN no publica bajas de fútbol (su JSON de LaLiga y Premier viene vacío) y para LaLiga no
+  # hay fuente gratuita sin clave, así que solo la Premier las tiene. La API de Fantasy Premier
+  # League no es oficial ni documentada: si falla, la liga se publica sin bajas y el run lo avisa.
+  # Formato verificado el 13-dic-2026.
+  injuries:
+    E0:
+      source: "Fantasy Premier League"
+      url: "https://fantasy.premierleague.com/api/bootstrap-static/"
+      timeout: 30
+      # Nombres de FPL → football-data (2026-27). El resto coincide.
+      team_aliases:
+        "Coventry City": "Coventry"
+        "Hull City": "Hull"
+        "Ipswich Town": "Ipswich"
+        "Man Utd": "Man United"
+        "Spurs": "Tottenham"
 
 model:
   type: "dixon-coles"        # poisson | dixon-coles

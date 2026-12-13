@@ -72,6 +72,7 @@ function matchCard(m) {
         <div>Más de 2,5<b>${pct(m.model.over25)}</b>${fair?.over25 != null ? `<span class="muted">B365 ${pct(fair.over25)}</span>` : ""}</div>
       </div>
       ${values}
+      ${injuriesBlock(m, false)}
     </article>`;
 }
 
@@ -119,7 +120,13 @@ function renderLeague(code) {
     ${cards}
     <p class="muted small">Se marcan los partidos en los que el modelo da a un resultado más de
     ${Math.round(threshold * 100)} puntos por encima de Bet365. En el backtest, apostar a esas diferencias
-    ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).</p>
+    ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).
+    ${d.injuries_ok
+      ? `<b>Bajas</b>: lesionados, sancionados y dudosos (con su probabilidad de jugar) según
+        ${esc(d.injuries_source)}. Son informativas: el modelo no las tiene en cuenta. Pasa el ratón
+        (o mantén pulsado) sobre un jugador para ver el detalle.`
+      : d.injuries_source ? "No se han podido descargar las bajas en esta actualización."
+      : "Las bajas solo están disponibles para la Premier: no hay fuente gratuita para esta liga."}</p>
     <h2>Últimos resultados</h2>
     ${recentTable(d.recent)}`;
 }
@@ -141,21 +148,22 @@ function spreadText(spread, home, away) {
   return `${esc(fav.split(" ").slice(-1)[0])} +${Math.abs(spread).toFixed(1).replace(".", ",")}`;
 }
 
-const INJURY_STATUS = { "Out": "baja", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" };
+const INJURY_STATUS = { "Out": "baja", "Suspended": "sancionado", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" };
 
 function injuryItem(p) {
-  const st = INJURY_STATUS[p.status] ?? p.status;
+  const st = (INJURY_STATUS[p.status] ?? p.status) + (p.chance != null ? ` (${Math.round(p.chance)} %)` : "");
   const extra = [p.position, p.injury].filter(Boolean).join(", ");
   const title = [p.comment, p.return_date && `Vuelta estimada: ${formatDate(p.return_date)}`].filter(Boolean).join(" · ");
-  return `<li class="${p.status === "Out" ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
+  return `<li class="${p.status === "Out" || p.status === "Suspended" ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
     `${esc(p.player)}${extra ? ` <span class="muted">(${esc(extra)})</span>` : ""} · ${esc(st)}</li>`;
 }
 
-function injuriesBlock(m) {
+// shortName: en la NBA basta el apodo ("Celtics"); en fútbol se muestra el nombre entero.
+function injuriesBlock(m, shortName = true) {
   if (!m.injuries) return "";
   const side = (k, team) => {
     const list = m.injuries[k] || [];
-    return `<div><span class="muted">${esc(team.split(" ").slice(-1)[0])}</span>` +
+    return `<div><span class="muted">${esc(shortName ? team.split(" ").slice(-1)[0] : team)}</span>` +
       (list.length ? `<ul>${list.map(injuryItem).join("")}</ul>` : ` <span class="muted">sin bajas</span>`) + "</div>";
   };
   return `<div class="injuries"><b>Bajas</b>${side("home", m.home)}${side("away", m.away)}</div>`;

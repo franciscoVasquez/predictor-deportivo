@@ -23,7 +23,7 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
-from predictor.data import espn_injuries, odds_api
+from predictor.data import espn_injuries, fpl_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, load_fixtures,
                                           load_history)
 from predictor.export import iso, league_payload, write_json
@@ -105,8 +105,9 @@ def main() -> int:
             recent = add_market(current.tail(n_recent), value_threshold=threshold,
                                 margin_method=margin).iloc[::-1]
 
+        injuries, source = load_football_injuries(cfg, league, hist)
         write_json(out_dir / f"predictions_{league}.json",
-                   league_payload(league, name, model_info, upcoming, recent, now))
+                   league_payload(league, name, model_info, upcoming, recent, now, injuries, source))
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
 
     summary_path = out_dir / "backtest_summary.json"
@@ -214,6 +215,30 @@ def load_injuries(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]] 
     log.info("NBA: %d bajas de %d equipos (ESPN)", len(df), df["team"].nunique())
     stamp = data.get("timestamp")
     return espn_injuries.injuries_by_team(df), stamp if isinstance(stamp, str) else None
+
+
+def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame
+                           ) -> tuple[dict[str, list[dict[str, Any]]] | None, str | None]:
+    """Bajas por equipo de una liga y el nombre de su fuente.
+
+    (None, None) si la liga no tiene fuente configurada; (None, fuente) si la descarga falla.
+    """
+    icfg = (cfg["football"].get("injuries") or {}).get(league)
+    if not icfg:
+        return None, None
+    settings = fpl_injuries.FplSettings.from_config(icfg)
+    try:
+        df = fpl_injuries.parse_bootstrap(fpl_injuries.fetch_bootstrap(settings), settings.team_aliases)
+    except espn_injuries.InjuryDataError as exc:
+        warn(f"{league} sin bajas: fallo en {settings.source}: {exc}", title=league)
+        return None, settings.source
+    log.info("%s: %d bajas de %d equipos (%s)", league, len(df), df["team"].nunique(), settings.source)
+    current = hist[hist.season == hist.season.max()]
+    unknown = set(df["team"]) - (set(current.home) | set(current.away))
+    if unknown:
+        warn(f"Equipos de las bajas de {settings.source} sin equivalente en football-data "
+             f"(añadir a football.injuries.{league}.team_aliases): {sorted(unknown)}", title=league)
+    return fpl_injuries.injuries_by_team(df), settings.source
 
 
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],

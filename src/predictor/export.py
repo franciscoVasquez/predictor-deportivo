@@ -36,8 +36,13 @@ def _triple(row: Mapping[str, Any], prefix: str) -> dict[str, Any]:
     return {k: row.get(f"{prefix}{k}") for k in ("home", "draw", "away")}
 
 
-def match_record(row: Mapping[str, Any]) -> dict[str, Any]:
-    """Un partido en el formato de CLAUDE.md (más hora, más/menos 2.5 y resultado si existe)."""
+def match_record(row: Mapping[str, Any],
+                 injuries: Mapping[str, list[dict[str, Any]]] | None = None) -> dict[str, Any]:
+    """Un partido en el formato de CLAUDE.md (más hora, más/menos 2.5 y resultado si existe).
+
+    Con ``injuries`` (bajas por equipo) se añaden las bajas de cada lado; sin él, no se
+    incluye la clave ``injuries`` (resultados pasados, ligas sin fuente de bajas o si falla).
+    """
     has_odds = not pd.isna(row.get("b365_home"))
     rec: dict[str, Any] = {
         "date": row["date"],
@@ -62,18 +67,30 @@ def match_record(row: Mapping[str, Any]) -> dict[str, Any]:
     if "home_goals" in row and not pd.isna(row.get("home_goals")):
         rec["result"] = {"home_goals": int(row["home_goals"]), "away_goals": int(row["away_goals"]),
                          "outcome": OUTCOME_NAMES.get(row.get("result"))}
+    if injuries is not None:
+        rec["injuries"] = {"home": list(injuries.get(row["home"], [])),
+                           "away": list(injuries.get(row["away"], []))}
     return clean(rec)
 
 
 def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcoming: pd.DataFrame,
-                   recent: pd.DataFrame, generated_at: datetime) -> dict[str, Any]:
+                   recent: pd.DataFrame, generated_at: datetime,
+                   injuries: Mapping[str, list[dict[str, Any]]] | None = None,
+                   injuries_source: str | None = None) -> dict[str, Any]:
+    """JSON de una liga.
+
+    ``injuries_source``: fuente de bajas configurada para la liga (None si no tiene).
+    ``injuries`` None con fuente = no se pudieron descargar en esta actualización.
+    """
     return {
         "league": league,
         "name": name,
         "generated_at": iso(generated_at),
         "model": model_info["type"],
         "model_params": clean(dict(model_info)),
-        "matches": [match_record(r) for r in upcoming.to_dict("records")],
+        "injuries_source": injuries_source,
+        "injuries_ok": injuries is not None,
+        "matches": [match_record(r, injuries) for r in upcoming.to_dict("records")],
         "recent": [match_record(r) for r in recent.to_dict("records")],
     }
 
