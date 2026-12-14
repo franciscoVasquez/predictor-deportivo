@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T14:01:54Z",
+ "generated_at": "2026-12-14T05:18:11Z",
  "model": {
   "type": "dixon-coles",
   "ridge": 3.0,
@@ -612,9 +612,9 @@
  },
  "nba": {
   "model": {
-   "games": 4326,
+   "games": 4332,
    "log_loss": 0.608,
-   "brier": 0.2103,
+   "brier": 0.2104,
    "accuracy": 0.6653,
    "calibration": [
     {
@@ -634,23 +634,23 @@
     {
      "bin_low": 0.2,
      "bin_high": 0.3,
-     "mean_pred": 0.2523,
-     "freq": 0.232,
-     "n": 319
+     "mean_pred": 0.2521,
+     "freq": 0.2336,
+     "n": 321
     },
     {
      "bin_low": 0.3,
      "bin_high": 0.4,
-     "mean_pred": 0.3496,
-     "freq": 0.3401,
-     "n": 544
+     "mean_pred": 0.3495,
+     "freq": 0.3413,
+     "n": 545
     },
     {
      "bin_low": 0.4,
      "bin_high": 0.5,
      "mean_pred": 0.4525,
-     "freq": 0.4512,
-     "n": 676
+     "freq": 0.4505,
+     "n": 677
     },
     {
      "bin_low": 0.5,
@@ -662,9 +662,9 @@
     {
      "bin_low": 0.6,
      "bin_high": 0.7,
-     "mean_pred": 0.6497,
-     "freq": 0.6381,
-     "n": 771
+     "mean_pred": 0.6496,
+     "freq": 0.6386,
+     "n": 772
     },
     {
      "bin_low": 0.7,
@@ -676,9 +676,9 @@
     {
      "bin_low": 0.8,
      "bin_high": 0.9,
-     "mean_pred": 0.8399,
-     "freq": 0.8418,
-     "n": 354
+     "mean_pred": 0.84,
+     "freq": 0.8423,
+     "n": 355
     },
     {
      "bin_low": 0.9,
@@ -690,17 +690,17 @@
    ]
   },
   "baseline_home_rate": {
-   "games": 4326,
-   "log_loss": 0.6894,
+   "games": 4332,
+   "log_loss": 0.6893,
    "brier": 0.2481,
-   "accuracy": 0.5455,
+   "accuracy": 0.5457,
    "calibration": [
     {
      "bin_low": 0.5,
      "bin_high": 0.6,
      "mean_pred": 0.5592,
-     "freq": 0.5455,
-     "n": 4326
+     "freq": 0.5457,
+     "n": 4332
     }
    ]
   },
@@ -732,19 +732,19 @@
    },
    {
     "season": 2026,
-    "games": 364,
-    "model_log_loss": 0.6356,
-    "model_brier": 0.2225,
-    "accuracy": 0.6401
+    "games": 370,
+    "model_log_loss": 0.6362,
+    "model_brier": 0.2228,
+    "accuracy": 0.6405
    }
   ],
   "vs_pinnacle": {
-   "games": 39,
+   "games": 45,
    "model": {
-    "games": 39,
-    "log_loss": 0.7266,
-    "brier": 0.2605,
-    "accuracy": 0.5641,
+    "games": 45,
+    "log_loss": 0.7192,
+    "brier": 0.2581,
+    "accuracy": 0.5778,
     "calibration": [
      {
       "bin_low": 0.1,
@@ -756,23 +756,23 @@
      {
       "bin_low": 0.2,
       "bin_high": 0.3,
-      "mean_pred": 0.2658,
-      "freq": 0.0,
-      "n": 2
+      "mean_pred": 0.2462,
+      "freq": 0.25,
+      "n": 4
      },
      {
       "bin_low": 0.3,
       "bin_high": 0.4,
-      "mean_pred": 0.3464,
-      "freq": 0.2,
-      "n": 5
+      "mean_pred": 0.342,
+      "freq": 0.3333,
+      "n": 6
      },
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4544,
-      "freq": 0.4,
-      "n": 10
+      "mean_pred": 0.4551,
+      "freq": 0.3636,
+      "n": 11
      },
      {
       "bin_low": 0.5,
@@ -784,9 +784,9 @@
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.645,
-      "freq": 0.4,
-      "n": 5
+      "mean_pred": 0.641,
+      "freq": 0.5,
+      "n": 6
      },
      {
       "bin_low": 0.7,
@@ -798,31 +798,31 @@
      {
       "bin_low": 0.8,
       "bin_high": 0.9,
-      "mean_pred": 0.8226,
-      "freq": 0.5,
-      "n": 4
+      "mean_pred": 0.83,
+      "freq": 0.6,
+      "n": 5
      }
     ]
    },
    "pinnacle": {
-    "games": 39,
-    "log_loss": 0.668,
-    "brier": 0.2374,
-    "accuracy": 0.5641,
+    "games": 45,
+    "log_loss": 0.6628,
+    "brier": 0.2342,
+    "accuracy": 0.6,
     "calibration": [
      {
       "bin_low": 0.2,
       "bin_high": 0.3,
-      "mean_pred": 0.2487,
-      "freq": 0.2,
-      "n": 5
+      "mean_pred": 0.2454,
+      "freq": 0.2857,
+      "n": 7
      },
      {
       "bin_low": 0.3,
       "bin_high": 0.4,
-      "mean_pred": 0.355,
-      "freq": 0.2,
-      "n": 5
+      "mean_pred": 0.3601,
+      "freq": 0.1667,
+      "n": 6
      },
      {
       "bin_low": 0.4,
@@ -834,23 +834,23 @@
      {
       "bin_low": 0.5,
       "bin_high": 0.6,
-      "mean_pred": 0.541,
-      "freq": 0.4545,
-      "n": 11
+      "mean_pred": 0.5394,
+      "freq": 0.5,
+      "n": 12
      },
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.6525,
-      "freq": 0.25,
-      "n": 4
+      "mean_pred": 0.6479,
+      "freq": 0.4,
+      "n": 5
      },
      {
       "bin_low": 0.7,
       "bin_high": 0.8,
-      "mean_pred": 0.7623,
-      "freq": 0.6,
-      "n": 5
+      "mean_pred": 0.7519,
+      "freq": 0.6667,
+      "n": 6
      },
      {
       "bin_low": 0.8,
@@ -862,9 +862,9 @@
     ]
    },
    "roi_value_bets": {
-    "bets": 19,
-    "profit": -7.95,
-    "roi": -0.4184
+    "bets": 22,
+    "profit": -9.57,
+    "roi": -0.435
    }
   },
   "name": "NBA",
