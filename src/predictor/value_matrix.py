@@ -374,12 +374,16 @@ def _signed(x: float, d: int = 1) -> str:
 
 
 def explain(row: Mapping[str, Any], rules: ValueRules) -> str | None:
-    """Texto "El porqué" a partir de los números (solo VALOR y REVISAR)."""
+    """Texto "El porqué" a partir de los números (solo VALOR y REVISAR).
+
+    Se guarda en español en el campo ``why`` del JSON. La web no lo muestra: monta la misma frase en
+    el idioma elegido a partir de los números de la fila (``whyText`` en ``docs/app.js``).
+    """
     status, side = row.get("status"), row.get("pick")
     if status not in (VALUE, REVIEW) or side is None:
         return None
     proj = row["projection"]
-    xg = (f" y la de xG de esta temporada, {_num(proj['xg_total'])}"
+    xg =(f" y la de xG de esta temporada, {_num(proj['xg_total'])}"
           if proj.get("xg_total") is not None else "")
     return _why(row, rules, f"{SIDE_TEXT[side]} 2,5 goles", "Bet365",
                 f"La proyección del modelo es de {_num(proj['model_total'])} goles{xg}.")

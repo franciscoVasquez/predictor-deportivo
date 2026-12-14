@@ -86,6 +86,21 @@ h1 {
   line-height: .92;
   letter-spacing: -.01em;
 }
+/* Cabecera: título y selector de idioma en la misma fila (también en el móvil). */
+.head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
+.lang-switch {
+  display: inline-flex; flex-shrink: 0; margin-top: .25rem;
+  border: 1px solid rgba(233,239,233,.45); border-radius: 4px; overflow: hidden;
+}
+.lang-switch button {
+  font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .04em;
+  padding: .25rem .6rem; min-width: 2.6rem; border: 0; background: none; color: rgba(233,239,233,.8); cursor: pointer;
+}
+.lang-switch button + button { border-left: 1px solid rgba(233,239,233,.45); }
+.lang-switch button:hover { color: var(--linea); background: var(--cesped-2); }
+.lang-switch button[aria-pressed="true"] { background: var(--linea); color: var(--cesped); }
+.lang-switch button:focus-visible { outline: 2px solid var(--tarjeta); outline-offset: -2px; }
+
 .subtitle { margin: .55rem 0 0; max-width: 62ch; color: rgba(233,239,233,.78); }
 
 .resumen {

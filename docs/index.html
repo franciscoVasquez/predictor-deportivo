@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Los textos visibles salen de i18n.js (español e inglés); los de aquí son los del español, por si falla JS. -->
   <title>Predictor deportivo · LaLiga, Premier League y NBA</title>
   <meta name="description" content="Modelos estadísticos para LaLiga, Premier League (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.">
   <meta name="theme-color" content="#123b2c">
@@ -14,21 +15,27 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <h1>Predictor deportivo</h1>
-      <p class="subtitle">Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)</p>
-      <ul class="resumen" id="resumen" aria-label="Resumen de los próximos días"></ul>
-      <p class="aviso" role="note">
+      <div class="head-row">
+        <h1 data-i18n="head.title">Predictor deportivo</h1>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="head.langLabel">
+          <button type="button" data-lang="es" lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+      </div>
+      <p class="subtitle" data-i18n="head.subtitle">Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)</p>
+      <ul class="resumen" id="resumen" aria-label="Resumen de los próximos días" data-i18n-aria="head.summaryLabel"></ul>
+      <p class="aviso" role="note" data-i18n-html="head.notice">
         <strong>Aviso:</strong> proyecto de aprendizaje y curiosidad estadística.
         No es asesoramiento de apuestas. El modelo acierta menos que las casas de apuestas.
       </p>
     </div>
-    <nav class="tabs wrap" role="tablist" aria-label="Secciones">
-      <button role="tab" id="tab-hoy" aria-controls="view-hoy" aria-selected="true" data-view="hoy">Hoy</button>
+    <nav class="tabs wrap" role="tablist" aria-label="Secciones" data-i18n-aria="tabs.label">
+      <button role="tab" id="tab-hoy" aria-controls="view-hoy" aria-selected="true" data-view="hoy" data-i18n="tabs.hoy">Hoy</button>
       <button role="tab" id="tab-SP1" aria-controls="view-SP1" aria-selected="false" data-view="SP1">LaLiga</button>
       <button role="tab" id="tab-E0" aria-controls="view-E0" aria-selected="false" data-view="E0">Premier</button>
       <button role="tab" id="tab-NBA" aria-controls="view-NBA" aria-selected="false" data-view="NBA">NBA</button>
-      <button role="tab" id="tab-vm" aria-controls="view-vm" aria-selected="false" data-view="vm">Matriz de valor</button>
-      <button role="tab" id="tab-perf" aria-controls="view-perf" aria-selected="false" data-view="perf">Rendimiento</button>
+      <button role="tab" id="tab-vm" aria-controls="view-vm" aria-selected="false" data-view="vm" data-i18n="tabs.vm">Matriz de valor</button>
+      <button role="tab" id="tab-perf" aria-controls="view-perf" aria-selected="false" data-view="perf" data-i18n="tabs.perf">Rendimiento</button>
     </nav>
   </header>
 
@@ -42,7 +49,7 @@
   </main>
 
   <footer class="wrap site-footer">
-    <p>Datos: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a> (fútbol),
+    <p data-i18n-html="foot.sources">Datos: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a> (fútbol),
       <a href="https://www.balldontlie.io/" rel="noopener">balldontlie</a> y
       <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA).
       Modelos: Dixon-Coles con decaimiento temporal (fútbol) y Elo (NBA). Código en
@@ -51,6 +58,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
