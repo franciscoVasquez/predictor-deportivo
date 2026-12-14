@@ -1,0 +1,833 @@
+"use strict";
+
+// Textos de la interfaz en español e inglés. Sin librerías: t("clave", ...args) devuelve el texto del idioma
+// activo; las entradas que dependen de datos son funciones. Los formatos (decimales, %, fechas) están en app.js
+// (pct, dec, num, LOCALE...), que se carga después: estas funciones solo se llaman al pintar, con todo ya cargado.
+// Los datos (equipos, jugadores, lesiones de FPL/ESPN) se muestran tal como llegan de las fuentes.
+
+const LANGS = { es: "es-ES", en: "en-GB" };
+
+const I18N = {
+  es: {
+    // ---------------------------------------------------------------- página fija (index.html)
+    "doc.title": "Predictor deportivo · LaLiga, Premier League y NBA",
+    "doc.description": "Modelos estadísticos para LaLiga, Premier League (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.",
+    "head.title": "Predictor deportivo",
+    "head.subtitle": "Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)",
+    "head.summaryLabel": "Resumen de los próximos días",
+    "head.notice": `<strong>Aviso:</strong> proyecto de aprendizaje y curiosidad estadística.
+      No es asesoramiento de apuestas. El modelo acierta menos que las casas de apuestas.`,
+    "head.langLabel": "Idioma",
+    "tabs.label": "Secciones",
+    "tabs.hoy": "Hoy",
+    "tabs.vm": "Matriz de valor",
+    "tabs.perf": "Rendimiento",
+    "foot.sources": `Datos: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a> (fútbol),
+      <a href="https://www.balldontlie.io/" rel="noopener">balldontlie</a> y
+      <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA).
+      Modelos: Dixon-Coles con decaimiento temporal (fútbol) y Elo (NBA). Código en
+      <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.`,
+    "foot.updated": (when) => `Actualizado: ${when}`,
+
+    // ---------------------------------------------------------------- comunes
+    "side.home": "local",
+    "side.away": "visitante",
+    "legend.home": "Local",
+    "legend.draw": "Empate",
+    "legend.away": "Visitante",
+    "legend.home1": "1 local",
+    "legend.drawX": "X empate",
+    "legend.away2": "2 visitante",
+    "legend.localTime": "Horas en tu zona horaria",
+    "model": "Modelo",
+    "and": "y",
+    "loadError": (what) => `No se han podido cargar los datos de ${what}.`,
+    "theNBA": "la NBA",
+    "perfLink": `<a href="#perf">Rendimiento</a>`,
+    "hoverHint": "Pasa el ratón (o mantén pulsado) sobre un jugador para ver el detalle.",
+    "lastResults": "Últimos resultados",
+    "th.date": "Fecha",
+    "th.match": "Partido",
+    "th.result": "Resultado",
+    "th.season": "Temporada",
+    "th.matches": "Partidos",
+    "th.status": "Estado",
+    "th.hits": "Aciertos",
+    "th.flat": "plano",
+    "seasonsRange": (a, b) => `Temporadas ${a} a ${b} (la última, en curso).`,
+    "oddsSince": (date) => `desde el ${date}`,
+    "oddsFromNow": "a partir de ahora",
+    "unitBets": (n, profit) => `${n} apuestas de 1 unidad · ${profit} u.`,
+    "lowerBetter": "(menor es mejor)",
+    "random": "azar",
+
+    // ---------------------------------------------------------------- fútbol: tarjetas
+    "card.badgeTitle": (v) => `El modelo da ${v} más que Bet365 sin margen`,
+    "card.badge": (o, v) => `Diferencia en ${o}: ${v}`,
+    "card.diff": "Modelo − Bet365:",
+    "card.noOdds": "Sin cuotas de Bet365 para este partido.",
+    "card.xg": "Goles esp.",
+    "card.topScore": "Marcador",
+    "card.over25": (line) => `Más de ${line}`,
+    "card.goalImpactTitle": "Parte de los goles esperados del equipo que el modelo resta por esta baja",
+    "card.goalImpact": (v) => `−${v} goles`,
+    "card.raw": (probs, goals, lost) => `Sin bajas: ${probs} · goles ${goals} · ${lost
+      ? `bajas: ${lost} de los goles esperados` : "sin bajas que cuenten"}`,
+
+    // ---------------------------------------------------------------- forma reciente
+    "form.letter": { W: "V", D: "E", L: "D" },
+    "form.result": { W: "victoria", D: "empate", L: "derrota" },
+    "form.possession": (v) => `posesión ${v}`,
+    "form.shots": (n, on) => `tiros ${n}${on != null ? ` (${on} a puerta)` : ""}`,
+    "form.corners": (n) => `córners ${n}`,
+    "form.venue": { H: "en casa", A: "fuera" },
+    "form.noData": "sin datos",
+    "form.rows": ["Posesión", "Tiros", "A puerta", "Tiros recibidos", "Córners", "Goles a favor", "Goles en contra"],
+    "form.lastN": (n) => `Últimos ${n} partidos`,
+    "form.avg": "Media por partido",
+    "form.home": "Local",
+    "form.away": "Visit.",
+    "form.short": "forma",
+
+    // ---------------------------------------------------------------- fútbol: últimos resultados
+    "recent.empty": "Todavía no hay partidos de esta temporada evaluados.",
+    "recent.pModel": "P. modelo",
+    "recent.pBet365": "P. Bet365*",
+    "recent.topScore": "Marcador previsto",
+    "recent.note": `P. = probabilidad que cada uno daba al resultado que se produjo (en verde, quien le daba más).
+      Predicciones hechas solo con datos anteriores a cada jornada.`,
+
+    // ---------------------------------------------------------------- fútbol: pestaña de liga
+    "league.title": (name) => `Próximos partidos de ${name}`,
+    "league.noMatches": `No hay próximos partidos publicados todavía. football-data.co.uk publica cada jornada
+      con unos días de antelación; la web se actualiza automáticamente.`,
+    "legend.bet365": "* Bet365 sin margen",
+    "league.flagged": (thr) => `Se marcan los partidos en los que el modelo da a un resultado más de
+      ${thr} puntos por encima de Bet365. En el backtest, apostar a esas diferencias
+      ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).`,
+    "league.injuries": (src) => `<b>Bajas</b>: lesionados, sancionados y dudosos (con su probabilidad de jugar) según
+      ${src}. Pasa el ratón (o mantén pulsado) sobre un jugador para ver el detalle.`,
+    "league.injuriesFailed": "No se han podido descargar las bajas en esta actualización: el modelo va sin ajustar.",
+    "league.injuriesNone": "Las bajas solo están disponibles para la Premier: no hay fuente gratuita para esta liga.",
+    "league.form": (src) => `<b>Últimos partidos</b>: resultados (V/E/D, el más reciente a la izquierda) y medias de posesión,
+      tiros y córners en los partidos de liga, según ${src}. Pasa el ratón (o mantén
+      pulsado) sobre cada letra para ver el partido. Son informativos: el modelo no los usa.`,
+    "league.formFailed": "No se han podido descargar los últimos partidos en esta actualización.",
+    "league.adjNone": "Son informativas: el modelo no las tiene en cuenta en esta actualización.",
+    "league.adj": (a) => `<b>Modelo</b> = Dixon-Coles ajustado por bajas: cada baja resta a los goles esperados de su equipo
+      ${a.scale} × su parte de los xG + xA del equipo en la temporada (que ya pesa los minutos
+      jugados: si apenas ha jugado, su ausencia ya está en el modelo) × la probabilidad de que no juegue${a.keepTotal
+        ? ". Se conserva el total de goles del partido: las bajas cambian quién domina, no cuántos goles hay" : ""}.
+      Porteros y defensas cuentan solo por su aporte en ataque. Es una aproximación: no sabe de rotaciones ni de
+      quién sustituye a quién.${a.gap ? ` Hoy, en ${a.gap.matches} partido${a.gap.matches === 1 ? "" : "s"} con cuota, el modelo con
+      bajas queda a ${a.gap.withInj} pp de media de Bet365 (1X2), frente a ${a.gap.without} pp
+      sin bajas.` : ""} Los parámetros se eligieron acercándose al mercado, no a resultados; si mejora de verdad se
+      verá en <a href="#perf">Rendimiento</a>.`,
+
+    // ---------------------------------------------------------------- bajas
+    "inj.title": "Bajas",
+    "inj.none": "sin bajas",
+    "inj.status": { "Out": "baja", "Suspended": "sancionado", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" },
+    "inj.return": (d) => `Vuelta estimada: ${d}`,
+    "inj.pointsTitle": "Puntos que el modelo resta al equipo por esta baja",
+    "inj.points": (v) => `−${v} pts`,
+
+    // ---------------------------------------------------------------- NBA
+    "nba.barLabel": (h, a) => `Local ${h}, visitante ${a}`,
+    "nba.badgeTitle": (v) => `El Elo da ${v} más que Pinnacle sin margen`,
+    "nba.badge": (side, v) => `Diferencia ${side}: ${v}`,
+    "nba.diff": (model) => `${model} − Pinnacle:`,
+    "nba.odds": (h, a) => `(cuotas ${h} / ${a})`,
+    "nba.noOdds": "Sin cuotas de Pinnacle para este partido todavía.",
+    "nba.eloOnly": (home, lost) => `Elo sin bajas: local ${home} · ${lost ? `bajas: ${lost}` : "sin bajas que cuenten"}`,
+    "nba.lostPts": (v, team) => `−${v} pts ${team}`,
+    "nba.playoffs": "playoffs",
+    "nba.spreadTitle": "Diferencia de puntos esperada",
+    "nba.spread": "Dif. esperada",
+    "nba.eloTitle": "Elo local – visitante",
+    "nba.b2bTitle": "Equipos que jugaron el día anterior",
+    "nba.no": "no",
+    "nba.recentEmpty": "Todavía no hay partidos de esta temporada.",
+    "nba.pElo": "P. Elo",
+    "nba.pPinnacle": "P. Pinnacle*",
+    "nba.spreadPred": "Dif. prevista",
+    "nba.spreadReal": "Dif. real",
+    "nba.recentNote": `P. = probabilidad que cada uno daba al ganador (en verde, quien le daba más).
+      Diferencias de puntos desde el punto de vista del local. El Elo de cada partido se calcula solo con los
+      resultados anteriores.`,
+    "nba.adjFailed": "El Elo no se ha podido ajustar por bajas en esta actualización.",
+    "nba.adj": (a) => `<b>Modelo</b> = Elo ajustado por bajas: cada jugador de baja resta
+      ${a.ppgs} puntos por cada punto de Game Score (estadísticas de ${a.source}) por
+      encima de un suplente (${a.repl}), según la probabilidad de que no juegue y la parte de la
+      temporada que ha jugado: si apenas ha jugado, su ausencia ya está en el Elo. Es una aproximación: no sabe de
+      rotaciones ni de quién sustituye a quién.${a.gap ? ` Hoy, en ${a.gap.games} partidos con cuota, el ajuste deja al modelo
+      a ${a.gap.withInj} pp de media de Pinnacle, frente a ${a.gap.without} pp del Elo solo.` : ""}
+      Esos parámetros se eligieron acercándose al mercado; si mejoran de verdad se verá en
+      <a href="#perf">Rendimiento</a> cuando haya partidos jugados con bajas registradas.`,
+    "nba.title": "Próximos partidos de la NBA",
+    "nba.noMatches": "No hay partidos de la NBA en los próximos días.",
+    "nba.reference": (since) => `La referencia es <b>Pinnacle</b> sin margen: Bet365 no está disponible para la NBA en
+      The Odds API. No hay cuotas históricas gratuitas, así que la comparación con Pinnacle solo cubre los
+      partidos con cuotas guardadas ${since}.`,
+    "legend.pinnacle": "* Pinnacle sin margen",
+    "nba.flagged": (thr, b2b) => `Se marcan los partidos en los que el Elo da a un equipo más de
+      ${thr} puntos por encima de Pinnacle. Pinnacle es de las casas más afinadas: lo
+      normal es que la diferencia sea un error del modelo (lesiones, descansos, rotaciones), no una oportunidad.
+      <b>Dif. esperada</b>: puntos por los que se espera que gane el favorito. <b>Back-to-back</b>: equipo que jugó
+      el día anterior (el Elo le resta ${b2b} puntos).`,
+    "nba.injuries": (src, updated) => `<b>Bajas</b>: lesionados y descansos según ${src}${updated
+      ? ` (actualizado ${updated})` : ""}. Pasa el ratón (o mantén pulsado) sobre
+      un jugador para ver el detalle.`,
+    "nba.injuriesFailed": "No se han podido descargar las bajas en esta actualización.",
+
+    // ---------------------------------------------------------------- matriz de valor
+    "status": { "VALOR": "VALOR", "REVISAR": "REVISAR", "SIN VALOR": "SIN VALOR", "SIN DATOS": "SIN DATOS", "SIN CUOTA": "SIN CUOTA" },
+    "vm.side": { over: "Más de", under: "Menos de" },
+    "vm.overUnder": "Más/menos",
+    "vm.over": "más",
+    "vm.margin": (m) => `margen ${m}`,
+    "vm.noMatches": `No hay próximos partidos publicados todavía. football-data.co.uk
+      publica cada jornada con unos días de antelación.`,
+    "vm.th.market": "Mercado",
+    "vm.th.line": "Línea",
+    "vm.th.odds": (b) => `Cuota (${b})`,
+    "vm.th.projection": "Proyección",
+    "vm.th.projSub": "modelo / xG",
+    "vm.th.pModel": "P. modelo",
+    "vm.th.pFair": "P. justa mercado",
+    "vm.th.ev": "EV",
+    "vm.th.stake": "Stake",
+    "vm.th.winner": "Ganador",
+    "vm.th.spread": "Dif. esperada",
+    "vm.th.spreadSub": "favorito del Elo, puntos",
+    "vm.th.projCorners": "local + visitante",
+    "vm.th.pOver": "P. más",
+    "vm.th.pUnder": "P. menos",
+    "vm.b2b": (teams) => `2.º día seguido: ${teams}`,
+    "vm.favourite": "favorito",
+    "vm.nbaHistTitle": (b) => `NBA · ganador frente a ${b}`,
+    "vm.nbaHistNote": (n, since) => `Solo ${n} partidos terminados con cuotas guardadas${since
+      ? ` (desde el ${since})` : ""}: no hay cuotas históricas gratis de la NBA, así que este
+      historial empieza cuando el proyecto empezó a guardarlas. Con tan pocos partidos las cifras son puro ruido y no
+      dicen nada todavía sobre si las señales funcionan; irán ganando sentido con los meses.`,
+    "vm.whyTitle": "El porqué",
+    "vm.whyWins": (team) => `gana ${team}`,
+    "vm.whyNone": "Ningún partido cumple ahora las condiciones de VALOR.",
+    "vm.reviewTitle": "¿Qué significa REVISAR?",
+    "vm.reviewText": `Cuando el modelo se separa del mercado más de 12 puntos, o da más de un 75 % a algo que el
+      mercado deja por debajo del 65 %, lo más probable es que al modelo le falte información (bajas, rotaciones,
+      motivación, el tiempo…) que la casa sí tiene. En la NBA pasa a menudo: el Elo no sabe quién está lesionado ni
+      quién descansa. No se propone stake: hay que mirar qué pasa antes de fiarse.`,
+    "vm.historyTitle": "Historial",
+    "vm.historyEmpty": "Todavía no hay historial calculado.",
+    "vm.historyBacktest": (range) => `Historial (backtest ${range})`,
+    "vm.range": (a, b) => `${a} a ${b}`,
+    "vm.historyText1": (lossValue, review) => `Cada partido del backtest de LaLiga y Premier con cuotas de más/menos 2,5 se ha clasificado con las mismas
+      reglas que la tabla, con predicciones hechas solo con datos anteriores a cada jornada y apostando 1 unidad al
+      lado elegido. Ningún grupo da beneficios fiables: los picks VALOR pierden un ${lossValue}
+      por apuesta, prácticamente lo mismo que los SIN VALOR, es decir, aproximadamente el margen de la casa.
+      ${review != null ? `Los REVISAR salen en positivo, pero son solo ${review} picks: con esa muestra el resultado es
+      compatible con el azar y no conviene leer nada en él.` : ""}`,
+    "vm.historyText2": (llModel, llB365, roi, bets) => `En el backtest el modelo queda algo por detrás de Bet365 en más/menos 2,5 (log loss ${llModel} frente a
+      ${llB365}; más bajo es mejor), y las "valuebets" de 1X2 dieron un ROI de
+      ${roi}${bets != null ? ` en ${bets} apuestas` : ""}. Que el modelo vea "valor" casi
+      siempre significa que el modelo se equivoca, no la casa.`,
+    "vm.cornersTitle": "¿Funciona la proyección de córners?",
+    "vm.th.league": "Liga",
+    "vm.th.llNB": "Log loss BN",
+    "vm.th.base": "Frecuencia base",
+    "vm.th.dispersion": "Dispersión r",
+    "vm.th.meanPred": "Media prevista / real",
+    "vm.cornersText": (line) => `Backtest walk-forward de P(más de ${line} córners): cada semana se proyecta solo
+      con partidos anteriores. Se compara con la frecuencia base (el porcentaje de partidos con más de ${line} en
+      temporadas anteriores) y con una Poisson de la misma media; más bajo es mejor. La mejora es pequeña o nula:
+      la proyección apenas añade información a "lo normal en la liga". La dispersión r alta (varianza = μ + μ²/r)
+      indica que los córners totales están cerca de una Poisson una vez se conoce la media. Para que la proyección
+      no empeore a la frecuencia base hay que encoger mucho los factores de cada equipo hacia la media; esos
+      parámetros se eligieron con este mismo backtest, así que las cifras son algo optimistas.
+      No hay cuotas de córners en la fuente, así que aquí no se calcula valor (SIN CUOTA).`,
+    "vm.loadError": "No se ha podido cargar la matriz de valor.",
+    "vm.nbaTitle": "NBA · ganador del partido",
+    "vm.nbaNote": (b) => `${b} publica las cuotas de la NBA más o menos un día antes de cada
+      partido; hasta entonces el partido aparece como SIN CUOTA y solo se muestra el favorito del Elo.`,
+    "vm.goalsTitle": (name, line) => `${name} · más/menos ${line} goles`,
+    "vm.cornersSub": (name) => `${name} · córners (sin cuotas)`,
+    "vm.intro": (r) => `Matriz calculada de forma automática y determinista a partir de los modelos y las cuotas sin
+      margen de Bet365 (fútbol)${r.nbaBook ? ` y ${r.nbaBook} (NBA)` : ""}. <b>VALOR</b>: EV &gt; ${r.evMin} y el modelo entre ${r.edgeMin} y
+      ${r.edgeMax} puntos por encima del mercado. <b>REVISAR</b>: diferencia &gt; ${r.edgeMax}
+      puntos, o modelo &gt; ${r.reviewModel} con mercado &lt; ${r.reviewMarket}.
+      <b>Stake</b>: 1/4 de Kelly con tope del ${r.cap} del bankroll. No es asesoramiento de apuestas: en el
+      backtest estas señales no han ganado dinero (ver el historial más abajo).`,
+    "vm.legendEv": "EV = P. modelo × cuota − 1",
+    "vm.legendProj": "Proyección: goles esperados del modelo / por xG de la temporada (— si no hay xG)",
+    "vm.legendScroll": "Desliza la tabla en horizontal en el móvil",
+
+    // El porqué (se monta aquí a partir de los números de value_matrix.json).
+    "why.goalsMarket": (side, line) => `${side} ${line} goles`,
+    "why.goalsContext": (total, xg) => `La proyección del modelo es de ${total} goles${xg != null
+      ? ` y la de xG de esta temporada, ${xg}` : ""}.`,
+    "why.nbaMarket": (team) => `la victoria de ${team}`,
+    "why.nbaSpread": (fav, pts) => `El modelo espera que gane ${fav} por ${pts} puntos.`,
+    "why.nbaB2b": (teams) => `Juega el segundo día seguido: ${teams}.`,
+    "why.nbaInjuries": (parts) => `Por sus bajas se restan ${parts}.`,
+    "why.nbaInjury": (pts, team) => `${pts} puntos a ${team}`,
+    "why.base": (pm, market, book, pf, diff) => `El modelo da un ${pm} a ${market} y ${book} sin margen un ${pf} (${diff} puntos).`,
+    "why.value": (odds, ev, stake, cap) => `Con cuota ${odds}, el valor esperado es ${ev} por unidad;
+      1/4 de Kelly sugiere un ${stake} del bankroll (tope ${cap}).`,
+    "why.reasonEdge": (pts) => `la diferencia supera los ${pts} puntos`,
+    "why.reasonExtreme": (model, market) => `el modelo pasa del ${model} donde el mercado no llega al ${market}`,
+    "why.review": (reasons) => `Se marca para revisar porque ${reasons}: lo más probable es que al modelo le falte
+      información, no que el mercado se equivoque.`,
+
+    // ---------------------------------------------------------------- rendimiento
+    "perf.loadError": "No se ha podido cargar el resumen del backtest.",
+    "perf.title": "Rendimiento del modelo (backtest)",
+    "perf.intro": (n) => `Cada semana el modelo se entrena solo con los partidos anteriores y predice los de esa semana.
+      ${n} partidos evaluados.`,
+    "perf.ll1x2": "Log loss 1X2 (menor es mejor)",
+    "perf.brier1x2": "Brier 1X2 (menor es mejor)",
+    "perf.llOu": (line) => `Log loss más/menos ${line}`,
+    "perf.roi": "ROI simulado (solo informativo)",
+    "perf.close": "cierre",
+    "perf.calibTitle": "Calibración",
+    "perf.calibText": `Si el modelo está bien calibrado, de los resultados a los que da un 40 %
+      se cumple aproximadamente el 40 %: los puntos deberían caer sobre la diagonal.`,
+    "perf.calibLabel": "Curva de calibración",
+    "perf.bySeason": "Por temporada",
+    "perf.llModel": "Log loss modelo",
+    "perf.llBet365": "Log loss Bet365",
+    "perf.brierModel": "Brier modelo",
+    "perf.brierBet365": "Brier Bet365",
+    "perf.howTo": "Cómo leer esto",
+    "perf.howItems": (p) => [
+      `<b>Log loss</b> penaliza dar poca probabilidad a lo que ocurre; <b>Brier</b> es el error cuadrático de las
+        probabilidades. En ambos, menor es mejor. Repartir 1/3 a cada resultado da ${p.uniform} de log loss.`,
+      `<b>Bet365</b> se compara sin margen (normalización proporcional) con las cuotas disponibles antes del partido
+        y con las de cierre.`,
+      `El modelo queda <b>por detrás de Bet365</b>, como era de esperar: la casa incorpora lesiones, alineaciones y
+        mucha más información. El objetivo es acercarse, no superarla.`,
+      `El <b>ROI</b> apuesta 1 unidad a cada resultado en el que el modelo supera a Bet365 en más de
+        ${p.threshold} puntos. Es negativo: esas diferencias suelen ser errores del modelo.`,
+      `Parámetros: ${p.type}, decaimiento ξ = ${p.xi}/día, ventana de ${p.window} días. Se eligieron con este mismo
+        backtest, así que las cifras son algo optimistas.`,
+    ],
+    "perf.injTitle": "Ajuste por bajas",
+    "perf.injEmptyFootball": `El ajuste por bajas de cada partido se guarda antes de jugarse desde el 14 de diciembre de 2026.
+      Cuando haya partidos terminados con el ajuste registrado, aquí se comparará el modelo con y sin bajas.`,
+    "perf.llWithInj": "Log loss 1X2 con bajas",
+    "perf.brierWithInj": "Brier 1X2 con bajas",
+    "perf.withoutInj": "Sin bajas",
+    "perf.nMatches": (n) => `${n} partidos`,
+    "perf.nGames": (n) => `${n} partidos`,
+    "perf.injFootballNote": (adjusted, better) => `Partidos de la Premier jugados con el ajuste guardado antes del inicio
+      (${adjusted} con alguna baja que cuente). ${better
+        ? "Por ahora el ajuste mejora al modelo sin bajas" : "Por ahora el ajuste no mejora al modelo sin bajas"}; con pocos
+      partidos la diferencia puede ser ruido.`,
+    "perf.scopeLabel": "Competición",
+    "perf.scopeFootball": "Fútbol",
+    "perf.llWithOdds": "Log loss en partidos con cuotas",
+    "perf.brierWithOdds": "Brier en partidos con cuotas",
+    "perf.smallSample": `Muestra todavía pequeña: con pocos cientos de partidos las diferencias no son
+      concluyentes.`,
+    "perf.noPinnacle": (since) => `Aún no hay partidos terminados con cuotas de Pinnacle guardadas. Las cuotas se guardan
+      ${since} en cada actualización; esta comparación irá apareciendo con el tiempo.`,
+    "perf.nbaTitle": "Rendimiento del Elo NBA (backtest)",
+    "perf.nbaIntro": (n) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados anteriores.
+      ${n} partidos evaluados.`,
+    "perf.ll": "Log loss (menor es mejor)",
+    "perf.brier": "Brier (menor es mejor)",
+    "perf.homeRate": "Tasa local histórica",
+    "perf.favHits": "Aciertos del favorito",
+    "perf.alwaysHome": "Siempre el local",
+    "perf.vsPinnacle": "Frente a Pinnacle",
+    "perf.vsPinnacleText": (since) => `Solo partidos con cuotas guardadas ${since}
+      (The Odds API no da cuotas históricas gratis; Bet365 no está disponible para la NBA, por eso se usa Pinnacle).`,
+    "perf.nbaCalibText": "Probabilidad de victoria local prevista frente a la frecuencia real.",
+    "perf.nbaHowItems": (p) => [
+      `La <b>tasa local histórica</b> da a cada local la proporción de victorias locales de las temporadas
+        anteriores: es lo mínimo que hay que mejorar. El <b>azar</b> (50 %) da ${p.coin} de log loss.`,
+      `Parámetros: K = ${p.k}, ventaja de campo ${p.homeAdv} puntos Elo,
+        se conserva el ${p.carry} del Elo entre temporadas, penalización por jugar el
+        segundo día seguido ${p.b2b} puntos, ${p.ppe} puntos Elo ≈ 1 punto de diferencia.
+        Se eligieron con este mismo backtest, así que las cifras son algo optimistas.`,
+      "El Elo solo sabe de resultados: no conoce lesiones, descansos ni traspasos. Las casas sí.",
+    ],
+    "perf.injEmptyNBA": `Las bajas de cada partido se guardan antes de jugarse desde el 14 de diciembre de 2026. Cuando
+      haya partidos terminados con bajas registradas, aquí se comparará el Elo solo con el Elo ajustado por bajas.`,
+    "perf.llInj": "Log loss con bajas",
+    "perf.brierInj": "Brier con bajas",
+    "perf.eloOnly": "Elo solo",
+    "perf.llSavedOdds": "Log loss con cuotas guardadas",
+    "perf.injNBANote": (better) => `Solo partidos con las bajas guardadas antes de jugarse. ${better
+      ? "Por ahora el ajuste mejora al Elo solo" : "Por ahora el ajuste no mejora al Elo solo"}; con pocos
+      partidos la diferencia puede ser ruido.`,
+    "chart.missing": "No se ha podido cargar la librería de gráficos.",
+    "chart.perfect": "Calibración perfecta",
+    "chart.x": "Probabilidad prevista (%)",
+    "chart.y": "Frecuencia real (%)",
+    "chart.tooltip": (label, x, y, n) => `${label}: prevista ${x}, real ${y} (${n})`,
+
+    // ---------------------------------------------------------------- resumen de cabecera
+    "sum.toPlay": (n, per) => `<b>${n}</b> partidos por jugar <span class="small">(${per})</span>`,
+    "sum.flagged": (n, thr) => `<b>${n}</b> con el modelo a más de ${thr} puntos de la casa`,
+
+    // ---------------------------------------------------------------- hoy
+    "today.title": "Lo que se juega",
+    "today.days7": "7 días",
+    "today.hours": (h) => `${h} horas`,
+    "today.badgeTitle": "El modelo se separa de la casa sin margen",
+    "today.badge": (v, side) => `Modelo ${v} en ${side}`,
+    "today.wins": (team) => `gana ${team}`,
+    "today.over": (side, line) => `${side} ${line}`,
+    "today.injTitle": (home, h, away, a) => `${home}: ${h.out} bajas, ${h.doubt} en duda · ${away}: ${a.out} bajas, ${a.doubt} en duda`,
+    "today.inj": (h, a) => `Bajas ${h}–${a}`,
+    "today.doubts": (n) => `(+${n} dudas)`,
+    "today.b2bTitle": "Jugó el día anterior",
+    "today.over25": (line, p) => `+${line} goles ${p}`,
+    "today.started": "Empezado",
+    "today.more": "Detalle →",
+    "today.moreLabel": (match, comp) => `Ver ${match} en ${comp}`,
+    "today.today": "Hoy",
+    "today.tomorrow": "Mañana",
+    "today.noHighlights": (win) => `Ningún partido destacado en las próximas ${win}.`,
+    "today.seeAll": (n) => `Ver todos (${n})`,
+    "today.noMatches": (win) => `No hay partidos en las próximas ${win}.`,
+    "today.next": (match, comp, when) => `El siguiente: <b>${match}</b> (${comp}), ${when}.`,
+    "today.see7": "Ver los próximos 7 días",
+    "today.missing": (list) => `No se han podido cargar los datos de ${list}; se muestra el resto.`,
+    "today.windowLabel": "Ventana de tiempo",
+    "today.whichLabel": "Qué partidos",
+    "today.all": "Todos",
+    "today.highlights": "Destacados",
+    "legend.house": "* Casa sin margen",
+    "today.note": `<b>Destacados</b>: la <a href="#vm">matriz de valor</a> marca VALOR o REVISAR, o en fútbol
+      un equipo tiene 3 o más bajas. La etiqueta amarilla «Modelo +x pp» indica que el modelo se separa de la casa más
+      del umbral. Recuerda que en el backtest esas diferencias casi siempre son
+      errores del modelo, no oportunidades (ver <a href="#perf">Rendimiento</a>). <b>Forma</b>: últimos partidos de
+      cada equipo, el más reciente a la izquierda.`,
+  },
+
+  en: {
+    // ---------------------------------------------------------------- static page (index.html)
+    "doc.title": "Sports predictor · LaLiga, Premier League and NBA",
+    "doc.description": "Statistical models for LaLiga, the Premier League (Dixon-Coles against Bet365) and the NBA (Elo against Pinnacle), compared with the bookmakers' margin-free probabilities.",
+    "head.title": "Sports predictor",
+    "head.subtitle": "Statistical models against the bookmakers' margin-free odds (Bet365 for football, Pinnacle for the NBA)",
+    "head.summaryLabel": "Summary of the coming days",
+    "head.notice": `<strong>Notice:</strong> a learning project driven by statistical curiosity.
+      This is not betting advice. The model is less accurate than the bookmakers.`,
+    "head.langLabel": "Language",
+    "tabs.label": "Sections",
+    "tabs.hoy": "Today",
+    "tabs.vm": "Value matrix",
+    "tabs.perf": "Performance",
+    "foot.sources": `Data: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a> (football),
+      <a href="https://www.balldontlie.io/" rel="noopener">balldontlie</a> and
+      <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA).
+      Models: Dixon-Coles with time decay (football) and Elo (NBA). Code on
+      <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.`,
+    "foot.updated": (when) => `Updated: ${when}`,
+
+    // ---------------------------------------------------------------- common
+    "side.home": "home",
+    "side.away": "away",
+    "legend.home": "Home",
+    "legend.draw": "Draw",
+    "legend.away": "Away",
+    "legend.home1": "1 home",
+    "legend.drawX": "X draw",
+    "legend.away2": "2 away",
+    "legend.localTime": "Times in your time zone",
+    "model": "Model",
+    "and": "and",
+    "loadError": (what) => `Could not load the ${what} data.`,
+    "theNBA": "NBA",
+    "perfLink": `<a href="#perf">Performance</a>`,
+    "hoverHint": "Hover over (or long-press) a player to see the details.",
+    "lastResults": "Latest results",
+    "th.date": "Date",
+    "th.match": "Match",
+    "th.result": "Result",
+    "th.season": "Season",
+    "th.matches": "Matches",
+    "th.status": "Status",
+    "th.hits": "Hits",
+    "th.flat": "flat",
+    "seasonsRange": (a, b) => `Seasons ${a} to ${b} (the last one in progress).`,
+    "oddsSince": (date) => `since ${date}`,
+    "oddsFromNow": "from now on",
+    "unitBets": (n, profit) => `${n} bets of 1 unit · ${profit} u.`,
+    "lowerBetter": "(lower is better)",
+    "random": "random",
+
+    // ---------------------------------------------------------------- football: cards
+    "card.badgeTitle": (v) => `The model gives ${v} more than margin-free Bet365`,
+    "card.badge": (o, v) => `Gap on ${o}: ${v}`,
+    "card.diff": "Model − Bet365:",
+    "card.noOdds": "No Bet365 odds for this match.",
+    "card.xg": "Exp. goals",
+    "card.topScore": "Score",
+    "card.over25": (line) => `Over ${line}`,
+    "card.goalImpactTitle": "Share of the team's expected goals the model removes for this absence",
+    "card.goalImpact": (v) => `−${v} goals`,
+    "card.raw": (probs, goals, lost) => `Without absences: ${probs} · goals ${goals} · ${lost
+      ? `absences: ${lost} of expected goals` : "no absences that count"}`,
+
+    // ---------------------------------------------------------------- recent form
+    "form.letter": { W: "W", D: "D", L: "L" },
+    "form.result": { W: "win", D: "draw", L: "loss" },
+    "form.possession": (v) => `possession ${v}`,
+    "form.shots": (n, on) => `shots ${n}${on != null ? ` (${on} on target)` : ""}`,
+    "form.corners": (n) => `corners ${n}`,
+    "form.venue": { H: "at home", A: "away" },
+    "form.noData": "no data",
+    "form.rows": ["Possession", "Shots", "On target", "Shots against", "Corners", "Goals for", "Goals against"],
+    "form.lastN": (n) => `Last ${n} matches`,
+    "form.avg": "Average per match",
+    "form.home": "Home",
+    "form.away": "Away",
+    "form.short": "form",
+
+    // ---------------------------------------------------------------- football: latest results
+    "recent.empty": "No matches from this season have been evaluated yet.",
+    "recent.pModel": "P. model",
+    "recent.pBet365": "P. Bet365*",
+    "recent.topScore": "Predicted score",
+    "recent.note": `P. = probability each one gave to the actual result (in green, whoever gave it more).
+      Predictions made only with data from before each matchday.`,
+
+    // ---------------------------------------------------------------- football: league tab
+    "league.title": (name) => `Upcoming ${name} matches`,
+    "league.noMatches": `No upcoming matches published yet. football-data.co.uk publishes each matchday
+      a few days in advance; the site updates automatically.`,
+    "legend.bet365": "* Bet365 without margin",
+    "league.flagged": (thr) => `Matches are flagged when the model gives an outcome more than
+      ${thr} points above Bet365. In the backtest, betting on those gaps has lost money:
+      the bookmaker is almost always right (see <a href="#perf">Performance</a>).`,
+    "league.injuries": (src) => `<b>Absences</b>: injured, suspended and doubtful players (with their chance of playing)
+      according to ${src}. Hover over (or long-press) a player to see the details.`,
+    "league.injuriesFailed": "Absences could not be downloaded in this update: the model is unadjusted.",
+    "league.injuriesNone": "Absences are only available for the Premier League: there is no free source for this league.",
+    "league.form": (src) => `<b>Recent matches</b>: results (W/D/L, most recent on the left) and average possession,
+      shots and corners in league matches, according to ${src}. Hover over (or long-press)
+      each letter to see the match. They are for information only: the model does not use them.`,
+    "league.formFailed": "Recent matches could not be downloaded in this update.",
+    "league.adjNone": "They are for information only: the model does not take them into account in this update.",
+    "league.adj": (a) => `<b>Model</b> = Dixon-Coles adjusted for absences: each absence takes off its team's expected goals
+      ${a.scale} × its share of the team's xG + xA this season (which already weighs minutes played:
+      if they have barely played, their absence is already in the model) × the probability that they do not play${a.keepTotal
+        ? ". The match's total goals are preserved: absences change who dominates, not how many goals there are" : ""}.
+      Goalkeepers and defenders only count for their attacking output. It is an approximation: it knows nothing of
+      rotation or of who replaces whom.${a.gap ? ` Today, across ${a.gap.matches} match${a.gap.matches === 1 ? "" : "es"} with odds, the model
+      with absences is on average ${a.gap.withInj} pp from Bet365 (1X2), against ${a.gap.without} pp
+      without them.` : ""} The parameters were chosen by moving closer to the market, not to results; whether it really
+      improves will show in <a href="#perf">Performance</a>.`,
+
+    // ---------------------------------------------------------------- absences
+    "inj.title": "Absences",
+    "inj.none": "no absences",
+    "inj.status": { "Out": "out", "Suspended": "suspended", "Day-To-Day": "day-to-day", "Doubtful": "doubtful", "Questionable": "questionable" },
+    "inj.return": (d) => `Expected return: ${d}`,
+    "inj.pointsTitle": "Points the model takes off the team for this absence",
+    "inj.points": (v) => `−${v} pts`,
+
+    // ---------------------------------------------------------------- NBA
+    "nba.barLabel": (h, a) => `Home ${h}, away ${a}`,
+    "nba.badgeTitle": (v) => `Elo gives ${v} more than margin-free Pinnacle`,
+    "nba.badge": (side, v) => `Gap ${side}: ${v}`,
+    "nba.diff": (model) => `${model} − Pinnacle:`,
+    "nba.odds": (h, a) => `(odds ${h} / ${a})`,
+    "nba.noOdds": "No Pinnacle odds for this game yet.",
+    "nba.eloOnly": (home, lost) => `Elo without absences: home ${home} · ${lost ? `absences: ${lost}` : "no absences that count"}`,
+    "nba.lostPts": (v, team) => `−${v} pts ${team}`,
+    "nba.playoffs": "playoffs",
+    "nba.spreadTitle": "Expected points margin",
+    "nba.spread": "Exp. margin",
+    "nba.eloTitle": "Home – away Elo",
+    "nba.b2bTitle": "Teams that played the day before",
+    "nba.no": "no",
+    "nba.recentEmpty": "No games from this season yet.",
+    "nba.pElo": "P. Elo",
+    "nba.pPinnacle": "P. Pinnacle*",
+    "nba.spreadPred": "Pred. margin",
+    "nba.spreadReal": "Actual margin",
+    "nba.recentNote": `P. = probability each one gave to the winner (in green, whoever gave it more).
+      Points margins from the home team's point of view. Each game's Elo is computed only from earlier results.`,
+    "nba.adjFailed": "Elo could not be adjusted for absences in this update.",
+    "nba.adj": (a) => `<b>Model</b> = Elo adjusted for absences: each absent player takes off
+      ${a.ppgs} points per Game Score point (stats from ${a.source}) above a
+      replacement player (${a.repl}), weighted by the probability that they do not play and the share of the
+      season they have played: if they have barely played, their absence is already in the Elo. It is an approximation:
+      it knows nothing of rotation or of who replaces whom.${a.gap ? ` Today, across ${a.gap.games} games with odds, the adjustment
+      leaves the model on average ${a.gap.withInj} pp from Pinnacle, against ${a.gap.without} pp for Elo alone.` : ""}
+      Those parameters were chosen by moving closer to the market; whether they really improve it will show in
+      <a href="#perf">Performance</a> once games with recorded absences have been played.`,
+    "nba.title": "Upcoming NBA games",
+    "nba.noMatches": "No NBA games in the coming days.",
+    "nba.reference": (since) => `The reference is margin-free <b>Pinnacle</b>: Bet365 is not available for the NBA on
+      The Odds API. There are no free historical odds, so the comparison with Pinnacle only covers games with
+      odds saved ${since}.`,
+    "legend.pinnacle": "* Pinnacle without margin",
+    "nba.flagged": (thr, b2b) => `Games are flagged when Elo gives a team more than
+      ${thr} points above Pinnacle. Pinnacle is one of the sharpest bookmakers: the gap is
+      usually a model error (injuries, rest, rotation), not an opportunity.
+      <b>Exp. margin</b>: points by which the favourite is expected to win. <b>Back-to-back</b>: a team that played
+      the day before (Elo takes ${b2b} points off it).`,
+    "nba.injuries": (src, updated) => `<b>Absences</b>: injuries and rest according to ${src}${updated
+      ? ` (updated ${updated})` : ""}. Hover over (or long-press) a player to see the details.`,
+    "nba.injuriesFailed": "Absences could not be downloaded in this update.",
+
+    // ---------------------------------------------------------------- value matrix
+    "status": { "VALOR": "VALUE", "REVISAR": "REVIEW", "SIN VALOR": "NO VALUE", "SIN DATOS": "NO DATA", "SIN CUOTA": "NO ODDS" },
+    "vm.side": { over: "Over", under: "Under" },
+    "vm.overUnder": "Over/under",
+    "vm.over": "over",
+    "vm.margin": (m) => `margin ${m}`,
+    "vm.noMatches": `No upcoming matches published yet. football-data.co.uk
+      publishes each matchday a few days in advance.`,
+    "vm.th.market": "Market",
+    "vm.th.line": "Line",
+    "vm.th.odds": (b) => `Odds (${b})`,
+    "vm.th.projection": "Projection",
+    "vm.th.projSub": "model / xG",
+    "vm.th.pModel": "P. model",
+    "vm.th.pFair": "P. fair market",
+    "vm.th.ev": "EV",
+    "vm.th.stake": "Stake",
+    "vm.th.winner": "Winner",
+    "vm.th.spread": "Exp. margin",
+    "vm.th.spreadSub": "Elo favourite, points",
+    "vm.th.projCorners": "home + away",
+    "vm.th.pOver": "P. over",
+    "vm.th.pUnder": "P. under",
+    "vm.b2b": (teams) => `2nd day in a row: ${teams}`,
+    "vm.favourite": "favourite",
+    "vm.nbaHistTitle": (b) => `NBA · winner against ${b}`,
+    "vm.nbaHistNote": (n, since) => `Only ${n} finished games with saved odds${since
+      ? ` (since ${since})` : ""}: there are no free historical NBA odds, so this record starts when the
+      project began saving them. With so few games the figures are pure noise and say nothing yet about whether
+      the signals work; they will become meaningful over the months.`,
+    "vm.whyTitle": "The why",
+    "vm.whyWins": (team) => `${team} to win`,
+    "vm.whyNone": "No match meets the VALUE conditions right now.",
+    "vm.reviewTitle": "What does REVIEW mean?",
+    "vm.reviewText": `When the model departs from the market by more than 12 points, or gives more than 75% to something
+      the market puts below 65%, the model is most likely missing information (absences, rotation, motivation,
+      weather…) that the bookmaker does have. It happens often in the NBA: Elo does not know who is injured or
+      resting. No stake is suggested: check what is going on before trusting it.`,
+    "vm.historyTitle": "Track record",
+    "vm.historyEmpty": "No track record computed yet.",
+    "vm.historyBacktest": (range) => `Track record (backtest ${range})`,
+    "vm.range": (a, b) => `${a} to ${b}`,
+    "vm.historyText1": (lossValue, review) => `Every LaLiga and Premier League backtest match with over/under 2.5 odds has been
+      classified with the same rules as the table, with predictions made only with data from before each matchday
+      and betting 1 unit on the chosen side. No group makes a reliable profit: VALUE picks lose ${lossValue}
+      per bet, practically the same as NO VALUE ones, i.e. roughly the bookmaker's margin.
+      ${review != null ? `REVIEW picks come out positive, but there are only ${review} of them: with that sample the result
+      is compatible with chance and should not be read into.` : ""}`,
+    "vm.historyText2": (llModel, llB365, roi, bets) => `In the backtest the model is somewhat behind Bet365 on over/under 2.5 (log loss
+      ${llModel} against ${llB365}; lower is better), and 1X2 "value bets" gave an ROI of
+      ${roi}${bets != null ? ` over ${bets} bets` : ""}. When the model sees "value" it almost always means the model
+      is wrong, not the bookmaker.`,
+    "vm.cornersTitle": "Does the corners projection work?",
+    "vm.th.league": "League",
+    "vm.th.llNB": "Log loss NB",
+    "vm.th.base": "Base rate",
+    "vm.th.dispersion": "Dispersion r",
+    "vm.th.meanPred": "Mean predicted / actual",
+    "vm.cornersText": (line) => `Walk-forward backtest of P(over ${line} corners): each week the projection uses only
+      earlier matches. It is compared with the base rate (the share of matches with more than ${line} in previous
+      seasons) and with a Poisson of the same mean; lower is better. The improvement is small or none: the
+      projection adds little to "what is normal in the league". The high dispersion r (variance = μ + μ²/r) shows
+      that total corners are close to a Poisson once the mean is known. For the projection not to do worse than
+      the base rate, each team's factors have to be shrunk heavily towards the mean; those parameters were chosen
+      with this same backtest, so the figures are somewhat optimistic.
+      The source has no corners odds, so no value is computed here (NO ODDS).`,
+    "vm.loadError": "Could not load the value matrix.",
+    "vm.nbaTitle": "NBA · game winner",
+    "vm.nbaNote": (b) => `${b} publishes NBA odds roughly a day before each game; until then the game shows
+      as NO ODDS and only the Elo favourite is shown.`,
+    "vm.goalsTitle": (name, line) => `${name} · over/under ${line} goals`,
+    "vm.cornersSub": (name) => `${name} · corners (no odds)`,
+    "vm.intro": (r) => `Matrix computed automatically and deterministically from the models and the margin-free
+      odds of Bet365 (football)${r.nbaBook ? ` and ${r.nbaBook} (NBA)` : ""}. <b>VALUE</b>: EV &gt; ${r.evMin} and the model between
+      ${r.edgeMin} and ${r.edgeMax} points above the market. <b>REVIEW</b>: gap &gt; ${r.edgeMax}
+      points, or model &gt; ${r.reviewModel} with market &lt; ${r.reviewMarket}.
+      <b>Stake</b>: quarter Kelly capped at ${r.cap} of the bankroll. This is not betting advice: in the
+      backtest these signals have not made money (see the track record below).`,
+    "vm.legendEv": "EV = P. model × odds − 1",
+    "vm.legendProj": "Projection: model expected goals / from this season's xG (— if no xG)",
+    "vm.legendScroll": "Swipe the table sideways on mobile",
+
+    // The why (built here from the numbers in value_matrix.json).
+    "why.goalsMarket": (side, line) => `${side} ${line} goals`,
+    "why.goalsContext": (total, xg) => `The model projects ${total} goals${xg != null
+      ? ` and this season's xG ${xg}` : ""}.`,
+    "why.nbaMarket": (team) => `a ${team} win`,
+    "why.nbaSpread": (fav, pts) => `The model expects ${fav} to win by ${pts} points.`,
+    "why.nbaB2b": (teams) => `Playing the second day in a row: ${teams}.`,
+    "why.nbaInjuries": (parts) => `Absences take off ${parts}.`,
+    "why.nbaInjury": (pts, team) => `${pts} points from ${team}`,
+    "why.base": (pm, market, book, pf, diff) => `The model gives ${pm} to ${market} and margin-free ${book} ${pf} (${diff} points).`,
+    "why.value": (odds, ev, stake, cap) => `At odds of ${odds}, the expected value is ${ev} per unit;
+      quarter Kelly suggests ${stake} of the bankroll (cap ${cap}).`,
+    "why.reasonEdge": (pts) => `the gap exceeds ${pts} points`,
+    "why.reasonExtreme": (model, market) => `the model is above ${model} where the market is below ${market}`,
+    "why.review": (reasons) => `Flagged for review because ${reasons}: most likely the model is missing information,
+      not the market being wrong.`,
+
+    // ---------------------------------------------------------------- performance
+    "perf.loadError": "Could not load the backtest summary.",
+    "perf.title": "Model performance (backtest)",
+    "perf.intro": (n) => `Each week the model is trained only on earlier matches and predicts that week's matches.
+      ${n} matches evaluated.`,
+    "perf.ll1x2": "Log loss 1X2 (lower is better)",
+    "perf.brier1x2": "Brier 1X2 (lower is better)",
+    "perf.llOu": (line) => `Log loss over/under ${line}`,
+    "perf.roi": "Simulated ROI (for information only)",
+    "perf.close": "closing",
+    "perf.calibTitle": "Calibration",
+    "perf.calibText": `If the model is well calibrated, of the outcomes it gives 40% to, roughly 40% happen:
+      the points should fall on the diagonal.`,
+    "perf.calibLabel": "Calibration curve",
+    "perf.bySeason": "By season",
+    "perf.llModel": "Log loss model",
+    "perf.llBet365": "Log loss Bet365",
+    "perf.brierModel": "Brier model",
+    "perf.brierBet365": "Brier Bet365",
+    "perf.howTo": "How to read this",
+    "perf.howItems": (p) => [
+      `<b>Log loss</b> penalises giving little probability to what happens; <b>Brier</b> is the squared error of the
+        probabilities. For both, lower is better. Giving 1/3 to each outcome scores ${p.uniform} log loss.`,
+      `<b>Bet365</b> is compared without margin (proportional normalisation) using the odds available before the match
+        and the closing odds.`,
+      `The model is <b>behind Bet365</b>, as expected: the bookmaker factors in injuries, line-ups and
+        much more information. The goal is to get close, not to beat it.`,
+      `The <b>ROI</b> bets 1 unit on every outcome where the model beats Bet365 by more than
+        ${p.threshold} points. It is negative: those gaps are usually model errors.`,
+      `Parameters: ${p.type}, decay ξ = ${p.xi}/day, ${p.window}-day window. They were chosen with this same
+        backtest, so the figures are somewhat optimistic.`,
+    ],
+    "perf.injTitle": "Absence adjustment",
+    "perf.injEmptyFootball": `Each match's absence adjustment has been saved before kick-off since 14 December 2026.
+      Once there are finished matches with the adjustment recorded, the model with and without absences will be compared here.`,
+    "perf.llWithInj": "Log loss 1X2 with absences",
+    "perf.brierWithInj": "Brier 1X2 with absences",
+    "perf.withoutInj": "Without absences",
+    "perf.nMatches": (n) => `${n} matches`,
+    "perf.nGames": (n) => `${n} games`,
+    "perf.injFootballNote": (adjusted, better) => `Premier League matches played with the adjustment saved before kick-off
+      (${adjusted} with at least one absence that counts). ${better
+        ? "So far the adjustment improves on the model without absences" : "So far the adjustment does not improve on the model without absences"};
+      with few matches the difference may be noise.`,
+    "perf.scopeLabel": "Competition",
+    "perf.scopeFootball": "Football",
+    "perf.llWithOdds": "Log loss in games with odds",
+    "perf.brierWithOdds": "Brier in games with odds",
+    "perf.smallSample": `Still a small sample: with a few hundred games the differences are not conclusive.`,
+    "perf.noPinnacle": (since) => `No finished games with saved Pinnacle odds yet. Odds are saved
+      ${since} on every update; this comparison will fill in over time.`,
+    "perf.nbaTitle": "NBA Elo performance (backtest)",
+    "perf.nbaIntro": (n) => `Elo is updated game by game, so each prediction only uses earlier results.
+      ${n} games evaluated.`,
+    "perf.ll": "Log loss (lower is better)",
+    "perf.brier": "Brier (lower is better)",
+    "perf.homeRate": "Historical home rate",
+    "perf.favHits": "Favourite hit rate",
+    "perf.alwaysHome": "Always the home team",
+    "perf.vsPinnacle": "Against Pinnacle",
+    "perf.vsPinnacleText": (since) => `Only games with odds saved ${since}
+      (The Odds API has no free historical odds; Bet365 is not available for the NBA, hence Pinnacle).`,
+    "perf.nbaCalibText": "Predicted home-win probability against the actual frequency.",
+    "perf.nbaHowItems": (p) => [
+      `The <b>historical home rate</b> gives every home team the share of home wins in previous seasons:
+        it is the minimum to beat. <b>Random</b> (50%) scores ${p.coin} log loss.`,
+      `Parameters: K = ${p.k}, home advantage ${p.homeAdv} Elo points,
+        ${p.carry} of Elo carried over between seasons, penalty for playing the
+        second day in a row ${p.b2b} points, ${p.ppe} Elo points ≈ 1 point of margin.
+        They were chosen with this same backtest, so the figures are somewhat optimistic.`,
+      "Elo only knows results: it knows nothing of injuries, rest or trades. The bookmakers do.",
+    ],
+    "perf.injEmptyNBA": `Each game's absences have been saved before tip-off since 14 December 2026. Once there are
+      finished games with recorded absences, Elo alone will be compared here with Elo adjusted for absences.`,
+    "perf.llInj": "Log loss with absences",
+    "perf.brierInj": "Brier with absences",
+    "perf.eloOnly": "Elo alone",
+    "perf.llSavedOdds": "Log loss with saved odds",
+    "perf.injNBANote": (better) => `Only games with absences saved before tip-off. ${better
+      ? "So far the adjustment improves on Elo alone" : "So far the adjustment does not improve on Elo alone"}; with few
+      games the difference may be noise.`,
+    "chart.missing": "Could not load the charting library.",
+    "chart.perfect": "Perfect calibration",
+    "chart.x": "Predicted probability (%)",
+    "chart.y": "Actual frequency (%)",
+    "chart.tooltip": (label, x, y, n) => `${label}: predicted ${x}, actual ${y} (${n})`,
+
+    // ---------------------------------------------------------------- header summary
+    "sum.toPlay": (n, per) => `<b>${n}</b> matches to play <span class="small">(${per})</span>`,
+    "sum.flagged": (n, thr) => `<b>${n}</b> with the model more than ${thr} points from the bookmaker`,
+
+    // ---------------------------------------------------------------- today
+    "today.title": "What's on",
+    "today.days7": "7 days",
+    "today.hours": (h) => `${h} hours`,
+    "today.badgeTitle": "The model departs from the margin-free bookmaker",
+    "today.badge": (v, side) => `Model ${v} on ${side}`,
+    "today.wins": (team) => `${team} to win`,
+    "today.over": (side, line) => `${side} ${line}`,
+    "today.injTitle": (home, h, away, a) => `${home}: ${h.out} out, ${h.doubt} doubtful · ${away}: ${a.out} out, ${a.doubt} doubtful`,
+    "today.inj": (h, a) => `Out ${h}–${a}`,
+    "today.doubts": (n) => `(+${n} doubtful)`,
+    "today.b2bTitle": "Played the day before",
+    "today.over25": (line, p) => `+${line} goals ${p}`,
+    "today.started": "Started",
+    "today.more": "Details →",
+    "today.moreLabel": (match, comp) => `See ${match} in ${comp}`,
+    "today.today": "Today",
+    "today.tomorrow": "Tomorrow",
+    "today.noHighlights": (win) => `No highlighted matches in the next ${win}.`,
+    "today.seeAll": (n) => `See all (${n})`,
+    "today.noMatches": (win) => `No matches in the next ${win}.`,
+    "today.next": (match, comp, when) => `Next up: <b>${match}</b> (${comp}), ${when}.`,
+    "today.see7": "See the next 7 days",
+    "today.missing": (list) => `Could not load the ${list} data; showing the rest.`,
+    "today.windowLabel": "Time window",
+    "today.whichLabel": "Which matches",
+    "today.all": "All",
+    "today.highlights": "Highlights",
+    "legend.house": "* Bookmaker without margin",
+    "today.note": `<b>Highlights</b>: the <a href="#vm">value matrix</a> flags VALUE or REVIEW, or in football
+      a team has 3 or more players out. The yellow «Model +x pp» tag means the model departs from the bookmaker by
+      more than the threshold. Remember that in the backtest those gaps are almost always
+      model errors, not opportunities (see <a href="#perf">Performance</a>). <b>Form</b>: each team's latest
+      matches, most recent on the left.`,
+  },
+};
+
+// Idioma activo: el guardado; si no hay, el del navegador (inglés si empieza por "en"); por defecto, español.
+let LANG = (() => {
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch { /* sin persistencia */ }
+  if (saved && I18N[saved]) return saved;
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  return nav.startsWith("en") ? "en" : "es";
+})();
+
+const LOCALE = () => LANGS[LANG];
+
+function t(key, ...args) {
+  const v = I18N[LANG][key] ?? I18N.es[key];
+  if (v === undefined) { console.warn(`i18n: falta la clave ${key}`); return key; }
+  return typeof v === "function" ? v(...args) : v;
+}
+
+// Textos fijos de index.html: data-i18n (texto), data-i18n-html (HTML) y data-i18n-aria (aria-label).
+function applyStaticTexts() {
+  document.documentElement.lang = LANG;
+  document.title = t("doc.title");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", t("doc.description"));
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+}
