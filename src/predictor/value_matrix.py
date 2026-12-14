@@ -457,7 +457,9 @@ def nba_rows(upcoming: pd.DataFrame, rules: ValueRules, margin_method: str = "pr
         row = {"date": m["date"], "tipoff": None if _missing(tipoff) or pd.isna(tipoff) else str(tipoff),
                "home": m["home"], "away": m["away"], "market": "moneyline",
                "projection": {"spread": m.get("spread_pred"), "b2b_home": bool(m.get("b2b_home", False)),
-                              "b2b_away": bool(m.get("b2b_away", False))}, **pick}
+                              "b2b_away": bool(m.get("b2b_away", False)),
+                              "injury_home": m.get("injury_home"), "injury_away": m.get("injury_away")},
+               **pick}
         row["why"] = explain_nba(row, rules, bookmaker)
         out.append(row)
     return out
@@ -473,10 +475,14 @@ def explain_nba(row: Mapping[str, Any], rules: ValueRules, bookmaker: str = "Pin
     context = ""
     if not _missing(spread):
         fav = row["home"] if spread >= 0 else row["away"]
-        context = f"El Elo espera que gane {fav} por {_num(abs(spread), 1)} puntos."
+        context = f"El modelo espera que gane {fav} por {_num(abs(spread), 1)} puntos."
     b2b = [row[k] for k in ("home", "away") if proj.get(f"b2b_{k}")]
     if b2b:
         context += f" Juega el segundo día seguido: {' y '.join(b2b)}."
+    lost = [(row[k], proj.get(f"injury_{k}")) for k in ("home", "away")]
+    lost = [(t, p) for t, p in lost if not _missing(p) and p >= 0.05]
+    if lost:
+        context += " Por sus bajas se restan " + " y ".join(f"{_num(p, 1)} puntos a {t}" for t, p in lost) + "."
     return _why(row, rules, f"la victoria de {row[side]}", bookmaker, context.strip())
 
 

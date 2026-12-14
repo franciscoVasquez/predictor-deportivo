@@ -61,12 +61,22 @@ def _num(row: Mapping[str, Any], key: str) -> Any:
     return None if v is None or pd.isna(v) else v
 
 
+def _with_impact(plist: list[dict[str, Any]], impact: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+    """Copia de las bajas de un equipo con los puntos que cuesta cada jugador (si se conocen)."""
+    detail = (impact or {}).get("players", {})
+    return [{**p, "impact": detail[p["player"]]["points"]} if p["player"] in detail else dict(p)
+            for p in plist]
+
+
 def nba_record(row: Mapping[str, Any],
-               injuries: Mapping[str, list[dict[str, Any]]] | None = None) -> dict[str, Any]:
+               injuries: Mapping[str, list[dict[str, Any]]] | None = None,
+               impacts: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
     """Un partido NBA para la web (2 resultados, diferencia de puntos y Pinnacle si hay cuotas).
 
     Con ``injuries`` (bajas por equipo) se añaden las bajas de cada lado; sin él, no se
     incluye la clave ``injuries`` (p. ej. en los resultados pasados o si ESPN falla).
+    Si el partido viene ajustado por bajas (``apply_injuries``), ``model`` es el Elo con
+    bajas y ``model.elo_only`` la probabilidad local del Elo solo.
     """
     tipoff = row.get("datetime")
     rec: dict[str, Any] = {
@@ -78,6 +88,7 @@ def nba_record(row: Mapping[str, Any],
         "model": {"home": row["p_home"], "away": row["p_away"], "spread": row["spread_pred"],
                   "elo_home": row["elo_home"], "elo_away": row["elo_away"],
                   "b2b_home": bool(row["b2b_home"]), "b2b_away": bool(row["b2b_away"])},
+        "injury_points": None,
         "pinnacle": None,
         "value": None,
         "flag": _num(row, "flag"),
@@ -89,9 +100,13 @@ def nba_record(row: Mapping[str, Any],
     if row.get("final"):
         hs, as_ = int(row["home_score"]), int(row["away_score"])
         rec["result"] = {"home_score": hs, "away_score": as_, "outcome": "home" if hs > as_ else "away"}
+    if _num(row, "p_home_elo") is not None:
+        rec["model"]["elo_only"] = {"home": row["p_home_elo"], "away": 1.0 - row["p_home_elo"]}
+        rec["injury_points"] = {"home": row["injury_home"], "away": row["injury_away"]}
     if injuries is not None:
-        rec["injuries"] = {"home": list(injuries.get(row["home"], [])),
-                           "away": list(injuries.get(row["away"], []))}
+        imp = impacts or {}
+        rec["injuries"] = {"home": _with_impact(injuries.get(row["home"], []), imp.get(row["home"])),
+                           "away": _with_impact(injuries.get(row["away"], []), imp.get(row["away"]))}
     return clean(rec)
 
 
@@ -105,8 +120,13 @@ def odds_since(odds_history: pd.DataFrame) -> str | None:
 def nba_payload(model_info: Mapping[str, Any], upcoming: pd.DataFrame, recent: pd.DataFrame,
                 odds_history: pd.DataFrame, generated_at: datetime,
                 injuries: Mapping[str, list[dict[str, Any]]] | None = None,
-                injuries_updated: str | None = None) -> dict[str, Any]:
-    """JSON de la NBA. ``injuries`` None = no se pudieron descargar las bajas."""
+                injuries_updated: str | None = None,
+                impacts: Mapping[str, Mapping[str, Any]] | None = None,
+                injury_adjustment: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """JSON de la NBA. ``injuries`` None = no se pudieron descargar las bajas.
+
+    ``injury_adjustment`` None = el Elo no se ha ajustado por bajas en esta actualización.
+    """
     return {
         "league": "NBA",
         "name": "NBA",
@@ -117,6 +137,7 @@ def nba_payload(model_info: Mapping[str, Any], upcoming: pd.DataFrame, recent: p
         "odds_since": odds_since(odds_history),
         "injuries_source": "ESPN" if injuries is not None else None,
         "injuries_updated": injuries_updated if injuries is not None else None,
-        "matches": [nba_record(r, injuries) for r in upcoming.to_dict("records")],
+        "injury_adjustment": clean(dict(injury_adjustment)) if injury_adjustment is not None else None,
+        "matches": [nba_record(r, injuries, impacts) for r in upcoming.to_dict("records")],
         "recent": [nba_record(r) for r in recent.to_dict("records")],
     }

@@ -23,7 +23,7 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
-from predictor.data import espn_form, espn_injuries, fpl_injuries, odds_api
+from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, load_fixtures,
                                           load_history)
 from predictor.export import iso, league_payload, write_json
@@ -33,6 +33,7 @@ from predictor.models import build_model
 from predictor.models.elo import EloModel
 from predictor.nba_backtest import evaluate_nba
 from predictor.nba_forecast import nba_payload, odds_since, predict_nba
+from predictor import nba_injuries as nba_inj
 from predictor import value_matrix as vm
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -194,8 +195,15 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     if unknown:
         warn(f"Equipos de las bajas de ESPN sin equivalente en balldontlie (añadir a nba.team_aliases): "
              f"{sorted(unknown)}")
+    impacts, adj_info = None, None
+    adj = nba_inj.InjuryAdjustment.from_config(cfg, root=ROOT)
+    if injuries is not None:
+        upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, model,
+                                                          threshold, now)
+    preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), model)
     write_json(out_dir / "predictions_NBA.json",
-               nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated))
+               nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
+                           impacts, adj_info))
     log.info("NBA: %d próximos partidos exportados", len(upcoming))
 
     bt = n["backtest"]
@@ -203,6 +211,34 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
                odds_since=odds_since(odds_history))
     return NbaRun(res, upcoming, preds)
+
+
+def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, games: pd.DataFrame,
+                        upcoming: pd.DataFrame, injuries: dict[str, list[dict[str, Any]]], model: EloModel,
+                        threshold: float, now: datetime
+                        ) -> tuple[pd.DataFrame, dict[str, Any] | None, dict[str, Any] | None]:
+    """Ajusta los próximos partidos por las bajas. Si ESPN falla, los deja como estaban."""
+    settings = espn_players.PlayerSettings.from_config(cfg)
+    try:
+        players = espn_players.parse_players(espn_players.fetch_players(settings))
+    except espn_players.PlayerDataError as exc:
+        warn(f"NBA sin ajuste por bajas: fallo en las estadísticas de jugadores de ESPN: {exc}")
+        return upcoming, None, None
+    impacts = nba_inj.team_impacts(injuries, players, nba_inj.team_games_played(games), adj)
+    adjusted = nba_inj.apply_injuries(upcoming, impacts, model, threshold)
+    nba_inj.append_history(adjusted, pd.Timestamp(now), adj.history_path)
+    gap = nba_inj.market_gap(adjusted)
+    n_inj = sum(len(v) for v in injuries.values())
+    n_val = sum(len(v["players"]) for v in impacts.values())
+    log.info("NBA: %d jugadores con estadísticas (ESPN); %d de %d bajas valoradas (el resto no ha jugado "
+             "esta temporada)", len(players), n_val, n_inj)
+    if gap:
+        log.info("NBA: distancia media a la casa en %d partidos: Elo %.1f pp, Elo con bajas %.1f pp",
+                 gap["games"], 100 * gap["elo"], 100 * gap["elo_injuries"])
+    info = {"source": "ESPN", "points_per_game_score": adj.points_per_game_score,
+            "replacement_game_score": adj.replacement, "availability": dict(adj.availability),
+            "market_gap": gap}
+    return adjusted, impacts, info
 
 
 def load_injuries(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]] | None, str | None]:

@@ -59,12 +59,14 @@ jobs:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
 
-      # Además de docs/data se guardan el histórico de cuotas NBA y los partidos de
+      # Además de docs/data se guardan el histórico de cuotas NBA, el del ajuste por bajas
+      # (para medir con resultados si mejora al Elo) y los partidos de
       # temporadas NBA cerradas (la temporada en curso se descarga en cada ejecución).
       - name: Commit de docs/data y datos NBA si hay cambios
         run: |
           git add docs/data
           if [ -f data/nba/odds_history.csv ]; then git add data/nba/odds_history.csv; fi
+          if [ -f data/nba/injury_history.csv ]; then git add data/nba/injury_history.csv; fi
           current=$(python -c "import yaml; print(yaml.safe_load(open('config.yaml', encoding='utf-8'))['nba']['seasons'][-1])")
           for f in data/nba/games_*.csv; do
             [ -e "$f" ] || continue

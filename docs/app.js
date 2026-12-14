@@ -208,8 +208,9 @@ function injuryItem(p) {
   const st = (INJURY_STATUS[p.status] ?? p.status) + (p.chance != null ? ` (${Math.round(p.chance)} %)` : "");
   const extra = [p.position, p.injury].filter(Boolean).join(", ");
   const title = [p.comment, p.return_date && `Vuelta estimada: ${formatDate(p.return_date)}`].filter(Boolean).join(" · ");
+  const impact = p.impact >= 0.05 ? ` <span class="impact" title="Puntos que el modelo resta al equipo por esta baja">−${dec1(p.impact)} pts</span>` : "";
   return `<li class="${p.status === "Out" || p.status === "Suspended" ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
-    `${esc(p.player)}${extra ? ` <span class="muted">(${esc(extra)})</span>` : ""} · ${esc(st)}</li>`;
+    `${esc(p.player)}${extra ? ` <span class="muted">(${esc(extra)})</span>` : ""} · ${esc(st)}${impact}</li>`;
 }
 
 // shortName: en la NBA basta el apodo ("Celtics"); en fútbol se muestra el nombre entero.
@@ -231,17 +232,24 @@ function nbaCard(m) {
     ? `<span class="badge" title="El Elo da ${pp(m.value[flag])} más que Pinnacle sin margen">Diferencia ${SIDE_TEXT[flag]}: ${pp(m.value[flag])}</span>`
     : "";
   const values = m.value
-    ? `<div class="values">Elo − Pinnacle: ` +
+    ? `<div class="values">${m.model.elo_only ? "Modelo" : "Elo"} − Pinnacle: ` +
       ["home", "away"].map((k) =>
         `${SIDE_TEXT[k]} <span class="${m.value[k] > 0 ? "pos" : ""}">${pp(m.value[k])}</span>`).join(" · ") +
       ` <span class="muted">(cuotas ${num(m.pinnacle.odds.home, 2)} / ${num(m.pinnacle.odds.away, 2)})</span></div>`
     : `<div class="values">Sin cuotas de Pinnacle para este partido todavía.</div>`;
   const b2b = [m.model.b2b_home && "local", m.model.b2b_away && "visitante"].filter(Boolean);
+  const ip = m.injury_points;
+  const lost = ip ? ["home", "away"].filter((k) => ip[k] >= 0.05)
+    .map((k) => `−${dec1(ip[k])} pts ${esc(nick("NBA", m[k]))}`) : [];
+  const adjusted = m.model.elo_only
+    ? `<div class="values">Elo sin bajas: local ${pct(m.model.elo_only.home)} · ${lost.length
+        ? `bajas: ${lost.join(", ")}` : "sin bajas que cuenten"}</div>`
+    : "";
   return `
     <article class="card${flag ? " flagged" : ""}">
       <div class="card-top"><span class="muted small">${esc(when)}${m.postseason ? " · playoffs" : ""}</span>${badge}</div>
       <div class="teams">${esc(m.home)}<span class="vs">vs</span>${esc(m.away)}</div>
-      <div class="prob-row"><span class="label">Elo</span>${bar2(m.model)}</div>
+      <div class="prob-row"><span class="label">${m.model.elo_only ? "Modelo" : "Elo"}</span>${bar2(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Pinnacle*</span>${bar2(fair)}</div>` : ""}
       <div class="facts">
         <div title="Diferencia de puntos esperada">Dif. esperada<b>${spreadText(m.model.spread, m.home, m.away)}</b></div>
@@ -249,6 +257,7 @@ function nbaCard(m) {
         <div title="Equipos que jugaron el día anterior">Back-to-back<b>${b2b.length ? esc(b2b.join(" y ")) : "no"}</b></div>
       </div>
       ${values}
+      ${adjusted}
       ${injuriesBlock(m)}
     </article>`;
 }
@@ -278,6 +287,20 @@ function nbaRecentTable(rows) {
     <p class="muted small">P. = probabilidad que cada uno daba al ganador (en verde, quien le daba más).
     Diferencias de puntos desde el punto de vista del local. El Elo de cada partido se calcula solo con los
     resultados anteriores.</p>`;
+}
+
+function injuryAdjText(d) {
+  const a = d.injury_adjustment;
+  if (!a) return d.injuries_source ? "El Elo no se ha podido ajustar por bajas en esta actualización." : "";
+  const g = a.market_gap;
+  return `<b>Modelo</b> = Elo ajustado por bajas: cada jugador de baja resta
+    ${dec(a.points_per_game_score, 1)} puntos por cada punto de Game Score (estadísticas de ${esc(a.source)}) por
+    encima de un suplente (${dec1(a.replacement_game_score)}), según la probabilidad de que no juegue y la parte de la
+    temporada que ha jugado: si apenas ha jugado, su ausencia ya está en el Elo. Es una aproximación: no sabe de
+    rotaciones ni de quién sustituye a quién.${g ? ` Hoy, en ${g.games} partidos con cuota, el ajuste deja al modelo
+    a ${dec(g.elo_injuries * 100, 1)} pp de media de Pinnacle, frente a ${dec(g.elo * 100, 1)} pp del Elo solo.` : ""}
+    Esos parámetros se eligieron acercándose al mercado; si mejoran de verdad se verá en
+    <a href="#perf">Rendimiento</a> cuando haya partidos jugados con bajas registradas.`;
 }
 
 function oddsSinceText(d) {
@@ -311,9 +334,10 @@ function renderNBA() {
     el día anterior (el Elo le resta ${d.model_params?.b2b_penalty ?? 0} puntos).
     ${d.injuries_source
       ? `<b>Bajas</b>: lesionados y descansos según ${esc(d.injuries_source)}${d.injuries_updated
-        ? ` (actualizado ${esc(formatTipoff(d.injuries_updated))})` : ""}. Son informativas: el Elo todavía no
-        las tiene en cuenta. Pasa el ratón (o mantén pulsado) sobre un jugador para ver el detalle.`
-      : "No se han podido descargar las bajas en esta actualización."}</p>
+        ? ` (actualizado ${esc(formatTipoff(d.injuries_updated))})` : ""}. Pasa el ratón (o mantén pulsado) sobre
+        un jugador para ver el detalle.`
+      : "No se han podido descargar las bajas en esta actualización."}
+    ${injuryAdjText(d)}</p>
     <h2>Últimos resultados</h2>
     ${nbaRecentTable(d.recent)}`;
 }
@@ -684,6 +708,8 @@ function renderPerfNBA(el, n) {
       (The Odds API no da cuotas históricas gratis; Bet365 no está disponible para la NBA, por eso se usa Pinnacle).</p>
     ${pinnacleBlock}
 
+    ${injuryPerfBlock(n)}
+
     <h2>Calibración</h2>
     <p class="muted small prose">Probabilidad de victoria local prevista frente a la frecuencia real.</p>
     <div class="chart-box"><canvas id="calib" aria-label="Curva de calibración"></canvas></div>
@@ -711,6 +737,32 @@ function renderPerfNBA(el, n) {
   const series = [["Elo", m.calibration, "--home"]];
   if (vp) series.push(["Pinnacle", vp.pinnacle.calibration, "--away"]);
   drawCalibration(series);
+}
+
+function injuryPerfBlock(n) {
+  const r = n.injuries;
+  if (!r) {
+    return `<h2>Ajuste por bajas</h2>
+      <p class="empty">Las bajas de cada partido se guardan antes de jugarse desde el 14 de diciembre de 2026. Cuando
+        haya partidos terminados con bajas registradas, aquí se comparará el Elo solo con el Elo ajustado por bajas.</p>`;
+  }
+  const w = r.with_odds;
+  const better = r.elo_injuries.log_loss < r.elo.log_loss;
+  return `<h2>Ajuste por bajas</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="muted small">Log loss con bajas</div>
+        <div class="big">${num(r.elo_injuries.log_loss)}</div>
+        <div class="cmp">Elo solo ${num(r.elo.log_loss)} · ${r.games} partidos</div></div>
+      <div class="kpi"><div class="muted small">Brier con bajas</div>
+        <div class="big">${num(r.elo_injuries.brier)}</div>
+        <div class="cmp">Elo solo ${num(r.elo.brier)}</div></div>
+      ${w ? `<div class="kpi"><div class="muted small">Log loss con cuotas guardadas</div>
+        <div class="big">${num(w.elo_injuries)}</div>
+        <div class="cmp">Elo solo ${num(w.elo)} · Pinnacle ${num(w.pinnacle)} · ${w.games} partidos</div></div>` : ""}
+    </div>
+    <p class="muted small prose">Solo partidos con las bajas guardadas antes de jugarse. ${better
+      ? "Por ahora el ajuste mejora al Elo solo" : "Por ahora el ajuste no mejora al Elo solo"}; con pocos
+      partidos la diferencia puede ser ruido.</p>`;
 }
 
 function drawCalibration(series) {
@@ -858,7 +910,7 @@ function todayRow(it) {
       </div>
       <div class="t-main">
         <div class="t-teams"><span>${esc(nick(code, m.home))}</span><span class="vs">vs</span><span>${esc(nick(code, m.away))}</span></div>
-        <div class="prob-row"><span class="label">${code === "NBA" ? "Elo" : "Modelo"}</span>${draw(m.model)}</div>
+        <div class="prob-row"><span class="label">${code === "NBA" && !m.model.elo_only ? "Elo" : "Modelo"}</span>${draw(m.model)}</div>
         ${fair ? `<div class="prob-row"><span class="label">${house}</span>${draw(fair)}</div>` : ""}
         ${formLine}
         ${tags.length ? `<div class="t-tags">${tags.map((t) => t.html).join("")}</div>` : ""}

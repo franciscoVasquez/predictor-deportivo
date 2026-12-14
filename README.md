@@ -22,6 +22,14 @@ La NBA necesita dos claves gratuitas: `BALLDONTLIE_API_KEY` ([balldontlie](https
 (`CLAVE=valor`, ignorado por git); en Actions, en GitHub Secrets. Sin ellas el pipeline omite la NBA con
 un aviso y actualiza solo el fútbol.
 
+El Elo de los próximos partidos NBA se ajusta por las bajas (`src/predictor/nba_injuries.py`): con las
+bajas y las estadísticas de la temporada de cada jugador de ESPN (JSON sin clave, no oficial), cada baja
+resta puntos según su Game Score por encima de un suplente, la probabilidad de que no juegue y la parte de
+la temporada que ha jugado. Los parámetros (`config.yaml` → `nba.injury_adjustment`) se eligieron
+acercándose a Pinnacle, no con resultados; `data/nba/injury_history.csv` (versionado) guarda el ajuste de
+cada partido antes de jugarse, y la pestaña Rendimiento compara Elo solo frente a Elo con bajas a medida
+que hay partidos terminados.
+
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
 

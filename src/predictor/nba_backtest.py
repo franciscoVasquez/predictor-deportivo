@@ -94,4 +94,24 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
             "roi_value_bets": {"bets": n, "profit": float(profit[bets].sum()),
                                "roi": float(profit[bets].sum() / n) if n else None},
         }
+
+    # Ajuste por bajas: solo hay bajas guardadas desde que se empezó a registrarlas, así que se
+    # compara en esos partidos el Elo solo, el Elo con bajas y la casa (si hay cuota).
+    if "p_home_inj" in df and df["p_home_inj"].notna().any():
+        inj = df[df["p_home_inj"].notna()]
+        w = (inj.home_score > inj.away_score).to_numpy(float)
+        res["injuries"] = {
+            "games": int(len(inj)),
+            "elo": binary_metrics(inj["p_home"].to_numpy(), w, bins),
+            "elo_injuries": binary_metrics(inj["p_home_inj"].to_numpy(), w, bins),
+        }
+        both = inj[inj["fair_home"].notna()] if "fair_home" in inj else inj.iloc[0:0]
+        if len(both):
+            wb = (both.home_score > both.away_score).to_numpy(float)
+            res["injuries"]["with_odds"] = {
+                "games": int(len(both)),
+                "elo": binary_metrics(both["p_home"].to_numpy(), wb, bins)["log_loss"],
+                "elo_injuries": binary_metrics(both["p_home_inj"].to_numpy(), wb, bins)["log_loss"],
+                "pinnacle": binary_metrics(both["fair_home"].to_numpy(), wb, bins)["log_loss"],
+            }
     return res

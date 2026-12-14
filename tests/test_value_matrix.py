@@ -252,6 +252,13 @@ def test_nba_rows_pick_the_side_above_the_market() -> None:
     assert "gane B por 2,0 puntos" in row["why"] and "segundo día seguido: B" in row["why"]
 
 
+def test_nba_rows_explain_injury_adjustment() -> None:
+    df = _nba(0.42, 1.9, 1.9).assign(injury_home=3.25, injury_away=0.0)
+    row = vm.nba_rows(df, RULES)[0]
+    assert "Por sus bajas se restan 3,2 puntos a A." in row["why"]
+    assert row["projection"]["injury_home"] == 3.25
+
+
 def test_nba_rows_review_and_missing_odds() -> None:
     review = vm.nba_rows(_nba(0.70, 1.9, 1.9), RULES)[0]
     assert review["status"] == vm.REVIEW and review["stake"] == 0.0 and "revisar" in review["why"]
