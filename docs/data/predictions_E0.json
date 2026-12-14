@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-14T11:32:37Z",
+ "generated_at": "2026-12-14T15:09:01Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -13,6 +13,17 @@
  },
  "injuries_source": "Fantasy Premier League",
  "injuries_ok": true,
+ "injury_adjustment": {
+  "source": "Fantasy Premier League",
+  "scale": 0.5,
+  "max_reduction": 0.3,
+  "keep_total": true,
+  "market_gap": {
+   "matches": 1,
+   "model": 0.182,
+   "model_injuries": 0.1788
+  }
+ },
  "form_source": "ESPN",
  "form_ok": true,
  "matches": [
@@ -22,12 +33,12 @@
    "home": "Hull",
    "away": "Tottenham",
    "model": {
-    "home": 0.4359,
-    "draw": 0.2911,
-    "away": 0.273,
+    "home": 0.4306,
+    "draw": 0.2917,
+    "away": 0.2777,
     "over25": 0.4387,
-    "xg_home": 1.3859,
-    "xg_away": 1.0463,
+    "xg_home": 1.3753,
+    "xg_away": 1.0569,
     "top_score": "1-1"
    },
    "bet365": {
@@ -46,12 +57,25 @@
     }
    },
    "value": {
-    "home": 0.2371,
-    "draw": 0.0359,
-    "away": -0.2729,
+    "home": 0.2318,
+    "draw": 0.0365,
+    "away": -0.2682,
     "over25": -0.0613
    },
    "flag": "home",
+   "model_raw": {
+    "home": 0.4359,
+    "draw": 0.2911,
+    "away": 0.273,
+    "over25": 0.4387,
+    "xg_home": 1.3859,
+    "xg_away": 1.0463,
+    "top_score": "1-1"
+   },
+   "injury_adjustment": {
+    "home": 0.0411,
+    "away": 0.024
+   },
    "injuries": {
     "home": [
      {
@@ -60,7 +84,8 @@
       "status": "Out",
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
-      "chance": null
+      "chance": null,
+      "impact": 0.0151
      },
      {
       "player": "Matazo",
@@ -76,7 +101,8 @@
       "status": "Out",
       "injury": "Groin injury",
       "comment": "Groin injury - Unknown return date",
-      "chance": null
+      "chance": null,
+      "impact": 0.0002
      },
      {
       "player": "Stroud",
@@ -84,7 +110,8 @@
       "status": "Out",
       "injury": "Calf injury",
       "comment": "Calf injury - Unknown return date",
-      "chance": null
+      "chance": null,
+      "impact": 0.0111
      },
      {
       "player": "Targett",
@@ -100,7 +127,8 @@
       "status": "Doubtful",
       "injury": "Thigh injury",
       "comment": "Thigh injury - 50% chance of playing",
-      "chance": 50.0
+      "chance": 50.0,
+      "impact": 0.0147
      },
      {
       "player": "Gyabi",
@@ -134,7 +162,8 @@
       "status": "Out",
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
-      "chance": null
+      "chance": null,
+      "impact": 0.024
      },
      {
       "player": "Xavi",

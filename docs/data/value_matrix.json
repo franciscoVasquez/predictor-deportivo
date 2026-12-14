@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T11:32:37Z",
+ "generated_at": "2026-12-14T15:09:01Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -187,8 +187,8 @@
      "market": "over_under",
      "line": 2.5,
      "projection": {
-      "model_home": 1.3859,
-      "model_away": 1.0463,
+      "model_home": 1.3753,
+      "model_away": 1.0569,
       "model_total": 2.4322,
       "xg_home": 1.5627,
       "xg_away": 1.3354,
@@ -420,13 +420,13 @@
     "away": "Brooklyn Nets",
     "market": "moneyline",
     "projection": {
-     "spread": 7.885,
+     "spread": 8.775,
      "b2b_home": true,
      "b2b_away": true,
-     "injury_home": 4.72,
+     "injury_home": 3.83,
      "injury_away": 0.82
     },
-    "pick": "away",
+    "pick": "home",
     "status": "SIN VALOR",
     "odds": {
      "home": 1.31,
@@ -434,18 +434,18 @@
     },
     "margin": 0.0373,
     "p_model": {
-     "home": 0.7218,
-     "away": 0.2782
+     "home": 0.7428,
+     "away": 0.2572
     },
     "p_fair": {
      "home": 0.7359,
      "away": 0.2641
     },
     "ev": {
-     "home": -0.0545,
-     "away": 0.0156
+     "home": -0.0269,
+     "away": -0.0614
     },
-    "edge": 0.0141,
+    "edge": 0.007,
     "stake": 0.0,
     "why": null
    },
@@ -900,10 +900,10 @@
     "away": "Phoenix Suns",
     "market": "moneyline",
     "projection": {
-     "spread": 3.0144,
+     "spread": 3.9044,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 4.72,
+     "injury_home": 3.83,
      "injury_away": 0.0
     },
     "pick": null,
@@ -914,8 +914,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.5901,
-     "away": 0.4099
+     "home": 0.6159,
+     "away": 0.3841
     },
     "p_fair": null,
     "ev": null,

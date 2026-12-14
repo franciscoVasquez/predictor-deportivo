@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-14T11:32:37Z",
+ "generated_at": "2026-12-14T15:09:01Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-14T11:35:45Z",
+ "injuries_updated": "2026-12-14T15:12:07Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -32,7 +32,7 @@
   "market_gap": {
    "games": 11,
    "elo": 0.0829,
-   "elo_injuries": 0.0237
+   "elo_injuries": 0.0231
   }
  },
  "matches": [
@@ -115,9 +115,9 @@
    "away": "Brooklyn Nets",
    "postseason": false,
    "model": {
-    "home": 0.7218,
-    "away": 0.2782,
-    "spread": 7.885,
+    "home": 0.7428,
+    "away": 0.2572,
+    "spread": 8.775,
     "elo_home": 1595.8366,
     "elo_away": 1388.3506,
     "b2b_home": true,
@@ -128,7 +128,7 @@
     }
    },
    "injury_points": {
-    "home": 4.72,
+    "home": 3.83,
     "away": 0.82
    },
    "pinnacle": {
@@ -142,8 +142,8 @@
     }
    },
    "value": {
-    "home": -0.0141,
-    "away": 0.0141
+    "home": 0.007,
+    "away": -0.007
    },
    "flag": null,
    "injuries": {
@@ -167,9 +167,18 @@
       "impact": 0.22
      },
      {
+      "player": "Taurean Prince",
+      "position": "F",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-27",
+      "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
+      "impact": 0.0
+     },
+     {
       "player": "Javonte Green",
       "position": "G",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Groin",
       "return_date": "2026-12-14",
       "comment": "Green (groin) is out for Sunday's game in Indiana.",
@@ -178,32 +187,14 @@
      {
       "player": "Paul Reed",
       "position": "F",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-14",
       "comment": "Reed (ankle) has been ruled out for Sunday's game against the Pacers.",
-      "impact": 1.27
-     },
-     {
-      "player": "Taurean Prince",
-      "position": "F",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-27",
-      "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
-      "impact": 0.0
+      "impact": 0.38
      }
     ],
     "away": [
-     {
-      "player": "Grant Nelson",
-      "position": "F",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-14",
-      "comment": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
-      "impact": 0.0
-     },
      {
       "player": "Moritz Wagner",
       "position": "C",
@@ -221,6 +212,15 @@
       "return_date": "2027-01-27",
       "comment": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
       "impact": 0.6
+     },
+     {
+      "player": "Grant Nelson",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
+      "impact": 0.0
      }
     ]
    }
@@ -629,6 +629,15 @@
     ],
     "away": [
      {
+      "player": "Kasparas Jakucionis",
+      "position": "G",
+      "status": "Out",
+      "injury": "Not Injury Related",
+      "return_date": "2026-12-16",
+      "comment": "Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
+      "impact": 0.0
+     },
+     {
       "player": "Myles Turner",
       "position": "C",
       "status": "Out",
@@ -1019,7 +1028,7 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-23",
+      "return_date": "2026-12-14",
       "comment": "Jackson (knee) has been upgraded to questionable ahead of Monday's game against the Timberwolves.",
       "impact": 0.2
      },
@@ -1477,8 +1486,8 @@
       "player": "Yanic Konan Niederhauser",
       "position": "C",
       "status": "Out",
-      "injury": "Toe",
-      "return_date": "2026-12-13",
+      "injury": null,
+      "return_date": null,
       "comment": "Niederhauser (toe) has been ruled out for Thursday's game against the Rockets, Tomer Azarly of ClutchPoints.com reports.",
       "impact": 0.0
      }
@@ -1492,9 +1501,9 @@
    "away": "Phoenix Suns",
    "postseason": false,
    "model": {
-    "home": 0.5901,
-    "away": 0.4099,
-    "spread": 3.0144,
+    "home": 0.6159,
+    "away": 0.3841,
+    "spread": 3.9044,
     "elo_home": 1595.8366,
     "elo_away": 1473.4137,
     "b2b_home": false,
@@ -1505,7 +1514,7 @@
     }
    },
    "injury_points": {
-    "home": 4.72,
+    "home": 3.83,
     "away": 0.0
    },
    "pinnacle": null,
@@ -1532,9 +1541,18 @@
       "impact": 0.22
      },
      {
+      "player": "Taurean Prince",
+      "position": "F",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-27",
+      "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
+      "impact": 0.0
+     },
+     {
       "player": "Javonte Green",
       "position": "G",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Groin",
       "return_date": "2026-12-14",
       "comment": "Green (groin) is out for Sunday's game in Indiana.",
@@ -1543,20 +1561,11 @@
      {
       "player": "Paul Reed",
       "position": "F",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-14",
       "comment": "Reed (ankle) has been ruled out for Sunday's game against the Pacers.",
-      "impact": 1.27
-     },
-     {
-      "player": "Taurean Prince",
-      "position": "F",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-27",
-      "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
-      "impact": 0.0
+      "impact": 0.38
      }
     ],
     "away": [
@@ -1812,15 +1821,6 @@
    "injuries": {
     "home": [
      {
-      "player": "Grant Nelson",
-      "position": "F",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-14",
-      "comment": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
-      "impact": 0.0
-     },
-     {
       "player": "Moritz Wagner",
       "position": "C",
       "status": "Out",
@@ -1837,6 +1837,15 @@
       "return_date": "2027-01-27",
       "comment": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
       "impact": 0.6
+     },
+     {
+      "player": "Grant Nelson",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
+      "impact": 0.0
      }
     ],
     "away": [
@@ -2043,7 +2052,7 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-23",
+      "return_date": "2026-12-14",
       "comment": "Jackson (knee) has been upgraded to questionable ahead of Monday's game against the Timberwolves.",
       "impact": 0.2
      },
@@ -2337,6 +2346,15 @@
    "injuries": {
     "home": [],
     "away": [
+     {
+      "player": "Kasparas Jakucionis",
+      "position": "G",
+      "status": "Out",
+      "injury": "Not Injury Related",
+      "return_date": "2026-12-16",
+      "comment": "Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
+      "impact": 0.0
+     },
      {
       "player": "Myles Turner",
       "position": "C",
