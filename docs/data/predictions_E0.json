@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-14T22:23:24Z",
+ "generated_at": "2026-12-14T22:53:48Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -18,11 +18,7 @@
   "scale": 0.5,
   "max_reduction": 0.3,
   "keep_total": true,
-  "market_gap": {
-   "matches": 1,
-   "model": 0.182,
-   "model_injuries": 0.1798
-  }
+  "market_gap": null
  },
  "form_source": "ESPN",
  "form_ok": true,
@@ -34,12 +30,12 @@
    "home": "Hull",
    "away": "Tottenham",
    "model": {
-    "home": 0.4359,
+    "home": 0.4363,
     "draw": 0.2911,
-    "away": 0.273,
-    "over25": 0.4387,
-    "xg_home": 1.3859,
-    "xg_away": 1.0463,
+    "away": 0.2727,
+    "over25": 0.4386,
+    "xg_home": 1.3864,
+    "xg_away": 1.0454,
     "top_score": "1-1"
    },
    "bet365": {
@@ -58,18 +54,101 @@
     }
    },
    "value": {
-    "home": 0.2371,
-    "draw": 0.0359,
-    "away": -0.2729,
-    "over25": -0.0613
+    "home": 0.2374,
+    "draw": 0.0358,
+    "away": -0.2733,
+    "over25": -0.0614
    },
    "flag": "home",
    "result": {
     "home_goals": 2,
     "away_goals": 0,
     "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "home": "Brighton",
+   "away": "Everton",
+   "model": {
+    "home": 0.5229,
+    "draw": 0.2721,
+    "away": 0.2049,
+    "over25": 0.4534,
+    "xg_home": 1.5843,
+    "xg_away": 0.9049,
+    "top_score": "1-1"
    },
-   "provisional": true
+   "bet365": {
+    "odds": {
+     "home": 1.7,
+     "draw": 3.8,
+     "away": 5.0,
+     "over25": 1.73,
+     "under25": 2.1
+    },
+    "fair_prob": {
+     "home": 0.5595,
+     "draw": 0.2503,
+     "away": 0.1902,
+     "over25": 0.5483
+    }
+   },
+   "value": {
+    "home": -0.0366,
+    "draw": 0.0218,
+    "away": 0.0147,
+    "over25": -0.0949
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 2,
+    "away_goals": 1,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "home": "Arsenal",
+   "away": "Bournemouth",
+   "model": {
+    "home": 0.615,
+    "draw": 0.2381,
+    "away": 0.1469,
+    "over25": 0.4942,
+    "xg_home": 1.8531,
+    "xg_away": 0.7975,
+    "top_score": "1-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.57,
+     "draw": 3.9,
+     "away": 6.0,
+     "over25": 1.8,
+     "under25": 2.0
+    },
+    "fair_prob": {
+     "home": 0.6009,
+     "draw": 0.2419,
+     "away": 0.1572,
+     "over25": 0.5263
+    }
+   },
+   "value": {
+    "home": 0.0141,
+    "draw": -0.0038,
+    "away": -0.0104,
+    "over25": -0.0321
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 4,
+    "away_goals": 1,
+    "outcome": "home"
+   }
   },
   {
    "date": "2026-12-13",
@@ -79,10 +158,10 @@
    "model": {
     "home": 0.3587,
     "draw": 0.2559,
-    "away": 0.3853,
+    "away": 0.3854,
     "over25": 0.6022,
-    "xg_home": 1.5269,
-    "xg_away": 1.5885,
+    "xg_home": 1.5268,
+    "xg_away": 1.5887,
     "top_score": "1-1"
    },
    "bet365": {
@@ -101,9 +180,9 @@
     }
    },
    "value": {
-    "home": 0.0518,
+    "home": 0.0517,
     "draw": 0.0055,
-    "away": -0.0573,
+    "away": -0.0572,
     "over25": -0.0182
    },
    "flag": "home",
@@ -111,8 +190,49 @@
     "home_goals": 2,
     "away_goals": 1,
     "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "home": "Sunderland",
+   "away": "Nott'm Forest",
+   "model": {
+    "home": 0.3409,
+    "draw": 0.3188,
+    "away": 0.3403,
+    "over25": 0.3616,
+    "xg_home": 1.0715,
+    "xg_away": 1.0703,
+    "top_score": "1-1"
    },
-   "provisional": true
+   "bet365": {
+    "odds": {
+     "home": 3.8,
+     "draw": 3.1,
+     "away": 2.15,
+     "over25": 2.38,
+     "under25": 1.57
+    },
+    "fair_prob": {
+     "home": 0.2504,
+     "draw": 0.307,
+     "away": 0.4426,
+     "over25": 0.3975
+    }
+   },
+   "value": {
+    "home": 0.0905,
+    "draw": 0.0118,
+    "away": -0.1023,
+    "over25": -0.0358
+   },
+   "flag": "home",
+   "result": {
+    "home_goals": 2,
+    "away_goals": 2,
+    "outcome": "draw"
+   }
   },
   {
    "date": "2026-12-13",
@@ -120,12 +240,12 @@
    "home": "Coventry",
    "away": "Aston Villa",
    "model": {
-    "home": 0.237,
-    "draw": 0.238,
+    "home": 0.2371,
+    "draw": 0.2379,
     "away": 0.525,
-    "over25": 0.6167,
-    "xg_home": 1.2496,
-    "xg_away": 1.9342,
+    "over25": 0.6168,
+    "xg_home": 1.25,
+    "xg_away": 1.9343,
     "top_score": "1-1"
    },
    "bet365": {
@@ -147,144 +267,14 @@
     "home": -0.0152,
     "draw": -0.0248,
     "away": 0.04,
-    "over25": 0.03
+    "over25": 0.0301
    },
    "flag": null,
    "result": {
     "home_goals": 0,
     "away_goals": 6,
     "outcome": "away"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-13",
-   "time": "14:00",
-   "home": "Arsenal",
-   "away": "Bournemouth",
-   "model": {
-    "home": 0.6149,
-    "draw": 0.2381,
-    "away": 0.1469,
-    "over25": 0.4942,
-    "xg_home": 1.8531,
-    "xg_away": 0.7978,
-    "top_score": "1-0"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.57,
-     "draw": 3.9,
-     "away": 6.0,
-     "over25": 1.8,
-     "under25": 2.0
-    },
-    "fair_prob": {
-     "home": 0.6009,
-     "draw": 0.2419,
-     "away": 0.1572,
-     "over25": 0.5263
-    }
-   },
-   "value": {
-    "home": 0.0141,
-    "draw": -0.0038,
-    "away": -0.0103,
-    "over25": -0.0321
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 4,
-    "away_goals": 1,
-    "outcome": "home"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-13",
-   "time": "14:00",
-   "home": "Brighton",
-   "away": "Everton",
-   "model": {
-    "home": 0.5229,
-    "draw": 0.2721,
-    "away": 0.205,
-    "over25": 0.4535,
-    "xg_home": 1.5844,
-    "xg_away": 0.9051,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.7,
-     "draw": 3.8,
-     "away": 5.0,
-     "over25": 1.73,
-     "under25": 2.1
-    },
-    "fair_prob": {
-     "home": 0.5595,
-     "draw": 0.2503,
-     "away": 0.1902,
-     "over25": 0.5483
-    }
-   },
-   "value": {
-    "home": -0.0366,
-    "draw": 0.0218,
-    "away": 0.0148,
-    "over25": -0.0948
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 2,
-    "away_goals": 1,
-    "outcome": "home"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-13",
-   "time": "14:00",
-   "home": "Sunderland",
-   "away": "Nott'm Forest",
-   "model": {
-    "home": 0.341,
-    "draw": 0.3188,
-    "away": 0.3402,
-    "over25": 0.3618,
-    "xg_home": 1.0719,
-    "xg_away": 1.0704,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.8,
-     "draw": 3.1,
-     "away": 2.15,
-     "over25": 2.38,
-     "under25": 1.57
-    },
-    "fair_prob": {
-     "home": 0.2504,
-     "draw": 0.307,
-     "away": 0.4426,
-     "over25": 0.3975
-    }
-   },
-   "value": {
-    "home": 0.0906,
-    "draw": 0.0118,
-    "away": -0.1024,
-    "over25": -0.0357
-   },
-   "flag": "home",
-   "result": {
-    "home_goals": 2,
-    "away_goals": 2,
-    "outcome": "draw"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-12",
@@ -294,10 +284,10 @@
    "model": {
     "home": 0.6092,
     "draw": 0.2126,
-    "away": 0.1783,
+    "away": 0.1782,
     "over25": 0.6487,
-    "xg_home": 2.2064,
-    "xg_away": 1.1345,
+    "xg_home": 2.2066,
+    "xg_away": 1.1344,
     "top_score": "2-1"
    },
    "bet365": {
@@ -318,7 +308,7 @@
    "value": {
     "home": 0.0213,
     "draw": 0.0009,
-    "away": -0.0222,
+    "away": -0.0223,
     "over25": -0.0076
    },
    "flag": null,
@@ -326,51 +316,7 @@
     "home_goals": 3,
     "away_goals": 3,
     "outcome": "draw"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-12",
-   "time": "15:00",
-   "home": "Fulham",
-   "away": "Brentford",
-   "model": {
-    "home": 0.3251,
-    "draw": 0.2816,
-    "away": 0.3933,
-    "over25": 0.492,
-    "xg_home": 1.2475,
-    "xg_away": 1.3942,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.1,
-     "draw": 3.5,
-     "away": 2.25,
-     "over25": 1.73,
-     "under25": 2.1
-    },
-    "fair_prob": {
-     "home": 0.3064,
-     "draw": 0.2714,
-     "away": 0.4222,
-     "over25": 0.5483
-    }
-   },
-   "value": {
-    "home": 0.0187,
-    "draw": 0.0102,
-    "away": -0.0289,
-    "over25": -0.0563
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 0,
-    "away_goals": 2,
-    "outcome": "away"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-12",
@@ -382,8 +328,8 @@
     "draw": 0.2308,
     "away": 0.5507,
     "over25": 0.6271,
-    "xg_home": 1.2169,
-    "xg_away": 2.0167,
+    "xg_home": 1.217,
+    "xg_away": 2.0169,
     "top_score": "1-1"
    },
    "bet365": {
@@ -403,8 +349,8 @@
    },
    "value": {
     "home": -0.0337,
-    "draw": -0.0319,
-    "away": 0.0656,
+    "draw": -0.032,
+    "away": 0.0657,
     "over25": 0.0788
    },
    "flag": "away",
@@ -412,8 +358,49 @@
     "home_goals": 0,
     "away_goals": 3,
     "outcome": "away"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "time": "15:00",
+   "home": "Fulham",
+   "away": "Brentford",
+   "model": {
+    "home": 0.325,
+    "draw": 0.2816,
+    "away": 0.3934,
+    "over25": 0.4919,
+    "xg_home": 1.2472,
+    "xg_away": 1.3942,
+    "top_score": "1-1"
    },
-   "provisional": true
+   "bet365": {
+    "odds": {
+     "home": 3.1,
+     "draw": 3.5,
+     "away": 2.25,
+     "over25": 1.73,
+     "under25": 2.1
+    },
+    "fair_prob": {
+     "home": 0.3064,
+     "draw": 0.2714,
+     "away": 0.4222,
+     "over25": 0.5483
+    }
+   },
+   "value": {
+    "home": 0.0186,
+    "draw": 0.0102,
+    "away": -0.0288,
+    "over25": -0.0564
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 0,
+    "away_goals": 2,
+    "outcome": "away"
+   }
   },
   {
    "date": "2026-12-12",
@@ -425,8 +412,8 @@
     "draw": 0.2556,
     "away": 0.221,
     "over25": 0.5306,
-    "xg_home": 1.7399,
-    "xg_away": 1.0605,
+    "xg_home": 1.7398,
+    "xg_away": 1.0604,
     "top_score": "1-1"
    },
    "bet365": {
@@ -455,427 +442,6 @@
     "home_goals": 0,
     "away_goals": 0,
     "outcome": "draw"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:30",
-   "home": "Tottenham",
-   "away": "Arsenal",
-   "model": {
-    "home": 0.191,
-    "draw": 0.2617,
-    "away": 0.5474,
-    "over25": 0.4691,
-    "xg_home": 0.8884,
-    "xg_away": 1.6623,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 4.1,
-     "draw": 3.5,
-     "away": 1.91,
-     "over25": 1.91,
-     "under25": 1.91
-    },
-    "fair_prob": {
-     "home": 0.2316,
-     "draw": 0.2713,
-     "away": 0.4971,
-     "over25": 0.5
-    }
-   },
-   "value": {
-    "home": -0.0406,
-    "draw": -0.0096,
-    "away": 0.0502,
-    "over25": -0.0309
-   },
-   "flag": "away",
-   "result": {
-    "home_goals": 1,
-    "away_goals": 1,
-    "outcome": "draw"
-   }
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "home": "Everton",
-   "away": "Fulham",
-   "model": {
-    "home": 0.3928,
-    "draw": 0.31,
-    "away": 0.2972,
-    "over25": 0.3792,
-    "xg_home": 1.1988,
-    "xg_away": 1.0084,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.35,
-     "draw": 3.3,
-     "away": 3.1,
-     "over25": 1.91,
-     "under25": 1.91
-    },
-    "fair_prob": {
-     "home": 0.4048,
-     "draw": 0.2883,
-     "away": 0.3069,
-     "over25": 0.5
-    }
-   },
-   "value": {
-    "home": -0.0121,
-    "draw": 0.0217,
-    "away": -0.0097,
-    "over25": -0.1208
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 2,
-    "away_goals": 2,
-    "outcome": "draw"
-   }
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "home": "Newcastle",
-   "away": "Sunderland",
-   "model": {
-    "home": 0.5317,
-    "draw": 0.2628,
-    "away": 0.2056,
-    "over25": 0.4819,
-    "xg_home": 1.6564,
-    "xg_away": 0.9451,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.73,
-     "draw": 3.9,
-     "away": 4.33,
-     "over25": 1.8,
-     "under25": 2.0
-    },
-    "fair_prob": {
-     "home": 0.5426,
-     "draw": 0.2407,
-     "away": 0.2168,
-     "over25": 0.5263
-    }
-   },
-   "value": {
-    "home": -0.0109,
-    "draw": 0.0221,
-    "away": -0.0112,
-    "over25": -0.0444
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 0,
-    "away_goals": 1,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "20:00",
-   "home": "Brentford",
-   "away": "Man City",
-   "model": {
-    "home": 0.3103,
-    "draw": 0.2581,
-    "away": 0.4316,
-    "over25": 0.5767,
-    "xg_home": 1.3613,
-    "xg_away": 1.6381,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.4,
-     "draw": 4.0,
-     "away": 1.95,
-     "over25": 1.53,
-     "under25": 2.5
-    },
-    "fair_prob": {
-     "home": 0.2783,
-     "draw": 0.2365,
-     "away": 0.4852,
-     "over25": 0.6203
-    }
-   },
-   "value": {
-    "home": 0.032,
-    "draw": 0.0216,
-    "away": -0.0536,
-    "over25": -0.0437
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 1,
-    "away_goals": 1,
-    "outcome": "draw"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "15:00",
-   "home": "Bournemouth",
-   "away": "Hull",
-   "model": {
-    "home": 0.4748,
-    "draw": 0.2797,
-    "away": 0.2455,
-    "over25": 0.4572,
-    "xg_home": 1.4952,
-    "xg_away": 1.0088,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.4,
-     "draw": 5.0,
-     "away": 7.0,
-     "over25": 1.62,
-     "under25": 2.3
-    },
-    "fair_prob": {
-     "home": 0.6757,
-     "draw": 0.1892,
-     "away": 0.1351,
-     "over25": 0.5867
-    }
-   },
-   "value": {
-    "home": -0.2009,
-    "draw": 0.0905,
-    "away": 0.1104,
-    "over25": -0.1295
-   },
-   "flag": "away",
-   "result": {
-    "home_goals": 0,
-    "away_goals": 2,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "12:30",
-   "home": "Chelsea",
-   "away": "Liverpool",
-   "model": {
-    "home": 0.3378,
-    "draw": 0.2464,
-    "away": 0.4158,
-    "over25": 0.6349,
-    "xg_home": 1.5436,
-    "xg_away": 1.7281,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.4,
-     "draw": 3.8,
-     "away": 2.0,
-     "over25": 1.5,
-     "under25": 2.63
-    },
-    "fair_prob": {
-     "home": 0.2782,
-     "draw": 0.2489,
-     "away": 0.4729,
-     "over25": 0.6368
-    }
-   },
-   "value": {
-    "home": 0.0597,
-    "draw": -0.0025,
-    "away": -0.0571,
-    "over25": -0.0019
-   },
-   "flag": "home",
-   "result": {
-    "home_goals": 3,
-    "away_goals": 0,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "15:00",
-   "home": "Aston Villa",
-   "away": "Crystal Palace",
-   "model": {
-    "home": 0.5601,
-    "draw": 0.2351,
-    "away": 0.2048,
-    "over25": 0.5881,
-    "xg_home": 1.9436,
-    "xg_away": 1.1073,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.65,
-     "draw": 4.2,
-     "away": 5.0,
-     "over25": 1.57,
-     "under25": 2.38
-    },
-    "fair_prob": {
-     "home": 0.5804,
-     "draw": 0.228,
-     "away": 0.1915,
-     "over25": 0.6025
-    }
-   },
-   "value": {
-    "home": -0.0203,
-    "draw": 0.007,
-    "away": 0.0132,
-    "over25": -0.0144
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 3,
-    "away_goals": 3,
-    "outcome": "draw"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "17:30",
-   "home": "Nott'm Forest",
-   "away": "Brighton",
-   "model": {
-    "home": 0.322,
-    "draw": 0.2832,
-    "away": 0.3948,
-    "over25": 0.4798,
-    "xg_home": 1.2188,
-    "xg_away": 1.3741,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.0,
-     "draw": 3.4,
-     "away": 2.38,
-     "over25": 1.91,
-     "under25": 1.91
-    },
-    "fair_prob": {
-     "home": 0.3182,
-     "draw": 0.2807,
-     "away": 0.4011,
-     "over25": 0.5
-    }
-   },
-   "value": {
-    "home": 0.0038,
-    "draw": 0.0024,
-    "away": -0.0063,
-    "over25": -0.0202
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 0,
-    "away_goals": 0,
-    "outcome": "draw"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "15:00",
-   "home": "Leeds",
-   "away": "Ipswich",
-   "model": {
-    "home": 0.6531,
-    "draw": 0.2096,
-    "away": 0.1374,
-    "over25": 0.5812,
-    "xg_home": 2.1342,
-    "xg_away": 0.8856,
-    "top_score": "2-0"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.45,
-     "draw": 4.75,
-     "away": 6.25,
-     "over25": 1.73,
-     "under25": 2.1
-    },
-    "fair_prob": {
-     "home": 0.6505,
-     "draw": 0.1986,
-     "away": 0.1509,
-     "over25": 0.5483
-    }
-   },
-   "value": {
-    "home": 0.0026,
-    "draw": 0.011,
-    "away": -0.0136,
-    "over25": 0.0329
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 2,
-    "away_goals": 1,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-05",
-   "time": "16:35",
-   "home": "Man United",
-   "away": "Coventry",
-   "model": {
-    "home": 0.6099,
-    "draw": 0.2133,
-    "away": 0.1768,
-    "over25": 0.6383,
-    "xg_home": 2.1795,
-    "xg_away": 1.1094,
-    "top_score": "2-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.5,
-     "draw": 4.75,
-     "away": 5.5,
-     "over25": 1.44,
-     "under25": 2.75
-    },
-    "fair_prob": {
-     "home": 0.6295,
-     "draw": 0.1988,
-     "away": 0.1717,
-     "over25": 0.6563
-    }
-   },
-   "value": {
-    "home": -0.0196,
-    "draw": 0.0145,
-    "away": 0.0051,
-    "over25": -0.018
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 3,
-    "away_goals": 1,
-    "outcome": "home"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-14T22:23:24Z",
+ "generated_at": "2026-12-14T22:53:48Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-14T22:26:26Z",
+ "injuries_updated": "2026-12-14T22:56:57Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -31,8 +31,8 @@
   },
   "market_gap": {
    "games": 11,
-   "elo": 0.082,
-   "elo_injuries": 0.0367
+   "elo": 0.0788,
+   "elo_injuries": 0.0365
   }
  },
  "matches": [
@@ -43,9 +43,9 @@
    "away": "Toronto Raptors",
    "postseason": false,
    "model": {
-    "home": 0.5802,
-    "away": 0.4198,
-    "spread": 2.6753,
+    "home": 0.5878,
+    "away": 0.4122,
+    "spread": 2.9353,
     "elo_home": 1429.0797,
     "elo_away": 1504.8989,
     "b2b_home": false,
@@ -57,21 +57,21 @@
    },
    "injury_points": {
     "home": 0.0,
-    "away": 2.0
+    "away": 2.26
    },
    "pinnacle": {
     "odds": {
-     "home": 2.03,
-     "away": 1.89
+     "home": 1.98,
+     "away": 1.94
     },
     "fair_prob": {
-     "home": 0.4821,
-     "away": 0.5179
+     "home": 0.4949,
+     "away": 0.5051
     }
    },
    "value": {
-    "home": 0.098,
-    "away": -0.098
+    "home": 0.0929,
+    "away": -0.0929
    },
    "flag": "home",
    "injuries": {
@@ -87,6 +87,15 @@
      }
     ],
     "away": [
+     {
+      "player": "Collin Murray-Boyles",
+      "position": "F",
+      "status": "Out",
+      "injury": "Lower Leg",
+      "return_date": "2026-12-16",
+      "comment": "Murray-Boyles (leg) has been ruled out for Monday's game against the Hornets, Sam Perley of the Hornets' official site reports.",
+      "impact": 0.37
+     },
      {
       "player": "RJ Barrett",
       "position": "F",
@@ -104,15 +113,6 @@
       "return_date": "2026-12-22",
       "comment": "Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Collin Murray-Boyles",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Lower Leg",
-      "return_date": "2026-12-14",
-      "comment": "Murray-Boyles is questionable for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
-      "impact": 0.11
      }
     ]
    }
@@ -142,17 +142,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.3,
-     "away": 3.89
+     "home": 1.31,
+     "away": 3.85
     },
     "fair_prob": {
-     "home": 0.7495,
-     "away": 0.2505
+     "home": 0.7461,
+     "away": 0.2539
     }
    },
    "value": {
-    "home": 0.0157,
-    "away": -0.0157
+    "home": 0.0191,
+    "away": -0.0191
    },
    "flag": null,
    "injuries": {
@@ -171,8 +171,8 @@
       "position": "C",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-14",
-      "comment": "Duren (hamstring, ankle) is doubtful for Monday's game against the Nets.",
+      "return_date": "2026-12-16",
+      "comment": "Duren (hamstring/ankle) is listed as out for Monday's game versus Brooklyn.",
       "impact": 0.22
      },
      {
@@ -259,17 +259,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.11,
-     "away": 1.82
+     "home": 2.12,
+     "away": 1.81
     },
     "fair_prob": {
-     "home": 0.4631,
-     "away": 0.5369
+     "home": 0.4606,
+     "away": 0.5394
     }
    },
    "value": {
-    "home": 0.022,
-    "away": -0.022
+    "home": 0.0245,
+    "away": -0.0245
    },
    "flag": null,
    "injuries": {
@@ -391,16 +391,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.34,
-     "away": 3.52
+     "away": 3.5
     },
     "fair_prob": {
-     "home": 0.7243,
-     "away": 0.2757
+     "home": 0.7231,
+     "away": 0.2769
     }
    },
    "value": {
-    "home": 0.0286,
-    "away": -0.0286
+    "home": 0.0297,
+    "away": -0.0297
    },
    "flag": null,
    "injuries": {
@@ -682,17 +682,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.93,
-     "away": 1.97
+     "home": 1.96,
+     "away": 1.94
     },
     "fair_prob": {
-     "home": 0.5051,
-     "away": 0.4949
+     "home": 0.4974,
+     "away": 0.5026
     }
    },
    "value": {
-    "home": -0.0257,
-    "away": 0.0257
+    "home": -0.018,
+    "away": 0.018
    },
    "flag": null,
    "injuries": {
@@ -912,17 +912,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.75,
-     "away": 2.18
+     "home": 1.88,
+     "away": 2.04
     },
     "fair_prob": {
-     "home": 0.5547,
-     "away": 0.4453
+     "home": 0.5204,
+     "away": 0.4796
     }
    },
    "value": {
-    "home": -0.0141,
-    "away": 0.0141
+    "home": 0.0202,
+    "away": -0.0202
    },
    "flag": null,
    "injuries": {
@@ -1152,16 +1152,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.36,
-     "away": 3.45
+     "away": 3.5
     },
     "fair_prob": {
-     "home": 0.7173,
-     "away": 0.2827
+     "home": 0.7202,
+     "away": 0.2798
     }
    },
    "value": {
-    "home": 0.0038,
-    "away": -0.0038
+    "home": 0.0009,
+    "away": -0.0009
    },
    "flag": null,
    "injuries": {
@@ -1259,8 +1259,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-15",
-      "comment": "Quaintance (knee) has been ruled out for Friday's game against the Mavericks."
+      "return_date": "2027-01-01",
+      "comment": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
      },
      {
       "player": "Keldon Johnson",
@@ -1272,12 +1272,21 @@
       "impact": 0.0
      },
      {
+      "player": "Luke Kornet",
+      "position": "C",
+      "status": "Out",
+      "injury": "Personal",
+      "return_date": "2026-12-16",
+      "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "impact": 0.0
+     },
+     {
       "player": "Dylan Harper",
       "position": "G",
       "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-15",
-      "comment": "Harper (ankle) has been ruled out for Sunday's game against the Clippers, Ohm Youngmisuk of ESPN.com reports.",
+      "comment": "Harper (ankle) is questionable for Tuesday's game versus Cleveland, Jared Weiss of The Athletic reports.",
       "impact": 0.73
      }
     ]
@@ -1554,8 +1563,8 @@
       "position": "C",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-14",
-      "comment": "Duren (hamstring, ankle) is doubtful for Monday's game against the Nets.",
+      "return_date": "2026-12-16",
+      "comment": "Duren (hamstring/ankle) is listed as out for Monday's game versus Brooklyn.",
       "impact": 0.22
      },
      {
@@ -1920,9 +1929,9 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.368,
-    "away": 0.632,
-    "spread": -4.4732,
+    "home": 0.3607,
+    "away": 0.6393,
+    "spread": -4.7332,
     "elo_home": 1504.8989,
     "elo_away": 1691.7771,
     "b2b_home": false,
@@ -1933,7 +1942,7 @@
     }
    },
    "injury_points": {
-    "home": 2.0,
+    "home": 2.26,
     "away": 2.14
    },
    "pinnacle": null,
@@ -1941,6 +1950,15 @@
    "flag": null,
    "injuries": {
     "home": [
+     {
+      "player": "Collin Murray-Boyles",
+      "position": "F",
+      "status": "Out",
+      "injury": "Lower Leg",
+      "return_date": "2026-12-16",
+      "comment": "Murray-Boyles (leg) has been ruled out for Monday's game against the Hornets, Sam Perley of the Hornets' official site reports.",
+      "impact": 0.37
+     },
      {
       "player": "RJ Barrett",
       "position": "F",
@@ -1958,15 +1976,6 @@
       "return_date": "2026-12-22",
       "comment": "Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Collin Murray-Boyles",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Lower Leg",
-      "return_date": "2026-12-14",
-      "comment": "Murray-Boyles is questionable for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
-      "impact": 0.11
      }
     ],
     "away": [
@@ -1984,8 +1993,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-15",
-      "comment": "Quaintance (knee) has been ruled out for Friday's game against the Mavericks."
+      "return_date": "2027-01-01",
+      "comment": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
      },
      {
       "player": "Keldon Johnson",
@@ -1997,12 +2006,21 @@
       "impact": 0.0
      },
      {
+      "player": "Luke Kornet",
+      "position": "C",
+      "status": "Out",
+      "injury": "Personal",
+      "return_date": "2026-12-16",
+      "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "impact": 0.0
+     },
+     {
       "player": "Dylan Harper",
       "position": "G",
       "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-15",
-      "comment": "Harper (ankle) has been ruled out for Sunday's game against the Clippers, Ohm Youngmisuk of ESPN.com reports.",
+      "comment": "Harper (ankle) is questionable for Tuesday's game versus Cleveland, Jared Weiss of The Athletic reports.",
       "impact": 0.73
      }
     ]

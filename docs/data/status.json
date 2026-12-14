@@ -1,26 +1,26 @@
 {
- "generated_at": "2026-12-14T22:23:24Z",
+ "generated_at": "2026-12-14T22:53:48Z",
  "warn_hours": 30.0,
  "alert_hours": 48.0,
  "sources": {
   "football_data": {
    "name": "football-data.co.uk",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
-   "lag": "SP1: sin resultados después del 2026-12-07; ESPN ya tiene 10 partidos terminados (hace 3 días el primero); E0: sin resultados después del 2026-12-06; ESPN ya tiene 10 partidos terminados (hace 2 días el primero)",
+   "lag": null,
    "info": {
-    "upcoming": 2,
-    "results_until_SP1": "2026-12-07",
-    "results_until_E0": "2026-12-06"
+    "upcoming": 0,
+    "results_until_SP1": "2026-12-14",
+    "results_until_E0": "2026-12-14"
    }
   },
   "espn_form": {
    "name": "ESPN (forma del fútbol)",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
    "lag": null,
    "info": {}
@@ -28,8 +28,8 @@
   "fpl": {
    "name": "Fantasy Premier League",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
    "lag": null,
    "info": {
@@ -39,8 +39,8 @@
   "balldontlie": {
    "name": "balldontlie",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
    "lag": null,
    "info": {
@@ -50,32 +50,32 @@
   "odds_api": {
    "name": "The Odds API",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
    "lag": null,
    "info": {
-    "events": 10,
-    "credits_remaining": 480,
-    "credits_used": 20
+    "events": 11,
+    "credits_remaining": 479,
+    "credits_used": 21
    }
   },
   "espn_injuries": {
    "name": "ESPN (bajas NBA)",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
    "lag": null,
    "info": {
-    "injuries": 99
+    "injuries": 100
    }
   },
   "espn_players": {
    "name": "ESPN (jugadores NBA)",
    "ok": true,
-   "last_attempt": "2026-12-14T22:23:24Z",
-   "last_success": "2026-12-14T22:23:24Z",
+   "last_attempt": "2026-12-14T22:53:48Z",
+   "last_success": "2026-12-14T22:53:48Z",
    "error": null,
    "lag": null,
    "info": {
