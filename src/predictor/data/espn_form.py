@@ -1,0 +1,191 @@
+"""Forma reciente de cada equipo de fútbol (últimos partidos con estadísticas) desde ESPN.
+
+football-data.co.uk trae tiros y córners, pero no la posesión. El marcador diario de ESPN
+(``scoreboard``) sí la trae, no pide clave y cubre LaLiga y Premier. No es una API oficial
+ni documentada: puede cambiar sin aviso. Por eso todo error se convierte en
+``FormDataError`` y el pipeline sigue sin este bloque.
+
+Formato verificado con datos reales (14-dic-2026), ``.../soccer/{liga}/scoreboard?dates=AAAAMMDD``::
+
+    {"leagues": [{"calendar": ["2026-08-21T07:00Z", ...]}],   # días con partidos de la temporada
+     "events": [{"date": "2026-12-13T14:00Z",
+                 "status": {"type": {"completed": true, "state": "post"}},
+                 "competitions": [{"competitors": [
+                     {"homeAway": "home", "score": "2",
+                      "team": {"displayName": "Crystal Palace"},
+                      "statistics": [{"name": "possessionPct", "displayValue": "36"},
+                                     {"name": "totalShots", "displayValue": "9"},
+                                     {"name": "shotsOnTarget", "displayValue": "4"},
+                                     {"name": "wonCorners", "displayValue": "0"}, ...]}, ...]}]}]}
+
+El filtro por rango de fechas (``dates=A-B``) responde 400 para el fútbol, así que se pide
+un día cada vez, recorriendo hacia atrás los días del calendario de la liga.
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from datetime import date, datetime
+from typing import Any, Callable, Mapping
+
+import pandas as pd
+import requests
+
+log = logging.getLogger(__name__)
+
+HttpGet = Callable[..., requests.Response]
+
+# Estadística de ESPN → nombre en el JSON de la web
+STATS = {"possessionPct": "possession", "totalShots": "shots",
+         "shotsOnTarget": "shots_on_target", "wonCorners": "corners"}
+COLUMNS = ["date", "home", "away", "home_goals", "away_goals",
+           *[f"{side}_{s}" for side in ("home", "away") for s in STATS.values()]]
+
+
+class FormDataError(RuntimeError):
+    """Error de descarga o de formato en el marcador de ESPN."""
+
+
+@dataclass(frozen=True)
+class FormSettings:
+    url: str                      # con {league}
+    espn_league: str              # esp.1, eng.1...
+    matches: int = 5              # partidos por equipo
+    teams: int = 20               # equipos de la liga (para saber cuándo parar)
+    max_days: int = 25            # tope de días con partidos que se consultan
+    timeout: float = 30.0
+    source: str = "ESPN"
+    team_aliases: Mapping[str, str] | None = None
+
+    @classmethod
+    def from_config(cls, common: Mapping[str, Any], league_cfg: Mapping[str, Any]) -> "FormSettings":
+        return cls(url=common["url"], espn_league=league_cfg["espn_league"],
+                   matches=int(common.get("matches", 5)), teams=int(league_cfg.get("teams", 20)),
+                   max_days=int(common.get("max_days", 25)), timeout=float(common.get("timeout", 30)),
+                   source=common.get("source", "ESPN"),
+                   team_aliases=league_cfg.get("team_aliases") or {})
+
+
+def fetch_scoreboard(settings: FormSettings, day: date, *,
+                     http_get: HttpGet = requests.get) -> dict[str, Any]:
+    """Marcador de un día (todos los partidos de la liga en esa fecha de ESPN)."""
+    url = settings.url.format(league=settings.espn_league)
+    try:
+        resp = http_get(url, params={"dates": day.strftime("%Y%m%d")}, timeout=settings.timeout,
+                        headers={"User-Agent": "predictor-deportivo"})
+    except requests.RequestException as exc:
+        raise FormDataError(f"No se pudo conectar con ESPN: {exc}") from exc
+    if resp.status_code != 200:
+        raise FormDataError(f"ESPN respondió {resp.status_code} para {day}: {resp.text[:200]}")
+    try:
+        data = resp.json()
+    except ValueError as exc:
+        raise FormDataError("ESPN devolvió una respuesta que no es JSON") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        raise FormDataError(f"Respuesta inesperada de ESPN: {str(data)[:200]}")
+    return data
+
+
+def match_days(data: Mapping[str, Any], today: date) -> list[date]:
+    """Días con partidos del calendario de la liga hasta ``today`` incluido, del más reciente al más antiguo."""
+    try:
+        cal = data["leagues"][0]["calendar"]
+        days = {datetime.fromisoformat(str(d).replace("Z", "+00:00")).date() for d in cal}
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise FormDataError(f"Calendario inesperado en ESPN ({exc!r})") from exc
+    return sorted((d for d in days if d <= today), reverse=True)
+
+
+def _stat(stats: list[Mapping[str, Any]], name: str) -> float | None:
+    for s in stats:
+        if s.get("name") == name:
+            try:
+                return float(s.get("displayValue"))
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def parse_scoreboard(data: Mapping[str, Any], aliases: Mapping[str, str] | None = None) -> pd.DataFrame:
+    """Una fila por partido terminado, con goles y estadísticas de cada lado."""
+    aliases = aliases or {}
+    rows = []
+    try:
+        for ev in data["events"]:
+            status = ev["status"]["type"]
+            if not status.get("completed") or status.get("state") != "post":
+                continue  # aplazados, suspendidos y en juego
+            sides = {c["homeAway"]: c for c in ev["competitions"][0]["competitors"]}
+            row: dict[str, Any] = {"date": pd.Timestamp(ev["date"]).tz_convert(None).normalize()}
+            for side in ("home", "away"):
+                c = sides[side]
+                name = c["team"]["displayName"]
+                row[side] = aliases.get(name, name)
+                row[f"{side}_goals"] = int(c["score"])
+                for espn, key in STATS.items():
+                    row[f"{side}_{key}"] = _stat(c.get("statistics") or [], espn)
+            rows.append(row)
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise FormDataError(f"Formato inesperado en el marcador de ESPN ({exc!r})") from exc
+    return pd.DataFrame(rows, columns=COLUMNS)
+
+
+def _enough(df: pd.DataFrame, settings: FormSettings) -> bool:
+    counts = pd.concat([df.home, df.away]).value_counts()
+    return len(counts) >= settings.teams and int(counts.min()) >= settings.matches
+
+
+def collect_matches(settings: FormSettings, today: date, *,
+                    http_get: HttpGet = requests.get) -> pd.DataFrame:
+    """Partidos terminados recientes: recorre hacia atrás los días con partidos hasta que todos
+    los equipos tienen ``settings.matches`` partidos o se llega a ``settings.max_days`` días."""
+    first = fetch_scoreboard(settings, today, http_get=http_get)
+    frames = [parse_scoreboard(first, settings.team_aliases)]
+    for day in [d for d in match_days(first, today) if d != today][: settings.max_days]:
+        if _enough(pd.concat(frames, ignore_index=True), settings):
+            break
+        frames.append(parse_scoreboard(fetch_scoreboard(settings, day, http_get=http_get),
+                                       settings.team_aliases))
+    df = pd.concat(frames, ignore_index=True).drop_duplicates(["date", "home", "away"])
+    if not _enough(df, settings):
+        log.warning("ESPN %s: algún equipo tiene menos de %d partidos tras %d días",
+                    settings.espn_league, settings.matches, settings.max_days)
+    return df.sort_values("date", ascending=False, ignore_index=True)
+
+
+def _num(v: Any) -> float | None:
+    return None if v is None or pd.isna(v) else float(v)
+
+
+def _mean(values: list[float | None]) -> float | None:
+    vals = [v for v in values if v is not None]
+    return round(sum(vals) / len(vals), 1) if vals else None
+
+
+def team_form(df: pd.DataFrame, team: str, n: int) -> dict[str, Any] | None:
+    """Últimos ``n`` partidos de un equipo (del más reciente al más antiguo) y sus medias."""
+    g = df[(df.home == team) | (df.away == team)].sort_values("date", ascending=False).head(n)
+    if g.empty:
+        return None
+    matches = []
+    for r in g.to_dict("records"):
+        us, them = ("home", "away") if r["home"] == team else ("away", "home")
+        gf, ga = int(r[f"{us}_goals"]), int(r[f"{them}_goals"])
+        matches.append({
+            "date": r["date"].strftime("%Y-%m-%d"),
+            "opponent": r[them],
+            "venue": "H" if us == "home" else "A",
+            "goals_for": gf, "goals_against": ga,
+            "result": "W" if gf > ga else "L" if gf < ga else "D",
+            **{k: _num(r[f"{us}_{k}"]) for k in STATS.values()},
+            "shots_against": _num(r[f"{them}_shots"]),
+            "shots_on_target_against": _num(r[f"{them}_shots_on_target"]),
+        })
+    keys = [*STATS.values(), "shots_against", "shots_on_target_against", "goals_for", "goals_against"]
+    return {"matches": matches, "avg": {k: _mean([m[k] for m in matches]) for k in keys}}
+
+
+def form_by_team(df: pd.DataFrame, n: int) -> dict[str, dict[str, Any]]:
+    teams = sorted(set(df.home) | set(df.away))
+    return {t: f for t in teams if (f := team_form(df, t, n)) is not None}

@@ -23,7 +23,7 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
-from predictor.data import espn_injuries, fpl_injuries, odds_api
+from predictor.data import espn_form, espn_injuries, fpl_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, load_fixtures,
                                           load_history)
 from predictor.export import iso, league_payload, write_json
@@ -106,8 +106,10 @@ def main() -> int:
                                 margin_method=margin).iloc[::-1]
 
         injuries, source = load_football_injuries(cfg, league, hist)
+        form, form_source = load_football_form(cfg, league, hist, today)
         write_json(out_dir / f"predictions_{league}.json",
-                   league_payload(league, name, model_info, upcoming, recent, now, injuries, source))
+                   league_payload(league, name, model_info, upcoming, recent, now, injuries, source,
+                                  form, form_source))
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
 
     summary_path = out_dir / "backtest_summary.json"
@@ -239,6 +241,32 @@ def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame
         warn(f"Equipos de las bajas de {settings.source} sin equivalente en football-data "
              f"(añadir a football.injuries.{league}.team_aliases): {sorted(unknown)}", title=league)
     return fpl_injuries.injuries_by_team(df), settings.source
+
+
+def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date
+                       ) -> tuple[dict[str, dict[str, Any]] | None, str | None]:
+    """Últimos partidos con estadísticas de cada equipo de una liga y el nombre de su fuente.
+
+    (None, None) si la liga no tiene fuente configurada; (None, fuente) si la descarga falla.
+    """
+    fcfg = cfg["football"].get("form") or {}
+    lcfg = (fcfg.get("leagues") or {}).get(league)
+    if not lcfg:
+        return None, None
+    settings = espn_form.FormSettings.from_config(fcfg, lcfg)
+    try:
+        df = espn_form.collect_matches(settings, today)
+    except espn_form.FormDataError as exc:
+        warn(f"{league} sin forma reciente: fallo en {settings.source}: {exc}", title=league)
+        return None, settings.source
+    log.info("%s: forma reciente de %d partidos desde %s (%s)", league, len(df),
+             df.date.min().date() if len(df) else "-", settings.source)
+    current = hist[hist.season == hist.season.max()]
+    unknown = (set(df.home) | set(df.away)) - (set(current.home) | set(current.away))
+    if unknown:
+        warn(f"Equipos de {settings.source} sin equivalente en football-data "
+             f"(añadir a football.form.leagues.{league}.team_aliases): {sorted(unknown)}", title=league)
+    return espn_form.form_by_team(df, settings.matches), settings.source
 
 
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],

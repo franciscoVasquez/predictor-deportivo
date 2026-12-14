@@ -72,8 +72,51 @@ function matchCard(m) {
         <div>Más de 2,5<b>${pct(m.model.over25)}</b>${fair?.over25 != null ? `<span class="muted">B365 ${pct(fair.over25)}</span>` : ""}</div>
       </div>
       ${values}
+      ${formBlock(m)}
       ${injuriesBlock(m, false)}
     </article>`;
+}
+
+// ------------------------------------------------------------------ forma reciente (fútbol)
+
+const RESULT_LETTER = { W: "V", D: "E", L: "D" };
+const RESULT_TEXT = { W: "victoria", D: "empate", L: "derrota" };
+const dec1 = (v) => (v == null ? "–" : v.toFixed(1).replace(".", ",").replace(",0", ""));
+
+function formPill(g) {
+  const stats = [
+    g.possession != null && `posesión ${dec1(g.possession)} %`,
+    g.shots != null && `tiros ${g.shots}${g.shots_on_target != null ? ` (${g.shots_on_target} a puerta)` : ""}`,
+    g.corners != null && `córners ${g.corners}`,
+  ].filter(Boolean).join(" · ");
+  const title = `${formatDate(g.date)} · ${g.venue === "H" ? "en casa" : "fuera"} vs ${g.opponent}: ` +
+    `${g.goals_for}-${g.goals_against} (${RESULT_TEXT[g.result]})${stats ? ` · ${stats}` : ""}`;
+  return `<span class="pill r${g.result}" title="${esc(title)}">${RESULT_LETTER[g.result]}</span>`;
+}
+
+// Últimos partidos de cada equipo (V/E/D, del más reciente al más antiguo) y sus medias.
+function formBlock(m) {
+  if (!m.form || (!m.form.home && !m.form.away)) return "";
+  const f = { home: m.form.home, away: m.form.away };
+  const n = Math.max(f.home?.matches.length ?? 0, f.away?.matches.length ?? 0);
+  const pills = (k, team) => `<div class="form-line"><span class="muted">${esc(team)}</span>` +
+    (f[k] ? `<span class="pills">${f[k].matches.map(formPill).join("")}</span>` : ` <span class="muted">sin datos</span>`) + "</div>";
+  const rows = [
+    ["Posesión", "possession", (v) => (v == null ? "–" : `${dec1(v)} %`)],
+    ["Tiros", "shots", dec1],
+    ["A puerta", "shots_on_target", dec1],
+    ["Tiros recibidos", "shots_against", dec1],
+    ["Córners", "corners", dec1],
+    ["Goles a favor", "goals_for", dec1],
+    ["Goles en contra", "goals_against", dec1],
+  ].map(([label, key, fmt]) =>
+    `<tr><td>${label}</td><td class="num">${fmt(f.home?.avg[key])}</td><td class="num">${fmt(f.away?.avg[key])}</td></tr>`).join("");
+  return `<div class="form">
+    <b>Últimos ${n} partidos</b>
+    ${pills("home", m.home)}${pills("away", m.away)}
+    <table class="form-avg"><thead><tr><th>Media por partido</th><th class="num">Local</th><th class="num">Visit.</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+  </div>`;
 }
 
 function recentTable(rows) {
@@ -126,7 +169,12 @@ function renderLeague(code) {
         ${esc(d.injuries_source)}. Son informativas: el modelo no las tiene en cuenta. Pasa el ratón
         (o mantén pulsado) sobre un jugador para ver el detalle.`
       : d.injuries_source ? "No se han podido descargar las bajas en esta actualización."
-      : "Las bajas solo están disponibles para la Premier: no hay fuente gratuita para esta liga."}</p>
+      : "Las bajas solo están disponibles para la Premier: no hay fuente gratuita para esta liga."}
+    ${d.form_ok
+      ? `<b>Últimos partidos</b>: resultados (V/E/D, el más reciente a la izquierda) y medias de posesión,
+        tiros y córners en los partidos de liga, según ${esc(d.form_source)}. Pasa el ratón (o mantén
+        pulsado) sobre cada letra para ver el partido. Son informativos: el modelo no los usa.`
+      : d.form_source ? "No se han podido descargar los últimos partidos en esta actualización." : ""}</p>
     <h2>Últimos resultados</h2>
     ${recentTable(d.recent)}`;
 }

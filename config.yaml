@@ -30,6 +30,48 @@ football:
         "Ipswich Town": "Ipswich"
         "Man Utd": "Man United"
         "Spurs": "Tottenham"
+  # Forma reciente (últimos partidos con posesión, tiros, tiros a puerta y córners) para las
+  # tarjetas de próximos partidos. football-data no trae la posesión; el marcador diario de
+  # ESPN sí, sin clave. No es una API oficial: si falla, la liga se publica sin este bloque y
+  # el run lo avisa. Es informativo: el modelo no lo usa. Formato verificado el 14-dic-2026.
+  form:
+    source: "ESPN"
+    url: "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard"
+    matches: 5               # partidos por equipo
+    max_days: 25             # tope de días con partidos consultados (una petición por día)
+    timeout: 30
+    leagues:
+      SP1:
+        espn_league: "esp.1"
+        teams: 20
+        # Nombres de ESPN → football-data (2026-27). El resto coincide.
+        team_aliases:
+          "Alavés": "Alaves"
+          "Athletic Club": "Ath Bilbao"
+          "Atlético Madrid": "Ath Madrid"
+          "Celta Vigo": "Celta"
+          "Deportivo": "La Coruna"
+          "Espanyol": "Espanol"
+          "Málaga": "Malaga"
+          "Racing Santander": "Santander"
+          "Rayo Vallecano": "Vallecano"
+          "Real Betis": "Betis"
+          "Real Sociedad": "Sociedad"
+      E0:
+        espn_league: "eng.1"
+        teams: 20
+        team_aliases:
+          "AFC Bournemouth": "Bournemouth"
+          "Brighton & Hove Albion": "Brighton"
+          "Coventry City": "Coventry"
+          "Hull City": "Hull"
+          "Ipswich Town": "Ipswich"
+          "Leeds United": "Leeds"
+          "Manchester City": "Man City"
+          "Manchester United": "Man United"
+          "Newcastle United": "Newcastle"
+          "Nottingham Forest": "Nott'm Forest"
+          "Tottenham Hotspur": "Tottenham"
 
 model:
   type: "dixon-coles"        # poisson | dixon-coles

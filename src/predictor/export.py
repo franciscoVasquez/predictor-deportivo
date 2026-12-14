@@ -37,11 +37,14 @@ def _triple(row: Mapping[str, Any], prefix: str) -> dict[str, Any]:
 
 
 def match_record(row: Mapping[str, Any],
-                 injuries: Mapping[str, list[dict[str, Any]]] | None = None) -> dict[str, Any]:
+                 injuries: Mapping[str, list[dict[str, Any]]] | None = None,
+                 form: Mapping[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """Un partido en el formato de CLAUDE.md (más hora, más/menos 2.5 y resultado si existe).
 
     Con ``injuries`` (bajas por equipo) se añaden las bajas de cada lado; sin él, no se
     incluye la clave ``injuries`` (resultados pasados, ligas sin fuente de bajas o si falla).
+    Con ``form`` (últimos partidos por equipo) se añade la forma de cada lado (None si el
+    equipo no aparece); sin él, no se incluye la clave ``form``.
     """
     has_odds = not pd.isna(row.get("b365_home"))
     rec: dict[str, Any] = {
@@ -70,17 +73,22 @@ def match_record(row: Mapping[str, Any],
     if injuries is not None:
         rec["injuries"] = {"home": list(injuries.get(row["home"], [])),
                            "away": list(injuries.get(row["away"], []))}
+    if form is not None:
+        rec["form"] = {"home": form.get(row["home"]), "away": form.get(row["away"])}
     return clean(rec)
 
 
 def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcoming: pd.DataFrame,
                    recent: pd.DataFrame, generated_at: datetime,
                    injuries: Mapping[str, list[dict[str, Any]]] | None = None,
-                   injuries_source: str | None = None) -> dict[str, Any]:
+                   injuries_source: str | None = None,
+                   form: Mapping[str, dict[str, Any]] | None = None,
+                   form_source: str | None = None) -> dict[str, Any]:
     """JSON de una liga.
 
     ``injuries_source``: fuente de bajas configurada para la liga (None si no tiene).
     ``injuries`` None con fuente = no se pudieron descargar en esta actualización.
+    ``form_source`` / ``form``: lo mismo para la forma reciente (últimos partidos por equipo).
     """
     return {
         "league": league,
@@ -90,7 +98,9 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
         "model_params": clean(dict(model_info)),
         "injuries_source": injuries_source,
         "injuries_ok": injuries is not None,
-        "matches": [match_record(r, injuries) for r in upcoming.to_dict("records")],
+        "form_source": form_source,
+        "form_ok": form is not None,
+        "matches": [match_record(r, injuries, form) for r in upcoming.to_dict("records")],
         "recent": [match_record(r) for r in recent.to_dict("records")],
     }
 

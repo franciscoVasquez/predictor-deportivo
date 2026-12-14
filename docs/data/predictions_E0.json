@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-14T05:18:11Z",
+ "generated_at": "2026-12-14T08:47:54Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -13,6 +13,8 @@
  },
  "injuries_source": "Fantasy Premier League",
  "injuries_ok": true,
+ "form_source": "ESPN",
+ "form_ok": true,
  "matches": [
   {
    "date": "2026-12-14",
@@ -143,6 +145,176 @@
       "chance": null
      }
     ]
+   },
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-05",
+       "opponent": "Bournemouth",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 27.2,
+       "shots": 6.0,
+       "shots_on_target": 4.0,
+       "corners": 2.0,
+       "shots_against": 24.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-12-02",
+       "opponent": "Nott'm Forest",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 37.2,
+       "shots": 17.0,
+       "shots_on_target": 6.0,
+       "corners": 8.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Crystal Palace",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 33.0,
+       "shots": 11.0,
+       "shots_on_target": 5.0,
+       "corners": 5.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Brighton",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 29.8,
+       "shots": 11.0,
+       "shots_on_target": 5.0,
+       "corners": 3.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-07",
+       "opponent": "Arsenal",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 33.1,
+       "shots": 7.0,
+       "shots_on_target": 2.0,
+       "corners": 4.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 10.0
+      }
+     ],
+     "avg": {
+      "possession": 32.1,
+      "shots": 10.4,
+      "shots_on_target": 4.4,
+      "corners": 4.4,
+      "shots_against": 16.2,
+      "shots_on_target_against": 6.8,
+      "goals_for": 1.6,
+      "goals_against": 0.8
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-06",
+       "opponent": "Arsenal",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 38.9,
+       "shots": 13.0,
+       "shots_on_target": 4.0,
+       "corners": 3.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-03",
+       "opponent": "Fulham",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 56.6,
+       "shots": 12.0,
+       "shots_on_target": 1.0,
+       "corners": 5.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Sunderland",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 76.3,
+       "shots": 10.0,
+       "shots_on_target": 4.0,
+       "corners": 6.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 1.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Ipswich",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 62.7,
+       "shots": 18.0,
+       "shots_on_target": 9.0,
+       "corners": 8.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-07",
+       "opponent": "Leeds",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 60.8,
+       "shots": 7.0,
+       "shots_on_target": 4.0,
+       "corners": 4.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 4.0
+      }
+     ],
+     "avg": {
+      "possession": 59.1,
+      "shots": 12.0,
+      "shots_on_target": 4.4,
+      "corners": 5.2,
+      "shots_against": 10.6,
+      "shots_on_target_against": 3.2,
+      "goals_for": 1.2,
+      "goals_against": 0.6
+     }
+    }
    }
   }
  ],

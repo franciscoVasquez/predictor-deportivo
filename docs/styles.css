@@ -225,6 +225,22 @@ p.muted.small { max-width: 80ch; }
 .injuries li.out::before { background: var(--neg); }
 .injuries li.doubt::before { background: var(--tarjeta); }
 
+.form { margin-top: .65rem; padding-top: .55rem; border-top: 1px dashed var(--border); font-size: .8rem; }
+.form > b { display: block; font-size: .8rem; margin-bottom: .25rem; }
+.form-line { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .2rem; }
+.pills { display: inline-flex; gap: 3px; }
+.pill {
+  display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 3px;
+  font: 600 .78rem/1 var(--display); color: #fff; cursor: help;
+}
+.pill.rW { background: var(--value); }
+.pill.rD { background: var(--draw); }
+.pill.rL { background: var(--neg); }
+.form-avg { width: 100%; margin-top: .35rem; border-collapse: collapse; font-size: .78rem; }
+.form-avg th, .form-avg td { padding: .12rem .25rem; border-bottom: 1px solid var(--border); text-align: left; }
+.form-avg th { font-weight: 600; color: var(--muted); }
+.form-avg .num { text-align: right; font-variant-numeric: tabular-nums; }
+
 .empty {
   background: var(--surface);
   border: 1px dashed var(--border);
