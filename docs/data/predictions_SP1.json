@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2026-12-14T15:09:01Z",
+ "generated_at": "2026-12-14T22:23:24Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -16,7 +16,8 @@
  "injury_adjustment": null,
  "form_source": "ESPN",
  "form_ok": true,
- "matches": [
+ "matches": [],
+ "recent": [
   {
    "date": "2026-12-14",
    "time": "20:00",
@@ -53,179 +54,400 @@
     "over25": -0.0592
    },
    "flag": null,
-   "form": {
-    "home": {
-     "matches": [
-      {
-       "date": "2026-12-04",
-       "opponent": "Alaves",
-       "venue": "A",
-       "goals_for": 2,
-       "goals_against": 2,
-       "result": "D",
-       "possession": 56.0,
-       "shots": 15.0,
-       "shots_on_target": 4.0,
-       "corners": 7.0,
-       "shots_against": 19.0,
-       "shots_on_target_against": 5.0
-      },
-      {
-       "date": "2026-11-30",
-       "opponent": "Getafe",
-       "venue": "H",
-       "goals_for": 0,
-       "goals_against": 0,
-       "result": "D",
-       "possession": 70.1,
-       "shots": 12.0,
-       "shots_on_target": 3.0,
-       "corners": 4.0,
-       "shots_against": 11.0,
-       "shots_on_target_against": 3.0
-      },
-      {
-       "date": "2026-11-20",
-       "opponent": "Ath Bilbao",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 42.2,
-       "shots": 6.0,
-       "shots_on_target": 3.0,
-       "corners": 2.0,
-       "shots_against": 17.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-07",
-       "opponent": "La Coruna",
-       "venue": "H",
-       "goals_for": 0,
-       "goals_against": 0,
-       "result": "D",
-       "possession": 63.8,
-       "shots": 11.0,
-       "shots_on_target": 4.0,
-       "corners": 9.0,
-       "shots_against": 5.0,
-       "shots_on_target_against": 1.0
-      },
-      {
-       "date": "2026-10-30",
-       "opponent": "Villarreal",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 37.2,
-       "shots": 5.0,
-       "shots_on_target": 3.0,
-       "corners": 3.0,
-       "shots_against": 14.0,
-       "shots_on_target_against": 4.0
-      }
-     ],
-     "avg": {
-      "possession": 53.9,
-      "shots": 9.8,
-      "shots_on_target": 3.4,
-      "corners": 5.0,
-      "shots_against": 13.2,
-      "shots_on_target_against": 3.8,
-      "goals_for": 0.8,
-      "goals_against": 0.4
-     }
+   "result": {
+    "home_goals": 1,
+    "away_goals": 1,
+    "outcome": "draw"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-13",
+   "time": "20:00",
+   "home": "Real Madrid",
+   "away": "Osasuna",
+   "model": {
+    "home": 0.7504,
+    "draw": 0.1632,
+    "away": 0.0865,
+    "over25": 0.6016,
+    "xg_home": 2.4124,
+    "xg_away": 0.7003,
+    "top_score": "2-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.13,
+     "draw": 9.5,
+     "away": 17.0,
+     "over25": 1.3,
+     "under25": 3.5
     },
-    "away": {
-     "matches": [
-      {
-       "date": "2026-12-05",
-       "opponent": "Barcelona",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 4,
-       "result": "L",
-       "possession": 36.1,
-       "shots": 8.0,
-       "shots_on_target": 5.0,
-       "corners": 3.0,
-       "shots_against": 21.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-29",
-       "opponent": "Villarreal",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 59.0,
-       "shots": 11.0,
-       "shots_on_target": 3.0,
-       "corners": 3.0,
-       "shots_against": 5.0,
-       "shots_on_target_against": 2.0
-      },
-      {
-       "date": "2026-11-21",
-       "opponent": "Real Madrid",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 36.5,
-       "shots": 8.0,
-       "shots_on_target": 4.0,
-       "corners": 3.0,
-       "shots_against": 24.0,
-       "shots_on_target_against": 7.0
-      },
-      {
-       "date": "2026-11-08",
-       "opponent": "Levante",
-       "venue": "H",
-       "goals_for": 0,
-       "goals_against": 0,
-       "result": "D",
-       "possession": 58.7,
-       "shots": 23.0,
-       "shots_on_target": 8.0,
-       "corners": 6.0,
-       "shots_against": 6.0,
-       "shots_on_target_against": 0.0
-      },
-      {
-       "date": "2026-10-31",
-       "opponent": "Vallecano",
-       "venue": "A",
-       "goals_for": 0,
-       "goals_against": 3,
-       "result": "L",
-       "possession": 47.4,
-       "shots": 11.0,
-       "shots_on_target": 0.0,
-       "corners": 3.0,
-       "shots_against": 14.0,
-       "shots_on_target_against": 8.0
-      }
-     ],
-     "avg": {
-      "possession": 47.5,
-      "shots": 12.2,
-      "shots_on_target": 4.0,
-      "corners": 3.6,
-      "shots_against": 14.0,
-      "shots_on_target_against": 4.6,
-      "goals_for": 0.6,
-      "goals_against": 2.2
-     }
+    "fair_prob": {
+     "home": 0.8436,
+     "draw": 0.1003,
+     "away": 0.0561,
+     "over25": 0.7292
     }
-   }
-  }
- ],
- "recent": [
+   },
+   "value": {
+    "home": -0.0932,
+    "draw": 0.0628,
+    "away": 0.0304,
+    "over25": -0.1276
+   },
+   "flag": "draw",
+   "result": {
+    "home_goals": 5,
+    "away_goals": 0,
+    "outcome": "home"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "home": "Sociedad",
+   "away": "Getafe",
+   "model": {
+    "home": 0.4954,
+    "draw": 0.2813,
+    "away": 0.2233,
+    "over25": 0.3929,
+    "xg_home": 1.4063,
+    "xg_away": 0.852,
+    "top_score": "1-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.55,
+     "draw": 4.2,
+     "away": 6.0,
+     "over25": 1.8,
+     "under25": 2.0
+    },
+    "fair_prob": {
+     "home": 0.6145,
+     "draw": 0.2268,
+     "away": 0.1587,
+     "over25": 0.5263
+    }
+   },
+   "value": {
+    "home": -0.1191,
+    "draw": 0.0545,
+    "away": 0.0646,
+    "over25": -0.1334
+   },
+   "flag": "away",
+   "result": {
+    "home_goals": 2,
+    "away_goals": 0,
+    "outcome": "home"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-13",
+   "time": "15:15",
+   "home": "La Coruna",
+   "away": "Ath Bilbao",
+   "model": {
+    "home": 0.3031,
+    "draw": 0.276,
+    "away": 0.4209,
+    "over25": 0.457,
+    "xg_home": 1.1277,
+    "xg_away": 1.3756,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 3.4,
+     "draw": 3.4,
+     "away": 2.15,
+     "over25": 1.91,
+     "under25": 1.91
+    },
+    "fair_prob": {
+     "home": 0.2792,
+     "draw": 0.2792,
+     "away": 0.4416,
+     "over25": 0.5
+    }
+   },
+   "value": {
+    "home": 0.0239,
+    "draw": -0.0032,
+    "away": -0.0207,
+    "over25": -0.043
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 1,
+    "away_goals": 1,
+    "outcome": "draw"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-13",
+   "time": "13:00",
+   "home": "Ath Madrid",
+   "away": "Valencia",
+   "model": {
+    "home": 0.6477,
+    "draw": 0.2111,
+    "away": 0.1412,
+    "over25": 0.539,
+    "xg_home": 2.012,
+    "xg_away": 0.8235,
+    "top_score": "2-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.3,
+     "draw": 5.25,
+     "away": 10.0,
+     "over25": 1.67,
+     "under25": 2.2
+    },
+    "fair_prob": {
+     "home": 0.7259,
+     "draw": 0.1797,
+     "away": 0.0944,
+     "over25": 0.5685
+    }
+   },
+   "value": {
+    "home": -0.0782,
+    "draw": 0.0314,
+    "away": 0.0468,
+    "over25": -0.0295
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 2,
+    "away_goals": 2,
+    "outcome": "draw"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-12",
+   "time": "20:00",
+   "home": "Betis",
+   "away": "Santander",
+   "model": {
+    "home": 0.7203,
+    "draw": 0.1529,
+    "away": 0.1268,
+    "over25": 0.7739,
+    "xg_home": 2.8915,
+    "xg_away": 1.1928,
+    "top_score": "2-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.42,
+     "draw": 5.25,
+     "away": 6.25,
+     "over25": 1.29,
+     "under25": 3.75
+    },
+    "fair_prob": {
+     "home": 0.6677,
+     "draw": 0.1806,
+     "away": 0.1517,
+     "over25": 0.744
+    }
+   },
+   "value": {
+    "home": 0.0526,
+    "draw": -0.0277,
+    "away": -0.0249,
+    "over25": 0.0299
+   },
+   "flag": "home",
+   "result": {
+    "home_goals": 1,
+    "away_goals": 1,
+    "outcome": "draw"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-12",
+   "time": "17:30",
+   "home": "Malaga",
+   "away": "Barcelona",
+   "model": {
+    "home": 0.0377,
+    "draw": 0.0757,
+    "away": 0.8865,
+    "over25": 0.8384,
+    "xg_home": 0.8066,
+    "xg_away": 3.8059,
+    "top_score": "0-3"
+   },
+   "bet365": {
+    "odds": {
+     "home": 17.0,
+     "draw": 10.0,
+     "away": 1.11,
+     "over25": 1.22,
+     "under25": 4.33
+    },
+    "fair_prob": {
+     "home": 0.0555,
+     "draw": 0.0944,
+     "away": 0.8501,
+     "over25": 0.7802
+    }
+   },
+   "value": {
+    "home": -0.0178,
+    "draw": -0.0186,
+    "away": 0.0364,
+    "over25": 0.0582
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 0,
+    "away_goals": 6,
+    "outcome": "away"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-12",
+   "time": "15:15",
+   "home": "Villarreal",
+   "away": "Vallecano",
+   "model": {
+    "home": 0.6046,
+    "draw": 0.2235,
+    "away": 0.1719,
+    "over25": 0.5443,
+    "xg_home": 1.9302,
+    "xg_away": 0.928,
+    "top_score": "1-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.65,
+     "draw": 4.0,
+     "away": 5.0,
+     "over25": 1.57,
+     "under25": 2.38
+    },
+    "fair_prob": {
+     "home": 0.5739,
+     "draw": 0.2367,
+     "away": 0.1894,
+     "over25": 0.6025
+    }
+   },
+   "value": {
+    "home": 0.0307,
+    "draw": -0.0133,
+    "away": -0.0175,
+    "over25": -0.0582
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 2,
+    "away_goals": 0,
+    "outcome": "home"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-12",
+   "time": "13:00",
+   "home": "Levante",
+   "away": "Alaves",
+   "model": {
+    "home": 0.3985,
+    "draw": 0.268,
+    "away": 0.3334,
+    "over25": 0.4969,
+    "xg_home": 1.401,
+    "xg_away": 1.2604,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.63,
+     "draw": 3.4,
+     "away": 2.63,
+     "over25": 1.91,
+     "under25": 1.91
+    },
+    "fair_prob": {
+     "home": 0.3606,
+     "draw": 0.2789,
+     "away": 0.3606,
+     "over25": 0.5
+    }
+   },
+   "value": {
+    "home": 0.038,
+    "draw": -0.0109,
+    "away": -0.0271,
+    "over25": -0.0031
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 3,
+    "away_goals": 3,
+    "outcome": "draw"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-11",
+   "time": "20:00",
+   "home": "Elche",
+   "away": "Sevilla",
+   "model": {
+    "home": 0.4085,
+    "draw": 0.2562,
+    "away": 0.3353,
+    "over25": 0.5473,
+    "xg_home": 1.5173,
+    "xg_away": 1.3539,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 4.0,
+     "draw": 3.5,
+     "away": 1.91,
+     "over25": 1.91,
+     "under25": 1.91
+    },
+    "fair_prob": {
+     "home": 0.236,
+     "draw": 0.2697,
+     "away": 0.4943,
+     "over25": 0.5
+    }
+   },
+   "value": {
+    "home": 0.1725,
+    "draw": -0.0135,
+    "away": -0.159,
+    "over25": 0.0473
+   },
+   "flag": "home",
+   "result": {
+    "home_goals": 0,
+    "away_goals": 0,
+    "outcome": "draw"
+   },
+   "provisional": true
+  },
   {
    "date": "2026-12-07",
    "time": "20:00",
