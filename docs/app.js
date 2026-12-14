@@ -2,12 +2,18 @@
 
 const LEAGUES = { SP1: "LaLiga", E0: "Premier League" };
 const SOURCES = [...Object.keys(LEAGUES), "NBA"];
-const VIEWS = [...SOURCES, "vm", "perf"];
+const VIEWS = ["hoy", ...SOURCES, "vm", "perf"];
+const DEFAULT_VIEW = "hoy";
 const SIDE_TEXT = { home: "local", away: "visitante" };
 const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };
 const OUTCOME_TEXT = { home: "victoria local", draw: "empate", away: "victoria visitante" };
 
-const state = { data: {}, summary: null, vm: null, perfScope: "ALL", chart: null };
+const state = { data: {}, summary: null, vm: null, perfScope: "ALL", chart: null,
+  todayHours: Number(readPref("todayHours")) || 48, todayOnlyHighlights: readPref("todayOnlyHighlights") === "1" };
+
+// localStorage puede no existir o estar bloqueado (modo privado): las preferencias son opcionales.
+function readPref(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function savePref(key, value) { try { localStorage.setItem(key, value); } catch { /* sin persistencia */ } }
 
 // ------------------------------------------------------------------ utilidades
 
@@ -761,17 +767,202 @@ function renderSummary() {
     <li class="marcados"><b>${flagged}</b> con el modelo a más de ${Math.round(thr * 100)} puntos de la casa</li>`;
 }
 
+// ------------------------------------------------------------------ hoy
+
+const COMP_SHORT = { SP1: "LaLiga", E0: "Premier", NBA: "NBA" };
+const TODAY_WINDOWS = [[24, "24 h"], [48, "48 h"], [168, "7 días"]];
+const IN_PLAY_MS = { SP1: 2 * 3600e3, E0: 2 * 3600e3, NBA: 2.5 * 3600e3 }; // tras el inicio sigue en la lista
+
+// football-data da la hora del Reino Unido; se pasa a un instante real para ordenar y mostrarla en tu zona.
+function londonToDate(date, time) {
+  const [y, mo, d] = date.split("-").map(Number);
+  const [h, mi] = (time || "12:00").split(":").map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(guess)).map((p) => [p.type, p.value]));
+  const asLondon = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return new Date(guess - (asLondon - guess));
+}
+
+function kickoff(code, m) {
+  if (code === "NBA") {
+    return { at: m.tipoff ? new Date(m.tipoff) : new Date(`${m.date}T19:00:00-05:00`), hasTime: !!m.tipoff };
+  }
+  return { at: londonToDate(m.date, m.time), hasTime: !!m.time };
+}
+
+// Fila de la matriz de valor (más/menos 2,5 en fútbol, ganador en la NBA) del mismo partido.
+function vmEntry(code, m) {
+  const rows = code === "NBA" ? state.vm?.nba?.moneyline : state.vm?.leagues?.[code]?.goals;
+  return (rows || []).find((r) => r.date === m.date && r.home === m.home && r.away === m.away) ?? null;
+}
+
+const nick = (code, team) => (code === "NBA" ? team.split(" ").slice(-1)[0] : team);
+
+function injuryCount(list) {
+  const out = (list || []).filter((p) => p.status === "Out" || p.status === "Suspended").length;
+  return { out, doubt: (list || []).length - out };
+}
+
+// Etiquetas de lo que merece la pena mirar en un partido. Si devuelve alguna "hot", el partido es destacado.
+function todayTags(it) {
+  const { code, m, vm } = it;
+  const tags = [];
+  if (m.flag) {
+    const side = code === "NBA" ? nick(code, m[m.flag]) : OUTCOME_LABEL[m.flag];
+    tags.push({ hot: false, html: `<span class="badge" title="El modelo se separa de la casa sin margen">Modelo ${pp(m.value[m.flag])} en ${esc(side)}</span>` });
+  }
+  if (vm && (vm.status === "VALOR" || vm.status === "REVISAR")) {
+    const what = vm.market === "moneyline" || code === "NBA"
+      ? `gana ${nick(code, m[vm.pick])}` : `${SIDE_LABEL[vm.pick].toLowerCase()} 2,5`;
+    tags.push({ hot: true, html: `${statusBadge(vm.status)} <span class="small">${esc(what)}</span>` });
+  }
+  if (m.injuries) {
+    const h = injuryCount(m.injuries.home), a = injuryCount(m.injuries.away);
+    const out = h.out + a.out;
+    // En la NBA casi todos los equipos tienen 3+ bajas (contratos dobles, lesiones largas): solo destaca en fútbol.
+    const many = code !== "NBA" && Math.max(h.out, a.out) >= 3;
+    if (out || h.doubt + a.doubt) {
+      const title = `${m.home}: ${h.out} bajas, ${h.doubt} en duda · ${m.away}: ${a.out} bajas, ${a.doubt} en duda`;
+      tags.push({ hot: many, html: `<span class="tag${many ? " tag-warn" : ""}" title="${esc(title)}">Bajas ${h.out}–${a.out}${
+        h.doubt + a.doubt ? ` <span class="muted">(+${h.doubt + a.doubt} dudas)</span>` : ""}</span>` });
+    }
+  }
+  if (code === "NBA") {
+    const b2b = [m.model.b2b_home && m.home, m.model.b2b_away && m.away].filter(Boolean).map((t) => nick(code, t));
+    if (b2b.length) tags.push({ hot: false, html: `<span class="tag" title="Jugó el día anterior">Back-to-back: ${esc(b2b.join(", "))}</span>` });
+  } else if (m.model.over25 != null) {
+    tags.push({ hot: false, html: `<span class="tag">+2,5 goles ${pct(m.model.over25)}</span>` });
+  }
+  return tags;
+}
+
+function todayRow(it) {
+  const { code, m, at, hasTime, started, tags } = it;
+  const hot = tags.some((t) => t.hot);
+  const fair = code === "NBA" ? m.pinnacle?.fair_prob : m.bet365?.fair_prob;
+  const house = code === "NBA" ? "Pinnacle*" : "Bet365*";
+  const draw = code === "NBA" ? bar2 : bar;
+  const time = hasTime ? at.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) : "–";
+  const form = (k) => m.form?.[k]?.matches?.length
+    ? `<span class="pills">${m.form[k].matches.map(formPill).join("")}</span>` : "";
+  const formLine = m.form && (m.form.home || m.form.away)
+    ? `<div class="t-form"><span>${form("home")}</span><span class="muted small">forma</span><span>${form("away")}</span></div>` : "";
+  return `
+    <article class="t-row${hot ? " flagged" : ""}">
+      <div class="t-when">
+        <b>${esc(time)}</b>
+        <span class="comp comp-${code}">${COMP_SHORT[code]}</span>
+        ${started ? `<span class="live">Empezado</span>` : ""}
+      </div>
+      <div class="t-main">
+        <div class="t-teams"><span>${esc(nick(code, m.home))}</span><span class="vs">vs</span><span>${esc(nick(code, m.away))}</span></div>
+        <div class="prob-row"><span class="label">${code === "NBA" ? "Elo" : "Modelo"}</span>${draw(m.model)}</div>
+        ${fair ? `<div class="prob-row"><span class="label">${house}</span>${draw(fair)}</div>` : ""}
+        ${formLine}
+        ${tags.length ? `<div class="t-tags">${tags.map((t) => t.html).join("")}</div>` : ""}
+      </div>
+      <a class="t-more" href="#${code}" aria-label="Ver ${esc(m.home)} – ${esc(m.away)} en ${COMP_SHORT[code]}">Detalle →</a>
+    </article>`;
+}
+
+function dayLabel(d, now) {
+  const key = (x) => x.toLocaleDateString("es-ES");
+  const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
+  const txt = d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  if (key(d) === key(now)) return `Hoy · ${txt}`;
+  if (key(d) === key(tomorrow)) return `Mañana · ${txt}`;
+  return txt.charAt(0).toUpperCase() + txt.slice(1);
+}
+
+function renderToday() {
+  const el = document.getElementById("view-hoy");
+  const now = new Date();
+  const missing = SOURCES.filter((c) => !state.data[c]);
+  const all = SOURCES.flatMap((code) => (state.data[code]?.matches ?? []).map((m) => {
+    const { at, hasTime } = kickoff(code, m);
+    const it = { code, m, at, hasTime, vm: vmEntry(code, m), started: at <= now };
+    it.tags = todayTags(it);
+    return it;
+  })).filter((it) => it.at.getTime() > now.getTime() - IN_PLAY_MS[it.code]).sort((a, b) => a.at - b.at);
+
+  const limit = now.getTime() + state.todayHours * 3600e3;
+  const inWindow = all.filter((it) => it.at.getTime() <= limit);
+  const highlighted = inWindow.filter((it) => it.tags.some((t) => t.hot));
+  const shown = state.todayOnlyHighlights ? highlighted : inWindow;
+
+  const groups = [];
+  shown.forEach((it) => {
+    const label = dayLabel(it.at, now);
+    if (groups.at(-1)?.label !== label) groups.push({ label, items: [] });
+    groups.at(-1).items.push(it);
+  });
+
+  const next = all.find((it) => it.at.getTime() > limit);
+  const empty = inWindow.length
+    ? `<p class="empty">Ningún partido destacado en las próximas ${esc(windowLabel())}.
+        <button class="link" data-today-all>Ver todos (${inWindow.length})</button></p>`
+    : `<p class="empty">No hay partidos en las próximas ${esc(windowLabel())}.${next
+        ? ` El siguiente: <b>${esc(next.m.home)} – ${esc(next.m.away)}</b> (${COMP_SHORT[next.code]}),
+           ${esc(formatTipoff(next.at.toISOString()))}.` : ""}
+        ${state.todayHours < 168 ? `<button class="link" data-hours="168">Ver los próximos 7 días</button>` : ""}</p>`;
+
+  el.innerHTML = `
+    <h2>Lo que se juega</h2>
+    ${missing.length ? `<p class="nota small">No se han podido cargar los datos de ${esc(missing.map((c) => COMP_SHORT[c]).join(" y "))};
+      se muestra el resto.</p>` : ""}
+    <div class="t-controls">
+      <div class="segmented" role="group" aria-label="Ventana de tiempo">
+        ${TODAY_WINDOWS.map(([h, l]) => `<button data-hours="${h}" aria-pressed="${h === state.todayHours}">${l}</button>`).join("")}
+      </div>
+      <div class="segmented" role="group" aria-label="Qué partidos">
+        <button data-only="0" aria-pressed="${!state.todayOnlyHighlights}">Todos <span class="n">${inWindow.length}</span></button>
+        <button data-only="1" aria-pressed="${state.todayOnlyHighlights}">Destacados <span class="n">${highlighted.length}</span></button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--home)"></i>Local</span>
+      <span><i style="background:var(--draw)"></i>Empate</span>
+      <span><i style="background:var(--away)"></i>Visitante</span>
+      <span>* Casa sin margen</span>
+      <span>Horas en tu zona horaria</span>
+    </div>
+    ${groups.length ? groups.map((g) => `<h3 class="t-day">${esc(g.label)}</h3>
+      <div class="t-list">${g.items.map(todayRow).join("")}</div>`).join("") : empty}
+    <p class="muted small"><b>Destacados</b>: la <a href="#vm">matriz de valor</a> marca VALOR o REVISAR, o en fútbol
+      un equipo tiene 3 o más bajas. La etiqueta amarilla «Modelo +x pp» indica que el modelo se separa de la casa más
+      del umbral. Recuerda que en el backtest esas diferencias casi siempre son
+      errores del modelo, no oportunidades (ver <a href="#perf">Rendimiento</a>). <b>Forma</b>: últimos partidos de
+      cada equipo, el más reciente a la izquierda.</p>`;
+
+  el.querySelectorAll("[data-hours]").forEach((b) => b.addEventListener("click", () => {
+    state.todayHours = Number(b.dataset.hours); savePref("todayHours", b.dataset.hours); renderToday();
+  }));
+  el.querySelectorAll("[data-only]").forEach((b) => b.addEventListener("click", () => {
+    state.todayOnlyHighlights = b.dataset.only === "1"; savePref("todayOnlyHighlights", b.dataset.only); renderToday();
+  }));
+  el.querySelector("[data-today-all]")?.addEventListener("click", () => {
+    state.todayOnlyHighlights = false; savePref("todayOnlyHighlights", "0"); renderToday();
+  });
+}
+
+function windowLabel() {
+  return state.todayHours >= 168 ? "7 días" : `${state.todayHours} horas`;
+}
+
 // ------------------------------------------------------------------ navegación
 
 function show(view) {
-  if (!VIEWS.includes(view)) view = "SP1";
+  if (!VIEWS.includes(view)) view = DEFAULT_VIEW;
   document.querySelectorAll("[role=tab][data-view]").forEach((b) =>
     b.setAttribute("aria-selected", String(b.dataset.view === view)));
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== `view-${view}`; });
   if (view === "perf") renderPerf();
+  if (view === "hoy") renderToday();
 }
 
-function route() { show(location.hash.slice(1) || "SP1"); }
+function route() { show(location.hash.slice(1) || DEFAULT_VIEW); }
 
 async function init() {
   document.querySelectorAll("[role=tab][data-view]").forEach((b) =>
@@ -801,6 +992,8 @@ async function init() {
       `Actualizado: ${new Date(gen).toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" })}`;
   }
   route();
+  // La ventana "próximas N horas" se mueve con el reloj: se recalcula cada 5 minutos si la pestaña está a la vista.
+  setInterval(() => { if (!document.getElementById("view-hoy").hidden) renderToday(); }, 5 * 60e3);
 }
 
 init();

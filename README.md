@@ -25,6 +25,11 @@ un aviso y actualiza solo el fútbol.
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
 
+La web abre en la pestaña **Hoy**: LaLiga, Premier y NBA juntas en una lista por hora (zona horaria del
+navegador; las horas de football-data, que son del Reino Unido, se convierten), con ventana de 24 h / 48 h /
+7 días y un filtro de destacados (VALOR o REVISAR en la matriz de valor, o 3+ bajas en un equipo de fútbol).
+Se genera en el navegador a partir de los mismos JSON; no hay fichero nuevo.
+
 La pestaña **Matriz de valor** (`docs/data/value_matrix.json`, `src/predictor/value_matrix.py`) se calcula
 de forma determinista en el pipeline: más/menos 2,5 goles del Dixon-Coles frente a Bet365 sin margen (EV,
 estado VALOR / REVISAR / SIN VALOR y stake de 1/4 de Kelly con tope, reglas en `config.yaml` →
