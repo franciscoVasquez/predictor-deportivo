@@ -152,6 +152,9 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).
 - Aviso visible: proyecto estadístico, no asesoramiento de apuestas.
+- Caché: `index.html` carga `styles.css`, `i18n.js` y `app.js` con `?v=N`. Al cambiar cualquiera de los tres,
+  subir `N` en los tres a la vez: GitHub Pages deja que el navegador guarde los ficheros unos 10 minutos y, sin
+  eso, puede juntar el `index.html` nuevo con un `app.js` viejo.
 - Idiomas: español e inglés con un selector ES/EN en la cabecera (se guarda en `localStorage`; la primera vez,
   `navigator.language`, con el español por defecto). Todos los textos de interfaz viven en `docs/i18n.js`
   (`t("clave", ...)`), nunca fijos en `app.js` / `index.html`; los formatos (decimales, %, fechas con
