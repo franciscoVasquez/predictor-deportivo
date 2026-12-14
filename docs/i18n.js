@@ -36,8 +36,9 @@ const I18N = {
     "status.never": "sin ninguna descarga correcta",
     "status.lastOk": (ago) => `última descarga correcta ${ago}`,
     "status.lastFailed": (err) => `la última consulta falló: ${err}`,
+    "status.lag": (msg) => `va con retraso: ${msg}`,
     "status.credits": (n) => `quedan ${n} créditos este mes`,
-    "status.help": (warn, alert) => `Ámbar: la última consulta falló o pasan más de ${warn} h sin datos. Rojo: más de ${alert} h; se abre una alerta automática en GitHub.`,
+    "status.help": (warn, alert) => `Ámbar: la última consulta falló, la fuente va con retraso o pasan más de ${warn} h sin datos. Rojo: más de ${alert} h; se abre una alerta automática en GitHub.`,
 
     // ---------------------------------------------------------------- comunes
     "side.home": "local",
@@ -106,6 +107,11 @@ const I18N = {
     "recent.topScore": "Marcador previsto",
     "recent.until": (date) => `Resultados hasta el <b>${date}</b>. football-data.co.uk publica los resultados con
       unos días de retraso; la web los recoge en la siguiente actualización diaria.`,
+    "recent.untilProv": (date, n) => `Resultados oficiales hasta el <b>${date}</b>. football-data.co.uk publica los
+      resultados con unos días de retraso; mientras tanto, los ${n} partidos marcados como <i>provisional</i> llevan
+      el marcador de ESPN, con la predicción y las cuotas previas al partido. Se sustituyen solos por los oficiales.`,
+    "recent.prov": "provisional",
+    "recent.provTitle": "Marcador de ESPN: football-data.co.uk aún no ha publicado este resultado",
     "recent.note": `P. = probabilidad que cada uno daba al resultado que se produjo (en verde, quien le daba más).
       Predicciones hechas solo con datos anteriores a cada jornada.`,
 
@@ -447,8 +453,9 @@ const I18N = {
     "status.never": "no successful download yet",
     "status.lastOk": (ago) => `last successful download ${ago}`,
     "status.lastFailed": (err) => `the last request failed: ${err}`,
+    "status.lag": (msg) => `running late: ${msg}`,
     "status.credits": (n) => `${n} credits left this month`,
-    "status.help": (warn, alert) => `Amber: the last request failed or more than ${warn} h without data. Red: more than ${alert} h; an automatic alert is opened on GitHub.`,
+    "status.help": (warn, alert) => `Amber: the last request failed, the source is running late or more than ${warn} h without data. Red: more than ${alert} h; an automatic alert is opened on GitHub.`,
 
     // ---------------------------------------------------------------- common
     "side.home": "home",
@@ -517,6 +524,11 @@ const I18N = {
     "recent.topScore": "Predicted score",
     "recent.until": (date) => `Results up to <b>${date}</b>. football-data.co.uk publishes results a few days
       late; the site picks them up in the next daily update.`,
+    "recent.untilProv": (date, n) => `Official results up to <b>${date}</b>. football-data.co.uk publishes results a
+      few days late; meanwhile, the ${n} matches marked <i>provisional</i> use ESPN's score, with the pre-match
+      prediction and odds. They are replaced automatically by the official ones.`,
+    "recent.prov": "provisional",
+    "recent.provTitle": "ESPN score: football-data.co.uk has not published this result yet",
     "recent.note": `P. = probability each one gave to the actual result (in green, whoever gave it more).
       Predictions made only with data from before each matchday.`,
 

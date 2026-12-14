@@ -24,8 +24,8 @@ from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
 from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, odds_api
-from predictor.data.football_data import (FootballDataError, FootballDataSettings, load_fixtures,
-                                          load_history)
+from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
+                                          load_fixtures, load_history)
 from predictor.export import iso, league_payload, write_json
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
@@ -36,6 +36,7 @@ from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import value_matrix as vm
+from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         status.fail("football_data", exc)
         return 1
     status.ok("football_data", upcoming=len(fixtures))
+    all_fixtures = cached_fixtures(fd)
+    lag_limit = int(cfg["status"]["results_lag_days"])
     log.info("Partidos pendientes: %d", len(fixtures))
 
     summary: dict[str, Any] = {"generated_at": iso(now), "model": model_info,
@@ -136,7 +139,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             recent = add_market(current.tail(n_recent), value_threshold=threshold,
                                 margin_method=margin).iloc[::-1]
 
-        form, form_source = load_football_form(cfg, league, hist, today, status)
+        form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
+        prov = provisional(league, model, hist, all_fixtures, form_df, threshold, margin, today,
+                           lag_limit, status)
+        if len(prov):
+            recent = pd.concat([prov, recent], ignore_index=True) if len(recent) else prov
+            upcoming = drop_finished(upcoming, prov)
+            upcoming_by_league[league] = upcoming
         write_json(out_dir / f"predictions_{league}.json",
                    league_payload(league, name, model_info, upcoming, recent, now, fpl.by_team, fpl.source,
                                   form, form_source, impacts=impacts, injury_adjustment=adj_info))
@@ -376,23 +385,50 @@ def football_injury_eval(cfg: dict[str, Any], league: str, hist: pd.DataFrame,
     return ev
 
 
-def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date,
-                       status: StatusTracker) -> tuple[dict[str, dict[str, Any]] | None, str | None]:
-    """Últimos partidos con estadísticas de cada equipo de una liga y el nombre de su fuente.
+def provisional(league: str, model: Any, hist: pd.DataFrame, all_fixtures: pd.DataFrame,
+                espn: pd.DataFrame | None, threshold: float, margin: str, today: date, lag_limit: int,
+                status: StatusTracker) -> pd.DataFrame:
+    """Resultados que ESPN ya tiene y football-data aún no, con la predicción del modelo (vacío si no hay).
 
-    (None, None) si la liga no tiene fuente configurada; (None, fuente) si la descarga falla.
+    Si football-data lleva ``lag_limit`` días o más sin publicar un partido que ESPN da por
+    terminado, la fuente queda en ámbar en el estado de las fuentes.
+    """
+    last = hist[hist.season == hist.season.max()].date.max()
+    status.ok("football_data", **{f"results_until_{league}": last.strftime("%Y-%m-%d")})
+    if espn is None or espn.empty:
+        return pd.DataFrame()
+    prov = provisional_results(espn, all_fixtures, hist, league)
+    if prov.empty:
+        return prov
+    prov = predict_fixtures(model, prov, value_threshold=threshold, margin_method=margin)
+    days = lag_days(prov, today)
+    log.info("%s: %d resultados provisionales de ESPN (football-data publica hasta el %s)",
+             league, len(prov), last.date())
+    if days >= lag_limit:
+        status.lag("football_data", f"{league}: sin resultados después del {last.date()}; "
+                                    f"ESPN ya tiene {len(prov)} partidos terminados (hace {days} días el primero)")
+    return prov
+
+
+def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date,
+                       status: StatusTracker
+                       ) -> tuple[dict[str, dict[str, Any]] | None, str | None, pd.DataFrame | None]:
+    """Últimos partidos con estadísticas de cada equipo de una liga, el nombre de su fuente y los
+    partidos de ESPN (para los resultados provisionales).
+
+    (None, None, None) si la liga no tiene fuente configurada; (None, fuente, None) si la descarga falla.
     """
     fcfg = cfg["football"].get("form") or {}
     lcfg = (fcfg.get("leagues") or {}).get(league)
     if not lcfg:
-        return None, None
+        return None, None, None
     settings = espn_form.FormSettings.from_config(fcfg, lcfg)
     try:
         df = espn_form.collect_matches(settings, today)
     except espn_form.FormDataError as exc:
         warn(f"{league} sin forma reciente: fallo en {settings.source}: {exc}", title=league)
         status.fail("espn_form", f"{league}: {exc}")
-        return None, settings.source
+        return None, settings.source, None
     status.ok("espn_form")
     log.info("%s: forma reciente de %d partidos desde %s (%s)", league, len(df),
              df.date.min().date() if len(df) else "-", settings.source)
@@ -401,7 +437,7 @@ def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, tod
     if unknown:
         warn(f"Equipos de {settings.source} sin equivalente en football-data "
              f"(añadir a football.form.leagues.{league}.team_aliases): {sorted(unknown)}", title=league)
-    return espn_form.form_by_team(df, settings.matches), settings.source
+    return espn_form.form_by_team(df, settings.matches), settings.source, df
 
 
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],

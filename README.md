@@ -46,9 +46,17 @@ ganador de cada partido NBA (Elo frente a Pinnacle sin margen, con las mismas re
 Pinnacle publica, ~1 día antes). Debajo muestra el historial de cada estado en el backtest (en la NBA, solo
 los partidos con cuotas guardadas) y la calibración de la proyección de córners.
 
+**Resultados provisionales** (`src/predictor/provisional.py`): football-data.co.uk publica los resultados con
+unos días de retraso. Mientras tanto, la tabla de últimos resultados de cada liga añade los partidos que ESPN
+ya da por terminados (el mismo marcador que se descarga para la forma reciente), con la hora y las cuotas
+Bet365 de `fixtures.csv` si siguen ahí y la predicción del modelo ajustado solo con resultados oficiales
+anteriores. Se marcan como *provisional* y se sustituyen solos cuando football-data publica la jornada; esos
+partidos también salen de la lista de próximos.
+
 **Estado de las fuentes** (`docs/data/status.json`, `src/predictor/source_status.py`): el pipeline anota la
 última descarga correcta de cada fuente (y los créditos que quedan en The Odds API) y el pie de la web lo
-muestra con un semáforo (ámbar si la última consulta falló o pasan 30 h sin datos; rojo a partir de 48 h,
+muestra con un semáforo (ámbar si la última consulta falló, pasan 30 h sin datos o football-data
+lleva `results_lag_days` días sin publicar partidos que ESPN ya da por terminados; rojo a partir de 48 h,
 en `config.yaml` → `status`). Al final de cada ejecución, `scripts/check_sources.py` abre una única issue
 con la etiqueta `bug` si la Action ha fallado o hay alguna fuente en rojo, la actualiza mientras siga el
 problema (comenta solo si cambia lo que falla) y la cierra cuando todo vuelve a estar al día. Para ver qué

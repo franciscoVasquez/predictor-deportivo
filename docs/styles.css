@@ -298,6 +298,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .site-footer { color: var(--muted); font-size: .85rem; padding-top: 1.2rem; padding-bottom: 2.5rem; border-top: 1px solid var(--border); }
 .site-footer p { max-width: 80ch; }
 
+/* Últimos resultados provisionales (marcador de ESPN hasta que football-data publica). */
+.tag.prov { font-size: .7rem; font-weight: 500; padding: 0 .35rem; vertical-align: .1em; white-space: nowrap; }
+tr.provisional td { background: var(--surface-2); }
+
 /* Estado de las fuentes: semáforo por fuente (el color va siempre acompañado de texto). */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .source-status { margin: .6rem 0; }

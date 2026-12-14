@@ -241,3 +241,13 @@ def load_fixtures(settings: FootballDataSettings, results: pd.DataFrame, today: 
     fx = parse_fixtures(path, settings.leagues, encoding=settings.encoding,
                         date_format=settings.date_format, aliases=settings.team_aliases)
     return drop_played(fx, results, today)
+
+
+def cached_fixtures(settings: FootballDataSettings) -> pd.DataFrame:
+    """Todos los partidos de fixtures.csv ya descargado (también los de fechas pasadas, que
+    football-data mantiene unos días: sirven para la hora y las cuotas de los provisionales)."""
+    path = settings.cache_dir / "fixtures.csv"
+    if not path.is_file():
+        return pd.DataFrame()
+    return parse_fixtures(path, settings.leagues, encoding=settings.encoding,
+                          date_format=settings.date_format, aliases=settings.team_aliases)

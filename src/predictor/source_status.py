@@ -7,7 +7,9 @@ semáforo y la Action para abrir una alerta.
 
 Niveles (los mismos en la web, docs/app.js):
 - green: la última consulta fue bien y la última descarga correcta tiene menos de ``warn_hours``.
-- amber: la última consulta falló, o la última descarga correcta tiene ``warn_hours`` o más.
+- amber: la última consulta falló, la fuente va con retraso (responde pero no trae lo último; p. ej.
+         football-data sin la jornada que ESPN ya da por terminada) o la última descarga correcta
+         tiene ``warn_hours`` o más.
 - red:   no hay ninguna descarga correcta o tiene ``alert_hours`` o más → alerta (issue).
 """
 
@@ -41,6 +43,7 @@ class StatusSettings:
 class _Run:
     ok: bool = True
     errors: list[str] = field(default_factory=list)
+    lags: list[str] = field(default_factory=list)
     info: dict[str, Any] = field(default_factory=dict)
 
 
@@ -58,6 +61,10 @@ class StatusTracker:
         run = self._runs.setdefault(key, _Run())
         run.ok = False
         run.errors.append(str(error))
+
+    def lag(self, key: str, message: str) -> None:
+        """La fuente responde pero no trae datos recientes (ámbar, sin alerta)."""
+        self._runs.setdefault(key, _Run()).lags.append(message)
 
     def attempted(self, key: str) -> bool:
         return key in self._runs
@@ -83,6 +90,7 @@ class StatusTracker:
                 "last_attempt": iso(now),
                 "last_success": iso(now) if run.ok else old.get("last_success"),
                 "error": "; ".join(run.errors) or None,
+                "lag": "; ".join(run.lags) or None,
                 # Si falla se conserva la información de la última descarga correcta (p. ej. créditos).
                 "info": run.info if run.ok else (old.get("info") or {}),
             }
@@ -106,7 +114,7 @@ def level(entry: Mapping[str, Any], now: datetime, warn_hours: float, alert_hour
     age = age_hours(entry, now)
     if age is None or age >= alert_hours:
         return "red"
-    if not entry.get("ok", True) or age >= warn_hours:
+    if not entry.get("ok", True) or entry.get("lag") or age >= warn_hours:
         return "amber"
     return "green"
 

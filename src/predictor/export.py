@@ -86,6 +86,8 @@ def match_record(row: Mapping[str, Any],
     if "home_goals" in row and not pd.isna(row.get("home_goals")):
         rec["result"] = {"home_goals": int(row["home_goals"]), "away_goals": int(row["away_goals"]),
                          "outcome": OUTCOME_NAMES.get(row.get("result"))}
+    if row.get("provisional") is True:
+        rec["provisional"] = True     # marcador de ESPN; football-data aún no lo ha publicado
     if "p_home_raw" in row:
         rec["model_raw"] = _model_block(row, "_raw")
         rec["injury_adjustment"] = {"home": row.get("reduction_home"), "away": row.get("reduction_away")}

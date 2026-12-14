@@ -161,6 +161,9 @@ output:
 status:
   warn_hours: 30
   alert_hours: 48
+  # Si ESPN da por terminado un partido de hace este número de días o más y football-data aún no
+  # lo ha publicado, football-data queda en ámbar (no abre alerta: solo va con retraso).
+  results_lag_days: 2
   sources:                  # clave → nombre visible, en este orden en la web
     football_data: "football-data.co.uk"
     espn_form: "ESPN (forma del fútbol)"

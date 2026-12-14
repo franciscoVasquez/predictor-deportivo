@@ -155,10 +155,11 @@ function recentTable(rows) {
     const pm = m.model[o];
     const pb = m.bet365?.fair_prob?.[o];
     const better = pb == null ? "" : pm > pb ? "modelo" : "bet365";
-    return `<tr>
+    return `<tr${m.provisional ? ` class="provisional"` : ""}>
       <td>${esc(formatDate(m.date))}</td>
       <td>${esc(m.home)} – ${esc(m.away)}</td>
-      <td class="num"><b>${m.result.home_goals}-${m.result.away_goals}</b></td>
+      <td class="num"><b>${m.result.home_goals}-${m.result.away_goals}</b>${m.provisional
+        ? ` <span class="tag prov" title="${esc(t("recent.provTitle"))}">${t("recent.prov")}</span>` : ""}</td>
       <td class="num ${better === "modelo" ? "better" : ""}">${pct(pm)}</td>
       <td class="num ${better === "bet365" ? "better" : ""}">${pct(pb)}</td>
       <td class="num">${esc(m.model.top_score)}</td>
@@ -171,11 +172,14 @@ function recentTable(rows) {
     <p class="muted small">${t("recent.note")}</p>`;
 }
 
-// Fecha del último resultado que ha publicado football-data.co.uk (va con unos días de retraso).
+// Fecha del último resultado que ha publicado football-data.co.uk (va con unos días de retraso). Los
+// provisionales (marcador de ESPN) no cuentan: se explican aparte.
 function resultsUntil(rows) {
-  if (!rows?.length) return "";
-  const last = rows.reduce((max, m) => (m.date > max ? m.date : max), rows[0].date);
-  return `<p class="nota small">${t("recent.until", longDate(last))}</p>`;
+  const official = (rows ?? []).filter((m) => !m.provisional);
+  const nProv = (rows ?? []).length - official.length;
+  if (!official.length) return "";
+  const last = official.reduce((max, m) => (m.date > max ? m.date : max), official[0].date);
+  return `<p class="nota small">${nProv ? t("recent.untilProv", longDate(last), nProv) : t("recent.until", longDate(last))}</p>`;
 }
 
 function renderLeague(code) {
@@ -1000,12 +1004,12 @@ function windowLabel() {
 // ------------------------------------------------------------------ estado de las fuentes (pie)
 
 // Mismos niveles que src/predictor/source_status.py: rojo sin descarga correcta en alert_hours, ámbar si la
-// última consulta falló o pasan warn_hours. Se calcula con la hora del navegador, así envejece solo.
+// última consulta falló, la fuente va con retraso (lag) o pasan warn_hours. Se calcula con la hora del navegador, así envejece solo.
 function sourceLevel(s, warn, alert) {
   if (!s.last_success) return "red";
   const hours = (Date.now() - new Date(s.last_success)) / 36e5;
   if (hours >= alert) return "red";
-  return !s.ok || hours >= warn ? "amber" : "green";
+  return !s.ok || s.lag || hours >= warn ? "amber" : "green";
 }
 
 function timeAgo(iso) {
@@ -1026,6 +1030,7 @@ function renderStatus() {
     const detail = [
       s.last_success ? t("status.lastOk", timeAgo(s.last_success)) : t("status.never"),
       !s.ok && s.error ? t("status.lastFailed", s.error) : null,
+      s.lag ? t("status.lag", s.lag) : null,
     ].filter(Boolean).join(" · ");
     const ago = s.last_success ? timeAgo(s.last_success) : "–";
     return `<li class="src-${lvl}" title="${esc(detail)}"><span class="dot" aria-hidden="true"></span>` +
