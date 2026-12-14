@@ -34,6 +34,7 @@ from predictor.models.elo import EloModel
 from predictor.nba_backtest import evaluate_nba
 from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
+from predictor import football_injuries as fb_inj
 from predictor import value_matrix as vm
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +88,7 @@ def main() -> int:
                                "seasons": list(bt.seasons), "leagues": {}}
     all_bt = []
     upcoming_by_league: dict[str, pd.DataFrame] = {}
+    injury_perf: dict[str, dict[str, Any]] = {}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
         fx = fixtures[fixtures.league == league]
@@ -94,6 +96,15 @@ def main() -> int:
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
         upcoming = predict_fixtures(model, fx, value_threshold=threshold, margin_method=margin)
+        fpl = load_football_injuries(cfg, league, hist)
+        impacts, adj_info = None, None
+        if fpl.stats is not None:
+            upcoming, impacts, adj_info = adjust_football_injuries(cfg, league, model, upcoming, fpl.stats,
+                                                                   hist, threshold, margin, now)
+        if adj_info is not None or fpl.source is not None:
+            ev = football_injury_eval(cfg, league, hist, margin)
+            if ev is not None:
+                injury_perf[league] = ev
         upcoming_by_league[league] = upcoming
 
         recent = pd.DataFrame()
@@ -106,11 +117,10 @@ def main() -> int:
             recent = add_market(current.tail(n_recent), value_threshold=threshold,
                                 margin_method=margin).iloc[::-1]
 
-        injuries, source = load_football_injuries(cfg, league, hist)
         form, form_source = load_football_form(cfg, league, hist, today)
         write_json(out_dir / f"predictions_{league}.json",
-                   league_payload(league, name, model_info, upcoming, recent, now, injuries, source,
-                                  form, form_source))
+                   league_payload(league, name, model_info, upcoming, recent, now, fpl.by_team, fpl.source,
+                                  form, form_source, impacts=impacts, injury_adjustment=adj_info))
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
 
     summary_path = out_dir / "backtest_summary.json"
@@ -130,7 +140,10 @@ def main() -> int:
         summary["nba"] = nba_summary
     elif "nba" in previous:
         summary["nba"] = previous["nba"]
-    if all_bt or nba_summary is not None:
+    for league, ev in injury_perf.items():
+        if league in summary.get("leagues", {}):
+            summary["leagues"][league]["injuries"] = ev
+    if all_bt or nba_summary is not None or injury_perf:
         write_json(summary_path, summary)
         log.info("Resumen de rendimiento exportado")
     return 0
@@ -255,28 +268,79 @@ def load_injuries(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]] 
     return espn_injuries.injuries_by_team(df), stamp if isinstance(stamp, str) else None
 
 
-def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame
-                           ) -> tuple[dict[str, list[dict[str, Any]]] | None, str | None]:
-    """Bajas por equipo de una liga y el nombre de su fuente.
+class FootballInjuries(NamedTuple):
+    """Bajas de una liga de fútbol. Todo None si la liga no tiene fuente o si falla."""
+    by_team: dict[str, list[dict[str, Any]]] | None   # para las tarjetas
+    source: str | None                                # fuente configurada (None = sin fuente)
+    stats: pd.DataFrame | None                        # minutos, xG y xA por jugador (ajuste)
 
-    (None, None) si la liga no tiene fuente configurada; (None, fuente) si la descarga falla.
+
+def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame) -> FootballInjuries:
+    """Bajas por equipo de una liga, el nombre de su fuente y las estadísticas por jugador.
+
+    Sin fuente configurada: todo None. Si la descarga falla: solo la fuente. Si fallan solo
+    las estadísticas por jugador, se publican las bajas sin ajustar el modelo.
     """
     icfg = (cfg["football"].get("injuries") or {}).get(league)
     if not icfg:
-        return None, None
+        return FootballInjuries(None, None, None)
     settings = fpl_injuries.FplSettings.from_config(icfg)
     try:
-        df = fpl_injuries.parse_bootstrap(fpl_injuries.fetch_bootstrap(settings), settings.team_aliases)
+        data = fpl_injuries.fetch_bootstrap(settings)
+        df = fpl_injuries.parse_bootstrap(data, settings.team_aliases)
     except espn_injuries.InjuryDataError as exc:
         warn(f"{league} sin bajas: fallo en {settings.source}: {exc}", title=league)
-        return None, settings.source
+        return FootballInjuries(None, settings.source, None)
     log.info("%s: %d bajas de %d equipos (%s)", league, len(df), df["team"].nunique(), settings.source)
     current = hist[hist.season == hist.season.max()]
     unknown = set(df["team"]) - (set(current.home) | set(current.away))
     if unknown:
         warn(f"Equipos de las bajas de {settings.source} sin equivalente en football-data "
              f"(añadir a football.injuries.{league}.team_aliases): {sorted(unknown)}", title=league)
-    return fpl_injuries.injuries_by_team(df), settings.source
+    stats = None
+    if icfg.get("adjustment"):
+        try:
+            stats = fpl_injuries.parse_player_stats(data, settings.team_aliases)
+        except espn_injuries.InjuryDataError as exc:
+            warn(f"{league} sin ajuste por bajas: {exc}", title=league)
+    return FootballInjuries(fpl_injuries.injuries_by_team(df), settings.source, stats)
+
+
+def adjust_football_injuries(cfg: dict[str, Any], league: str, model: Any, upcoming: pd.DataFrame,
+                             stats: pd.DataFrame, hist: pd.DataFrame, threshold: float, margin: str,
+                             now: datetime) -> tuple[pd.DataFrame, dict[str, Any], dict[str, Any]]:
+    """Ajusta los goles esperados de los próximos partidos por las bajas y guarda el registro."""
+    icfg = cfg["football"]["injuries"][league]
+    adj = fb_inj.FootballInjuryAdjustment.from_config(icfg["adjustment"], root=ROOT)
+    impacts = fb_inj.team_impacts(stats, adj, fb_inj.team_games_played(hist))
+    adjusted = fb_inj.apply_injuries(upcoming, impacts, model, adj, value_threshold=threshold,
+                                     margin_method=margin)
+    fb_inj.append_history(adjusted, now, adj.history_path)
+    gap = fb_inj.market_gap(adjusted)
+    n_val = sum(len(v["players"]) for v in impacts.values())
+    log.info("%s: %d bajas con minutos esta temporada valoradas (%s)", league, n_val,
+             icfg.get("source", "FPL"))
+    if gap:
+        log.info("%s: distancia media a Bet365 sin margen (1X2) en %d partidos: modelo %.2f pp, "
+                 "modelo con bajas %.2f pp", league, gap["matches"], 100 * gap["model"],
+                 100 * gap["model_injuries"])
+    info = {"source": icfg.get("source", "Fantasy Premier League"), "scale": adj.scale,
+            "max_reduction": adj.max_reduction, "keep_total": adj.keep_total, "market_gap": gap}
+    return adjusted, impacts, info
+
+
+def football_injury_eval(cfg: dict[str, Any], league: str, hist: pd.DataFrame,
+                         margin: str) -> dict[str, Any] | None:
+    """Modelo con y sin bajas en los partidos ya jugados con el ajuste registrado antes."""
+    acfg = ((cfg["football"].get("injuries") or {}).get(league) or {}).get("adjustment")
+    if not acfg:
+        return None
+    adj = fb_inj.FootballInjuryAdjustment.from_config(acfg, root=ROOT)
+    ev = fb_inj.evaluate_history(fb_inj.read_history(adj.history_path), hist, margin)
+    if ev:
+        log.info("%s: con bajas registradas, %d partidos jugados: log loss %.4f con bajas, %.4f sin bajas",
+                 league, ev["matches"], ev["model_injuries"]["log_loss"], ev["model"]["log_loss"])
+    return ev
 
 
 def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date

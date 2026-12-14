@@ -147,16 +147,20 @@ class PoissonModel:
 
     def score_matrix(self, home: str, away: str) -> np.ndarray:
         """Matriz P[i, j] = P(local marca i, visitante marca j), i, j ∈ 0..max_goals."""
-        lh, la = self.expected_goals(home, away)
+        return self.matrix_from_goals(*self.expected_goals(home, away))
+
+    def matrix_from_goals(self, lh: float, la: float) -> np.ndarray:
+        """Matriz de marcadores para unos goles esperados dados (p. ej. ajustados por bajas)."""
         goals = np.arange(self.max_goals + 1)
         m = np.outer(poisson.pmf(goals, lh), poisson.pmf(goals, la))
         m = self._adjust_matrix(m, lh, la)
         return m / m.sum()
 
     def predict(self, home: str, away: str) -> MatchPrediction:
-        m = self.score_matrix(home, away)
-        lh, la = self.expected_goals(home, away)
-        return summarize_matrix(m, lh, la)
+        return self.predict_from_goals(*self.expected_goals(home, away))
+
+    def predict_from_goals(self, lh: float, la: float) -> MatchPrediction:
+        return summarize_matrix(self.matrix_from_goals(lh, la), lh, la)
 
 
 def summarize_matrix(m: np.ndarray, xg_home: float, xg_away: float) -> MatchPrediction:

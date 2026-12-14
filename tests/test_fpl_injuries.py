@@ -122,3 +122,34 @@ def test_league_payload_injury_flags():
     none = league_payload("SP1", "LaLiga", {"type": "dixon-coles"}, up, pd.DataFrame(),
                           pd.Timestamp("2026-12-13", tz="UTC"))
     assert none["injuries_source"] is None and not none["injuries_ok"]
+
+
+def stat(team, name, status, minutes, xg, xa, chance=None, pos=3):
+    return {**player(team, name, status, chance=chance, pos=pos), "minutes": minutes,
+            "expected_goals": xg, "expected_assists": xa}
+
+
+# Las estadísticas llegan como texto ("4.83"), formato real del 14-dic-2026
+STATS = {**SAMPLE, "elements": [
+    stat(1, "Saka", "i", 596, "4.83", "2.10", 0),
+    stat(1, "Rice", "a", 1350, "1.20", "2.00", 100),
+    stat(1, "Martinelli", "u", 300, "1.00", "0.50", 0),
+    stat(2, "Mainoo", "d", 0, "0.00", "0.00", 75, pos=2),
+]}
+
+
+def test_parse_player_stats_numbers_status_and_aliases():
+    df = fi.parse_player_stats(STATS, SETTINGS.team_aliases).set_index("player")
+    saka = df.loc["Saka"]
+    assert (saka.team, saka.status, saka.minutes, saka.position) == ("Arsenal", "Out", 596, "MED")
+    assert saka.xg == pytest.approx(4.83) and saka.xa == pytest.approx(2.10) and saka.chance == 0
+    assert df.loc["Rice", "status"] == "Available"
+    # Los que ya no están en el club se conservan (cuentan en el total del equipo) pero no son bajas
+    assert df.loc["Martinelli", "status"] == "Unavailable"
+    assert (df.loc["Mainoo", "team"], df.loc["Mainoo", "status"], df.loc["Mainoo", "chance"]) == \
+        ("Man United", "Doubtful", 75)
+
+
+def test_parse_player_stats_bad_format_raises():
+    with pytest.raises(InjuryDataError):
+        fi.parse_player_stats({**SAMPLE, "elements": [stat(1, "X", "a", 10, "abc", "0")]})

@@ -19,6 +19,10 @@ data/nba/*
 !data/nba/odds_history.csv
 !data/nba/injury_history.csv
 !data/nba/games_*.csv
+# Fútbol: el registro del ajuste por bajas (para medirlo con resultados) va al repo.
+!data/football/
+data/football/*
+!data/football/injury_history_*.csv
 
 # Secretos y entorno
 .env

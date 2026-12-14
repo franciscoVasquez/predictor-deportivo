@@ -36,15 +36,33 @@ def _triple(row: Mapping[str, Any], prefix: str) -> dict[str, Any]:
     return {k: row.get(f"{prefix}{k}") for k in ("home", "draw", "away")}
 
 
+def _model_block(row: Mapping[str, Any], suffix: str = "") -> dict[str, Any]:
+    return {**{k: row.get(f"p_{k}{suffix}") for k in ("home", "draw", "away")},
+            "over25": row.get(f"p_over25{suffix}"), "xg_home": row.get(f"xg_home_pred{suffix}"),
+            "xg_away": row.get(f"xg_away_pred{suffix}"), "top_score": row.get(f"top_score{suffix}")}
+
+
+def _with_impact(plist: list[dict[str, Any]], impact: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+    """Añade a cada baja ``impact``: la parte de los goles esperados del equipo que resta."""
+    detail = (impact or {}).get("players", {})
+    return [{**p, "impact": detail[p["player"]]["reduction"]} if p["player"] in detail else dict(p)
+            for p in plist]
+
+
 def match_record(row: Mapping[str, Any],
                  injuries: Mapping[str, list[dict[str, Any]]] | None = None,
-                 form: Mapping[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+                 form: Mapping[str, dict[str, Any]] | None = None,
+                 impacts: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
     """Un partido en el formato de CLAUDE.md (más hora, más/menos 2.5 y resultado si existe).
 
     Con ``injuries`` (bajas por equipo) se añaden las bajas de cada lado; sin él, no se
     incluye la clave ``injuries`` (resultados pasados, ligas sin fuente de bajas o si falla).
     Con ``form`` (últimos partidos por equipo) se añade la forma de cada lado (None si el
     equipo no aparece); sin él, no se incluye la clave ``form``.
+    Si el partido viene ajustado por bajas (``football_injuries.apply_injuries``), ``model`` es
+    la predicción con bajas, ``model_raw`` la del Dixon-Coles solo e ``injury_adjustment`` la
+    parte de los goles esperados que se resta a cada equipo; ``impacts`` añade a cada baja lo
+    que resta.
     """
     has_odds = not pd.isna(row.get("b365_home"))
     rec: dict[str, Any] = {
@@ -52,9 +70,7 @@ def match_record(row: Mapping[str, Any],
         "time": row.get("time"),
         "home": row["home"],
         "away": row["away"],
-        "model": {**_triple(row, "p_"), "over25": row.get("p_over25"),
-                  "xg_home": row.get("xg_home_pred"), "xg_away": row.get("xg_away_pred"),
-                  "top_score": row.get("top_score")},
+        "model": _model_block(row),
         "bet365": None,
         "value": None,
         "flag": row.get("flag"),
@@ -70,9 +86,13 @@ def match_record(row: Mapping[str, Any],
     if "home_goals" in row and not pd.isna(row.get("home_goals")):
         rec["result"] = {"home_goals": int(row["home_goals"]), "away_goals": int(row["away_goals"]),
                          "outcome": OUTCOME_NAMES.get(row.get("result"))}
+    if "p_home_raw" in row:
+        rec["model_raw"] = _model_block(row, "_raw")
+        rec["injury_adjustment"] = {"home": row.get("reduction_home"), "away": row.get("reduction_away")}
     if injuries is not None:
-        rec["injuries"] = {"home": list(injuries.get(row["home"], [])),
-                           "away": list(injuries.get(row["away"], []))}
+        imp = impacts or {}
+        rec["injuries"] = {"home": _with_impact(list(injuries.get(row["home"], [])), imp.get(row["home"])),
+                           "away": _with_impact(list(injuries.get(row["away"], [])), imp.get(row["away"]))}
     if form is not None:
         rec["form"] = {"home": form.get(row["home"]), "away": form.get(row["away"])}
     return clean(rec)
@@ -83,12 +103,15 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
                    injuries: Mapping[str, list[dict[str, Any]]] | None = None,
                    injuries_source: str | None = None,
                    form: Mapping[str, dict[str, Any]] | None = None,
-                   form_source: str | None = None) -> dict[str, Any]:
+                   form_source: str | None = None,
+                   impacts: Mapping[str, Mapping[str, Any]] | None = None,
+                   injury_adjustment: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """JSON de una liga.
 
     ``injuries_source``: fuente de bajas configurada para la liga (None si no tiene).
     ``injuries`` None con fuente = no se pudieron descargar en esta actualización.
     ``form_source`` / ``form``: lo mismo para la forma reciente (últimos partidos por equipo).
+    ``injury_adjustment``: parámetros y distancia a Bet365 del ajuste por bajas (None = sin ajuste).
     """
     return {
         "league": league,
@@ -98,9 +121,10 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
         "model_params": clean(dict(model_info)),
         "injuries_source": injuries_source,
         "injuries_ok": injuries is not None,
+        "injury_adjustment": clean(dict(injury_adjustment)) if injury_adjustment is not None else None,
         "form_source": form_source,
         "form_ok": form is not None,
-        "matches": [match_record(r, injuries, form) for r in upcoming.to_dict("records")],
+        "matches": [match_record(r, injuries, form, impacts) for r in upcoming.to_dict("records")],
         "recent": [match_record(r) for r in recent.to_dict("records")],
     }
 

@@ -30,6 +30,38 @@ football:
         "Ipswich Town": "Ipswich"
         "Man Utd": "Man United"
         "Spurs": "Tottenham"
+      # Ajuste de los goles esperados del Dixon-Coles por las bajas (src/predictor/football_injuries.py).
+      # Cada baja resta a su equipo: escala · (xG + xA del jugador) / (xG + xA de la plantilla)
+      # · P(no juega). La cuota de xG + xA de la temporada ya pondera por los minutos jugados:
+      # si apenas ha jugado, su ausencia ya está en el modelo y resta poco. P(no juega) = 1 − %
+      # de jugar de FPL (chance_of_playing_next_round; this_round se congela al cerrar la
+      # jornada); sin %, según el estado. Porteros y defensas cuentan solo por su xG + xA: FPL
+      # no da su efecto individual en los goles encajados (expected_goals_conceded es del equipo
+      # mientras está en el campo), así que no se tocan los goles del rival.
+      # Estadísticas por jugador verificadas el 14-dic-2026 (bootstrap-static, jornada 15).
+      #
+      # Parámetros elegidos el 14-dic-2026 FRENTE AL MERCADO, no frente a resultados: 30 partidos
+      # de las jornadas 13-15 de 2026-27, modelo ajustado con los datos anteriores a cada jornada
+      # y Bet365 sin margen previo al partido (jornadas 13-14: cuotas de football-data; jornada
+      # 15: el predictions_E0.json del 11-dic del repo). Las bajas de cada partido se reconstruyen
+      # con las de FPL del 14-dic cuya noticia (news_added) es anterior al inicio; se pierden las
+      # bajas que ya se habían recuperado, y los xG incluyen la jornada 15 (aproximación).
+      # Distancia media |modelo − Bet365| en 1X2: sin bajas 4,05 pp; escala 0,25 → 3,91;
+      # 0,5 → 3,85; 0,75 → 3,88; 1 → 3,95; 1,5 → 4,19. Bajando solo los goles del equipo con
+      # bajas, el más/menos 2,5 se alejaba de Bet365 (4,86 → 6,35 pp con 0,5): el mercado no
+      # baja el total de goles por estas bajas (pendiente ≈ 0), así que se conserva la suma de
+      # goles esperados y las bajas solo cambian quién domina (keep_total). Muestra pequeña: el
+      # registro injury_history_E0.csv (versionado) servirá para medir con resultados si mejora.
+      adjustment:
+        scale: 0.5                 # parte del aporte del jugador que no recupera su sustituto
+        max_reduction: 0.3         # tope de la reducción de goles de un equipo
+        keep_total: true           # conservar λ_local + λ_visitante (ver arriba)
+        availability:              # P(no juega) si FPL no da % de jugar
+          "Out": 1.0
+          "Suspended": 1.0
+          "Doubtful": 0.5
+        default_availability: 0.5
+        history_path: "data/football/injury_history_E0.csv"
   # Forma reciente (últimos partidos con posesión, tiros, tiros a puerta y córners) para las
   # tarjetas de próximos partidos. football-data no trae la posesión; el marcador diario de
   # ESPN sí, sin clave. No es una API oficial: si falla, la liga se publica sin este bloque y

@@ -72,6 +72,7 @@ function matchCard(m) {
       <div class="teams">${esc(m.home)}<span class="vs">vs</span>${esc(m.away)}</div>
       <div class="prob-row"><span class="label">Modelo</span>${bar(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Bet365*</span>${bar(fair)}</div>` : ""}
+      ${rawModelLine(m)}
       <div class="facts">
         <div>Goles esp.<b>${num(m.model.xg_home, 2)} – ${num(m.model.xg_away, 2)}</b></div>
         <div>Marcador<b>${esc(m.model.top_score)}</b></div>
@@ -79,8 +80,26 @@ function matchCard(m) {
       </div>
       ${values}
       ${formBlock(m)}
-      ${injuriesBlock(m, false)}
+      ${injuriesBlock(m, false, goalImpact)}
     </article>`;
+}
+
+// Parte de los goles esperados que resta una baja (fútbol); solo se muestra desde 0,5 %.
+function goalImpact(v) {
+  return v >= 0.005
+    ? ` <span class="impact" title="Parte de los goles esperados del equipo que el modelo resta por esta baja">−${pct(v, 1)} goles</span>`
+    : "";
+}
+
+// Modelo sin bajas y lo que resta cada equipo (solo si el partido viene ajustado por bajas).
+function rawModelLine(m) {
+  const r = m.model_raw, adj = m.injury_adjustment;
+  if (!r) return "";
+  const lost = ["home", "away"].filter((k) => adj?.[k] >= 0.005)
+    .map((k) => `−${pct(adj[k], 1)} ${esc(m[k])}`);
+  return `<div class="values raw-model">Sin bajas: 1 ${pct(r.home)} · X ${pct(r.draw)} · 2 ${pct(r.away)} ·
+    goles ${num(r.xg_home, 2)} – ${num(r.xg_away, 2)} · ${lost.length
+      ? `bajas: ${lost.join(", ")} de los goles esperados` : "sin bajas que cuenten"}</div>`;
 }
 
 // ------------------------------------------------------------------ forma reciente (fútbol)
@@ -172,9 +191,9 @@ function renderLeague(code) {
     ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).
     ${d.injuries_ok
       ? `<b>Bajas</b>: lesionados, sancionados y dudosos (con su probabilidad de jugar) según
-        ${esc(d.injuries_source)}. Son informativas: el modelo no las tiene en cuenta. Pasa el ratón
-        (o mantén pulsado) sobre un jugador para ver el detalle.`
-      : d.injuries_source ? "No se han podido descargar las bajas en esta actualización."
+        ${esc(d.injuries_source)}. Pasa el ratón (o mantén pulsado) sobre un jugador para ver el detalle.
+        ${footballAdjText(d)}`
+      : d.injuries_source ? "No se han podido descargar las bajas en esta actualización: el modelo va sin ajustar."
       : "Las bajas solo están disponibles para la Premier: no hay fuente gratuita para esta liga."}
     ${d.form_ok
       ? `<b>Últimos partidos</b>: resultados (V/E/D, el más reciente a la izquierda) y medias de posesión,
@@ -183,6 +202,21 @@ function renderLeague(code) {
       : d.form_source ? "No se han podido descargar los últimos partidos en esta actualización." : ""}</p>
     <h2>Últimos resultados</h2>
     ${recentTable(d.recent)}`;
+}
+
+function footballAdjText(d) {
+  const a = d.injury_adjustment;
+  if (!a) return "Son informativas: el modelo no las tiene en cuenta en esta actualización.";
+  const g = a.market_gap;
+  return `<b>Modelo</b> = Dixon-Coles ajustado por bajas: cada baja resta a los goles esperados de su equipo
+    ${String(a.scale).replace(".", ",")} × su parte de los xG + xA del equipo en la temporada (que ya pesa los minutos
+    jugados: si apenas ha jugado, su ausencia ya está en el modelo) × la probabilidad de que no juegue${a.keep_total
+      ? ". Se conserva el total de goles del partido: las bajas cambian quién domina, no cuántos goles hay" : ""}.
+    Porteros y defensas cuentan solo por su aporte en ataque. Es una aproximación: no sabe de rotaciones ni de
+    quién sustituye a quién.${g ? ` Hoy, en ${g.matches} partido${g.matches === 1 ? "" : "s"} con cuota, el modelo con
+    bajas queda a ${dec(g.model_injuries * 100, 1)} pp de media de Bet365 (1X2), frente a ${dec(g.model * 100, 1)} pp
+    sin bajas.` : ""} Los parámetros se eligieron acercándose al mercado, no a resultados; si mejora de verdad se
+    verá en <a href="#perf">Rendimiento</a>.`;
 }
 
 // ------------------------------------------------------------------ NBA
@@ -204,22 +238,25 @@ function spreadText(spread, home, away) {
 
 const INJURY_STATUS = { "Out": "baja", "Suspended": "sancionado", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" };
 
-function injuryItem(p) {
+const pointsImpact = (v) => (v >= 0.05
+  ? ` <span class="impact" title="Puntos que el modelo resta al equipo por esta baja">−${dec1(v)} pts</span>` : "");
+
+function injuryItem(p, fmtImpact = pointsImpact) {
   const st = (INJURY_STATUS[p.status] ?? p.status) + (p.chance != null ? ` (${Math.round(p.chance)} %)` : "");
   const extra = [p.position, p.injury].filter(Boolean).join(", ");
   const title = [p.comment, p.return_date && `Vuelta estimada: ${formatDate(p.return_date)}`].filter(Boolean).join(" · ");
-  const impact = p.impact >= 0.05 ? ` <span class="impact" title="Puntos que el modelo resta al equipo por esta baja">−${dec1(p.impact)} pts</span>` : "";
+  const impact = p.impact != null ? fmtImpact(p.impact) : "";
   return `<li class="${p.status === "Out" || p.status === "Suspended" ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
     `${esc(p.player)}${extra ? ` <span class="muted">(${esc(extra)})</span>` : ""} · ${esc(st)}${impact}</li>`;
 }
 
 // shortName: en la NBA basta el apodo ("Celtics"); en fútbol se muestra el nombre entero.
-function injuriesBlock(m, shortName = true) {
+function injuriesBlock(m, shortName = true, fmtImpact = pointsImpact) {
   if (!m.injuries) return "";
   const side = (k, team) => {
     const list = m.injuries[k] || [];
     return `<div><span class="muted">${esc(shortName ? team.split(" ").slice(-1)[0] : team)}</span>` +
-      (list.length ? `<ul>${list.map(injuryItem).join("")}</ul>` : ` <span class="muted">sin bajas</span>`) + "</div>";
+      (list.length ? `<ul>${list.map((p) => injuryItem(p, fmtImpact)).join("")}</ul>` : ` <span class="muted">sin bajas</span>`) + "</div>";
   };
   return `<div class="injuries"><b>Bajas</b>${side("home", m.home)}${side("away", m.away)}</div>`;
 }
@@ -618,6 +655,8 @@ function renderPerf() {
         <div class="cmp">${roi.bets} apuestas de 1 unidad · ${num(roi.profit, 1)} u.</div></div>
     </div>
 
+    ${state.perfScope === "E0" ? footballInjuryPerfBlock(scope) : ""}
+
     <h2>Calibración</h2>
     <p class="muted small prose">Si el modelo está bien calibrado, de los resultados a los que da un 40 %
       se cumple aproximadamente el 40 %: los puntos deberían caer sobre la diagonal.</p>
@@ -649,6 +688,30 @@ function renderPerf() {
 
   bindScopes(el);
   drawCalibration([["Modelo", scope.model.calibration, "--home"], ["Bet365", scope.bet365_open.calibration, "--away"]]);
+}
+
+function footballInjuryPerfBlock(scope) {
+  const r = scope.injuries;
+  if (!r) {
+    return `<h2>Ajuste por bajas</h2>
+      <p class="empty">El ajuste por bajas de cada partido se guarda antes de jugarse desde el 14 de diciembre de 2026.
+        Cuando haya partidos terminados con el ajuste registrado, aquí se comparará el modelo con y sin bajas.</p>`;
+  }
+  const better = r.model_injuries.log_loss < r.model.log_loss;
+  return `<h2>Ajuste por bajas</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="muted small">Log loss 1X2 con bajas</div>
+        <div class="big">${num(r.model_injuries.log_loss)}</div>
+        <div class="cmp">Sin bajas ${num(r.model.log_loss)}${r.bet365 ? ` · Bet365 ${num(r.bet365.log_loss)}` : ""} ·
+          ${r.matches} partidos</div></div>
+      <div class="kpi"><div class="muted small">Brier 1X2 con bajas</div>
+        <div class="big">${num(r.model_injuries.brier)}</div>
+        <div class="cmp">Sin bajas ${num(r.model.brier)}${r.bet365 ? ` · Bet365 ${num(r.bet365.brier)}` : ""}</div></div>
+    </div>
+    <p class="muted small prose">Partidos de la Premier jugados con el ajuste guardado antes del inicio
+      (${r.adjusted_matches} con alguna baja que cuente). ${better
+      ? "Por ahora el ajuste mejora al modelo sin bajas" : "Por ahora el ajuste no mejora al modelo sin bajas"}; con pocos
+      partidos la diferencia puede ser ruido.</p>`;
 }
 
 function scopeButtons(s) {

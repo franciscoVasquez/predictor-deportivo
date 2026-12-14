@@ -17,6 +17,14 @@ Formato verificado con datos reales (13-dic-2026), ``bootstrap-static``::
 ``status``: a = disponible, i = lesionado, d = dudoso (con % de jugar), s = sancionado,
 u = no disponible (traspasos y cesiones: se descartan), n = no elegible (cedido que no
 puede jugar contra su club: se descarta).
+
+Estadísticas por jugador de la temporada en curso (verificado el 14-dic-2026, jornada 15,
+825 jugadores): ``minutes`` (entero), ``expected_goals`` y ``expected_assists`` (texto con
+dos decimales, p. ej. ``"4.83"``), ``chance_of_playing_next_round`` (0/25/50/75/100 o
+``null``) y ``chance_of_playing_this_round``. Esta última se congela al cerrar la jornada
+en curso (jugadores ya recuperados siguen con 0), así que se usa ``next_round``, que
+refleja la última noticia. ``teams[].played`` viene a 0: los partidos jugados por equipo
+se sacan de football-data.
 """
 
 from __future__ import annotations
@@ -36,6 +44,7 @@ log = logging.getLogger(__name__)
 STATUS = {"i": "Out", "s": "Suspended", "d": "Doubtful"}
 POSITION = {"GKP": "POR", "DEF": "DEF", "MID": "MED", "FWD": "DEL"}
 COLUMNS = [*INJURY_COLUMNS, "chance"]
+STAT_COLUMNS = ["team", "player", "position", "status", "minutes", "xg", "xa", "chance"]
 
 
 @dataclass(frozen=True)
@@ -102,6 +111,39 @@ def parse_bootstrap(data: Mapping[str, Any], aliases: Mapping[str, str] | None =
     except (KeyError, TypeError) as exc:
         raise InjuryDataError(f"Formato inesperado en Fantasy Premier League ({exc!r})") from exc
     df = pd.DataFrame(rows, columns=COLUMNS)
+    if aliases:
+        df["team"] = df["team"].replace(dict(aliases))
+    return df
+
+
+def parse_player_stats(data: Mapping[str, Any], aliases: Mapping[str, str] | None = None) -> pd.DataFrame:
+    """Una fila por jugador con sus minutos, xG y xA de la temporada y su probabilidad de jugar.
+
+    ``chance`` es el % de jugar la próxima jornada según FPL (None = sin noticia, juega).
+    Los que ya no están en el club (``u``) o no pueden jugar contra él (``n``) se conservan
+    con estado "Unavailable": sus xG cuentan en el total del equipo de esta temporada, pero
+    no se tratan como bajas (son ausencias permanentes, no de un partido).
+    """
+    try:
+        teams = {t["id"]: t["name"] for t in data["teams"]}
+        positions = {p["id"]: p["singular_name_short"] for p in data.get("element_types", [])}
+        rows = []
+        for e in data["elements"]:
+            pos = positions.get(e.get("element_type"))
+            chance = e.get("chance_of_playing_next_round")
+            rows.append({
+                "team": teams[e["team"]],
+                "player": e["web_name"],
+                "position": POSITION.get(pos, pos),
+                "status": STATUS.get(e.get("status"), "Unavailable" if e.get("status") in ("u", "n") else "Available"),
+                "minutes": int(e.get("minutes") or 0),
+                "xg": float(e.get("expected_goals") or 0.0),
+                "xa": float(e.get("expected_assists") or 0.0),
+                "chance": None if chance is None else float(chance),
+            })
+    except (KeyError, TypeError, ValueError) as exc:
+        raise InjuryDataError(f"Formato inesperado en las estadísticas de Fantasy Premier League ({exc!r})") from exc
+    df = pd.DataFrame(rows, columns=STAT_COLUMNS)
     if aliases:
         df["team"] = df["team"].replace(dict(aliases))
     return df
