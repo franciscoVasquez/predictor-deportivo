@@ -94,6 +94,8 @@ const I18N = {
     "recent.pModel": "P. modelo",
     "recent.pBet365": "P. Bet365*",
     "recent.topScore": "Marcador previsto",
+    "recent.until": (date) => `Resultados hasta el <b>${date}</b>. football-data.co.uk publica los resultados con
+      unos días de retraso; la web los recoge en la siguiente actualización diaria.`,
     "recent.note": `P. = probabilidad que cada uno daba al resultado que se produjo (en verde, quien le daba más).
       Predicciones hechas solo con datos anteriores a cada jornada.`,
 
@@ -493,6 +495,8 @@ const I18N = {
     "recent.pModel": "P. model",
     "recent.pBet365": "P. Bet365*",
     "recent.topScore": "Predicted score",
+    "recent.until": (date) => `Results up to <b>${date}</b>. football-data.co.uk publishes results a few days
+      late; the site picks them up in the next daily update.`,
     "recent.note": `P. = probability each one gave to the actual result (in green, whoever gave it more).
       Predictions made only with data from before each matchday.`,
 

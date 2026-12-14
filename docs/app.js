@@ -171,6 +171,13 @@ function recentTable(rows) {
     <p class="muted small">${t("recent.note")}</p>`;
 }
 
+// Fecha del último resultado que ha publicado football-data.co.uk (va con unos días de retraso).
+function resultsUntil(rows) {
+  if (!rows?.length) return "";
+  const last = rows.reduce((max, m) => (m.date > max ? m.date : max), rows[0].date);
+  return `<p class="nota small">${t("recent.until", longDate(last))}</p>`;
+}
+
 function renderLeague(code) {
   const el = document.getElementById(`view-${code}`);
   const d = state.data[code];
@@ -194,6 +201,7 @@ function renderLeague(code) {
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}
     ${d.form_ok ? t("league.form", esc(d.form_source)) : d.form_source ? t("league.formFailed") : ""}</p>
     <h2>${t("lastResults")}</h2>
+    ${resultsUntil(d.recent)}
     ${recentTable(d.recent)}`;
 }
 
