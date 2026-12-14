@@ -9,7 +9,7 @@ const DEFAULT_VIEW = "hoy";
 const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };
 const sideText = (k) => t(`side.${k}`);
 
-const state = { data: {}, summary: null, vm: null, perfScope: "ALL", chart: null,
+const state = { data: {}, summary: null, vm: null, status: null, perfScope: "ALL", chart: null,
   todayHours: Number(readPref("todayHours")) || 48, todayOnlyHighlights: readPref("todayOnlyHighlights") === "1" };
 
 // localStorage puede no existir o estar bloqueado (modo privado): las preferencias son opcionales.
@@ -997,6 +997,48 @@ function windowLabel() {
   return state.todayHours >= 168 ? t("today.days7") : t("today.hours", state.todayHours);
 }
 
+// ------------------------------------------------------------------ estado de las fuentes (pie)
+
+// Mismos niveles que src/predictor/source_status.py: rojo sin descarga correcta en alert_hours, ámbar si la
+// última consulta falló o pasan warn_hours. Se calcula con la hora del navegador, así envejece solo.
+function sourceLevel(s, warn, alert) {
+  if (!s.last_success) return "red";
+  const hours = (Date.now() - new Date(s.last_success)) / 36e5;
+  if (hours >= alert) return "red";
+  return !s.ok || hours >= warn ? "amber" : "green";
+}
+
+function timeAgo(iso) {
+  const mins = Math.round((new Date(iso) - Date.now()) / 6e4);
+  const rtf = new Intl.RelativeTimeFormat(LOCALE(), { numeric: "auto" });
+  if (Math.abs(mins) < 60) return rtf.format(mins, "minute");
+  const hours = Math.round(mins / 60);
+  return Math.abs(hours) < 48 ? rtf.format(hours, "hour") : rtf.format(Math.round(hours / 24), "day");
+}
+
+function renderStatus() {
+  const el = document.getElementById("source-status");
+  const st = state.status;
+  if (!st?.sources || !Object.keys(st.sources).length) { el.hidden = true; return; }
+  const items = Object.entries(st.sources).map(([key, s]) => ({ key, s, lvl: sourceLevel(s, st.warn_hours, st.alert_hours) }));
+  const bad = items.filter((i) => i.lvl !== "green").length;
+  const li = ({ key, s, lvl }) => {
+    const detail = [
+      s.last_success ? t("status.lastOk", timeAgo(s.last_success)) : t("status.never"),
+      !s.ok && s.error ? t("status.lastFailed", s.error) : null,
+    ].filter(Boolean).join(" · ");
+    const ago = s.last_success ? timeAgo(s.last_success) : "–";
+    return `<li class="src-${lvl}" title="${esc(detail)}"><span class="dot" aria-hidden="true"></span>` +
+      `<span class="src-name">${esc(t("status.names")[key] ?? s.name)}</span> <span class="muted">${lvl === "green" ? esc(ago) : `${t("status.level")[lvl]} · ${esc(ago)}`}</span>` +
+      `${s.info?.credits_remaining != null ? ` <span class="muted">· ${t("status.credits", int(s.info.credits_remaining))}</span>` : ""}` +
+      `<span class="sr-only">. ${esc(detail)}</span></li>`;
+  };
+  el.innerHTML = `<details${bad ? " open" : ""}><summary><span class="dot src-${bad ? (items.some((i) => i.lvl === "red") ? "red" : "amber") : "green"}" aria-hidden="true"></span>` +
+    `${t("status.title")}: ${bad ? t("status.issues", bad) : t("status.allOk")}</summary>` +
+    `<ul>${items.map(li).join("")}</ul><p class="muted small">${t("status.help", st.warn_hours, st.alert_hours)}</p></details>`;
+  el.hidden = false;
+}
+
 // ------------------------------------------------------------------ navegación e idioma
 
 function show(view) {
@@ -1017,6 +1059,7 @@ function renderAll() {
   renderNBA();
   renderVM();
   renderSummary();
+  renderStatus();
   const gen = Object.values(state.data)[0]?.generated_at;
   if (gen) {
     document.getElementById("updated").textContent =
@@ -1043,18 +1086,23 @@ async function init() {
     ...SOURCES.map((c) => fetchJSON(`data/predictions_${c}.json`)),
     fetchJSON("data/backtest_summary.json"),
     fetchJSON("data/value_matrix.json"),
+    fetchJSON("data/status.json"),
   ]);
   SOURCES.forEach((c, i) => {
     if (results[i].status === "fulfilled") state.data[c] = results[i].value;
     else console.error(results[i].reason);
   });
-  const [sum, vmRes] = results.slice(SOURCES.length);
+  const [sum, vmRes, stRes] = results.slice(SOURCES.length);
+  if (stRes.status === "fulfilled") state.status = stRes.value; else console.error(stRes.reason);
   if (sum.status === "fulfilled") state.summary = sum.value; else console.error(sum.reason);
   if (vmRes.status === "fulfilled") state.vm = vmRes.value; else console.error(vmRes.reason);
 
   renderAll();
   // La ventana "próximas N horas" se mueve con el reloj: se recalcula cada 5 minutos si la pestaña está a la vista.
-  setInterval(() => { if (!document.getElementById("view-hoy").hidden) renderToday(); }, 5 * 60e3);
+  setInterval(() => {
+    if (!document.getElementById("view-hoy").hidden) renderToday();
+    renderStatus();
+  }, 5 * 60e3);
 }
 
 init();

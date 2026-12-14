@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  issues: write     # alerta automática si falla una fuente o la Action (scripts/check_sources.py)
 
 concurrency:
   group: update
@@ -85,3 +86,18 @@ jobs:
           git commit -m "Actualiza predicciones ($(date -u +%Y-%m-%d))"
           git pull --rebase
           git push
+
+      # Siempre, también si algo ha fallado antes: abre (o actualiza) una única issue con la etiqueta
+      # bug si la Action ha fallado o si una fuente lleva status.alert_hours sin datos, y la cierra
+      # cuando todo vuelve a estar al día. pip install ya se ha hecho si el pipeline ha llegado a correr.
+      - name: Alerta de fuentes (issue automática)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_FAILED: ${{ job.status == 'failure' }}
+        run: |
+          python -c "import predictor" 2>/dev/null || pip install -e .
+          flag=""
+          if [ "$JOB_FAILED" = "true" ]; then flag="--job-failed"; fi
+          python scripts/check_sources.py $flag --run-url "$RUN_URL"

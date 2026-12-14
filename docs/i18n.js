@@ -28,6 +28,16 @@ const I18N = {
       Modelos: Dixon-Coles con decaimiento temporal (fútbol) y Elo (NBA). Código en
       <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.`,
     "foot.updated": (when) => `Actualizado: ${when}`,
+    "status.title": "Estado de las fuentes",
+    "status.names": {},   // en español se usan los nombres de config.yaml (status.sources)
+    "status.allOk": "todas al día",
+    "status.issues": (n) => (n === 1 ? "1 con problemas" : `${n} con problemas`),
+    "status.level": { green: "al día", amber: "con retraso", red: "sin datos" },
+    "status.never": "sin ninguna descarga correcta",
+    "status.lastOk": (ago) => `última descarga correcta ${ago}`,
+    "status.lastFailed": (err) => `la última consulta falló: ${err}`,
+    "status.credits": (n) => `quedan ${n} créditos este mes`,
+    "status.help": (warn, alert) => `Ámbar: la última consulta falló o pasan más de ${warn} h sin datos. Rojo: más de ${alert} h; se abre una alerta automática en GitHub.`,
 
     // ---------------------------------------------------------------- comunes
     "side.home": "local",
@@ -429,6 +439,16 @@ const I18N = {
       Models: Dixon-Coles with time decay (football) and Elo (NBA). Code on
       <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.`,
     "foot.updated": (when) => `Updated: ${when}`,
+    "status.title": "Data source status",
+    "status.names": { espn_form: "ESPN (football form)", espn_injuries: "ESPN (NBA injuries)", espn_players: "ESPN (NBA players)" },
+    "status.allOk": "all up to date",
+    "status.issues": (n) => (n === 1 ? "1 with problems" : `${n} with problems`),
+    "status.level": { green: "up to date", amber: "delayed", red: "no data" },
+    "status.never": "no successful download yet",
+    "status.lastOk": (ago) => `last successful download ${ago}`,
+    "status.lastFailed": (err) => `the last request failed: ${err}`,
+    "status.credits": (n) => `${n} credits left this month`,
+    "status.help": (warn, alert) => `Amber: the last request failed or more than ${warn} h without data. Red: more than ${alert} h; an automatic alert is opened on GitHub.`,
 
     // ---------------------------------------------------------------- common
     "side.home": "home",

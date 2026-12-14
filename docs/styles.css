@@ -298,6 +298,21 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .site-footer { color: var(--muted); font-size: .85rem; padding-top: 1.2rem; padding-bottom: 2.5rem; border-top: 1px solid var(--border); }
 .site-footer p { max-width: 80ch; }
 
+/* Estado de las fuentes: semáforo por fuente (el color va siempre acompañado de texto). */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.source-status { margin: .6rem 0; }
+.source-status summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.source-status ul { list-style: none; margin: .5rem 0 .3rem; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem .6rem; }
+.source-status li { display: inline-block; padding: .2rem .6rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.source-status li.src-amber { border-color: var(--warn-border); background: var(--warn-bg); }
+.source-status li.src-red { border-color: var(--neg); }
+.source-status .src-name { color: var(--text); }
+.dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; flex: none; background: var(--value); }
+.src-amber .dot, .dot.src-amber { background: var(--tarjeta); }
+.src-red .dot, .dot.src-red { background: var(--neg); }
+.source-status .dot { margin-right: .4rem; vertical-align: .05em; }
+
 /* ---------------------------------------------------------------- NBA */
 
 .nota {

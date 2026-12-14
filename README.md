@@ -46,4 +46,12 @@ ganador de cada partido NBA (Elo frente a Pinnacle sin margen, con las mismas re
 Pinnacle publica, ~1 día antes). Debajo muestra el historial de cada estado en el backtest (en la NBA, solo
 los partidos con cuotas guardadas) y la calibración de la proyección de córners.
 
+**Estado de las fuentes** (`docs/data/status.json`, `src/predictor/source_status.py`): el pipeline anota la
+última descarga correcta de cada fuente (y los créditos que quedan en The Odds API) y el pie de la web lo
+muestra con un semáforo (ámbar si la última consulta falló o pasan 30 h sin datos; rojo a partir de 48 h,
+en `config.yaml` → `status`). Al final de cada ejecución, `scripts/check_sources.py` abre una única issue
+con la etiqueta `bug` si la Action ha fallado o hay alguna fuente en rojo, la actualiza mientras siga el
+problema (comenta solo si cambia lo que falla) y la cierra cuando todo vuelve a estar al día. Para ver qué
+haría sin tocar GitHub: `python scripts/check_sources.py --dry-run`.
+
 Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).

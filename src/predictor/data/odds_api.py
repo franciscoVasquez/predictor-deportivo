@@ -47,8 +47,13 @@ class OddsSettings:
                    history_path=hist, team_aliases=cfg["nba"].get("team_aliases") or {})
 
 
-def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requests.get) -> list[dict]:
-    """Eventos NBA próximos con cuotas h2h de la casa configurada (1 crédito)."""
+def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requests.get,
+               usage: dict[str, int] | None = None) -> list[dict]:
+    """Eventos NBA próximos con cuotas h2h de la casa configurada (1 crédito).
+
+    Si se pasa ``usage``, se rellena con los créditos restantes y usados del mes (cabeceras
+    x-requests-remaining / x-requests-used), cuando la respuesta los trae.
+    """
     params = {"apiKey": api_key, "bookmakers": settings.bookmaker, "markets": settings.market,
               "oddsFormat": "decimal", "dateFormat": "iso"}
     try:
@@ -65,6 +70,12 @@ def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requ
     if remaining is not None:
         log.info("The Odds API: quedan %s créditos este mes (usados %s)",
                  remaining, resp.headers.get("x-requests-used"))
+    if usage is not None:
+        for key, header in (("credits_remaining", "x-requests-remaining"), ("credits_used", "x-requests-used")):
+            try:
+                usage[key] = int(float(resp.headers[header]))
+            except (KeyError, TypeError, ValueError):
+                pass
     try:
         data = resp.json()
     except ValueError as exc:

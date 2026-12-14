@@ -156,6 +156,9 @@ def test_fetch_odds_params_and_errors():
     s = oa.OddsSettings(url="http://x/odds", bookmaker="pinnacle")
     assert len(oa.fetch_odds(s, "K", http_get=get)) == 2
     assert seen["bookmakers"] == "pinnacle" and seen["markets"] == "h2h" and seen["oddsFormat"] == "decimal"
+    usage: dict[str, int] = {}
+    oa.fetch_odds(s, "K", http_get=get, usage=usage)
+    assert usage == {"credits_remaining": 499}
     with pytest.raises(oa.OddsApiError, match="ODDS_API_KEY"):
         oa.fetch_odds(s, "K", http_get=lambda *a, **k: Resp(401))
     with pytest.raises(oa.OddsApiError, match="créditos"):

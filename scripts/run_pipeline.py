@@ -36,6 +36,7 @@ from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import value_matrix as vm
+from predictor.source_status import StatusSettings, StatusTracker
 
 ROOT = Path(__file__).resolve().parents[1]
 log = logging.getLogger("pipeline")
@@ -58,6 +59,22 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     now = datetime.now(timezone.utc)
+    status = StatusTracker()
+    try:
+        return run(args, cfg, now, status)
+    finally:
+        # Siempre, también si el fútbol falla o hay una excepción: la Action lo lee para avisar.
+        write_status(cfg, status, now)
+
+
+def write_status(cfg: dict[str, Any], status: StatusTracker, now: datetime) -> None:
+    path = ROOT / cfg["output"]["dir"] / "status.json"
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    write_json(path, status.payload(StatusSettings.from_config(cfg), previous, now))
+    log.info("Estado de las fuentes exportado")
+
+
+def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: StatusTracker) -> int:
     today = args.today or now.date()
     ref = pd.Timestamp(today)
 
@@ -81,7 +98,9 @@ def main() -> int:
         fixtures = load_fixtures(fd, all_results, today)
     except FootballDataError as exc:
         log.error("Fallo en la fuente de datos: %s", exc)
+        status.fail("football_data", exc)
         return 1
+    status.ok("football_data", upcoming=len(fixtures))
     log.info("Partidos pendientes: %d", len(fixtures))
 
     summary: dict[str, Any] = {"generated_at": iso(now), "model": model_info,
@@ -96,7 +115,7 @@ def main() -> int:
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
         upcoming = predict_fixtures(model, fx, value_threshold=threshold, margin_method=margin)
-        fpl = load_football_injuries(cfg, league, hist)
+        fpl = load_football_injuries(cfg, league, hist, status)
         impacts, adj_info = None, None
         if fpl.stats is not None:
             upcoming, impacts, adj_info = adjust_football_injuries(cfg, league, model, upcoming, fpl.stats,
@@ -117,7 +136,7 @@ def main() -> int:
             recent = add_market(current.tail(n_recent), value_threshold=threshold,
                                 margin_method=margin).iloc[::-1]
 
-        form, form_source = load_football_form(cfg, league, hist, today)
+        form, form_source = load_football_form(cfg, league, hist, today, status)
         write_json(out_dir / f"predictions_{league}.json",
                    league_payload(league, name, model_info, upcoming, recent, now, fpl.by_team, fpl.source,
                                   form, form_source, impacts=impacts, injury_adjustment=adj_info))
@@ -132,7 +151,7 @@ def main() -> int:
         # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
         summary = previous or summary
 
-    nba = None if args.skip_nba else run_nba(cfg, now, out_dir, refresh=not args.no_refresh)
+    nba = None if args.skip_nba else run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh)
     nba_summary = nba.summary if nba is not None else None
     run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
 
@@ -163,30 +182,37 @@ class NbaRun(NamedTuple):
     preds: pd.DataFrame         # todas las predicciones previas a cada partido
 
 
-def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool) -> NbaRun | None:
+def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTracker, *,
+            refresh: bool) -> NbaRun | None:
     """Actualiza la NBA. Devuelve su resumen y predicciones, o None si se ha omitido."""
     n = cfg["nba"]
     try:
         bdl_key = require_key("BALLDONTLIE_API_KEY")
     except MissingApiKeyError as exc:
         warn(f"NBA omitida: {exc}")
+        status.fail("balldontlie", exc)
         return None
     settings = nba_data.NbaSettings.from_config(cfg, root=ROOT)
     try:
         games = nba_data.load_history(nba_data.BalldontlieClient(settings, bdl_key), refresh_current=refresh)
     except nba_data.NbaDataError as exc:
         warn(f"NBA omitida: fallo en balldontlie: {exc}")
+        status.fail("balldontlie", exc)
         return None
+    status.ok("balldontlie", games=len(games))
 
     o = odds_api.OddsSettings.from_config(cfg, root=ROOT)
     try:
-        events = odds_api.fetch_odds(o, require_key("ODDS_API_KEY"))
+        usage: dict[str, int] = {}
+        events = odds_api.fetch_odds(o, require_key("ODDS_API_KEY"), usage=usage)
         snap = odds_api.parse_odds(events, o.bookmaker, pd.Timestamp(now), o.team_aliases)
         odds_history = odds_api.append_history(snap, o.history_path)
+        status.ok("odds_api", events=len(snap), **usage)
         log.info("NBA: %d eventos con cuotas de %s guardados (%d en el histórico)",
                  len(snap), o.bookmaker, len(odds_history))
     except (MissingApiKeyError, odds_api.OddsApiError) as exc:
         warn(f"NBA sin cuotas nuevas de {o.bookmaker}: {exc}")
+        status.fail("odds_api", exc)
         odds_history = (pd.read_csv(o.history_path) if o.history_path and o.history_path.is_file()
                         else pd.DataFrame(columns=odds_api.ODDS_COLUMNS))
     unknown = (set(odds_history.home) | set(odds_history.away)) - (set(games.home) | set(games.away))
@@ -203,7 +229,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
                   "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
-    injuries, injuries_updated = load_injuries(cfg)
+    injuries, injuries_updated = load_injuries(cfg, status)
     unknown = set(injuries or {}) - (set(games.home) | set(games.away))
     if unknown:
         warn(f"Equipos de las bajas de ESPN sin equivalente en balldontlie (añadir a nba.team_aliases): "
@@ -212,7 +238,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
     adj = nba_inj.InjuryAdjustment.from_config(cfg, root=ROOT)
     if injuries is not None:
         upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, model,
-                                                          threshold, now)
+                                                          threshold, now, status)
     preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), model)
     write_json(out_dir / "predictions_NBA.json",
                nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
@@ -228,7 +254,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, *, refresh: bool)
 
 def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, games: pd.DataFrame,
                         upcoming: pd.DataFrame, injuries: dict[str, list[dict[str, Any]]], model: EloModel,
-                        threshold: float, now: datetime
+                        threshold: float, now: datetime, status: StatusTracker
                         ) -> tuple[pd.DataFrame, dict[str, Any] | None, dict[str, Any] | None]:
     """Ajusta los próximos partidos por las bajas. Si ESPN falla, los deja como estaban."""
     settings = espn_players.PlayerSettings.from_config(cfg)
@@ -236,7 +262,9 @@ def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, game
         players = espn_players.parse_players(espn_players.fetch_players(settings))
     except espn_players.PlayerDataError as exc:
         warn(f"NBA sin ajuste por bajas: fallo en las estadísticas de jugadores de ESPN: {exc}")
+        status.fail("espn_players", exc)
         return upcoming, None, None
+    status.ok("espn_players", players=len(players))
     impacts = nba_inj.team_impacts(injuries, players, nba_inj.team_games_played(games), adj)
     adjusted = nba_inj.apply_injuries(upcoming, impacts, model, threshold)
     nba_inj.append_history(adjusted, pd.Timestamp(now), adj.history_path)
@@ -254,7 +282,7 @@ def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, game
     return adjusted, impacts, info
 
 
-def load_injuries(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]] | None, str | None]:
+def load_injuries(cfg: dict[str, Any], status: StatusTracker) -> tuple[dict[str, list[dict[str, Any]]] | None, str | None]:
     """Bajas por equipo desde ESPN y la hora de la consulta, o (None, None) si falla."""
     settings = espn_injuries.InjurySettings.from_config(cfg)
     try:
@@ -262,7 +290,9 @@ def load_injuries(cfg: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]] 
         df = espn_injuries.parse_injuries(data, settings.team_aliases)
     except espn_injuries.InjuryDataError as exc:
         warn(f"NBA sin bajas: fallo en el JSON de lesiones de ESPN: {exc}")
+        status.fail("espn_injuries", exc)
         return None, None
+    status.ok("espn_injuries", injuries=len(df))
     log.info("NBA: %d bajas de %d equipos (ESPN)", len(df), df["team"].nunique())
     stamp = data.get("timestamp")
     return espn_injuries.injuries_by_team(df), stamp if isinstance(stamp, str) else None
@@ -275,7 +305,8 @@ class FootballInjuries(NamedTuple):
     stats: pd.DataFrame | None                        # minutos, xG y xA por jugador (ajuste)
 
 
-def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame) -> FootballInjuries:
+def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame,
+                           status: StatusTracker) -> FootballInjuries:
     """Bajas por equipo de una liga, el nombre de su fuente y las estadísticas por jugador.
 
     Sin fuente configurada: todo None. Si la descarga falla: solo la fuente. Si fallan solo
@@ -290,7 +321,9 @@ def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame)
         df = fpl_injuries.parse_bootstrap(data, settings.team_aliases)
     except espn_injuries.InjuryDataError as exc:
         warn(f"{league} sin bajas: fallo en {settings.source}: {exc}", title=league)
+        status.fail("fpl", f"{league}: {exc}")
         return FootballInjuries(None, settings.source, None)
+    status.ok("fpl", injuries=len(df))
     log.info("%s: %d bajas de %d equipos (%s)", league, len(df), df["team"].nunique(), settings.source)
     current = hist[hist.season == hist.season.max()]
     unknown = set(df["team"]) - (set(current.home) | set(current.away))
@@ -343,8 +376,8 @@ def football_injury_eval(cfg: dict[str, Any], league: str, hist: pd.DataFrame,
     return ev
 
 
-def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date
-                       ) -> tuple[dict[str, dict[str, Any]] | None, str | None]:
+def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date,
+                       status: StatusTracker) -> tuple[dict[str, dict[str, Any]] | None, str | None]:
     """Últimos partidos con estadísticas de cada equipo de una liga y el nombre de su fuente.
 
     (None, None) si la liga no tiene fuente configurada; (None, fuente) si la descarga falla.
@@ -358,7 +391,9 @@ def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, tod
         df = espn_form.collect_matches(settings, today)
     except espn_form.FormDataError as exc:
         warn(f"{league} sin forma reciente: fallo en {settings.source}: {exc}", title=league)
+        status.fail("espn_form", f"{league}: {exc}")
         return None, settings.source
+    status.ok("espn_form")
     log.info("%s: forma reciente de %d partidos desde %s (%s)", league, len(df),
              df.date.min().date() if len(df) else "-", settings.source)
     current = hist[hist.season == hist.season.max()]

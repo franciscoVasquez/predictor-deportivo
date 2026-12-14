@@ -155,6 +155,21 @@ output:
   dir: "docs/data"
   recent_matches: 10        # últimos partidos jugados que se muestran con su predicción
 
+# Estado de las fuentes (docs/data/status.json, pie de la web y alerta de la Action).
+# La Action corre dos veces al día: con 30 h sin una descarga correcta ya se ha perdido al menos
+# una ejecución (ámbar); con 48 h la Action abre una issue con la etiqueta bug (rojo).
+status:
+  warn_hours: 30
+  alert_hours: 48
+  sources:                  # clave → nombre visible, en este orden en la web
+    football_data: "football-data.co.uk"
+    espn_form: "ESPN (forma del fútbol)"
+    fpl: "Fantasy Premier League"
+    balldontlie: "balldontlie"
+    odds_api: "The Odds API"
+    espn_injuries: "ESPN (bajas NBA)"
+    espn_players: "ESPN (jugadores NBA)"
+
 nba:
   games_url: "https://api.balldontlie.io/v1/games"
   # El plan gratuito permite 5/min, pero a ese ritmo exacto responde 429 cada ~2 min
