@@ -14,14 +14,14 @@ from __future__ import annotations
 import html
 import json
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 from zoneinfo import ZoneInfo
 
+from predictor.live_tracking import kickoff
 from predictor.value_matrix import REVIEW, VALUE
 
-FOOTBALL_TZ = ZoneInfo("Europe/London")   # football-data da la hora del Reino Unido
 TELEGRAM_LIMIT = 4096
 WEEKDAYS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 MONTHS = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
@@ -67,17 +67,6 @@ def load_data(data_dir: Path, leagues: Sequence[str]) -> dict[str, Any] | None:
     if vm.is_file():
         out["value_matrix"] = json.loads(vm.read_text(encoding="utf-8"))
     return out
-
-
-def kickoff(m: Mapping[str, Any]) -> datetime | None:
-    """Instante de inicio en UTC: ``tipoff`` (NBA) o fecha + hora del Reino Unido (fútbol)."""
-    if m.get("tipoff"):
-        return datetime.fromisoformat(str(m["tipoff"]).replace("Z", "+00:00")).astimezone(timezone.utc)
-    if not m.get("date"):
-        return None
-    hh, mm = (m.get("time") or "12:00").split(":")[:2]
-    d = date.fromisoformat(m["date"])
-    return datetime(d.year, d.month, d.day, int(hh), int(mm), tzinfo=FOOTBALL_TZ).astimezone(timezone.utc)
 
 
 def _within(m: Mapping[str, Any], start: datetime, end: datetime) -> bool:

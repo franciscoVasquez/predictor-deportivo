@@ -73,4 +73,16 @@ búscalo en `https://api.telegram.org/bot<TOKEN>/getUpdates`); sin ellos se omit
 mensaje sin enviarlo: `python scripts/send_telegram.py --dry-run`. Para reenviarlo a mano: ejecuta `update`
 desde la pestaña Actions marcando la opción *telegram*.
 
+**Seguimiento en vivo** (`src/predictor/live_tracking.py`): en cada ejecución el pipeline guarda en
+`data/predictions_log.csv` (versionado) la predicción publicada de cada partido que aún no ha empezado, con
+las probabilidades sin margen de la casa (Bet365 en fútbol, Pinnacle en la NBA). Solo cuenta lo guardado
+antes del inicio, y si un partido se publica varias veces se queda la última versión. Cuando el partido
+termina, lo cruza con el resultado oficial (football-data y balldontlie) y escribe
+`docs/data/live_tracking.json`. Ese fichero lleva el log loss, el Brier y el porcentaje de aciertos del
+favorito, del modelo y de la casa. La comparación con la casa se hace solo en los partidos con cuota. El
+fichero añade una evolución semanal acumulada y los últimos aciertos y fallos. La pestaña **Rendimiento**
+lo muestra arriba («En vivo esta temporada»), separado del backtest. El registro empieza el 4 de diciembre
+de 2026: se reconstruyó desde el historial de git de los JSON publicados con
+`python scripts/backfill_predictions_log.py` (`--dry-run` para ver qué añadiría).
+
 Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).

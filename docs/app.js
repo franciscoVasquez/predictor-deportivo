@@ -9,7 +9,7 @@ const DEFAULT_VIEW = "hoy";
 const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };
 const sideText = (k) => t(`side.${k}`);
 
-const state = { data: {}, summary: null, vm: null, status: null, perfScope: "ALL", chart: null,
+const state = { data: {}, summary: null, vm: null, status: null, live: null, perfScope: "ALL", chart: null, liveChart: null,
   todayHours: Number(readPref("todayHours")) || 48, todayOnlyHighlights: readPref("todayOnlyHighlights") === "1" };
 
 // localStorage puede no existir o estar bloqueado (modo privado): las preferencias son opcionales.
@@ -634,9 +634,12 @@ function renderPerf() {
 
   el.innerHTML = `
     <h2>${t("perf.title")}</h2>
+    ${scopeButtons(s)}
+    ${liveBlock()}
+
+    <h2>${t("perf.btTitle")}</h2>
     <p class="muted prose">${t("seasonsRange", seasons[0], seasons[seasons.length - 1])}
       ${t("perf.intro", int(scope.matches))}</p>
-    ${scopeButtons(s)}
     <div class="kpis">
       ${kpi(t("perf.ll1x2"), num(m.log_loss), `Bet365 ${num(bo.log_loss)} · ${close} ${num(bc.log_loss)} · ${rnd} ${num(u.log_loss)}`)}
       ${kpi(t("perf.brier1x2"), num(m.brier), `Bet365 ${num(bo.brier)} · ${close} ${num(bc.brier)} · ${rnd} ${num(u.brier)}`)}
@@ -667,6 +670,7 @@ function renderPerf() {
 
   bindScopes(el);
   drawCalibration([[t("model"), scope.model.calibration, "--home"], ["Bet365", scope.bet365_open.calibration, "--away"]]);
+  drawLive();
 }
 
 function footballInjuryPerfBlock(scope) {
@@ -713,9 +717,12 @@ function renderPerfNBA(el, n) {
 
   el.innerHTML = `
     <h2>${t("perf.nbaTitle")}</h2>
+    ${scopeButtons(state.summary)}
+    ${liveBlock()}
+
+    <h2>${t("perf.btTitle")}</h2>
     <p class="muted prose">${t("seasonsRange", seasons[0], seasons[seasons.length - 1])}
       ${t("perf.nbaIntro", int(m.games))}</p>
-    ${scopeButtons(state.summary)}
     <div class="kpis">
       ${kpi(t("perf.ll"), num(m.log_loss), `${home} ${num(base.log_loss)} · ${rnd} ${num(coin.log_loss)}`)}
       ${kpi(t("perf.brier"), num(m.brier), `${home} ${num(base.brier)} · ${rnd} ${num(coin.brier)}`)}
@@ -750,6 +757,7 @@ function renderPerfNBA(el, n) {
   const series = [["Elo", m.calibration, "--home"]];
   if (vp) series.push(["Pinnacle", vp.pinnacle.calibration, "--away"]);
   drawCalibration(series);
+  drawLive();
 }
 
 function injuryPerfBlock(n) {
@@ -766,6 +774,104 @@ function injuryPerfBlock(n) {
         `${eloOnly} ${num(w.elo)} · Pinnacle ${num(w.pinnacle)} · ${t("perf.nGames", w.games)}`) : ""}
     </div>
     <p class="muted small prose">${t("perf.injNBANote", better)}</p>`;
+}
+
+// ------------------------------------------------------------------ seguimiento en vivo
+
+// Predicciones publicadas antes de cada partido frente al resultado real (docs/data/live_tracking.json).
+const LIVE_SCOPE = { ALL: "FOOTBALL", SP1: "SP1", E0: "E0", NBA: "NBA" };
+
+function liveScope() {
+  const leagues = state.live?.leagues ?? {};
+  const code = LIVE_SCOPE[state.perfScope];
+  // Sin el bloque conjunto (solo una liga de fútbol con partidos), el de esa liga.
+  if (code === "FOOTBALL" && !leagues.FOOTBALL) return leagues.SP1 ?? leagues.E0 ?? null;
+  return leagues[code] ?? null;
+}
+
+const liveMark = (hit) => (hit == null ? "" : hit
+  ? `<span class="mark ok" title="${esc(t("live.hit"))}">✓</span>`
+  : `<span class="mark ko" title="${esc(t("live.miss"))}">✗</span>`);
+
+function livePick(r, pick, p, nba) {
+  if (pick == null) return "–";
+  const label = nba ? esc(nick("NBA", r[pick])) : OUTCOME_LABEL[pick];
+  return `${label} · ${pct(p)}`;
+}
+
+function liveCmp(L, key, fmt) {
+  const wb = L.with_book;
+  if (!wb.book.matches) return t("live.noBook");
+  const book = `${esc(L.book)} ${fmt(wb.book[key])}`;
+  return wb.book.matches === L.model.matches
+    ? book : `${book} · ${t("live.sameMatches", wb.book.matches, fmt(wb.model[key]))}`;
+}
+
+function liveBlock() {
+  const head = `<h3 class="live-title">${t("live.title")}</h3>`;
+  if (!state.live) return `${head}<p class="empty">${t("live.loadError")}</p>`;
+  const L = liveScope();
+  if (!L) return `${head}<p class="empty">${t("live.empty")}</p>`;
+  const nba = state.perfScope === "NBA";
+  const m = L.model;
+  const rows = L.recent.map((r) => `<tr>
+      <td>${esc(formatDate(r.date))}</td>
+      <td>${esc(r.home)} – ${esc(r.away)}</td>
+      <td class="num"><b>${esc(r.score)}</b></td>
+      <td class="num">${livePick(r, r.pick, r.p, nba)} ${liveMark(r.hit)}</td>
+      <td class="num">${livePick(r, r.book_pick, r.book_p, nba)} ${liveMark(r.book_hit)}</td>
+    </tr>`).join("");
+  return `${head}
+    <p class="muted prose">${t("live.intro", int(m.matches), longDate(L.since), esc(L.book ?? ""))}</p>
+    <div class="kpis">
+      ${kpi(t("perf.ll"), num(m.log_loss), liveCmp(L, "log_loss", (v) => num(v)))}
+      ${kpi(t("perf.brier"), num(m.brier), liveCmp(L, "brier", (v) => num(v)))}
+      ${kpi(t("perf.favHits"), pct(m.accuracy, 1), liveCmp(L, "accuracy", (v) => pct(v, 1)))}
+    </div>
+    <p class="muted small prose">${t("live.sample")}</p>
+    ${L.weeks.length > 1 ? `<div class="chart-box chart-short"><canvas id="liveChart" aria-label="${esc(t("live.chartLabel"))}"></canvas></div>` : ""}
+    <h3>${t("live.recentTitle")}</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>${t("th.date")}</th><th>${t("th.match")}</th><th class="num">${t("th.result")}</th>
+        <th class="num">${t("model")}</th><th class="num">${esc(L.book ?? t("live.book"))}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="muted small">${t("live.recentNote")}</p>`;
+}
+
+function drawLive() {
+  const canvas = document.getElementById("liveChart");
+  if (state.liveChart) { state.liveChart.destroy(); state.liveChart = null; }
+  const L = liveScope();
+  if (!canvas || !L) return;
+  if (typeof Chart === "undefined") { canvas.parentElement.innerHTML = `<p class="muted">${t("chart.missing")}</p>`; return; }
+  const css = getComputedStyle(document.documentElement);
+  const color = (v) => css.getPropertyValue(v).trim();
+  const labels = L.weeks.map((w) => new Date(`${w.week}T00:00:00`).toLocaleDateString(LOCALE(), { day: "numeric", month: "short" }));
+  const line = (label, data, c, dash) => ({ label, data, borderColor: color(c), backgroundColor: color(c),
+    borderWidth: 2, pointRadius: 3, tension: 0, spanGaps: true, borderDash: dash });
+  const datasets = [line(t("model"), L.weeks.map((w) => w.cum_model_with_book ?? w.cum_model), "--home", [])];
+  if (L.with_book.book.matches) datasets.push(line(L.book, L.weeks.map((w) => w.cum_book), "--away", [6, 3]));
+  state.liveChart = new Chart(canvas, {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      maintainAspectRatio: false,
+      locale: LOCALE(),
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        x: { title: { display: true, text: t("live.chartX"), color: color("--muted") },
+             ticks: { color: color("--muted") }, grid: { display: false } },
+        y: { title: { display: true, text: t("live.chartY"), color: color("--muted") },
+             ticks: { color: color("--muted"), callback: (v) => num(v, 2) }, grid: { color: color("--border") } },
+      },
+      plugins: {
+        legend: { labels: { color: color("--text") } },
+        tooltip: { callbacks: {
+          label: (c) => `${c.dataset.label}: ${num(c.raw)}`,
+          footer: (items) => t("live.chartFooter", L.weeks[items[0].dataIndex].matches) } },
+      },
+    },
+  });
 }
 
 function drawCalibration(series) {
@@ -1092,12 +1198,14 @@ async function init() {
     fetchJSON("data/backtest_summary.json"),
     fetchJSON("data/value_matrix.json"),
     fetchJSON("data/status.json"),
+    fetchJSON("data/live_tracking.json"),
   ]);
   SOURCES.forEach((c, i) => {
     if (results[i].status === "fulfilled") state.data[c] = results[i].value;
     else console.error(results[i].reason);
   });
-  const [sum, vmRes, stRes] = results.slice(SOURCES.length);
+  const [sum, vmRes, stRes, liveRes] = results.slice(SOURCES.length);
+  if (liveRes.status === "fulfilled") state.live = liveRes.value; else console.error(liveRes.reason);
   if (stRes.status === "fulfilled") state.status = stRes.value; else console.error(stRes.reason);
   if (sum.status === "fulfilled") state.summary = sum.value; else console.error(sum.reason);
   if (vmRes.status === "fulfilled") state.vm = vmRes.value; else console.error(vmRes.reason);

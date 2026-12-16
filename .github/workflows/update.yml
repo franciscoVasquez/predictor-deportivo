@@ -82,13 +82,14 @@ jobs:
 
       # Además de docs/data se guardan el histórico de cuotas NBA, los del ajuste por bajas
       # (NBA y Premier, para medir con resultados si mejoran al modelo solo), los partidos de
-      # temporadas NBA cerradas (la temporada en curso se descarga en cada ejecución) y la fecha
-      # del último resumen de Telegram.
+      # temporadas NBA cerradas (la temporada en curso se descarga en cada ejecución), el registro
+      # del seguimiento en vivo y la fecha del último resumen de Telegram.
       - name: Commit de docs/data y de los registros de data/ si hay cambios
         run: |
           git add docs/data
           if [ -f data/nba/odds_history.csv ]; then git add data/nba/odds_history.csv; fi
           if [ -f data/telegram/last_sent.txt ]; then git add data/telegram/last_sent.txt; fi
+          if [ -f data/predictions_log.csv ]; then git add data/predictions_log.csv; fi
           if [ -f data/nba/injury_history.csv ]; then git add data/nba/injury_history.csv; fi
           for f in data/football/injury_history_*.csv; do
             [ -e "$f" ] || continue
