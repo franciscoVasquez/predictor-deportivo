@@ -35,6 +35,7 @@ from predictor.nba_backtest import evaluate_nba
 from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
+from predictor import live_tracking as live
 from predictor import value_matrix as vm
 from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
@@ -163,6 +164,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     nba = None if args.skip_nba else run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh)
     nba_summary = nba.summary if nba is not None else None
     run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
+    run_live_tracking(cfg, fd, histories, nba, now, out_dir)
 
     if nba_summary is not None:
         summary["nba"] = nba_summary
@@ -189,6 +191,7 @@ class NbaRun(NamedTuple):
     summary: dict[str, Any]     # resumen de backtest
     upcoming: pd.DataFrame      # próximos partidos con cuotas cruzadas
     preds: pd.DataFrame         # todas las predicciones previas a cada partido
+    games: pd.DataFrame         # partidos de balldontlie (resultados del seguimiento en vivo)
 
 
 def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTracker, *,
@@ -258,7 +261,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold)
     res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
                odds_since=odds_since(odds_history))
-    return NbaRun(res, upcoming, preds)
+    return NbaRun(res, upcoming, preds, games)
 
 
 def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, games: pd.DataFrame,
@@ -495,6 +498,43 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
             warn(f"Matriz de valor NBA: fallo ({exc}); se conserva la anterior", "Matriz")
     write_json(path, out)
     log.info("Matriz de valor exportada")
+
+
+def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],
+                      nba: NbaRun | None, now: datetime, out_dir: Path) -> None:
+    """Apunta en el registro las predicciones recién publicadas y exporta live_tracking.json.
+
+    Lee los predictions_*.json que hay en docs/data (si la NBA se ha omitido, su JSON anterior: lo
+    que ya estaba apuntado no cambia). Sin resultados NBA nuevos se conserva su bloque anterior.
+    """
+    lc = cfg["live_tracking"]
+    path = ROOT / lc["log_path"]
+    log_df = live.read_log(path)
+    names = {**fd.leagues_named, "NBA": "NBA"}
+    for league in names:
+        f = out_dir / f"predictions_{league}.json"
+        if f.is_file():
+            log_df = live.update_log(log_df, live.log_rows(json.loads(f.read_text(encoding="utf-8")), league))
+    live.write_log(log_df, path)
+
+    results = [live.football_results(histories[lg], lg) for lg in fd.leagues]
+    if nba is not None:
+        results.append(live.nba_results(nba.games))
+    payload = live.live_payload(log_df, results, names, iso(now), int(lc["recent_matches"]))
+    out_path = out_dir / "live_tracking.json"
+    if nba is None and out_path.is_file():
+        prev = json.loads(out_path.read_text(encoding="utf-8")).get("leagues", {})
+        if "NBA" in prev:
+            payload["leagues"]["NBA"] = prev["NBA"]
+    write_json(out_path, payload)
+    for lg, b in payload["leagues"].items():
+        wb = b["with_book"]
+        log.info("Seguimiento %s: %d partidos desde el %s; log loss modelo %.4f, %s %s (%d con cuota)",
+                 lg, b["model"]["matches"], b["since"], b["model"]["log_loss"], b["book"] or "casa",
+                 "-" if wb["book"]["log_loss"] is None else f"{wb['book']['log_loss']:.4f}",
+                 wb["book"]["matches"])
+    log.info("Seguimiento en vivo: %d predicciones registradas, %d jugadas, %d pendientes",
+             payload["logged"], payload["played"], payload["pending"])
 
 
 def league_summary(name: str, preds: pd.DataFrame, threshold: float, margin: str,

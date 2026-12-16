@@ -243,6 +243,14 @@ nba:
   team_aliases:
     "Los Angeles Clippers": "LA Clippers"
 
+# Seguimiento en vivo (src/predictor/live_tracking.py): la última predicción publicada antes de cada
+# partido (modelo y casa) se guarda en log_path, versionado, y se cruza con los resultados oficiales
+# para la pestaña Rendimiento (docs/data/live_tracking.json). Empieza el 3-dic-2026, el primer JSON
+# publicado (scripts/backfill_predictions_log.py lo reconstruyó desde el historial de git).
+live_tracking:
+  log_path: "data/predictions_log.csv"
+  recent_matches: 15          # últimos partidos con acierto/fallo por liga
+
 # Resumen diario por Telegram (scripts/send_telegram.py, src/predictor/telegram_summary.py).
 # Lo envía la Action update después del pipeline, como mucho una vez al día y no antes de
 # send_after_hour (hora de timezone): la fecha del último envío queda en marker_path, versionado.

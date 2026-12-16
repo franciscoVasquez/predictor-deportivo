@@ -299,7 +299,29 @@ const I18N = {
 
     // ---------------------------------------------------------------- rendimiento
     "perf.loadError": "No se ha podido cargar el resumen del backtest.",
-    "perf.title": "Rendimiento del modelo (backtest)",
+    "perf.btTitle": "Backtest: temporadas anteriores",
+    "live.title": "En vivo esta temporada",
+    "live.loadError": "No se ha podido cargar el seguimiento en vivo.",
+    "live.empty": `Todavía no hay partidos terminados con una predicción guardada antes del inicio. Se guardan
+      desde el 4 de diciembre de 2026; las cifras irán apareciendo según se jueguen.`,
+    "live.intro": (n, since, book) => `Lo que de verdad se publicó: la última predicción de la web antes de cada
+      partido, guardada desde el ${since} y cruzada con el resultado oficial. ${n} partidos jugados. No es un
+      backtest: aquí no hay reajustes a posteriori. ${book ? `La casa es ${book} sin margen.` : ""}`,
+    "live.noBook": "Sin cuotas de la casa guardadas",
+    "live.sameMatches": (n, v) => `modelo ${v} en esos ${n}`,
+    "live.sample": `Muestra todavía pequeña: con pocas decenas de partidos las diferencias entre el modelo y la casa
+      son sobre todo ruido. Lo útil es ver la tendencia según pasan las semanas.`,
+    "live.chartLabel": "Log loss acumulado del modelo y de la casa por semana",
+    "live.chartX": "Semana (lunes)",
+    "live.chartY": "Log loss acumulado (menor es mejor)",
+    "live.chartFooter": (n) => `${n} partidos esa semana`,
+    "live.recentTitle": "Últimos aciertos y fallos",
+    "live.recentNote": `Favorito de cada uno (resultado más probable) y su probabilidad; ✓ si acertó. Con empates el
+      favorito falla a menudo aunque la probabilidad fuera razonable: por eso cuentan más el log loss y el Brier.`,
+    "live.hit": "Acierto",
+    "live.miss": "Fallo",
+    "live.book": "Casa",
+    "perf.title": "Rendimiento del modelo",
     "perf.intro": (n) => `Cada semana el modelo se entrena solo con los partidos anteriores y predice los de esa semana.
       ${n} partidos evaluados.`,
     "perf.ll1x2": "Log loss 1X2 (menor es mejor)",
@@ -349,7 +371,7 @@ const I18N = {
       concluyentes.`,
     "perf.noPinnacle": (since) => `Aún no hay partidos terminados con cuotas de Pinnacle guardadas. Las cuotas se guardan
       ${since} en cada actualización; esta comparación irá apareciendo con el tiempo.`,
-    "perf.nbaTitle": "Rendimiento del Elo NBA (backtest)",
+    "perf.nbaTitle": "Rendimiento del Elo NBA",
     "perf.nbaIntro": (n) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados anteriores.
       ${n} partidos evaluados.`,
     "perf.ll": "Log loss (menor es mejor)",
@@ -714,7 +736,29 @@ const I18N = {
 
     // ---------------------------------------------------------------- performance
     "perf.loadError": "Could not load the backtest summary.",
-    "perf.title": "Model performance (backtest)",
+    "perf.btTitle": "Backtest: previous seasons",
+    "live.title": "Live this season",
+    "live.loadError": "Could not load the live tracking.",
+    "live.empty": `No finished matches with a prediction saved before kick-off yet. They are saved from
+      4 December 2026; figures will appear as matches are played.`,
+    "live.intro": (n, since, book) => `What was actually published: the site's last prediction before each match,
+      saved since ${since} and checked against the official result. ${n} matches played. Not a backtest: nothing
+      is refitted after the fact. ${book ? `The bookmaker is ${book} without margin.` : ""}`,
+    "live.noBook": "No bookmaker odds saved",
+    "live.sameMatches": (n, v) => `model ${v} on those ${n}`,
+    "live.sample": `Still a small sample: with a few dozen matches the gap between model and bookmaker is mostly
+      noise. What matters is the trend over the weeks.`,
+    "live.chartLabel": "Cumulative log loss of the model and the bookmaker by week",
+    "live.chartX": "Week (Monday)",
+    "live.chartY": "Cumulative log loss (lower is better)",
+    "live.chartFooter": (n) => `${n} matches that week`,
+    "live.recentTitle": "Latest hits and misses",
+    "live.recentNote": `Each side's favourite (most likely result) and its probability; ✓ if it came true. With draws
+      the favourite often misses even when the probability was sensible, which is why log loss and Brier matter more.`,
+    "live.hit": "Hit",
+    "live.miss": "Miss",
+    "live.book": "Bookmaker",
+    "perf.title": "Model performance",
     "perf.intro": (n) => `Each week the model is trained only on earlier matches and predicts that week's matches.
       ${n} matches evaluated.`,
     "perf.ll1x2": "Log loss 1X2 (lower is better)",
@@ -763,7 +807,7 @@ const I18N = {
     "perf.smallSample": `Still a small sample: with a few hundred games the differences are not conclusive.`,
     "perf.noPinnacle": (since) => `No finished games with saved Pinnacle odds yet. Odds are saved
       ${since} on every update; this comparison will fill in over time.`,
-    "perf.nbaTitle": "NBA Elo performance (backtest)",
+    "perf.nbaTitle": "NBA Elo performance",
     "perf.nbaIntro": (n) => `Elo is updated game by game, so each prediction only uses earlier results.
       ${n} games evaluated.`,
     "perf.ll": "Log loss (lower is better)",

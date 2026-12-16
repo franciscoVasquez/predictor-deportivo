@@ -23,6 +23,8 @@ data/nba/*
 !data/football/
 data/football/*
 !data/football/injury_history_*.csv
+# Seguimiento en vivo: la predicción publicada antes de cada partido (versionado).
+!data/predictions_log.csv
 # Telegram: fecha del último resumen enviado (un envío al día).
 !data/telegram/
 data/telegram/*
