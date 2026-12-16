@@ -62,4 +62,15 @@ con la etiqueta `bug` si la Action ha fallado o hay alguna fuente en rojo, la ac
 problema (comenta solo si cambia lo que falla) y la cierra cuando todo vuelve a estar al día. Para ver qué
 haría sin tocar GitHub: `python scripts/check_sources.py --dry-run`.
 
+**Resumen diario por Telegram** (`scripts/send_telegram.py`, `src/predictor/telegram_summary.py`): después
+del pipeline, la Action envía un mensaje con los partidos de las próximas 24 h (modelo frente a la casa),
+las selecciones VALOR / REVISAR de la matriz de valor, las bajas nuevas respecto a la ejecución anterior y
+cuántos favoritos acertaron el modelo y la casa en las últimas 24 h, con enlace a la web. Solo lee
+`docs/data`. Se envía como mucho una vez al día (hora de Madrid, desde las 06:00) en la primera ejecución
+que llega; la fecha queda en `data/telegram/last_sent.txt` (versionado). Necesita dos secretos:
+`TELEGRAM_BOT_TOKEN` (de [@BotFather](https://t.me/BotFather)) y `TELEGRAM_CHAT_ID` (escribe al bot y
+búscalo en `https://api.telegram.org/bot<TOKEN>/getUpdates`); sin ellos se omite con un aviso. Para ver el
+mensaje sin enviarlo: `python scripts/send_telegram.py --dry-run`. Para reenviarlo a mano: ejecuta `update`
+desde la pestaña Actions marcando la opción *telegram*.
+
 Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).

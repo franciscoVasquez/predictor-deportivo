@@ -242,3 +242,24 @@ nba:
   # El pipeline avisa si aparece un equipo de las cuotas que no esté en balldontlie.
   team_aliases:
     "Los Angeles Clippers": "LA Clippers"
+
+# Resumen diario por Telegram (scripts/send_telegram.py, src/predictor/telegram_summary.py).
+# Lo envía la Action update después del pipeline, como mucho una vez al día y no antes de
+# send_after_hour (hora de timezone): la fecha del último envío queda en marker_path, versionado.
+# Claves en GitHub Secrets: TELEGRAM_BOT_TOKEN (de @BotFather) y TELEGRAM_CHAT_ID. Si faltan, se
+# omite con un aviso. Solo lee docs/data: no descarga nada.
+telegram:
+  api_url: "https://api.telegram.org/bot{token}/sendMessage"
+  timeout: 30
+  site_url: "https://franciscovasquez.github.io/predictor-deportivo/"
+  timezone: "Europe/Madrid"
+  send_after_hour: 6          # la ejecución de después de medianoche espera a la de la mañana
+  upcoming_hours: 24          # partidos que empiezan desde ahora hasta dentro de estas horas
+  recent_hours: 24            # partidos terminados para el recuento de aciertos
+  max_matches: 12             # por liga; el resto, «… y N más en la web»
+  max_injuries: 8
+  min_injury_impact:          # bajas nuevas que se mencionan (impact del JSON de cada liga)
+    NBA: 0.5                  # puntos de diferencia que resta la baja al Elo
+    E0: 0.02                  # parte de los goles esperados que resta la baja
+  leagues: ["SP1", "E0", "NBA"]
+  marker_path: "data/telegram/last_sent.txt"

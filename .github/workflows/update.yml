@@ -7,6 +7,11 @@ name: update
 # histórico gratis, así que ese fichero ES el histórico y debe persistir.
 on:
   workflow_dispatch:
+    inputs:
+      telegram:
+        description: "Enviar el resumen de Telegram aunque ya se haya enviado hoy"
+        type: boolean
+        default: false
   schedule:
     # Todos los días a las 06:00 UTC (madrugada en EE. UU., con los partidos NBA ya
     # terminados). Antes era lunes y viernes, pero The Odds API solo ofrece las cuotas
@@ -52,6 +57,10 @@ jobs:
 
       - run: pip install -e .
 
+      # Copia de los JSON de la ejecución anterior para que el resumen de Telegram detecte bajas nuevas.
+      - name: Guardar docs/data de la ejecución anterior
+        run: cp -r docs/data "$RUNNER_TEMP/previous_data"
+
       # Si falla la fuente de fútbol, el pipeline sale con código 1 y el job falla.
       # Si faltan las claves NBA o falla su fuente, la NBA se omite con un aviso
       # (anotación en el resumen del run) y se conserva su último JSON.
@@ -60,13 +69,26 @@ jobs:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
 
+      # Resumen diario por Telegram: como mucho uno al día (hora de Madrid, desde las 06:00), en la
+      # primera ejecución que llegue; la fecha queda en data/telegram/last_sent.txt, que se versiona
+      # abajo. Sin TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID se omite con aviso. Nunca para la Action.
+      - name: Resumen por Telegram
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE: ${{ inputs.telegram && '--force' || '' }}
+        run: python scripts/send_telegram.py --previous "$RUNNER_TEMP/previous_data" $FORCE
+
       # Además de docs/data se guardan el histórico de cuotas NBA, los del ajuste por bajas
-      # (NBA y Premier, para medir con resultados si mejoran al modelo solo) y los partidos de
-      # temporadas NBA cerradas (la temporada en curso se descarga en cada ejecución).
+      # (NBA y Premier, para medir con resultados si mejoran al modelo solo), los partidos de
+      # temporadas NBA cerradas (la temporada en curso se descarga en cada ejecución) y la fecha
+      # del último resumen de Telegram.
       - name: Commit de docs/data y de los registros de data/ si hay cambios
         run: |
           git add docs/data
           if [ -f data/nba/odds_history.csv ]; then git add data/nba/odds_history.csv; fi
+          if [ -f data/telegram/last_sent.txt ]; then git add data/telegram/last_sent.txt; fi
           if [ -f data/nba/injury_history.csv ]; then git add data/nba/injury_history.csv; fi
           for f in data/football/injury_history_*.csv; do
             [ -e "$f" ] || continue

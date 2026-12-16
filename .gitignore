@@ -23,6 +23,10 @@ data/nba/*
 !data/football/
 data/football/*
 !data/football/injury_history_*.csv
+# Telegram: fecha del último resumen enviado (un envío al día).
+!data/telegram/
+data/telegram/*
+!data/telegram/last_sent.txt
 
 # Secretos y entorno
 .env
