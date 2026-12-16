@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-16T18:30:05Z",
+ "generated_at": "2026-12-16T22:19:51Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-16T18:33:06Z",
+ "injuries_updated": "2026-12-16T22:23:01Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -31,8 +31,8 @@
   },
   "market_gap": {
    "games": 13,
-   "elo": 0.0651,
-   "elo_injuries": 0.0601
+   "elo": 0.0725,
+   "elo_injuries": 0.0542
   }
  },
  "matches": [
@@ -61,17 +61,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.19,
-     "away": 5.01
+     "home": 1.2,
+     "away": 5.23
     },
     "fair_prob": {
-     "home": 0.8081,
-     "away": 0.1919
+     "home": 0.8134,
+     "away": 0.1866
     }
    },
    "value": {
-    "home": 0.0618,
-    "away": -0.0618
+    "home": 0.0565,
+    "away": -0.0565
    },
    "flag": "home",
    "injuries": {
@@ -140,17 +140,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.64,
-     "away": 2.41
+     "home": 1.68,
+     "away": 2.35
     },
     "fair_prob": {
-     "home": 0.5951,
-     "away": 0.4049
+     "home": 0.5831,
+     "away": 0.4169
     }
    },
    "value": {
-    "home": -0.0015,
-    "away": 0.0015
+    "home": 0.0104,
+    "away": -0.0104
    },
    "flag": null,
    "injuries": {
@@ -219,17 +219,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.53,
-     "away": 2.68
+     "home": 1.52,
+     "away": 2.74
     },
     "fair_prob": {
-     "home": 0.6366,
-     "away": 0.3634
+     "home": 0.6432,
+     "away": 0.3568
     }
    },
    "value": {
-    "home": -0.0675,
-    "away": 0.0675
+    "home": -0.0741,
+    "away": 0.0741
    },
    "flag": "away",
    "injuries": {
@@ -285,7 +285,7 @@
       "status": "Day-To-Day",
       "injury": "Illness",
       "return_date": "2026-12-16",
-      "comment": "Joe (illness) is probable for Wednesday's game against the Suns.",
+      "comment": "Joe (illness) is questionable for Wednesday's game versus Phoenix.",
       "impact": 0.32
      }
     ],
@@ -335,9 +335,9 @@
    "away": "Golden State Warriors",
    "postseason": false,
    "model": {
-    "home": 0.5251,
-    "away": 0.4749,
-    "spread": 0.8327,
+    "home": 0.6031,
+    "away": 0.3969,
+    "spread": 3.4627,
     "elo_home": 1464.0475,
     "elo_away": 1493.7002,
     "b2b_home": false,
@@ -349,21 +349,21 @@
    },
    "injury_points": {
     "home": 0.79,
-    "away": 1.13
+    "away": 3.76
    },
    "pinnacle": {
     "odds": {
-     "home": 1.58,
-     "away": 2.5
+     "home": 1.48,
+     "away": 2.79
     },
     "fair_prob": {
-     "home": 0.6127,
-     "away": 0.3873
+     "home": 0.6534,
+     "away": 0.3466
     }
    },
    "value": {
-    "home": -0.0876,
-    "away": 0.0876
+    "home": -0.0502,
+    "away": 0.0502
    },
    "flag": "away",
    "injuries": {
@@ -430,6 +430,15 @@
       "comment": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks."
      },
      {
+      "player": "Stephen Curry",
+      "position": "G",
+      "status": "Out",
+      "injury": "Elbow",
+      "return_date": "2026-12-18",
+      "comment": "Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
+      "impact": 3.76
+     },
+     {
       "player": "Draymond Green",
       "position": "F",
       "status": "Day-To-Day",
@@ -437,15 +446,6 @@
       "return_date": "2026-12-16",
       "comment": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
       "impact": 0.0
-     },
-     {
-      "player": "Stephen Curry",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Elbow",
-      "return_date": "2026-12-16",
-      "comment": "Curry (elbow) has been downgraded to questionable for Wednesday's game against the Pacers.",
-      "impact": 1.13
      }
     ]
    }
@@ -475,19 +475,19 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.71,
-     "away": 2.28
+     "home": 1.76,
+     "away": 2.21
     },
     "fair_prob": {
-     "home": 0.5714,
-     "away": 0.4286
+     "home": 0.5567,
+     "away": 0.4433
     }
    },
    "value": {
-    "home": 0.0408,
-    "away": -0.0408
+    "home": 0.0556,
+    "away": -0.0556
    },
-   "flag": null,
+   "flag": "home",
    "injuries": {
     "home": [
      {
@@ -570,17 +570,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.54,
-     "away": 1.57
+     "home": 2.63,
+     "away": 1.56
     },
     "fair_prob": {
-     "home": 0.382,
-     "away": 0.618
+     "home": 0.3723,
+     "away": 0.6277
     }
    },
    "value": {
-    "home": 0.0261,
-    "away": -0.0261
+    "home": 0.0358,
+    "away": -0.0358
    },
    "flag": null,
    "injuries": {
@@ -647,6 +647,15 @@
       "injury": "Heel",
       "return_date": "2026-12-22",
       "comment": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic."
+     },
+     {
+      "player": "Tobi Lawal",
+      "position": "F",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-17",
+      "comment": "Lawal (ankle) has been ruled out for Wednesday's game against the Nets.",
+      "impact": 0.0
      }
     ]
    }
@@ -658,9 +667,9 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.3963,
-    "away": 0.6037,
-    "spread": -3.4808,
+    "home": 0.4668,
+    "away": 0.5332,
+    "spread": -1.1008,
     "elo_home": 1494.4552,
     "elo_away": 1694.5111,
     "b2b_home": false,
@@ -672,21 +681,21 @@
    },
    "injury_points": {
     "home": 0.31,
-    "away": 2.07
+    "away": 4.45
    },
    "pinnacle": {
     "odds": {
-     "home": 1.69,
-     "away": 2.25
+     "home": 1.61,
+     "away": 2.45
     },
     "fair_prob": {
-     "home": 0.5711,
-     "away": 0.4289
+     "home": 0.6034,
+     "away": 0.3966
     }
    },
    "value": {
-    "home": -0.1747,
-    "away": 0.1747
+    "home": -0.1367,
+    "away": 0.1367
    },
    "flag": "away",
    "injuries": {
@@ -756,22 +765,40 @@
       "impact": 0.0
      },
      {
+      "player": "Luke Kornet",
+      "position": "C",
+      "status": "Out",
+      "injury": "Personal",
+      "return_date": "2026-12-18",
+      "comment": "Kornet (personal) won't play Wednesday in Toronto, per Jared Weiss of The Athletic.",
+      "impact": 0.0
+     },
+     {
+      "player": "Tobias Harris",
+      "position": "F",
+      "status": "Out",
+      "injury": "Calf",
+      "return_date": "2026-12-18",
+      "comment": "Harris (calf) won't play Wednesday in Toronto, per Jared Weiss of The Athletic.",
+      "impact": 0.02
+     },
+     {
       "player": "Dylan Harper",
       "position": "G",
       "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-16",
-      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "comment": "Harper (right ankle sprain) is questionable for Wednesday's game against Toronto, per Jared Weiss of The Athletic.",
       "impact": 0.71
      },
      {
-      "player": "Luke Kornet",
-      "position": "C",
+      "player": "Victor Wembanyama",
+      "position": "F",
       "status": "Day-To-Day",
-      "injury": "Personal",
+      "injury": "Lower Body",
       "return_date": "2026-12-16",
-      "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
-      "impact": 0.0
+      "comment": "Wembanyama (right glute contusion) is questionable for Wednesday's game in Toronto, per Jared Weiss of The Athletic.",
+      "impact": 2.36
      }
     ]
    }
@@ -801,8 +828,8 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.96,
-     "away": 1.94
+     "home": 1.97,
+     "away": 1.95
     },
     "fair_prob": {
      "home": 0.4974,
@@ -821,8 +848,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Hand",
-      "return_date": "2026-12-21",
-      "comment": "Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports.",
+      "return_date": "2027-01-02",
+      "comment": "Wilson (hand) has been cleared for controlled contact and will be re-evaluated in approximately two weeks, Brett Siegel of ClutchPoints.com reports.",
       "impact": 0.87
      }
     ],
@@ -873,17 +900,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.05,
-     "away": 1.86
+     "home": 2.08,
+     "away": 1.85
     },
     "fair_prob": {
-     "home": 0.4757,
-     "away": 0.5243
+     "home": 0.4707,
+     "away": 0.5293
     }
    },
    "value": {
-    "home": -0.0939,
-    "away": 0.0939
+    "home": -0.089,
+    "away": 0.089
    },
    "flag": "away",
    "injuries": {
@@ -940,6 +967,15 @@
       "return_date": "2026-12-27",
       "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
+     },
+     {
+      "player": "Quinten Post",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Post (left ankle sprain) is questionable for Wednesday's game against the Heat.",
+      "impact": 0.0
      }
     ],
     "away": []
@@ -970,17 +1006,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.07,
+     "home": 3.14,
      "away": 1.42
     },
     "fair_prob": {
-     "home": 0.3163,
-     "away": 0.6837
+     "home": 0.3114,
+     "away": 0.6886
     }
    },
    "value": {
-    "home": -0.0428,
-    "away": 0.0428
+    "home": -0.0379,
+    "away": 0.0379
    },
    "flag": null,
    "injuries": {
@@ -1051,9 +1087,9 @@
    "away": "Sacramento Kings",
    "postseason": false,
    "model": {
-    "home": 0.8392,
-    "away": 0.1608,
-    "spread": 13.6658,
+    "home": 0.8379,
+    "away": 0.1621,
+    "spread": 13.5858,
     "elo_home": 1561.6105,
     "elo_away": 1301.3981,
     "b2b_home": false,
@@ -1065,21 +1101,21 @@
    },
    "injury_points": {
     "home": 0.71,
-    "away": 0.08
+    "away": 0.0
    },
    "pinnacle": {
     "odds": {
      "home": 1.15,
-     "away": 6.25
+     "away": 6.33
     },
     "fair_prob": {
-     "home": 0.8446,
-     "away": 0.1554
+     "home": 0.8463,
+     "away": 0.1537
     }
    },
    "value": {
-    "home": -0.0054,
-    "away": 0.0054
+    "home": -0.0084,
+    "away": 0.0084
    },
    "flag": null,
    "injuries": {
@@ -1137,15 +1173,6 @@
       "injury": "Achilles",
       "return_date": "2027-10-01",
       "comment": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
-     },
-     {
-      "player": "Keegan Murray",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Murray (ankle) is listed as questionable for Wednesday's game against the Thunder.",
-      "impact": 0.08
      }
     ]
    }
@@ -1176,16 +1203,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.11,
-     "away": 7.09
+     "away": 7.21
     },
     "fair_prob": {
-     "home": 0.8646,
-     "away": 0.1354
+     "home": 0.8666,
+     "away": 0.1334
     }
    },
    "value": {
-    "home": 0.0063,
-    "away": -0.0063
+    "home": 0.0043,
+    "away": -0.0043
    },
    "flag": null,
    "injuries": {
@@ -1229,22 +1256,22 @@
       "impact": 0.0
      },
      {
+      "player": "Nate Ament",
+      "position": "F",
+      "status": "Out",
+      "injury": "Back",
+      "return_date": "2026-12-18",
+      "comment": "Ament (back) is listed as out for Wednesday's game against the Rockets.",
+      "impact": 0.0
+     },
+     {
       "player": "Kyle Kuzma",
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Groin",
       "return_date": "2026-12-16",
-      "comment": "Kuzma (right adductor injury management) is probable for Wednesday's game against the Rockets.",
+      "comment": "Kuzma (injury management) is listed as questionable for Wednesday's game against the Rockets.",
       "impact": 0.21
-     },
-     {
-      "player": "Nate Ament",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Back",
-      "return_date": "2026-12-16",
-      "comment": "Ament (back) is listed as questionable for Wednesday's game against the Rockets.",
-      "impact": 0.0
      }
     ]
    }
@@ -1256,9 +1283,9 @@
    "away": "Los Angeles Lakers",
    "postseason": false,
    "model": {
-    "home": 0.6088,
-    "away": 0.3912,
-    "spread": 3.6589,
+    "home": 0.577,
+    "away": 0.423,
+    "spread": 2.5689,
     "elo_home": 1630.7383,
     "elo_away": 1610.2819,
     "b2b_home": false,
@@ -1269,22 +1296,22 @@
     }
    },
    "injury_points": {
-    "home": 1.2,
+    "home": 2.29,
     "away": 1.98
    },
    "pinnacle": {
     "odds": {
-     "home": 1.68,
-     "away": 2.31
+     "home": 1.69,
+     "away": 2.28
     },
     "fair_prob": {
-     "home": 0.5789,
-     "away": 0.4211
+     "home": 0.5743,
+     "away": 0.4257
     }
    },
    "value": {
-    "home": 0.0299,
-    "away": -0.0299
+    "home": 0.0027,
+    "away": -0.0027
    },
    "flag": null,
    "injuries": {
@@ -1327,11 +1354,20 @@
      {
       "player": "Terrence Shannon Jr.",
       "position": "G",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Wrist",
+      "return_date": "2026-12-18",
+      "comment": "Shannon (wrist) has been ruled out for Wednesday's game against the Lakers.",
+      "impact": 0.99
+     },
+     {
+      "player": "Bones Hyland",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Lower Leg",
       "return_date": "2026-12-16",
-      "comment": "Shannon (wrist) is questionable for Wednesday's meeting with the Lakers.",
-      "impact": 0.3
+      "comment": "Hyland (shin) is listed as questionable for Wednesday's game against the Lakers.",
+      "impact": 0.4
      }
     ],
     "away": [
@@ -1436,7 +1472,7 @@
       "status": "Out",
       "injury": "Shoulder",
       "return_date": "2026-12-17",
-      "comment": "Holiday (shoulder) has been ruled out for Tuesday's game against the Nuggets.",
+      "comment": "Holiday (shoulder) is doubtful to play Thursday in Indiana.",
       "impact": 1.51
      },
      {
@@ -1461,8 +1497,8 @@
       "position": "C",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-17",
-      "comment": "Hansen (ankle) has been ruled out for Tuesday's game against Denver.",
+      "return_date": "2026-12-19",
+      "comment": "Hansen (ankle) won't play in Thursday's game against the Pacers.",
       "impact": 0.0
      }
     ]
@@ -1516,10 +1552,10 @@
      {
       "player": "Labaron Philon Jr.",
       "position": "G",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Illness",
       "return_date": "2026-12-17",
-      "comment": "Philon ended with seven points (3-6 FG, 0-1 3Pt, 1-2 FT), two assists and two steals across 14 minutes during Monday's 133-101 loss to Orlando.",
+      "comment": "Philon (illness) didn't participate in Wednesday's practice, Noah Levick of NBC Sports Philadelphia reports.",
       "impact": 0.0
      }
     ],
@@ -1566,6 +1602,15 @@
       "injury": "Heel",
       "return_date": "2026-12-22",
       "comment": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic."
+     },
+     {
+      "player": "Tobi Lawal",
+      "position": "F",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-17",
+      "comment": "Lawal (ankle) has been ruled out for Wednesday's game against the Nets.",
+      "impact": 0.0
      }
     ]
    }
@@ -2115,7 +2160,7 @@
       "status": "Day-To-Day",
       "injury": "Illness",
       "return_date": "2026-12-16",
-      "comment": "Joe (illness) is probable for Wednesday's game against the Suns.",
+      "comment": "Joe (illness) is questionable for Wednesday's game versus Phoenix.",
       "impact": 0.32
      }
     ],
@@ -2138,9 +2183,9 @@
    "away": "Golden State Warriors",
    "postseason": false,
    "model": {
-    "home": 0.5827,
-    "away": 0.4173,
-    "spread": 2.7607,
+    "home": 0.6574,
+    "away": 0.3426,
+    "spread": 5.3907,
     "elo_home": 1494.4552,
     "elo_away": 1493.7002,
     "b2b_home": false,
@@ -2152,7 +2197,7 @@
    },
    "injury_points": {
     "home": 0.31,
-    "away": 1.13
+    "away": 3.76
    },
    "pinnacle": null,
    "value": null,
@@ -2222,6 +2267,15 @@
       "comment": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks."
      },
      {
+      "player": "Stephen Curry",
+      "position": "G",
+      "status": "Out",
+      "injury": "Elbow",
+      "return_date": "2026-12-18",
+      "comment": "Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports.",
+      "impact": 3.76
+     },
+     {
       "player": "Draymond Green",
       "position": "F",
       "status": "Day-To-Day",
@@ -2229,15 +2283,6 @@
       "return_date": "2026-12-16",
       "comment": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
       "impact": 0.0
-     },
-     {
-      "player": "Stephen Curry",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Elbow",
-      "return_date": "2026-12-16",
-      "comment": "Curry (elbow) has been downgraded to questionable for Wednesday's game against the Pacers.",
-      "impact": 1.13
      }
     ]
    }
@@ -2322,6 +2367,15 @@
       "return_date": "2026-12-27",
       "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
+     },
+     {
+      "player": "Quinten Post",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Post (left ankle sprain) is questionable for Wednesday's game against the Heat.",
+      "impact": 0.0
      }
     ],
     "away": [
@@ -2393,22 +2447,22 @@
       "impact": 0.0
      },
      {
+      "player": "Nate Ament",
+      "position": "F",
+      "status": "Out",
+      "injury": "Back",
+      "return_date": "2026-12-18",
+      "comment": "Ament (back) is listed as out for Wednesday's game against the Rockets.",
+      "impact": 0.0
+     },
+     {
       "player": "Kyle Kuzma",
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Groin",
       "return_date": "2026-12-16",
-      "comment": "Kuzma (right adductor injury management) is probable for Wednesday's game against the Rockets.",
+      "comment": "Kuzma (injury management) is listed as questionable for Wednesday's game against the Rockets.",
       "impact": 0.21
-     },
-     {
-      "player": "Nate Ament",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Back",
-      "return_date": "2026-12-16",
-      "comment": "Ament (back) is listed as questionable for Wednesday's game against the Rockets.",
-      "impact": 0.0
      }
     ],
     "away": [
@@ -2457,9 +2511,9 @@
    "away": "Los Angeles Lakers",
    "postseason": false,
    "model": {
-    "home": 0.6088,
-    "away": 0.3912,
-    "spread": 3.6589,
+    "home": 0.577,
+    "away": 0.423,
+    "spread": 2.5689,
     "elo_home": 1630.7383,
     "elo_away": 1610.2819,
     "b2b_home": false,
@@ -2470,7 +2524,7 @@
     }
    },
    "injury_points": {
-    "home": 1.2,
+    "home": 2.29,
     "away": 1.98
    },
    "pinnacle": null,
@@ -2516,11 +2570,20 @@
      {
       "player": "Terrence Shannon Jr.",
       "position": "G",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Wrist",
+      "return_date": "2026-12-18",
+      "comment": "Shannon (wrist) has been ruled out for Wednesday's game against the Lakers.",
+      "impact": 0.99
+     },
+     {
+      "player": "Bones Hyland",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Lower Leg",
       "return_date": "2026-12-16",
-      "comment": "Shannon (wrist) is questionable for Wednesday's meeting with the Lakers.",
-      "impact": 0.3
+      "comment": "Hyland (shin) is listed as questionable for Wednesday's game against the Lakers.",
+      "impact": 0.4
      }
     ],
     "away": [
@@ -2552,9 +2615,9 @@
    "away": "Sacramento Kings",
    "postseason": false,
    "model": {
-    "home": 0.6752,
-    "away": 0.3248,
-    "spread": 6.0529,
+    "home": 0.6731,
+    "away": 0.3269,
+    "spread": 5.9729,
     "elo_home": 1386.8292,
     "elo_away": 1301.3981,
     "b2b_home": false,
@@ -2566,7 +2629,7 @@
    },
    "injury_points": {
     "home": 0.0,
-    "away": 0.08
+    "away": 0.0
    },
    "pinnacle": null,
    "value": null,
@@ -2609,15 +2672,6 @@
       "injury": "Achilles",
       "return_date": "2027-10-01",
       "comment": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
-     },
-     {
-      "player": "Keegan Murray",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Murray (ankle) is listed as questionable for Wednesday's game against the Thunder.",
-      "impact": 0.08
      }
     ]
    }
@@ -2629,9 +2683,9 @@
    "away": "Chicago Bulls",
    "postseason": false,
    "model": {
-    "home": 0.8321,
-    "away": 0.1679,
-    "spread": 13.2426,
+    "home": 0.788,
+    "away": 0.212,
+    "spread": 10.8626,
     "elo_home": 1694.5111,
     "elo_away": 1431.217,
     "b2b_home": false,
@@ -2642,7 +2696,7 @@
     }
    },
    "injury_points": {
-    "home": 2.07,
+    "home": 4.45,
     "away": 0.87
    },
    "pinnacle": null,
@@ -2677,22 +2731,40 @@
       "impact": 0.0
      },
      {
+      "player": "Luke Kornet",
+      "position": "C",
+      "status": "Out",
+      "injury": "Personal",
+      "return_date": "2026-12-18",
+      "comment": "Kornet (personal) won't play Wednesday in Toronto, per Jared Weiss of The Athletic.",
+      "impact": 0.0
+     },
+     {
+      "player": "Tobias Harris",
+      "position": "F",
+      "status": "Out",
+      "injury": "Calf",
+      "return_date": "2026-12-18",
+      "comment": "Harris (calf) won't play Wednesday in Toronto, per Jared Weiss of The Athletic.",
+      "impact": 0.02
+     },
+     {
       "player": "Dylan Harper",
       "position": "G",
       "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-16",
-      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "comment": "Harper (right ankle sprain) is questionable for Wednesday's game against Toronto, per Jared Weiss of The Athletic.",
       "impact": 0.71
      },
      {
-      "player": "Luke Kornet",
-      "position": "C",
+      "player": "Victor Wembanyama",
+      "position": "F",
       "status": "Day-To-Day",
-      "injury": "Personal",
+      "injury": "Lower Body",
       "return_date": "2026-12-16",
-      "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
-      "impact": 0.0
+      "comment": "Wembanyama (right glute contusion) is questionable for Wednesday's game in Toronto, per Jared Weiss of The Athletic.",
+      "impact": 2.36
      }
     ],
     "away": [
@@ -2701,8 +2773,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Hand",
-      "return_date": "2026-12-21",
-      "comment": "Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports.",
+      "return_date": "2027-01-02",
+      "comment": "Wilson (hand) has been cleared for controlled contact and will be re-evaluated in approximately two weeks, Brett Siegel of ClutchPoints.com reports.",
       "impact": 0.87
      }
     ]
