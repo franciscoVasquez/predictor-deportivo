@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-15T11:40:30Z",
+ "generated_at": "2026-12-16T01:21:07Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-15T11:43:31Z",
+ "injuries_updated": "2026-12-16T01:24:10Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -31,8 +31,8 @@
   },
   "market_gap": {
    "games": 2,
-   "elo": 0.1244,
-   "elo_injuries": 0.0374
+   "elo": 0.1379,
+   "elo_injuries": 0.0283
   }
  },
  "matches": [
@@ -43,9 +43,9 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.3007,
-    "away": 0.6993,
-    "spread": -6.9804,
+    "home": 0.3459,
+    "away": 0.6541,
+    "spread": -5.2704,
     "elo_home": 1460.249,
     "elo_away": 1691.7771,
     "b2b_home": false,
@@ -57,7 +57,7 @@
    },
    "injury_points": {
     "home": 0.0,
-    "away": 2.14
+    "away": 3.85
    },
    "pinnacle": {
     "odds": {
@@ -70,10 +70,10 @@
     }
    },
    "value": {
-    "home": -0.0695,
-    "away": 0.0695
+    "home": -0.0243,
+    "away": 0.0243
    },
-   "flag": "away",
+   "flag": null,
    "injuries": {
     "home": [
      {
@@ -94,6 +94,15 @@
       "return_date": "2027-01-06",
       "comment": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
       "impact": 1.41
+     },
+     {
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "impact": 2.44
      },
      {
       "player": "Jayden Quaintance",
@@ -120,15 +129,6 @@
       "return_date": "2026-12-16",
       "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Dylan Harper",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-15",
-      "comment": "Harper (ankle) is questionable for Tuesday's game versus Cleveland, Jared Weiss of The Athletic reports.",
-      "impact": 0.73
      }
     ]
    }
@@ -158,17 +158,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.1,
-     "away": 1.81
+     "home": 2.25,
+     "away": 1.74
     },
     "fair_prob": {
-     "home": 0.4629,
-     "away": 0.5371
+     "home": 0.4361,
+     "away": 0.5639
     }
    },
    "value": {
-    "home": 0.0054,
-    "away": -0.0054
+    "home": 0.0322,
+    "away": -0.0322
    },
    "flag": null,
    "injuries": {
@@ -178,8 +178,8 @@
       "position": "G",
       "status": "Out",
       "injury": "Calf",
-      "return_date": "2026-12-15",
-      "comment": "Lillard (calf) is listed as doubtful for Tuesday's game versus Denver.",
+      "return_date": "2027-01-02",
+      "comment": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN.",
       "impact": 2.29
      },
      {
@@ -206,6 +206,15 @@
       "injury": "Ankle",
       "return_date": "2027-01-12",
       "comment": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",
+      "impact": 0.0
+     },
+     {
+      "player": "Yang Hansen",
+      "position": "C",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-17",
+      "comment": "Hansen (ankle) has been ruled out for Tuesday's game against Denver.",
       "impact": 0.0
      },
      {
@@ -238,9 +247,9 @@
    "away": "Washington Wizards",
    "postseason": false,
    "model": {
-    "home": 0.8682,
-    "away": 0.1318,
-    "spread": 15.5943,
+    "home": 0.8839,
+    "away": 0.1161,
+    "spread": 16.7943,
     "elo_home": 1673.4508,
     "elo_away": 1352.3712,
     "b2b_home": false,
@@ -251,8 +260,8 @@
     }
    },
    "injury_points": {
-    "home": 1.73,
-    "away": 0.13
+    "home": 0.81,
+    "away": 0.41
    },
    "pinnacle": null,
    "value": null,
@@ -260,22 +269,13 @@
    "injuries": {
     "home": [
      {
-      "player": "Jayson Tatum",
-      "position": "F",
+      "player": "Derrick White",
+      "position": "G",
       "status": "Day-To-Day",
       "injury": "Rest",
       "return_date": "2026-12-16",
-      "comment": "Tatum (rest) has been ruled out for Monday's game against the Wizards, Jack Simone of BostonSportsJournal.com reports.",
-      "impact": 1.4
-     },
-     {
-      "player": "Mitchell Robinson",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Rest",
-      "return_date": "2026-12-16",
-      "comment": "Robinson (rest) has been ruled out for Monday's game against the Wizards, per Jack Simone of CelticsBlog reports.",
-      "impact": 0.0
+      "comment": "White (rest) is listed as doubtful for Wednesday's game against Washington, per Justin Turpin of WEEI.com.",
+      "impact": 0.48
      },
      {
       "player": "Payton Pritchard",
@@ -283,7 +283,7 @@
       "status": "Day-To-Day",
       "injury": "Personal",
       "return_date": "2026-12-16",
-      "comment": "Pritchard (personal) has been ruled out for Monday's game against the Wizards, Jack Simone of CelticsBlog reports.",
+      "comment": "Pritchard (personal) is listed as probable for Wednesday's game against Washington, per Zack Cox of the Boston Herald.",
       "impact": 0.33
      }
     ],
@@ -310,8 +310,17 @@
       "position": "F",
       "status": "Out",
       "injury": "Hip",
-      "return_date": "2026-12-16",
+      "return_date": "2026-12-26",
       "comment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
+     },
+     {
+      "player": "Alex Sarr",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Foot",
+      "return_date": "2026-12-16",
+      "comment": "Sarr (foot) is questionable for Wednesday's game against the Celtics.",
+      "impact": 0.28
      }
     ]
    }
@@ -370,6 +379,15 @@
       "injury": "Shoulder",
       "return_date": "2027-03-02",
       "comment": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
+     },
+     {
+      "player": "Yanic Konan Niederhauser",
+      "position": "C",
+      "status": "Out",
+      "injury": "Toe",
+      "return_date": "2026-12-18",
+      "comment": "Niederhauser (toe) has been ruled out for Thursday's game against the Rockets, Tomer Azarly of ClutchPoints.com reports.",
+      "impact": 0.0
      }
     ]
    }
@@ -381,9 +399,9 @@
    "away": "Phoenix Suns",
    "postseason": false,
    "model": {
-    "home": 0.5628,
-    "away": 0.4372,
-    "spread": 2.0903,
+    "home": 0.5785,
+    "away": 0.4215,
+    "spread": 2.6203,
     "elo_home": 1586.124,
     "elo_away": 1491.9281,
     "b2b_home": false,
@@ -395,7 +413,7 @@
    },
    "injury_points": {
     "home": 4.53,
-    "away": 0.23
+    "away": 0.76
    },
    "pinnacle": null,
    "value": null,
@@ -417,7 +435,7 @@
       "status": "Out",
       "injury": "Ankle",
       "return_date": "2026-12-16",
-      "comment": "Duren (hamstring/ankle) is listed as out for Monday's game versus Brooklyn.",
+      "comment": "Duren (ankle/hamstring) is listed as questionable for Wednesday's game against the Suns.",
       "impact": 0.21
      },
      {
@@ -425,8 +443,8 @@
       "position": "G",
       "status": "Out",
       "injury": "Groin",
-      "return_date": "2026-12-16",
-      "comment": "Green (adductor) has been ruled out for Monday's game against the Nets.",
+      "return_date": "2026-12-18",
+      "comment": "Green (adductor) is out for Wednesday's game versus the Suns.",
       "impact": 0.0
      },
      {
@@ -434,8 +452,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Reed (ankle) has been ruled out for Monday's game against the Nets.",
+      "return_date": "2026-12-18",
+      "comment": "Reed (ankle) won't play in Wednesday's game against the Suns.",
       "impact": 1.22
      },
      {
@@ -450,12 +468,30 @@
     ],
     "away": [
      {
+      "player": "Collin Gillespie",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-18",
+      "comment": "Gillespie (right ankle sprain) is out for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
+      "impact": 0.76
+     },
+     {
+      "player": "Koa Peat",
+      "position": "F",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-18",
+      "comment": "Peat (left ankle boney edema) is out for Wednesday's game against Detroit, per Kellan Olson of ArizonaSports.com.",
+      "impact": 0.0
+     },
+     {
       "player": "Luke Kennard",
       "position": "G",
       "status": "Out",
       "injury": "Back",
       "return_date": "2026-12-16",
-      "comment": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
+      "comment": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
       "impact": 0.0
      },
      {
@@ -465,24 +501,6 @@
       "injury": "Shoulder",
       "return_date": "2027-02-03",
       "comment": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
-     },
-     {
-      "player": "Collin Gillespie",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Gillespie suffered a right ankle sprain during Monday's game against Atlanta, Hayden Cilley of ClutchPoints.com reports.",
-      "impact": 0.23
-     },
-     {
-      "player": "Koa Peat",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Peat (ankle) is out for Monday's game against Atlanta, Kellan Olson of ArizonaSports.com reports.",
-      "impact": 0.0
      }
     ]
    }
@@ -525,6 +543,14 @@
       "impact": 0.0
      },
      {
+      "player": "Johnny Furphy",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-17",
+      "comment": "Furphy (knee) will remain on the inactive list for Wednesday's game against the Warriors."
+     },
+     {
       "player": "Quenton Jackson",
       "position": "G",
       "status": "Out",
@@ -539,7 +565,7 @@
       "status": "Day-To-Day",
       "injury": "Calf",
       "return_date": "2026-12-16",
-      "comment": "Haliburton (calf) has been ruled out for Sunday's game against the Pistons, Tony East of Forbes.com reports.",
+      "comment": "Haliburton (calf) is questionable for Wednesday's game against the Warriors.",
       "impact": 0.43
      }
     ],
@@ -567,6 +593,15 @@
       "injury": "Knee",
       "return_date": "2027-01-15",
       "comment": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks."
+     },
+     {
+      "player": "Draymond Green",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Shoulder",
+      "return_date": "2026-12-16",
+      "comment": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
+      "impact": 0.0
      }
     ]
    }
@@ -621,24 +656,24 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Isaac (knee) has been ruled out for Sunday's game against the Cavaliers."
+      "return_date": "2026-12-29",
+      "comment": "Isaac (knee) won't play Wednesday versus the Cavs."
      },
      {
       "player": "Noah Penda",
       "position": "F",
       "status": "Out",
       "injury": "Hamstring",
-      "return_date": "2026-12-16",
-      "comment": "Penda (hamstring) has been ruled out for Sunday's game at Cleveland."
+      "return_date": "2027-01-06",
+      "comment": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland."
      },
      {
       "player": "Paolo Banchero",
       "position": "F",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Banchero (ankle) is \"progressing well\" in his recovery and has done some on-court work, though head coach Sean Sweeney said Friday that he's still without a timetable to return, Jason Beede of the Orlando Sentinel reports.",
+      "return_date": "2026-12-23",
+      "comment": "Banchero (right high ankle sprain) is out for Wednesday's game against the Cavaliers.",
       "impact": 0.51
      }
     ],
@@ -661,9 +696,9 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.3898,
-    "away": 0.6102,
-    "spread": -3.7062,
+    "home": 0.3927,
+    "away": 0.6073,
+    "spread": -3.6062,
     "elo_home": 1398.0632,
     "elo_away": 1512.7435,
     "b2b_home": false,
@@ -674,7 +709,7 @@
     }
    },
    "injury_points": {
-    "home": 1.32,
+    "home": 1.22,
     "away": 1.17
    },
    "pinnacle": null,
@@ -701,13 +736,13 @@
       "impact": 0.57
      },
      {
-      "player": "Trey Murphy III",
-      "position": "F",
+      "player": "Day'Ron Sharpe",
+      "position": "C",
       "status": "Day-To-Day",
       "injury": "Knee",
       "return_date": "2026-12-16",
-      "comment": "Murphy (knees) has been ruled out for Monday's game against the Pistons.",
-      "impact": 0.54
+      "comment": "Sharpe is probable to play Wednesday against the Mavs due to soreness in his left knee, Erik Slater of ClutchPoints.com reports.",
+      "impact": 0.44
      }
     ],
     "away": [
@@ -724,8 +759,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-22",
-      "comment": "De Larrea (knee) has been ruled out for Monday's game against the Bucks.",
+      "return_date": "2026-12-16",
+      "comment": "De Larrea (knee) is doubtful to play Wednesday in Brooklyn.",
       "impact": 0.0
      },
      {
@@ -751,7 +786,7 @@
       "status": "Day-To-Day",
       "injury": "Thumb",
       "return_date": "2026-12-16",
-      "comment": "Irving (thumb) has been ruled out for Monday's game against Milwaukee.",
+      "comment": "Irving (thumb) is questionable for Wednesday's game against the Nets.",
       "impact": 0.79
      },
      {
@@ -760,7 +795,7 @@
       "status": "Day-To-Day",
       "injury": "Hand",
       "return_date": "2026-12-16",
-      "comment": "Washington was ejected from Monday's game against Milwaukee after being assessed a double technical foul, Mike Curtis of The Dallas Morning News reports. He'll finish with 14 points (5-9 FG, 2-5 3Pt, 2-2 FT), seven rebounds, one assist, two steals and one block in 27 minutes.",
+      "comment": "Washington (finger) is doubtful for Wednesday's game against the Nets.",
       "impact": 0.38
      }
     ]
@@ -773,9 +808,9 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.392,
-    "away": 0.608,
-    "spread": -3.6306,
+    "home": 0.4527,
+    "away": 0.5473,
+    "spread": -1.5706,
     "elo_home": 1494.4552,
     "elo_away": 1691.7771,
     "b2b_home": false,
@@ -786,14 +821,23 @@
     }
    },
    "injury_points": {
-    "home": 0.66,
-    "away": 2.14
+    "home": 0.31,
+    "away": 3.85
    },
    "pinnacle": null,
    "value": null,
    "flag": null,
    "injuries": {
     "home": [
+     {
+      "player": "Kawhi Leonard",
+      "position": "F",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-22",
+      "comment": "Leonard (knee) was recalled from the G League's Raptors 905 on Monday.",
+      "impact": 0.2
+     },
      {
       "player": "Trayce Jackson-Davis",
       "position": "F",
@@ -809,17 +853,8 @@
       "status": "Day-To-Day",
       "injury": "Lower Leg",
       "return_date": "2026-12-16",
-      "comment": "Murray-Boyles (leg) has been ruled out for Monday's game against the Hornets, Sam Perley of the Hornets' official site reports.",
+      "comment": "Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site.",
       "impact": 0.11
-     },
-     {
-      "player": "RJ Barrett",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Hamstring",
-      "return_date": "2026-12-16",
-      "comment": "Barrett (hamstring injury management) has been ruled out for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
-      "impact": 0.55
      }
     ],
     "away": [
@@ -831,6 +866,15 @@
       "return_date": "2027-01-06",
       "comment": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
       "impact": 1.41
+     },
+     {
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "impact": 2.44
      },
      {
       "player": "Jayden Quaintance",
@@ -857,15 +901,6 @@
       "return_date": "2026-12-16",
       "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Dylan Harper",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-15",
-      "comment": "Harper (ankle) is questionable for Tuesday's game versus Cleveland, Jared Weiss of The Athletic reports.",
-      "impact": 0.73
      }
     ]
    }
@@ -877,9 +912,9 @@
    "away": "Utah Jazz",
    "postseason": false,
    "model": {
-    "home": 0.6073,
-    "away": 0.3927,
-    "spread": 3.6055,
+    "home": 0.6407,
+    "away": 0.3593,
+    "spread": 4.7855,
     "elo_home": 1431.217,
     "elo_away": 1387.942,
     "b2b_home": false,
@@ -891,7 +926,7 @@
    },
    "injury_points": {
     "home": 0.87,
-    "away": 0.51
+    "away": 1.69
    },
    "pinnacle": null,
    "value": null,
@@ -913,28 +948,28 @@
       "status": "Out",
       "injury": "Illness",
       "return_date": "2026-12-16",
-      "comment": "Miller (illness) has been ruled out for Monday's game against the Heat.",
+      "comment": "Miller (illness) is questionable for Wednesday's game against the Jazz.",
       "impact": 0.0
      }
     ],
     "away": [
      {
+      "player": "Darryn Peterson",
+      "position": "G",
+      "status": "Out",
+      "injury": "Groin",
+      "return_date": "2026-12-23",
+      "comment": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.",
+      "impact": 1.69
+     },
+     {
       "player": "Josh Green",
       "position": "G",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-16",
+      "return_date": "2026-12-23",
       "comment": "Green's sprained right ankle is scheduled for re-evaluation in roughly 10 days, Eric Spyropoulos of the Jazz's official site reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Darryn Peterson",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Thigh",
-      "return_date": "2026-12-16",
-      "comment": "Peterson has been ruled out for the remainder of Monday's game against Minnesota due to a right adductor injury. He'll end with one point (0-1 FG, 0-1 3Pt, 1-2 FT), one rebound, two assists, one steal and one block in 10 minutes.",
-      "impact": 0.51
      }
     ]
    }
@@ -986,6 +1021,15 @@
       "impact": 0.0
      },
      {
+      "player": "Karim Lopez",
+      "position": "F",
+      "status": "Out",
+      "injury": "Hamstring",
+      "return_date": "2026-12-21",
+      "comment": "Lopez (hamstring) has been ruled out for Wednesday's game against the Heat.",
+      "impact": 0.0
+     },
+     {
       "player": "Richie Saunders",
       "position": "G",
       "status": "Out",
@@ -1003,16 +1047,26 @@
       "impact": 2.39
      },
      {
-      "player": "Karim Lopez",
-      "position": "F",
+      "player": "Lawson Lovering",
+      "position": "C",
       "status": "Day-To-Day",
-      "injury": "Hamstring",
-      "return_date": "2026-12-16",
-      "comment": "Lopez (hamstring) has been ruled out for Monday's game against the Warriors.",
+      "injury": "Toe",
+      "return_date": "2026-12-15",
+      "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
      }
     ],
-    "away": []
+    "away": [
+     {
+      "player": "Nikola Jovic",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Elbow",
+      "return_date": "2026-12-16",
+      "comment": "Jovic (elbow) is listed as questionable for Wednesday's game against the Grizzlies.",
+      "impact": 0.0
+     }
+    ]
    }
   },
   {
@@ -1048,8 +1102,8 @@
       "position": "G",
       "status": "Out",
       "injury": "Foot",
-      "return_date": "2026-12-16",
-      "comment": "Mathurin (foot) has been ruled out for Monday's game against the Lakers.",
+      "return_date": "2026-12-18",
+      "comment": "Mathurin (foot) has been ruled out for Wednesday's game against the Knicks.",
       "impact": 0.0
      },
      {
@@ -1057,8 +1111,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Achilles",
-      "return_date": "2026-12-16",
-      "comment": "Matkovic (Achilles) has been ruled out for Monday's game against the Lakers.",
+      "return_date": "2026-12-18",
+      "comment": "Matkovic (Achilles) won't play in Wednesday's game against the Knicks.",
       "impact": 0.0
      }
     ],
@@ -1068,26 +1122,26 @@
       "position": "G",
       "status": "Out",
       "injury": "Foot",
-      "return_date": "2026-12-16",
-      "comment": "Clarkson (foot) is out for Saturday's game against Miami, Stefan Bondy of The New York Post reports.",
+      "return_date": "2026-12-21",
+      "comment": "Clarkson (right plantar fasciitis) is out for Wednesday's game against the Pelicans.",
       "impact": 0.0
      },
      {
       "player": "Miles McBride",
       "position": "G",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Groin",
-      "return_date": "2026-12-16",
-      "comment": "McBride (groin) has been ruled out for Monday's game against the Rockets.",
+      "return_date": "2026-12-18",
+      "comment": "McBride (groin) won't play Wednesday in New Orleans.",
       "impact": 0.0
      },
      {
       "player": "Mohamed Diawara",
       "position": "F",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Calf",
-      "return_date": "2026-12-16",
-      "comment": "Diawara won't return to Monday's game against the Rockets due to a left calf injury. He ends the night with zero points (0-3 FG, 0-3 3Pt) and two rebounds in eight minutes.",
+      "return_date": "2026-12-18",
+      "comment": "Diawara (calf) has been ruled out for Wednesday's game against the Pelicans.",
       "impact": 0.0
      }
     ]
@@ -1162,7 +1216,7 @@
       "status": "Day-To-Day",
       "injury": "Back",
       "return_date": "2026-12-16",
-      "comment": "Hartenstein (back) has been ruled out for Sunday's game against the Raptors.",
+      "comment": "Hartenstein (back) is listed as questionable for Wednesday's game against the Kings.",
       "impact": 0.33
      }
     ],
@@ -1181,7 +1235,7 @@
       "status": "Day-To-Day",
       "injury": "Ankle",
       "return_date": "2026-12-16",
-      "comment": "Murray (ankle) is listed as out for Sunday's game versus New Orleans.",
+      "comment": "Murray (ankle) is listed as questionable for Wednesday's game against the Thunder.",
       "impact": 0.08
      }
     ]
@@ -1194,9 +1248,9 @@
    "away": "Milwaukee Bucks",
    "postseason": false,
    "model": {
-    "home": 0.8505,
-    "away": 0.1495,
-    "spread": 14.3826,
+    "home": 0.8709,
+    "away": 0.1291,
+    "spread": 15.7926,
     "elo_home": 1629.0,
     "elo_away": 1340.7148,
     "b2b_home": false,
@@ -1207,8 +1261,8 @@
     }
    },
    "injury_points": {
-    "home": 1.88,
-    "away": 0.63
+    "home": 1.45,
+    "away": 1.61
    },
    "pinnacle": null,
    "value": null,
@@ -1221,20 +1275,20 @@
       "status": "Day-To-Day",
       "injury": "Illness",
       "return_date": "2026-12-16",
-      "comment": "Sengun (illness) is listed as out for Monday's game against New York.",
+      "comment": "Sengun (illness) is questionable to play in Wednesday's game against the Bucks.",
       "impact": 1.45
-     },
-     {
-      "player": "Fred VanVleet",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "VanVleet (knee) has been ruled out for Monday's game against the Knicks.",
-      "impact": 0.43
      }
     ],
     "away": [
+     {
+      "player": "Jaime Jaquez Jr.",
+      "position": "F",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-18",
+      "comment": "Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.",
+      "impact": 1.4
+     },
      {
       "player": "Myles Turner",
       "position": "C",
@@ -1245,22 +1299,22 @@
       "impact": 0.0
      },
      {
-      "player": "Jaime Jaquez Jr.",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Jaquez (ankle) has been ruled out for Monday's game against the Mavericks.",
-      "impact": 0.42
-     },
-     {
       "player": "Kyle Kuzma",
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Groin",
       "return_date": "2026-12-16",
-      "comment": "Kuzma (adductor) has been ruled out for Monday's game at Dallas.",
+      "comment": "Kuzma (right adductor injury management) is probable for Wednesday's game against the Rockets.",
       "impact": 0.21
+     },
+     {
+      "player": "Nate Ament",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Back",
+      "return_date": "2026-12-16",
+      "comment": "Ament (back) is listed as questionable for Wednesday's game against the Rockets.",
+      "impact": 0.0
      }
     ]
    }
@@ -1316,7 +1370,7 @@
       "status": "Out",
       "injury": "Hamstring",
       "return_date": "2026-12-16",
-      "comment": "Clark (hamstring) has been ruled out for Monday's game against Utah.",
+      "comment": "Clark (hamstring) is questionable to play Wednesday against the Lakers.",
       "impact": 0.0
      },
      {
@@ -1325,7 +1379,7 @@
       "status": "Day-To-Day",
       "injury": "Knee",
       "return_date": "2026-12-16",
-      "comment": "Beringer won't return to Monday's game against Utah due to a left knee sprain. He totaled three rebounds and one steal in eight minutes prior to exiting.",
+      "comment": "Beringer (knee) is questionable to play Wednesday against the Lakers.",
       "impact": 0.0
      },
      {
@@ -1334,7 +1388,7 @@
       "status": "Day-To-Day",
       "injury": "Wrist",
       "return_date": "2026-12-16",
-      "comment": "Shannon (wrist) has been ruled out for Monday's game against Utah.",
+      "comment": "Shannon (wrist) is questionable for Wednesday's meeting with the Lakers.",
       "impact": 0.3
      }
     ],
@@ -1342,10 +1396,10 @@
      {
       "player": "Bronny James",
       "position": "G",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Illness",
-      "return_date": "2026-12-16",
-      "comment": "James (illness) has been ruled out for Monday's game against the Pelicans, Trevor Lane of LakersNation.com reports.",
+      "return_date": "2026-12-18",
+      "comment": "James (illness) is out for Wednesday's game in Minnesota.",
       "impact": 0.0
      },
      {
@@ -1354,7 +1408,7 @@
       "status": "Day-To-Day",
       "injury": "Calf",
       "return_date": "2026-12-16",
-      "comment": "Doncic (calf) is expected to practice Tuesday, and the team is hopeful he'll be cleared to return at some point during the upcoming three-game road trip, Broderick Turner of the Los Angeles Times reports.",
+      "comment": "Doncic (calf) is questionable for Wednesday's game in Minnesota.",
       "impact": 1.98
      }
     ]
@@ -1398,6 +1452,14 @@
       "impact": 0.0
      },
      {
+      "player": "Johnny Furphy",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-17",
+      "comment": "Furphy (knee) will remain on the inactive list for Wednesday's game against the Warriors."
+     },
+     {
       "player": "Quenton Jackson",
       "position": "G",
       "status": "Out",
@@ -1412,7 +1474,7 @@
       "status": "Day-To-Day",
       "injury": "Calf",
       "return_date": "2026-12-16",
-      "comment": "Haliburton (calf) has been ruled out for Sunday's game against the Pistons, Tony East of Forbes.com reports.",
+      "comment": "Haliburton (calf) is questionable for Wednesday's game against the Warriors.",
       "impact": 0.43
      }
     ],
@@ -1422,8 +1484,8 @@
       "position": "G",
       "status": "Out",
       "injury": "Calf",
-      "return_date": "2026-12-15",
-      "comment": "Lillard (calf) is listed as doubtful for Tuesday's game versus Denver.",
+      "return_date": "2027-01-02",
+      "comment": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN.",
       "impact": 2.29
      },
      {
@@ -1450,6 +1512,15 @@
       "injury": "Ankle",
       "return_date": "2027-01-12",
       "comment": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",
+      "impact": 0.0
+     },
+     {
+      "player": "Yang Hansen",
+      "position": "C",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2026-12-17",
+      "comment": "Hansen (ankle) has been ruled out for Tuesday's game against Denver.",
       "impact": 0.0
      },
      {
@@ -1533,8 +1604,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-22",
-      "comment": "De Larrea (knee) has been ruled out for Monday's game against the Bucks.",
+      "return_date": "2026-12-16",
+      "comment": "De Larrea (knee) is doubtful to play Wednesday in Brooklyn.",
       "impact": 0.0
      },
      {
@@ -1560,7 +1631,7 @@
       "status": "Day-To-Day",
       "injury": "Thumb",
       "return_date": "2026-12-16",
-      "comment": "Irving (thumb) has been ruled out for Monday's game against Milwaukee.",
+      "comment": "Irving (thumb) is questionable for Wednesday's game against the Nets.",
       "impact": 0.79
      },
      {
@@ -1569,7 +1640,7 @@
       "status": "Day-To-Day",
       "injury": "Hand",
       "return_date": "2026-12-16",
-      "comment": "Washington was ejected from Monday's game against Milwaukee after being assessed a double technical foul, Mike Curtis of The Dallas Morning News reports. He'll finish with 14 points (5-9 FG, 2-5 3Pt, 2-2 FT), seven rebounds, one assist, two steals and one block in 27 minutes.",
+      "comment": "Washington (finger) is doubtful for Wednesday's game against the Nets.",
       "impact": 0.38
      }
     ]
@@ -1628,8 +1699,8 @@
       "position": "G",
       "status": "Out",
       "injury": "Calf",
-      "return_date": "2026-12-19",
-      "comment": "McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network.",
+      "return_date": "2026-12-26",
+      "comment": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.",
       "impact": 0.83
      },
      {

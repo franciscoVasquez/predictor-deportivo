@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:40:30Z",
+ "generated_at": "2026-12-16T01:21:07Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -246,34 +246,34 @@
     "away": "San Antonio Spurs",
     "market": "moneyline",
     "projection": {
-     "spread": -6.9804,
+     "spread": -5.2704,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 0.0,
-     "injury_away": 2.14
+     "injury_away": 3.85
     },
     "pick": "away",
-    "status": "VALOR",
+    "status": "SIN VALOR",
     "odds": {
      "home": 2.62,
      "away": 1.54
     },
     "margin": 0.031,
     "p_model": {
-     "home": 0.3007,
-     "away": 0.6993
+     "home": 0.3459,
+     "away": 0.6541
     },
     "p_fair": {
      "home": 0.3702,
      "away": 0.6298
     },
     "ev": {
-     "home": -0.2121,
-     "away": 0.0769
+     "home": -0.0937,
+     "away": 0.0073
     },
-    "edge": 0.0695,
-    "stake": 0.02,
-    "why": "El modelo da un 70 % a la victoria de San Antonio Spurs y Pinnacle sin margen un 63 % (+6,9 puntos). El modelo espera que gane San Antonio Spurs por 7,0 puntos. Por sus bajas se restan 2,1 puntos a San Antonio Spurs. Con cuota 1,54, el valor esperado es +7,7 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "edge": 0.0243,
+    "stake": 0.0,
+    "why": null
    },
    {
     "date": "2026-12-15",
@@ -289,27 +289,27 @@
      "injury_away": 0.0
     },
     "pick": "home",
-    "status": "SIN VALOR",
+    "status": "VALOR",
     "odds": {
-     "home": 2.1,
-     "away": 1.81
+     "home": 2.25,
+     "away": 1.74
     },
-    "margin": 0.0287,
+    "margin": 0.0192,
     "p_model": {
      "home": 0.4683,
      "away": 0.5317
     },
     "p_fair": {
-     "home": 0.4629,
-     "away": 0.5371
+     "home": 0.4361,
+     "away": 0.5639
     },
     "ev": {
-     "home": -0.0165,
-     "away": -0.0377
+     "home": 0.0538,
+     "away": -0.0749
     },
-    "edge": 0.0054,
-    "stake": 0.0,
-    "why": null
+    "edge": 0.0322,
+    "stake": 0.011,
+    "why": "El modelo da un 47 % a la victoria de Portland Trail Blazers y Pinnacle sin margen un 44 % (+3,2 puntos). El modelo espera que gane Denver Nuggets por 1,0 puntos. Por sus bajas se restan 4,1 puntos a Portland Trail Blazers. Con cuota 2,25, el valor esperado es +5,4 % por unidad; 1/4 de Kelly sugiere un 1,1 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-16",
@@ -318,11 +318,11 @@
     "away": "Washington Wizards",
     "market": "moneyline",
     "projection": {
-     "spread": 15.5943,
+     "spread": 16.7943,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.73,
-     "injury_away": 0.13
+     "injury_home": 0.81,
+     "injury_away": 0.41
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -332,8 +332,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.8682,
-     "away": 0.1318
+     "home": 0.8839,
+     "away": 0.1161
     },
     "p_fair": null,
     "ev": null,
@@ -378,11 +378,11 @@
     "away": "Phoenix Suns",
     "market": "moneyline",
     "projection": {
-     "spread": 2.0903,
+     "spread": 2.6203,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 4.53,
-     "injury_away": 0.23
+     "injury_away": 0.76
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -392,8 +392,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.5628,
-     "away": 0.4372
+     "home": 0.5785,
+     "away": 0.4215
     },
     "p_fair": null,
     "ev": null,
@@ -468,10 +468,10 @@
     "away": "Dallas Mavericks",
     "market": "moneyline",
     "projection": {
-     "spread": -3.7062,
+     "spread": -3.6062,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.32,
+     "injury_home": 1.22,
      "injury_away": 1.17
     },
     "pick": null,
@@ -482,8 +482,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.3898,
-     "away": 0.6102
+     "home": 0.3927,
+     "away": 0.6073
     },
     "p_fair": null,
     "ev": null,
@@ -498,11 +498,11 @@
     "away": "San Antonio Spurs",
     "market": "moneyline",
     "projection": {
-     "spread": -3.6306,
+     "spread": -1.5706,
      "b2b_home": false,
      "b2b_away": true,
-     "injury_home": 0.66,
-     "injury_away": 2.14
+     "injury_home": 0.31,
+     "injury_away": 3.85
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -512,8 +512,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.392,
-     "away": 0.608
+     "home": 0.4527,
+     "away": 0.5473
     },
     "p_fair": null,
     "ev": null,
@@ -528,11 +528,11 @@
     "away": "Utah Jazz",
     "market": "moneyline",
     "projection": {
-     "spread": 3.6055,
+     "spread": 4.7855,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 0.87,
-     "injury_away": 0.51
+     "injury_away": 1.69
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -542,8 +542,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.6073,
-     "away": 0.3927
+     "home": 0.6407,
+     "away": 0.3593
     },
     "p_fair": null,
     "ev": null,
@@ -648,11 +648,11 @@
     "away": "Milwaukee Bucks",
     "market": "moneyline",
     "projection": {
-     "spread": 14.3826,
+     "spread": 15.7926,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.88,
-     "injury_away": 0.63
+     "injury_home": 1.45,
+     "injury_away": 1.61
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -662,8 +662,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.8505,
-     "away": 0.1495
+     "home": 0.8709,
+     "away": 0.1291
     },
     "p_fair": null,
     "ev": null,
