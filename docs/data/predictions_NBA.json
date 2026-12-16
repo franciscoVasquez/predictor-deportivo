@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-16T07:09:31Z",
+ "generated_at": "2026-12-16T16:05:21Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-16T07:12:35Z",
+ "injuries_updated": "2026-12-16T16:08:27Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -31,8 +31,8 @@
   },
   "market_gap": {
    "games": 13,
-   "elo": 0.0487,
-   "elo_injuries": 0.0368
+   "elo": 0.0572,
+   "elo_injuries": 0.0511
   }
  },
  "matches": [
@@ -61,17 +61,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.17,
-     "away": 5.38
+     "home": 1.19,
+     "away": 5.14
     },
     "fair_prob": {
-     "home": 0.8214,
-     "away": 0.1786
+     "home": 0.812,
+     "away": 0.188
     }
    },
    "value": {
-    "home": 0.0626,
-    "away": -0.0626
+    "home": 0.0719,
+    "away": -0.0719
    },
    "flag": "home",
    "injuries": {
@@ -158,17 +158,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.67,
-     "away": 2.33
+     "home": 1.65,
+     "away": 2.38
     },
     "fair_prob": {
-     "home": 0.5825,
-     "away": 0.4175
+     "home": 0.5906,
+     "away": 0.4094
     }
    },
    "value": {
-    "home": 0.011,
-    "away": -0.011
+    "home": 0.003,
+    "away": -0.003
    },
    "flag": null,
    "injuries": {
@@ -237,17 +237,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.53,
-     "away": 2.64
+     "home": 1.52,
+     "away": 2.72
     },
     "fair_prob": {
-     "home": 0.6331,
-     "away": 0.3669
+     "home": 0.6415,
+     "away": 0.3585
     }
    },
    "value": {
-    "home": -0.0546,
-    "away": 0.0546
+    "home": -0.063,
+    "away": 0.063
    },
    "flag": "away",
    "injuries": {
@@ -344,9 +344,9 @@
    "away": "Golden State Warriors",
    "postseason": false,
    "model": {
-    "home": 0.491,
-    "away": 0.509,
-    "spread": -0.2973,
+    "home": 0.5251,
+    "away": 0.4749,
+    "spread": 0.8327,
     "elo_home": 1464.0475,
     "elo_away": 1493.7002,
     "b2b_home": false,
@@ -358,23 +358,23 @@
    },
    "injury_points": {
     "home": 0.79,
-    "away": 0.0
+    "away": 1.13
    },
    "pinnacle": {
     "odds": {
-     "home": 1.92,
-     "away": 1.97
+     "home": 1.6,
+     "away": 2.47
     },
     "fair_prob": {
-     "home": 0.5064,
-     "away": 0.4936
+     "home": 0.6069,
+     "away": 0.3931
     }
    },
    "value": {
-    "home": -0.0154,
-    "away": 0.0154
+    "home": -0.0817,
+    "away": 0.0817
    },
-   "flag": null,
+   "flag": "away",
    "injuries": {
     "home": [
      {
@@ -446,6 +446,15 @@
       "return_date": "2026-12-16",
       "comment": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
       "impact": 0.0
+     },
+     {
+      "player": "Stephen Curry",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Elbow",
+      "return_date": "2026-12-16",
+      "comment": "Curry (elbow) has been downgraded to questionable for Wednesday's game against the Pacers.",
+      "impact": 1.13
      }
     ]
    }
@@ -475,17 +484,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.64,
-     "away": 2.37
+     "home": 1.61,
+     "away": 2.47
     },
     "fair_prob": {
-     "home": 0.591,
-     "away": 0.409
+     "home": 0.6054,
+     "away": 0.3946
     }
    },
    "value": {
-    "home": 0.0212,
-    "away": -0.0212
+    "home": 0.0068,
+    "away": -0.0068
    },
    "flag": null,
    "injuries": {
@@ -570,17 +579,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.38,
-     "away": 1.64
+     "home": 2.39,
+     "away": 1.63
     },
     "fair_prob": {
-     "home": 0.408,
-     "away": 0.592
+     "home": 0.4055,
+     "away": 0.5945
     }
    },
    "value": {
-    "home": -0.0153,
-    "away": 0.0153
+    "home": -0.0128,
+    "away": 0.0128
    },
    "flag": null,
    "injuries": {
@@ -676,9 +685,9 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.4446,
-    "away": 0.5554,
-    "spread": -1.8408,
+    "home": 0.3963,
+    "away": 0.6037,
+    "spread": -3.4808,
     "elo_home": 1494.4552,
     "elo_away": 1694.5111,
     "b2b_home": false,
@@ -690,23 +699,23 @@
    },
    "injury_points": {
     "home": 0.31,
-    "away": 3.71
+    "away": 2.07
    },
    "pinnacle": {
     "odds": {
-     "home": 2.01,
-     "away": 1.88
+     "home": 1.89,
+     "away": 2.02
     },
     "fair_prob": {
-     "home": 0.4833,
-     "away": 0.5167
+     "home": 0.5166,
+     "away": 0.4834
     }
    },
    "value": {
-    "home": -0.0387,
-    "away": 0.0387
+    "home": -0.1203,
+    "away": 0.1203
    },
-   "flag": null,
+   "flag": "away",
    "injuries": {
     "home": [
      {
@@ -748,15 +757,6 @@
       "impact": 1.36
      },
      {
-      "player": "Dylan Harper",
-      "position": "G",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
-      "impact": 2.35
-     },
-     {
       "player": "Jayden Quaintance",
       "position": "F",
       "status": "Out",
@@ -774,9 +774,18 @@
       "impact": 0.0
      },
      {
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "impact": 0.71
+     },
+     {
       "player": "Luke Kornet",
       "position": "C",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Personal",
       "return_date": "2026-12-16",
       "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
@@ -810,17 +819,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.79,
-     "away": 2.13
+     "home": 1.94,
+     "away": 1.96
     },
     "fair_prob": {
-     "home": 0.5434,
-     "away": 0.4566
+     "home": 0.5026,
+     "away": 0.4974
     }
    },
    "value": {
-    "home": 0.0974,
-    "away": -0.0974
+    "home": 0.1382,
+    "away": -0.1382
    },
    "flag": "home",
    "injuries": {
@@ -891,17 +900,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.16,
-     "away": 1.76
+     "home": 2.07,
+     "away": 1.84
     },
     "fair_prob": {
-     "home": 0.449,
-     "away": 0.551
+     "home": 0.4706,
+     "away": 0.5294
     }
    },
    "value": {
-    "home": -0.0672,
-    "away": 0.0672
+    "home": -0.0888,
+    "away": 0.0888
    },
    "flag": "away",
    "injuries": {
@@ -955,7 +964,7 @@
       "position": "C",
       "status": "Day-To-Day",
       "injury": "Toe",
-      "return_date": "2026-12-15",
+      "return_date": "2026-12-27",
       "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
      }
@@ -998,17 +1007,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.02,
-     "away": 1.42
+     "home": 3.03,
+     "away": 1.43
     },
     "fair_prob": {
-     "home": 0.3198,
-     "away": 0.6802
+     "home": 0.3206,
+     "away": 0.6794
     }
    },
    "value": {
-    "home": -0.0463,
-    "away": 0.0463
+    "home": -0.0471,
+    "away": 0.0471
    },
    "flag": null,
    "injuries": {
@@ -1088,17 +1097,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.13,
-     "away": 6.39
+     "home": 1.15,
+     "away": 6.15
     },
     "fair_prob": {
-     "home": 0.8497,
-     "away": 0.1503
+     "home": 0.8425,
+     "away": 0.1575
     }
    },
    "value": {
-    "home": -0.0106,
-    "away": 0.0106
+    "home": -0.0033,
+    "away": 0.0033
    },
    "flag": null,
    "injuries": {
@@ -1195,16 +1204,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.11,
-     "away": 7.34
+     "away": 7.14
     },
     "fair_prob": {
-     "home": 0.8686,
-     "away": 0.1314
+     "home": 0.8655,
+     "away": 0.1345
     }
    },
    "value": {
-    "home": 0.0023,
-    "away": -0.0023
+    "home": 0.0055,
+    "away": -0.0055
    },
    "flag": null,
    "injuries": {
@@ -1228,6 +1237,15 @@
       "return_date": "2026-12-18",
       "comment": "Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.",
       "impact": 1.4
+     },
+     {
+      "player": "Kasparas Jakucionis",
+      "position": "G",
+      "status": "Out",
+      "injury": "Not Injury Related",
+      "return_date": "2026-12-18",
+      "comment": "Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
+      "impact": 0.0
      },
      {
       "player": "Myles Turner",
@@ -1284,17 +1302,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.69,
-     "away": 2.27
+     "home": 1.65,
+     "away": 2.35
     },
     "fair_prob": {
-     "home": 0.5732,
-     "away": 0.4268
+     "home": 0.5875,
+     "away": 0.4125
     }
    },
    "value": {
-    "home": 0.0356,
-    "away": -0.0356
+    "home": 0.0213,
+    "away": -0.0213
    },
    "flag": null,
    "injuries": {
@@ -1669,7 +1687,7 @@
       "status": "Out",
       "injury": "Foot",
       "return_date": "2027-01-07",
-      "comment": "Gueye (foot) is continuing to progress in his on-court activities and will be re-evaluated in approximately three-to-four weeks, Kevin Chouinard of the Hawks' official site reports."
+      "comment": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday."
      }
     ]
    }
@@ -2185,9 +2203,9 @@
    "away": "Golden State Warriors",
    "postseason": false,
    "model": {
-    "home": 0.5491,
-    "away": 0.4509,
-    "spread": 1.6307,
+    "home": 0.5827,
+    "away": 0.4173,
+    "spread": 2.7607,
     "elo_home": 1494.4552,
     "elo_away": 1493.7002,
     "b2b_home": false,
@@ -2199,7 +2217,7 @@
    },
    "injury_points": {
     "home": 0.31,
-    "away": 0.0
+    "away": 1.13
    },
    "pinnacle": null,
    "value": null,
@@ -2267,6 +2285,15 @@
       "return_date": "2026-12-16",
       "comment": "Green (shoulder) is listed as questionable for Wednesday's game against the Pacers.",
       "impact": 0.0
+     },
+     {
+      "player": "Stephen Curry",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Elbow",
+      "return_date": "2026-12-16",
+      "comment": "Curry (elbow) has been downgraded to questionable for Wednesday's game against the Pacers.",
+      "impact": 1.13
      }
     ]
    }
@@ -2348,7 +2375,7 @@
       "position": "C",
       "status": "Day-To-Day",
       "injury": "Toe",
-      "return_date": "2026-12-15",
+      "return_date": "2026-12-27",
       "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
      }
@@ -2402,6 +2429,15 @@
       "return_date": "2026-12-18",
       "comment": "Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.",
       "impact": 1.4
+     },
+     {
+      "player": "Kasparas Jakucionis",
+      "position": "G",
+      "status": "Out",
+      "injury": "Not Injury Related",
+      "return_date": "2026-12-18",
+      "comment": "Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
+      "impact": 0.0
      },
      {
       "player": "Myles Turner",
@@ -2640,9 +2676,9 @@
    "away": "Chicago Bulls",
    "postseason": false,
    "model": {
-    "home": 0.8026,
-    "away": 0.1974,
-    "spread": 11.6026,
+    "home": 0.8321,
+    "away": 0.1679,
+    "spread": 13.2426,
     "elo_home": 1694.5111,
     "elo_away": 1431.217,
     "b2b_home": false,
@@ -2653,7 +2689,7 @@
     }
    },
    "injury_points": {
-    "home": 3.71,
+    "home": 2.07,
     "away": 0.87
    },
    "pinnacle": null,
@@ -2669,15 +2705,6 @@
       "return_date": "2027-01-06",
       "comment": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
       "impact": 1.36
-     },
-     {
-      "player": "Dylan Harper",
-      "position": "G",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-16",
-      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
-      "impact": 2.35
      },
      {
       "player": "Jayden Quaintance",
@@ -2697,9 +2724,18 @@
       "impact": 0.0
      },
      {
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-16",
+      "comment": "Harper (ankle) won't play in Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
+      "impact": 0.71
+     },
+     {
       "player": "Luke Kornet",
       "position": "C",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Personal",
       "return_date": "2026-12-16",
       "comment": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
