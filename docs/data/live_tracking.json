@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T18:00:00Z",
+ "generated_at": "2026-12-16T18:30:05Z",
  "logged": 126,
  "played": 98,
  "log_since": "2026-12-04T19:27:45Z",
@@ -12,21 +12,21 @@
    "book": "Bet365",
    "model": {
     "matches": 20,
-    "log_loss": 0.98188625897313,
-    "brier": 0.5895965575,
+    "log_loss": 0.9819,
+    "brier": 0.5896,
     "accuracy": 0.45
    },
    "with_book": {
     "model": {
      "matches": 20,
-     "log_loss": 0.98188625897313,
-     "brier": 0.5895965575,
+     "log_loss": 0.9819,
+     "brier": 0.5896,
      "accuracy": 0.45
     },
     "book": {
      "matches": 20,
-     "log_loss": 0.9614600033121914,
-     "brier": 0.58128187,
+     "log_loss": 0.9615,
+     "brier": 0.5813,
      "accuracy": 0.45
     }
    },
@@ -34,35 +34,35 @@
     {
      "week": "2026-11-30",
      "matches": 9,
-     "model": 0.9983960329550778,
+     "model": 0.9984,
      "book_matches": 9,
-     "model_with_book": 0.9983960329550778,
-     "book": 0.9931776257559594,
-     "cum_model": 0.9983960329550778,
-     "cum_model_with_book": 0.9983960329550778,
-     "cum_book": 0.9931776257559594
+     "model_with_book": 0.9984,
+     "book": 0.9932,
+     "cum_model": 0.9984,
+     "cum_model_with_book": 0.9984,
+     "cum_book": 0.9932
     },
     {
      "week": "2026-12-07",
      "matches": 10,
-     "model": 0.9432735973982043,
+     "model": 0.9433,
      "book_matches": 10,
-     "model_with_book": 0.9432735973982043,
-     "book": 0.9074556048879987,
-     "cum_model": 0.9693842247672496,
-     "cum_model_with_book": 0.9693842247672496,
-     "cum_book": 0.9480607726675592
+     "model_with_book": 0.9433,
+     "book": 0.9075,
+     "cum_model": 0.9694,
+     "cum_model_with_book": 0.9694,
+     "cum_book": 0.9481
     },
     {
      "week": "2026-12-14",
      "matches": 1,
-     "model": 1.2194249088848577,
+     "model": 1.2194,
      "book_matches": 1,
-     "model_with_book": 1.2194249088848577,
-     "book": 1.2160453855602051,
-     "cum_model": 0.98188625897313,
-     "cum_model_with_book": 0.98188625897313,
-     "cum_book": 0.9614600033121914
+     "model_with_book": 1.2194,
+     "book": 1.216,
+     "cum_model": 0.9819,
+     "cum_model_with_book": 0.9819,
+     "cum_book": 0.9615
     }
    ],
    "recent": [
@@ -315,21 +315,21 @@
    "book": "Bet365",
    "model": {
     "matches": 20,
-    "log_loss": 1.0399715159262788,
-    "brier": 0.6279435934999998,
+    "log_loss": 1.04,
+    "brier": 0.6279,
     "accuracy": 0.4
    },
    "with_book": {
     "model": {
      "matches": 20,
-     "log_loss": 1.0399715159262788,
-     "brier": 0.6279435934999998,
+     "log_loss": 1.04,
+     "brier": 0.6279,
      "accuracy": 0.4
     },
     "book": {
      "matches": 20,
-     "log_loss": 1.1366700317198295,
-     "brier": 0.691829663,
+     "log_loss": 1.1367,
+     "brier": 0.6918,
      "accuracy": 0.35
     }
    },
@@ -337,35 +337,35 @@
     {
      "week": "2026-11-30",
      "matches": 10,
-     "model": 1.1567561507315616,
+     "model": 1.1568,
      "book_matches": 10,
-     "model_with_book": 1.1567561507315616,
-     "book": 1.2441747699799914,
-     "cum_model": 1.1567561507315616,
-     "cum_model_with_book": 1.1567561507315616,
-     "cum_book": 1.2441747699799914
+     "model_with_book": 1.1568,
+     "book": 1.2442,
+     "cum_model": 1.1568,
+     "cum_model_with_book": 1.1568,
+     "cum_book": 1.2442
     },
     {
      "week": "2026-12-07",
      "matches": 9,
-     "model": 0.9321436796842322,
+     "model": 0.9321,
      "book_matches": 9,
-     "model_with_book": 0.9321436796842322,
-     "book": 0.9640218833152238,
-     "cum_model": 1.0503607697091422,
-     "cum_model_with_book": 1.0503607697091422,
-     "cum_book": 1.1114707710335225
+     "model_with_book": 0.9321,
+     "book": 0.964,
+     "cum_model": 1.0504,
+     "cum_model_with_book": 1.0504,
+     "cum_book": 1.1115
     },
     {
      "week": "2026-12-14",
      "matches": 1,
-     "model": 0.8425756940518745,
+     "model": 0.8426,
      "book_matches": 1,
-     "model_with_book": 0.8425756940518745,
-     "book": 1.6154559847596635,
-     "cum_model": 1.0399715159262788,
-     "cum_model_with_book": 1.0399715159262788,
-     "cum_book": 1.1366700317198295
+     "model_with_book": 0.8426,
+     "book": 1.6155,
+     "cum_model": 1.04,
+     "cum_model_with_book": 1.04,
+     "cum_book": 1.1367
     }
    ],
    "recent": [
@@ -618,57 +618,57 @@
    "book": "Pinnacle",
    "model": {
     "matches": 58,
-    "log_loss": 0.6838292174228999,
-    "brier": 0.24208126913793104,
-    "accuracy": 0.603448275862069
+    "log_loss": 0.6838,
+    "brier": 0.2421,
+    "accuracy": 0.6034
    },
    "with_book": {
     "model": {
      "matches": 57,
-     "log_loss": 0.6920729568414895,
-     "brier": 0.24567752368421053,
-     "accuracy": 0.5964912280701754
+     "log_loss": 0.6921,
+     "brier": 0.2457,
+     "accuracy": 0.5965
     },
     "book": {
      "matches": 57,
-     "log_loss": 0.655580761691561,
-     "brier": 0.23074629192982457,
-     "accuracy": 0.5964912280701754
+     "log_loss": 0.6556,
+     "brier": 0.2307,
+     "accuracy": 0.5965
     }
    },
    "weeks": [
     {
      "week": "2026-11-30",
      "matches": 11,
-     "model": 0.6753688414529795,
+     "model": 0.6754,
      "book_matches": 10,
-     "model_with_book": 0.7215121185419477,
-     "book": 0.6326601951611869,
-     "cum_model": 0.6753688414529795,
-     "cum_model_with_book": 0.7215121185419477,
-     "cum_book": 0.6326601951611869
+     "model_with_book": 0.7215,
+     "book": 0.6327,
+     "cum_model": 0.6754,
+     "cum_model_with_book": 0.7215,
+     "cum_book": 0.6327
     },
     {
      "week": "2026-12-07",
      "matches": 34,
-     "model": 0.7333195889080582,
+     "model": 0.7333,
      "book_matches": 34,
-     "model_with_book": 0.7333195889080582,
-     "book": 0.6831224800337287,
-     "cum_model": 0.7191538506412611,
-     "cum_model_with_book": 0.7306360729157603,
-     "cum_book": 0.6716537789263328
+     "model_with_book": 0.7333,
+     "book": 0.6831,
+     "cum_model": 0.7192,
+     "cum_model_with_book": 0.7306,
+     "cum_book": 0.6717
     },
     {
      "week": "2026-12-14",
      "matches": 13,
-     "model": 0.5615516408978036,
+     "model": 0.5616,
      "book_matches": 13,
-     "model_with_book": 0.5615516408978036,
-     "book": 0.6011797802815642,
-     "cum_model": 0.6838292174228999,
-     "cum_model_with_book": 0.6920729568414895,
-     "cum_book": 0.655580761691561
+     "model_with_book": 0.5616,
+     "book": 0.6012,
+     "cum_model": 0.6838,
+     "cum_model_with_book": 0.6921,
+     "cum_book": 0.6556
     }
    ],
    "recent": [
@@ -921,21 +921,21 @@
    "book": "Bet365",
    "model": {
     "matches": 40,
-    "log_loss": 1.0109288874497042,
-    "brier": 0.6087700755000001,
+    "log_loss": 1.0109,
+    "brier": 0.6088,
     "accuracy": 0.425
    },
    "with_book": {
     "model": {
      "matches": 40,
-     "log_loss": 1.0109288874497042,
-     "brier": 0.6087700755000001,
+     "log_loss": 1.0109,
+     "brier": 0.6088,
      "accuracy": 0.425
     },
     "book": {
      "matches": 40,
-     "log_loss": 1.0490650175160103,
-     "brier": 0.6365557665000001,
+     "log_loss": 1.0491,
+     "brier": 0.6366,
      "accuracy": 0.4
     }
    },
@@ -943,35 +943,35 @@
     {
      "week": "2026-11-30",
      "matches": 19,
-     "model": 1.0817434633637533,
+     "model": 1.0817,
      "book_matches": 19,
-     "model_with_book": 1.0817434633637533,
-     "book": 1.1252813858738708,
-     "cum_model": 1.0817434633637533,
-     "cum_model_with_book": 1.0817434633637533,
-     "cum_book": 1.1252813858738708
+     "model_with_book": 1.0817,
+     "book": 1.1253,
+     "cum_model": 1.0817,
+     "cum_model_with_book": 1.0817,
+     "cum_book": 1.1253
     },
     {
      "week": "2026-12-07",
      "matches": 19,
-     "model": 0.9380015311126385,
+     "model": 0.938,
      "book_matches": 19,
-     "model_with_book": 0.9380015311126385,
-     "book": 0.9342501578272105,
-     "cum_model": 1.0098724972381958,
-     "cum_model_with_book": 1.0098724972381958,
-     "cum_book": 1.0297657718505402
+     "model_with_book": 0.938,
+     "book": 0.9343,
+     "cum_model": 1.0099,
+     "cum_model_with_book": 1.0099,
+     "cum_book": 1.0298
     },
     {
      "week": "2026-12-14",
      "matches": 2,
-     "model": 1.031000301468366,
+     "model": 1.031,
      "book_matches": 2,
-     "model_with_book": 1.031000301468366,
-     "book": 1.4157506851599342,
-     "cum_model": 1.0109288874497042,
-     "cum_model_with_book": 1.0109288874497042,
-     "cum_book": 1.0490650175160103
+     "model_with_book": 1.031,
+     "book": 1.4158,
+     "cum_model": 1.0109,
+     "cum_model_with_book": 1.0109,
+     "cum_book": 1.0491
     }
    ],
    "recent": [

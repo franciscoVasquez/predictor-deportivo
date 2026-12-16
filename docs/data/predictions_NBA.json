@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-16T17:04:07Z",
+ "generated_at": "2026-12-16T18:30:05Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-16T17:07:13Z",
+ "injuries_updated": "2026-12-16T18:33:06Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -31,8 +31,8 @@
   },
   "market_gap": {
    "games": 13,
-   "elo": 0.0567,
-   "elo_injuries": 0.0506
+   "elo": 0.0651,
+   "elo_injuries": 0.0601
   }
  },
  "matches": [
@@ -43,9 +43,9 @@
    "away": "Washington Wizards",
    "postseason": false,
    "model": {
-    "home": 0.8839,
-    "away": 0.1161,
-    "spread": 16.7943,
+    "home": 0.8698,
+    "away": 0.1302,
+    "spread": 15.7143,
     "elo_home": 1673.4508,
     "elo_away": 1352.3712,
     "b2b_home": false,
@@ -56,22 +56,22 @@
     }
    },
    "injury_points": {
-    "home": 0.81,
-    "away": 0.41
+    "home": 1.61,
+    "away": 0.13
    },
    "pinnacle": {
     "odds": {
      "home": 1.19,
-     "away": 5.12
+     "away": 5.01
     },
     "fair_prob": {
-     "home": 0.8114,
-     "away": 0.1886
+     "home": 0.8081,
+     "away": 0.1919
     }
    },
    "value": {
-    "home": 0.0725,
-    "away": -0.0725
+    "home": 0.0618,
+    "away": -0.0618
    },
    "flag": "home",
    "injuries": {
@@ -79,20 +79,11 @@
      {
       "player": "Derrick White",
       "position": "G",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Rest",
-      "return_date": "2026-12-16",
-      "comment": "White (rest) is listed as doubtful for Wednesday's game against Washington, per Justin Turpin of WEEI.com.",
-      "impact": 0.48
-     },
-     {
-      "player": "Payton Pritchard",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Personal",
-      "return_date": "2026-12-16",
-      "comment": "Pritchard (personal) is listed as probable for Wednesday's game against Washington, per Zack Cox of the Boston Herald.",
-      "impact": 0.33
+      "return_date": "2026-12-18",
+      "comment": "White (rest) has been ruled out for Wednesday's game against Washington, Bobby Manning of CLNS Media Network reports.",
+      "impact": 1.61
      }
     ],
     "away": [
@@ -120,15 +111,6 @@
       "injury": "Hip",
       "return_date": "2026-12-26",
       "comment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
-     },
-     {
-      "player": "Alex Sarr",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Foot",
-      "return_date": "2026-12-16",
-      "comment": "Sarr (foot) is questionable for Wednesday's game against the Celtics.",
-      "impact": 0.28
      }
     ]
    }
@@ -159,16 +141,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.64,
-     "away": 2.4
+     "away": 2.41
     },
     "fair_prob": {
-     "home": 0.5941,
-     "away": 0.4059
+     "home": 0.5951,
+     "away": 0.4049
     }
    },
    "value": {
-    "home": -0.0005,
-    "away": 0.0005
+    "home": -0.0015,
+    "away": 0.0015
    },
    "flag": null,
    "injuries": {
@@ -219,9 +201,9 @@
    "away": "Phoenix Suns",
    "postseason": false,
    "model": {
-    "home": 0.5785,
-    "away": 0.4215,
-    "spread": 2.6203,
+    "home": 0.5691,
+    "away": 0.4309,
+    "spread": 2.3003,
     "elo_home": 1586.124,
     "elo_away": 1491.9281,
     "b2b_home": false,
@@ -232,22 +214,22 @@
     }
    },
    "injury_points": {
-    "home": 4.53,
+    "home": 4.85,
     "away": 0.76
    },
    "pinnacle": {
     "odds": {
-     "home": 1.52,
-     "away": 2.72
+     "home": 1.53,
+     "away": 2.68
     },
     "fair_prob": {
-     "home": 0.6415,
-     "away": 0.3585
+     "home": 0.6366,
+     "away": 0.3634
     }
    },
    "value": {
-    "home": -0.063,
-    "away": 0.063
+    "home": -0.0675,
+    "away": 0.0675
    },
    "flag": "away",
    "injuries": {
@@ -296,6 +278,15 @@
       "return_date": "2026-12-27",
       "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
       "impact": 0.0
+     },
+     {
+      "player": "Isaiah Joe",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Illness",
+      "return_date": "2026-12-16",
+      "comment": "Joe (illness) is probable for Wednesday's game against the Suns.",
+      "impact": 0.32
      }
     ],
     "away": [
@@ -362,17 +353,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.61,
-     "away": 2.45
+     "home": 1.58,
+     "away": 2.5
     },
     "fair_prob": {
-     "home": 0.6034,
-     "away": 0.3966
+     "home": 0.6127,
+     "away": 0.3873
     }
    },
    "value": {
-    "home": -0.0783,
-    "away": 0.0783
+    "home": -0.0876,
+    "away": 0.0876
    },
    "flag": "away",
    "injuries": {
@@ -484,17 +475,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.61,
-     "away": 2.47
+     "home": 1.71,
+     "away": 2.28
     },
     "fair_prob": {
-     "home": 0.6054,
-     "away": 0.3946
+     "home": 0.5714,
+     "away": 0.4286
     }
    },
    "value": {
-    "home": 0.0068,
-    "away": -0.0068
+    "home": 0.0408,
+    "away": -0.0408
    },
    "flag": null,
    "injuries": {
@@ -561,9 +552,9 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.3927,
-    "away": 0.6073,
-    "spread": -3.6062,
+    "home": 0.4081,
+    "away": 0.5919,
+    "spread": -3.0762,
     "elo_home": 1398.0632,
     "elo_away": 1512.7435,
     "b2b_home": false,
@@ -574,22 +565,22 @@
     }
    },
    "injury_points": {
-    "home": 1.22,
-    "away": 1.17
+    "home": 0.78,
+    "away": 1.26
    },
    "pinnacle": {
     "odds": {
-     "home": 2.47,
-     "away": 1.6
+     "home": 2.54,
+     "away": 1.57
     },
     "fair_prob": {
-     "home": 0.3931,
-     "away": 0.6069
+     "home": 0.382,
+     "away": 0.618
     }
    },
    "value": {
-    "home": -0.0004,
-    "away": 0.0004
+    "home": 0.0261,
+    "away": -0.0261
    },
    "flag": null,
    "injuries": {
@@ -611,15 +602,6 @@
       "return_date": "2027-01-27",
       "comment": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
       "impact": 0.57
-     },
-     {
-      "player": "Day'Ron Sharpe",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Sharpe is probable to play Wednesday against the Mavs due to soreness in his left knee, Erik Slater of ClutchPoints.com reports.",
-      "impact": 0.44
      }
     ],
     "away": [
@@ -632,12 +614,30 @@
       "comment": "Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks."
      },
      {
+      "player": "Jett Howard",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-17",
+      "comment": "Howard (calf) is available for Saturday's game against the Spurs.",
+      "impact": 0.0
+     },
+     {
+      "player": "P.J. Washington",
+      "position": "F",
+      "status": "Out",
+      "injury": "Finger",
+      "return_date": "2026-12-17",
+      "comment": "Washington (finger) has been ruled out for Wednesday's game at Brooklyn.",
+      "impact": 1.26
+     },
+     {
       "player": "Sergio de Larrea",
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "De Larrea (knee) is doubtful to play Wednesday in Brooklyn.",
+      "return_date": "2026-12-17",
+      "comment": "De Larrea (knee) has been ruled out for Wednesday's game against the Nets.",
       "impact": 0.0
      },
      {
@@ -647,33 +647,6 @@
       "injury": "Heel",
       "return_date": "2026-12-22",
       "comment": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic."
-     },
-     {
-      "player": "Jett Howard",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Howard (calf) is available for Saturday's game against the Spurs.",
-      "impact": 0.0
-     },
-     {
-      "player": "Kyrie Irving",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Thumb",
-      "return_date": "2026-12-16",
-      "comment": "Irving (thumb) is questionable for Wednesday's game against the Nets.",
-      "impact": 0.79
-     },
-     {
-      "player": "P.J. Washington",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Hand",
-      "return_date": "2026-12-16",
-      "comment": "Washington (finger) is doubtful for Wednesday's game against the Nets.",
-      "impact": 0.38
      }
     ]
    }
@@ -703,17 +676,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.85,
-     "away": 2.06
+     "home": 1.69,
+     "away": 2.25
     },
     "fair_prob": {
-     "home": 0.5269,
-     "away": 0.4731
+     "home": 0.5711,
+     "away": 0.4289
     }
    },
    "value": {
-    "home": -0.1305,
-    "away": 0.1305
+    "home": -0.1747,
+    "away": 0.1747
    },
    "flag": "away",
    "injuries": {
@@ -744,6 +717,15 @@
       "return_date": "2026-12-16",
       "comment": "Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site.",
       "impact": 0.11
+     },
+     {
+      "player": "Jamison Battle",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Back",
+      "return_date": "2026-12-16",
+      "comment": "Battle (back) is questionable for Wednesday's game against the Spurs due to lower back tightness, Josh Lewenberg of TSN reports.",
+      "impact": 0.0
      }
     ],
     "away": [
@@ -819,17 +801,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.94,
-     "away": 1.96
+     "home": 1.96,
+     "away": 1.94
     },
     "fair_prob": {
-     "home": 0.5026,
-     "away": 0.4974
+     "home": 0.4974,
+     "away": 0.5026
     }
    },
    "value": {
-    "home": 0.1382,
-    "away": -0.1382
+    "home": 0.1433,
+    "away": -0.1433
    },
    "flag": "home",
    "injuries": {
@@ -842,15 +824,6 @@
       "return_date": "2026-12-21",
       "comment": "Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports.",
       "impact": 0.87
-     },
-     {
-      "player": "Leonard Miller",
-      "position": "F",
-      "status": "Out",
-      "injury": "Illness",
-      "return_date": "2026-12-16",
-      "comment": "Miller (illness) is questionable for Wednesday's game against the Jazz.",
-      "impact": 0.0
      }
     ],
     "away": [
@@ -900,17 +873,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.07,
-     "away": 1.85
+     "home": 2.05,
+     "away": 1.86
     },
     "fair_prob": {
-     "home": 0.4719,
-     "away": 0.5281
+     "home": 0.4757,
+     "away": 0.5243
     }
    },
    "value": {
-    "home": -0.0902,
-    "away": 0.0902
+    "home": -0.0939,
+    "away": 0.0939
    },
    "flag": "away",
    "injuries": {
@@ -997,17 +970,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.04,
-     "away": 1.43
+     "home": 3.07,
+     "away": 1.42
     },
     "fair_prob": {
-     "home": 0.3199,
-     "away": 0.6801
+     "home": 0.3163,
+     "away": 0.6837
     }
    },
    "value": {
-    "home": -0.0464,
-    "away": 0.0464
+    "home": -0.0428,
+    "away": 0.0428
    },
    "flag": null,
    "injuries": {
@@ -1028,6 +1001,15 @@
       "injury": "Achilles",
       "return_date": "2026-12-18",
       "comment": "Matkovic (Achilles) won't play in Wednesday's game against the Knicks.",
+      "impact": 0.0
+     },
+     {
+      "player": "AJ Johnson",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Knee",
+      "return_date": "2026-12-27",
+      "comment": "New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.",
       "impact": 0.0
      }
     ],
@@ -1088,16 +1070,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.15,
-     "away": 6.21
+     "away": 6.25
     },
     "fair_prob": {
-     "home": 0.8438,
-     "away": 0.1562
+     "home": 0.8446,
+     "away": 0.1554
     }
    },
    "value": {
-    "home": -0.0046,
-    "away": 0.0046
+    "home": -0.0054,
+    "away": 0.0054
    },
    "flag": null,
    "injuries": {
@@ -1292,17 +1274,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.65,
-     "away": 2.36
+     "home": 1.68,
+     "away": 2.31
     },
     "fair_prob": {
-     "home": 0.5885,
-     "away": 0.4115
+     "home": 0.5789,
+     "away": 0.4211
     }
    },
    "value": {
-    "home": 0.0203,
-    "away": -0.0203
+    "home": 0.0299,
+    "away": -0.0299
    },
    "flag": null,
    "injuries": {
@@ -1336,10 +1318,10 @@
      {
       "player": "Joan Beringer",
       "position": "F",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Beringer (knee) is questionable to play Wednesday against the Lakers.",
+      "return_date": "2026-12-25",
+      "comment": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.",
       "impact": 0.0
      },
      {
@@ -1493,9 +1475,9 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.6065,
-    "away": 0.3935,
-    "spread": 3.5785,
+    "home": 0.6091,
+    "away": 0.3909,
+    "spread": 3.6685,
     "elo_home": 1516.5823,
     "elo_away": 1512.7435,
     "b2b_home": false,
@@ -1507,7 +1489,7 @@
    },
    "injury_points": {
     "home": 2.06,
-    "away": 1.17
+    "away": 1.26
    },
    "pinnacle": null,
    "value": null,
@@ -1523,22 +1505,22 @@
       "comment": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
      },
      {
-      "player": "Dean Wade",
-      "position": "F",
-      "status": "Out",
-      "injury": "Hamstring",
-      "return_date": "2026-12-17",
-      "comment": "Wade (hamstring) won't play in Monday's game against Orlando.",
-      "impact": 0.0
-     },
-     {
       "player": "Jaylen Brown",
       "position": "G",
       "status": "Out",
       "injury": "Hamstring",
       "return_date": "2026-12-17",
-      "comment": "Brown (hamstring) is targeting Thursday's game against Dallas for his return to game action, Shams Charania of ESPN reports.",
+      "comment": "Brown (hamstring) was a full participant in Wednesday's practice, Noah Levick of NBC Sports Philadelphia reports.",
       "impact": 2.06
+     },
+     {
+      "player": "Labaron Philon Jr.",
+      "position": "G",
+      "status": "Out",
+      "injury": "Illness",
+      "return_date": "2026-12-17",
+      "comment": "Philon ended with seven points (3-6 FG, 0-1 3Pt, 1-2 FT), two assists and two steals across 14 minutes during Monday's 133-101 loss to Orlando.",
+      "impact": 0.0
      }
     ],
     "away": [
@@ -1551,12 +1533,30 @@
       "comment": "Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks."
      },
      {
+      "player": "Jett Howard",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-17",
+      "comment": "Howard (calf) is available for Saturday's game against the Spurs.",
+      "impact": 0.0
+     },
+     {
+      "player": "P.J. Washington",
+      "position": "F",
+      "status": "Out",
+      "injury": "Finger",
+      "return_date": "2026-12-17",
+      "comment": "Washington (finger) has been ruled out for Wednesday's game at Brooklyn.",
+      "impact": 1.26
+     },
+     {
       "player": "Sergio de Larrea",
       "position": "F",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "De Larrea (knee) is doubtful to play Wednesday in Brooklyn.",
+      "return_date": "2026-12-17",
+      "comment": "De Larrea (knee) has been ruled out for Wednesday's game against the Nets.",
       "impact": 0.0
      },
      {
@@ -1566,33 +1566,6 @@
       "injury": "Heel",
       "return_date": "2026-12-22",
       "comment": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic."
-     },
-     {
-      "player": "Jett Howard",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Howard (calf) is available for Saturday's game against the Spurs.",
-      "impact": 0.0
-     },
-     {
-      "player": "Kyrie Irving",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Thumb",
-      "return_date": "2026-12-16",
-      "comment": "Irving (thumb) is questionable for Wednesday's game against the Nets.",
-      "impact": 0.79
-     },
-     {
-      "player": "P.J. Washington",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Hand",
-      "return_date": "2026-12-16",
-      "comment": "Washington (finger) is doubtful for Wednesday's game against the Nets.",
-      "impact": 0.38
      }
     ]
    }
@@ -1630,7 +1603,7 @@
       "position": "F",
       "status": "Out",
       "injury": "Thumb",
-      "return_date": "2026-12-17",
+      "return_date": "2026-12-21",
       "comment": "Jones (thumb) is scheduled to visit a specialist next week, per Vic Lombardi of Altitude Sports.",
       "impact": 0.0
      }
@@ -1832,9 +1805,9 @@
    "away": "New York Knicks",
    "postseason": false,
    "model": {
-    "home": 0.2271,
-    "away": 0.7729,
-    "spread": -10.1327,
+    "home": 0.2331,
+    "away": 0.7669,
+    "spread": -9.8527,
     "elo_home": 1352.3712,
     "elo_away": 1596.5475,
     "b2b_home": false,
@@ -1845,7 +1818,7 @@
     }
    },
    "injury_points": {
-    "home": 0.41,
+    "home": 0.13,
     "away": 0.0
    },
    "pinnacle": null,
@@ -1877,15 +1850,6 @@
       "injury": "Hip",
       "return_date": "2026-12-26",
       "comment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
-     },
-     {
-      "player": "Alex Sarr",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Foot",
-      "return_date": "2026-12-16",
-      "comment": "Sarr (foot) is questionable for Wednesday's game against the Celtics.",
-      "impact": 0.28
      }
     ],
     "away": [
@@ -1926,9 +1890,9 @@
    "away": "Utah Jazz",
    "postseason": false,
    "model": {
-    "home": 0.8787,
-    "away": 0.1213,
-    "spread": 16.3804,
+    "home": 0.868,
+    "away": 0.132,
+    "spread": 15.5804,
     "elo_home": 1673.4508,
     "elo_away": 1387.942,
     "b2b_home": false,
@@ -1939,7 +1903,7 @@
     }
    },
    "injury_points": {
-    "home": 0.81,
+    "home": 1.61,
     "away": 1.69
    },
    "pinnacle": null,
@@ -1950,20 +1914,11 @@
      {
       "player": "Derrick White",
       "position": "G",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Rest",
-      "return_date": "2026-12-16",
-      "comment": "White (rest) is listed as doubtful for Wednesday's game against Washington, per Justin Turpin of WEEI.com.",
-      "impact": 0.48
-     },
-     {
-      "player": "Payton Pritchard",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Personal",
-      "return_date": "2026-12-16",
-      "comment": "Pritchard (personal) is listed as probable for Wednesday's game against Washington, per Zack Cox of the Boston Herald.",
-      "impact": 0.33
+      "return_date": "2026-12-18",
+      "comment": "White (rest) has been ruled out for Wednesday's game against Washington, Bobby Manning of CLNS Media Network reports.",
+      "impact": 1.61
      }
     ],
     "away": [
@@ -1995,9 +1950,9 @@
    "away": "Orlando Magic",
    "postseason": false,
    "model": {
-    "home": 0.4506,
-    "away": 0.5494,
-    "spread": -1.6387,
+    "home": 0.4638,
+    "away": 0.5362,
+    "spread": -1.1987,
     "elo_home": 1398.0632,
     "elo_away": 1556.4763,
     "b2b_home": false,
@@ -2008,7 +1963,7 @@
     }
    },
    "injury_points": {
-    "home": 1.22,
+    "home": 0.78,
     "away": 5.22
    },
    "pinnacle": null,
@@ -2033,15 +1988,6 @@
       "return_date": "2027-01-27",
       "comment": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
       "impact": 0.57
-     },
-     {
-      "player": "Day'Ron Sharpe",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Sharpe is probable to play Wednesday against the Mavs due to soreness in his left knee, Erik Slater of ClutchPoints.com reports.",
-      "impact": 0.44
      }
     ],
     "away": [
@@ -2097,9 +2043,9 @@
    "away": "Cleveland Cavaliers",
    "postseason": false,
    "model": {
-    "home": 0.6042,
-    "away": 0.3958,
-    "spread": 3.499,
+    "home": 0.5949,
+    "away": 0.4051,
+    "spread": 3.179,
     "elo_home": 1586.124,
     "elo_away": 1457.515,
     "b2b_home": false,
@@ -2110,7 +2056,7 @@
     }
    },
    "injury_points": {
-    "home": 4.53,
+    "home": 4.85,
     "away": 0.0
    },
    "pinnacle": null,
@@ -2162,6 +2108,15 @@
       "return_date": "2026-12-27",
       "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
       "impact": 0.0
+     },
+     {
+      "player": "Isaiah Joe",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Illness",
+      "return_date": "2026-12-16",
+      "comment": "Joe (illness) is probable for Wednesday's game against the Suns.",
+      "impact": 0.32
      }
     ],
     "away": [
@@ -2230,6 +2185,15 @@
       "return_date": "2026-12-16",
       "comment": "Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site.",
       "impact": 0.11
+     },
+     {
+      "player": "Jamison Battle",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Back",
+      "return_date": "2026-12-16",
+      "comment": "Battle (back) is questionable for Wednesday's game against the Spurs due to lower back tightness, Josh Lewenberg of TSN reports.",
+      "impact": 0.0
      }
     ],
     "away": [
@@ -2543,10 +2507,10 @@
      {
       "player": "Joan Beringer",
       "position": "F",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-16",
-      "comment": "Beringer (knee) is questionable to play Wednesday against the Lakers.",
+      "return_date": "2026-12-25",
+      "comment": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.",
       "impact": 0.0
      },
      {
@@ -2625,6 +2589,15 @@
       "injury": "Achilles",
       "return_date": "2026-12-18",
       "comment": "Matkovic (Achilles) won't play in Wednesday's game against the Knicks.",
+      "impact": 0.0
+     },
+     {
+      "player": "AJ Johnson",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Knee",
+      "return_date": "2026-12-27",
+      "comment": "New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.",
       "impact": 0.0
      }
     ],
@@ -2731,15 +2704,6 @@
       "return_date": "2026-12-21",
       "comment": "Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports.",
       "impact": 0.87
-     },
-     {
-      "player": "Leonard Miller",
-      "position": "F",
-      "status": "Out",
-      "injury": "Illness",
-      "return_date": "2026-12-16",
-      "comment": "Miller (illness) is questionable for Wednesday's game against the Jazz.",
-      "impact": 0.0
      }
     ]
    }
