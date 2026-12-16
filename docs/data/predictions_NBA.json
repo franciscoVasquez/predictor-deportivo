@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-16T16:05:21Z",
+ "generated_at": "2026-12-16T17:04:07Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -17,7 +17,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-16T16:08:27Z",
+ "injuries_updated": "2026-12-16T17:07:13Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -31,8 +31,8 @@
   },
   "market_gap": {
    "games": 13,
-   "elo": 0.0572,
-   "elo_injuries": 0.0511
+   "elo": 0.0567,
+   "elo_injuries": 0.0506
   }
  },
  "matches": [
@@ -62,16 +62,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.19,
-     "away": 5.14
+     "away": 5.12
     },
     "fair_prob": {
-     "home": 0.812,
-     "away": 0.188
+     "home": 0.8114,
+     "away": 0.1886
     }
    },
    "value": {
-    "home": 0.0719,
-    "away": -0.0719
+    "home": 0.0725,
+    "away": -0.0725
    },
    "flag": "home",
    "injuries": {
@@ -158,17 +158,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.65,
-     "away": 2.38
+     "home": 1.64,
+     "away": 2.4
     },
     "fair_prob": {
-     "home": 0.5906,
-     "away": 0.4094
+     "home": 0.5941,
+     "away": 0.4059
     }
    },
    "value": {
-    "home": 0.003,
-    "away": -0.003
+    "home": -0.0005,
+    "away": 0.0005
    },
    "flag": null,
    "injuries": {
@@ -206,7 +206,7 @@
       "status": "Out",
       "injury": "Toe",
       "return_date": "2026-12-18",
-      "comment": "Niederhauser (toe) has been ruled out for Wednesday's game against the Hornets.",
+      "comment": "The Clippers recalled Niederhauser (toe) from the G League's San Diego Clippers on Tuesday.",
       "impact": 0.0
      }
     ]
@@ -362,17 +362,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.6,
-     "away": 2.47
+     "home": 1.61,
+     "away": 2.45
     },
     "fair_prob": {
-     "home": 0.6069,
-     "away": 0.3931
+     "home": 0.6034,
+     "away": 0.3966
     }
    },
    "value": {
-    "home": -0.0817,
-    "away": 0.0817
+    "home": -0.0783,
+    "away": 0.0783
    },
    "flag": "away",
    "injuries": {
@@ -392,7 +392,7 @@
       "status": "Out",
       "injury": "Knee",
       "return_date": "2026-12-17",
-      "comment": "Furphy (knee) will remain on the inactive list for Wednesday's game against the Warriors."
+      "comment": "Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Wednesday."
      },
      {
       "player": "Quenton Jackson",
@@ -579,17 +579,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.39,
-     "away": 1.63
+     "home": 2.47,
+     "away": 1.6
     },
     "fair_prob": {
-     "home": 0.4055,
-     "away": 0.5945
+     "home": 0.3931,
+     "away": 0.6069
     }
    },
    "value": {
-    "home": -0.0128,
-    "away": 0.0128
+    "home": -0.0004,
+    "away": 0.0004
    },
    "flag": null,
    "injuries": {
@@ -703,17 +703,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.89,
-     "away": 2.02
+     "home": 1.85,
+     "away": 2.06
     },
     "fair_prob": {
-     "home": 0.5166,
-     "away": 0.4834
+     "home": 0.5269,
+     "away": 0.4731
     }
    },
    "value": {
-    "home": -0.1203,
-    "away": 0.1203
+    "home": -0.1305,
+    "away": 0.1305
    },
    "flag": "away",
    "injuries": {
@@ -901,16 +901,16 @@
    "pinnacle": {
     "odds": {
      "home": 2.07,
-     "away": 1.84
+     "away": 1.85
     },
     "fair_prob": {
-     "home": 0.4706,
-     "away": 0.5294
+     "home": 0.4719,
+     "away": 0.5281
     }
    },
    "value": {
-    "home": -0.0888,
-    "away": 0.0888
+    "home": -0.0902,
+    "away": 0.0902
    },
    "flag": "away",
    "injuries": {
@@ -969,17 +969,7 @@
       "impact": 0.0
      }
     ],
-    "away": [
-     {
-      "player": "Nikola Jovic",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Elbow",
-      "return_date": "2026-12-16",
-      "comment": "Jovic (elbow) is listed as questionable for Wednesday's game against the Grizzlies.",
-      "impact": 0.0
-     }
-    ]
+    "away": []
    }
   },
   {
@@ -1007,17 +997,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.03,
+     "home": 3.04,
      "away": 1.43
     },
     "fair_prob": {
-     "home": 0.3206,
-     "away": 0.6794
+     "home": 0.3199,
+     "away": 0.6801
     }
    },
    "value": {
-    "home": -0.0471,
-    "away": 0.0471
+    "home": -0.0464,
+    "away": 0.0464
    },
    "flag": null,
    "injuries": {
@@ -1098,16 +1088,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.15,
-     "away": 6.15
+     "away": 6.21
     },
     "fair_prob": {
-     "home": 0.8425,
-     "away": 0.1575
+     "home": 0.8438,
+     "away": 0.1562
     }
    },
    "value": {
-    "home": -0.0033,
-    "away": 0.0033
+    "home": -0.0046,
+    "away": 0.0046
    },
    "flag": null,
    "injuries": {
@@ -1204,16 +1194,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.11,
-     "away": 7.14
+     "away": 7.09
     },
     "fair_prob": {
-     "home": 0.8655,
-     "away": 0.1345
+     "home": 0.8646,
+     "away": 0.1354
     }
    },
    "value": {
-    "home": 0.0055,
-    "away": -0.0055
+    "home": 0.0063,
+    "away": -0.0063
    },
    "flag": null,
    "injuries": {
@@ -1303,16 +1293,16 @@
    "pinnacle": {
     "odds": {
      "home": 1.65,
-     "away": 2.35
+     "away": 2.36
     },
     "fair_prob": {
-     "home": 0.5875,
-     "away": 0.4125
+     "home": 0.5885,
+     "away": 0.4115
     }
    },
    "value": {
-    "home": 0.0213,
-    "away": -0.0213
+    "home": 0.0203,
+    "away": -0.0203
    },
    "flag": null,
    "injuries": {
@@ -1427,7 +1417,7 @@
       "status": "Out",
       "injury": "Knee",
       "return_date": "2026-12-17",
-      "comment": "Furphy (knee) will remain on the inactive list for Wednesday's game against the Warriors."
+      "comment": "Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Wednesday."
      },
      {
       "player": "Quenton Jackson",
@@ -1805,17 +1795,7 @@
    "value": null,
    "flag": null,
    "injuries": {
-    "home": [
-     {
-      "player": "Nikola Jovic",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Elbow",
-      "return_date": "2026-12-16",
-      "comment": "Jovic (elbow) is listed as questionable for Wednesday's game against the Grizzlies.",
-      "impact": 0.0
-     }
-    ],
+    "home": [],
     "away": [
      {
       "player": "Bradley Beal",
@@ -1839,7 +1819,7 @@
       "status": "Out",
       "injury": "Toe",
       "return_date": "2026-12-18",
-      "comment": "Niederhauser (toe) has been ruled out for Wednesday's game against the Hornets.",
+      "comment": "The Clippers recalled Niederhauser (toe) from the G League's San Diego Clippers on Tuesday.",
       "impact": 0.0
      }
     ]
