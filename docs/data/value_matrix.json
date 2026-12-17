@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T09:38:19Z",
+ "generated_at": "2026-12-17T11:45:56Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -104,7 +104,7 @@
       "log_loss_base": 0.702
      }
     ],
-    "dispersion": 64.4283
+    "dispersion": 64.4281
    }
   },
   "E0": {
@@ -176,7 +176,7 @@
      {
       "season": "2526",
       "matches": 380,
-      "dispersion": 79.6021,
+      "dispersion": 79.6018,
       "log_loss_nb": 0.695,
       "log_loss_poisson": 0.6947,
       "log_loss_base": 0.6856
@@ -190,7 +190,7 @@
       "log_loss_base": 0.7026
      }
     ],
-    "dispersion": 82.0212
+    "dispersion": 82.0215
    }
   }
  },
@@ -246,10 +246,10 @@
     "away": "Portland Trail Blazers",
     "market": "moneyline",
     "projection": {
-     "spread": 0.1924,
+     "spread": 0.1724,
      "b2b_home": true,
      "b2b_away": false,
-     "injury_home": 0.76,
+     "injury_home": 0.78,
      "injury_away": 3.71
     },
     "pick": "home",
@@ -260,20 +260,20 @@
     },
     "margin": 0.029,
     "p_model": {
-     "home": 0.5058,
-     "away": 0.4942
+     "home": 0.5052,
+     "away": 0.4948
     },
     "p_fair": {
      "home": 0.4478,
      "away": 0.5522
     },
     "ev": {
-     "home": 0.0976,
-     "away": -0.1302
+     "home": 0.0963,
+     "away": -0.1292
     },
-    "edge": 0.058,
+    "edge": 0.0574,
     "stake": 0.02,
-    "why": "El modelo da un 51 % a la victoria de Indiana Pacers y Pinnacle sin margen un 45 % (+5,8 puntos). El modelo espera que gane Indiana Pacers por 0,2 puntos. Juega el segundo día seguido: Indiana Pacers. Por sus bajas se restan 0,8 puntos a Indiana Pacers y 3,7 puntos a Portland Trail Blazers. Con cuota 2,17, el valor esperado es +9,8 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 51 % a la victoria de Indiana Pacers y Pinnacle sin margen un 45 % (+5,7 puntos). El modelo espera que gane Indiana Pacers por 0,2 puntos. Juega el segundo día seguido: Indiana Pacers. Por sus bajas se restan 0,8 puntos a Indiana Pacers y 3,7 puntos a Portland Trail Blazers. Con cuota 2,17, el valor esperado es +9,6 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-17",
@@ -289,27 +289,27 @@
      "injury_away": 1.21
     },
     "pick": "away",
-    "status": "VALOR",
+    "status": "REVISAR",
     "odds": {
-     "home": 1.35,
-     "away": 3.41
+     "home": 1.34,
+     "away": 3.47
     },
-    "margin": 0.034,
+    "margin": 0.0345,
     "p_model": {
      "home": 0.5997,
      "away": 0.4003
     },
     "p_fair": {
-     "home": 0.7164,
-     "away": 0.2836
+     "home": 0.7214,
+     "away": 0.2786
     },
     "ev": {
-     "home": -0.1904,
-     "away": 0.3649
+     "home": -0.1964,
+     "away": 0.389
     },
-    "edge": 0.1167,
-    "stake": 0.02,
-    "why": "El modelo da un 40 % a la victoria de Dallas Mavericks y Pinnacle sin margen un 28 % (+11,7 puntos). El modelo espera que gane Philadelphia 76ers por 3,3 puntos. Juega el segundo día seguido: Dallas Mavericks. Por sus bajas se restan 2,1 puntos a Philadelphia 76ers y 1,2 puntos a Dallas Mavericks. Con cuota 3,41, el valor esperado es +36,5 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "edge": 0.1217,
+    "stake": 0.0,
+    "why": "El modelo da un 40 % a la victoria de Dallas Mavericks y Pinnacle sin margen un 28 % (+12,2 puntos). El modelo espera que gane Philadelphia 76ers por 3,3 puntos. Juega el segundo día seguido: Dallas Mavericks. Por sus bajas se restan 2,1 puntos a Philadelphia 76ers y 1,2 puntos a Dallas Mavericks. Se marca para revisar porque la diferencia supera los 12 puntos: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
    },
    {
     "date": "2026-12-17",
@@ -327,23 +327,23 @@
     "pick": "home",
     "status": "SIN VALOR",
     "odds": {
-     "home": 1.54,
-     "away": 2.61
+     "home": 1.58,
+     "away": 2.52
     },
-    "margin": 0.0325,
+    "margin": 0.0297,
     "p_model": {
      "home": 0.6397,
      "away": 0.3603
     },
     "p_fair": {
-     "home": 0.6289,
-     "away": 0.3711
+     "home": 0.6146,
+     "away": 0.3854
     },
     "ev": {
-     "home": -0.0148,
-     "away": -0.0597
+     "home": 0.0108,
+     "away": -0.0921
     },
-    "edge": 0.0108,
+    "edge": 0.0251,
     "stake": 0.0,
     "why": null
    },
@@ -354,11 +354,11 @@
     "away": "Oklahoma City Thunder",
     "market": "moneyline",
     "projection": {
-     "spread": -1.792,
+     "spread": -1.802,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 0.0,
-     "injury_away": 1.58
+     "injury_away": 1.57
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -368,8 +368,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.4461,
-     "away": 0.5539
+     "home": 0.4458,
+     "away": 0.5542
     },
     "p_fair": null,
     "ev": null,
@@ -474,11 +474,11 @@
     "away": "Orlando Magic",
     "market": "moneyline",
     "projection": {
-     "spread": -0.3745,
+     "spread": -0.3645,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 0.75,
-     "injury_away": 5.01
+     "injury_away": 5.02
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -488,8 +488,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.4887,
-     "away": 0.5113
+     "home": 0.489,
+     "away": 0.511
     },
     "p_fair": null,
     "ev": null,
@@ -744,11 +744,11 @@
     "away": "Orlando Magic",
     "market": "moneyline",
     "projection": {
-     "spread": 6.4554,
+     "spread": 6.4654,
      "b2b_home": false,
      "b2b_away": true,
      "injury_home": 3.87,
-     "injury_away": 5.01
+     "injury_away": 5.02
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -758,8 +758,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.6858,
-     "away": 0.3142
+     "home": 0.686,
+     "away": 0.314
     },
     "p_fair": null,
     "ev": null,
