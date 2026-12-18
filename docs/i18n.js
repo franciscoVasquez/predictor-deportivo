@@ -10,8 +10,8 @@ const LANGS = { es: "es-ES", en: "en-GB" };
 const I18N = {
   es: {
     // ---------------------------------------------------------------- página fija (index.html)
-    "doc.title": "Predictor deportivo · LaLiga, Premier League y NBA",
-    "doc.description": "Modelos estadísticos para LaLiga, Premier League (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.",
+    "doc.title": "Predictor deportivo · LaLiga, Premier League, Bundesliga y NBA",
+    "doc.description": "Modelos estadísticos para LaLiga, Premier League, Bundesliga (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.",
     "head.title": "Predictor deportivo",
     "head.subtitle": "Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)",
     "head.summaryLabel": "Resumen de los próximos días",
@@ -261,7 +261,7 @@ const I18N = {
     "vm.historyEmpty": "Todavía no hay historial calculado.",
     "vm.historyBacktest": (range) => `Historial (backtest ${range})`,
     "vm.range": (a, b) => `${a} a ${b}`,
-    "vm.historyText1": (lossValue, review) => `Cada partido del backtest de LaLiga y Premier con cuotas de más/menos 2,5 se ha clasificado con las mismas
+    "vm.historyText1": (lossValue, review) => `Cada partido del backtest de LaLiga, Premier y Bundesliga con cuotas de más/menos 2,5 se ha clasificado con las mismas
       reglas que la tabla, con predicciones hechas solo con datos anteriores a cada jornada y apostando 1 unidad al
       lado elegido. Ningún grupo da beneficios fiables: los picks VALOR pierden un ${lossValue}
       por apuesta, prácticamente lo mismo que los SIN VALOR, es decir, aproximadamente el margen de la casa.
@@ -501,8 +501,8 @@ const I18N = {
 
   en: {
     // ---------------------------------------------------------------- static page (index.html)
-    "doc.title": "Sports predictor · LaLiga, Premier League and NBA",
-    "doc.description": "Statistical models for LaLiga, the Premier League (Dixon-Coles against Bet365) and the NBA (Elo against Pinnacle), compared with the bookmakers' margin-free probabilities.",
+    "doc.title": "Sports predictor · LaLiga, Premier League, Bundesliga and NBA",
+    "doc.description": "Statistical models for LaLiga, the Premier League, the Bundesliga (Dixon-Coles against Bet365) and the NBA (Elo against Pinnacle), compared with the bookmakers' margin-free probabilities.",
     "head.title": "Sports predictor",
     "head.subtitle": "Statistical models against the bookmakers' margin-free odds (Bet365 for football, Pinnacle for the NBA)",
     "head.summaryLabel": "Summary of the coming days",
@@ -750,7 +750,7 @@ const I18N = {
     "vm.historyEmpty": "No track record computed yet.",
     "vm.historyBacktest": (range) => `Track record (backtest ${range})`,
     "vm.range": (a, b) => `${a} to ${b}`,
-    "vm.historyText1": (lossValue, review) => `Every LaLiga and Premier League backtest match with over/under 2.5 odds has been
+    "vm.historyText1": (lossValue, review) => `Every LaLiga, Premier League and Bundesliga backtest match with over/under 2.5 odds has been
       classified with the same rules as the table, with predictions made only with data from before each matchday
       and betting 1 unit on the chosen side. No group makes a reliable profit: VALUE picks lose ${lossValue}
       per bet, practically the same as NO VALUE ones, i.e. roughly the bookmaker's margin.

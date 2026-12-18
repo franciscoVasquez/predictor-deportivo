@@ -10,6 +10,7 @@ football:
   leagues:
     SP1: "LaLiga"
     E0: "Premier League"
+    D1: "Bundesliga"
   # Temporadas para entrenar y hacer backtest (formato football-data: 2526 = 2025/26)
   seasons: ["1920", "2021", "2122", "2223", "2324", "2425", "2526", "2627"]
   cache_dir: "data"
@@ -104,6 +105,29 @@ football:
           "Newcastle United": "Newcastle"
           "Nottingham Forest": "Nott'm Forest"
           "Tottenham Hotspur": "Tottenham"
+      D1:
+        espn_league: "ger.1"
+        teams: 18
+        # Nombres de ESPN → football-data (2026-27). Sin verificar con datos reales: ESPN no se
+        # pudo consultar al añadir la liga (18-dic-2026). Si falta alguno, el run lo avisa.
+        team_aliases:
+          "1. FC Köln": "FC Koln"
+          "FC Cologne": "FC Koln"
+          "Borussia Dortmund": "Dortmund"
+          "Borussia Mönchengladbach": "M'gladbach"
+          "Bayer Leverkusen": "Leverkusen"
+          "Eintracht Frankfurt": "Ein Frankfurt"
+          "FC Augsburg": "Augsburg"
+          "1. FC Union Berlin": "Union Berlin"
+          "Hamburg SV": "Hamburg"
+          "Hamburger SV": "Hamburg"
+          "SC Freiburg": "Freiburg"
+          "SC Paderborn 07": "Paderborn"
+          "SV Elversberg": "Elversberg"
+          "TSG Hoffenheim": "Hoffenheim"
+          "VfB Stuttgart": "Stuttgart"
+          "1. FSV Mainz 05": "Mainz"
+          "FSV Mainz 05": "Mainz"
 
 model:
   type: "dixon-coles"        # poisson | dixon-coles
@@ -314,5 +338,5 @@ telegram:
   min_injury_impact:          # bajas nuevas que se mencionan (impact del JSON de cada liga)
     NBA: 0.5                  # puntos de diferencia que resta la baja al Elo
     E0: 0.02                  # parte de los goles esperados que resta la baja
-  leagues: ["SP1", "E0", "NBA"]
+  leagues: ["SP1", "E0", "D1", "NBA"]
   marker_path: "data/telegram/last_sent.txt"
