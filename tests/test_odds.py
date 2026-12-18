@@ -27,3 +27,14 @@ def test_unknown_method_fails() -> None:
 
 def test_value() -> None:
     assert value([0.5, 0.3, 0.2], [0.45, 0.3, 0.25]) == pytest.approx([0.05, 0.0, -0.05])
+
+
+def test_value_mask_threshold_and_market_favorite() -> None:
+    from predictor.odds import value_mask
+    fair = np.array([[0.50, 0.30, 0.20], [0.20, 0.30, 0.50], [np.nan, np.nan, np.nan]])
+    model = np.array([[0.55, 0.25, 0.20], [0.30, 0.25, 0.45], [0.4, 0.3, 0.3]])
+    assert value_mask(model, fair, 0.03).tolist() == [[True, False, False], [True, False, False],
+                                                      [False, False, False]]
+    # Solo el favorito de la casa: el 2.º partido da valor al local, que no es el favorito
+    assert value_mask(model, fair, 0.03, market_favorite_only=True).tolist() == [
+        [True, False, False], [False, False, False], [False, False, False]]

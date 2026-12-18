@@ -199,7 +199,7 @@ function renderLeague(code) {
       <span>${t("legend.bet365")}</span>
     </div>
     ${cards}
-    <p class="muted small">${t("league.flagged", Math.round(threshold * 100))}
+    <p class="muted small">${t("league.flagged", Math.round(threshold * 100), d.model_params?.market_favorite_only)}
     ${d.injuries_ok
       ? `${t("league.injuries", esc(d.injuries_source))} ${footballAdjText(d)}`
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}
@@ -729,6 +729,8 @@ function renderPerf() {
     <ul class="prose">${t("perf.howItems", {
       uniform: num(u.log_loss), threshold: Math.round(s.model.value_threshold * 100), type: esc(s.model.type),
       xi: decSep(String(s.model.time_decay_xi)), window: s.model.train_window_days,
+      fav: s.model.market_favorite_only, shots: s.model.shots_weight ? Math.round(s.model.shots_weight * 100) : 0,
+      sharpen: decSep(String(s.model.sharpen ?? 1)),
     }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
 
   bindScopes(el);
@@ -1008,12 +1010,11 @@ function renderSummary() {
   const all = SOURCES.flatMap((c) => state.data[c]?.matches ?? []);
   if (!el || !all.length) return;
   const flagged = all.filter((m) => m.flag).length;
-  const thr = Object.values(state.data).find((d) => d?.model_params?.value_threshold)?.model_params.value_threshold ?? 0.05;
   const per = SOURCES.filter((c) => state.data[c]?.matches?.length)
     .map((c) => `${state.data[c].matches.length} ${c === "NBA" ? "NBA" : LEAGUES[c]}`).join(", ");
   el.innerHTML = `
     <li>${t("sum.toPlay", all.length, esc(per))}</li>
-    <li class="marcados">${t("sum.flagged", flagged, Math.round(thr * 100))}</li>`;
+    <li class="marcados">${t("sum.flagged", flagged)}</li>`;
 }
 
 // ------------------------------------------------------------------ hoy

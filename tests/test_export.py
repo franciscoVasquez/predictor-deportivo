@@ -71,3 +71,12 @@ def test_payload_is_strict_json(tmp_path) -> None:
     assert data["generated_at"] == "2026-12-04T06:00:00Z"
     assert data["matches"][0]["model"]["top_score"]
     assert data["recent"] == []
+
+
+def test_add_market_market_favorite_only() -> None:
+    # Bet365 da favorito al local (2,20). El modelo ve valor en el visitante y, menos, en el local.
+    df = pd.DataFrame([fixture_row(p_home=0.48, p_draw=0.17, p_away=0.35),
+                       fixture_row(p_home=0.40, p_draw=0.25, p_away=0.35)])
+    assert add_market(df, value_threshold=0.03).flag.tolist() == ["away", "away"]
+    out = add_market(df, value_threshold=0.03, market_favorite_only=True)
+    assert out.flag.tolist() == ["home", None]
