@@ -21,12 +21,19 @@ class ModelSettings:
     max_goals: int
     window_days: int
     xi: float
+    shots_weight: float = 0.0
+    sharpen: float = 1.0
+
+    def build(self) -> PoissonModel:
+        return build_model(self.kind, ridge=self.ridge, max_goals=self.max_goals,
+                           shots_weight=self.shots_weight, sharpen=self.sharpen)
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any]) -> "ModelSettings":
         m = cfg["model"]
         return cls(kind=m["type"], ridge=float(m["ridge"]), max_goals=int(m["max_goals"]),
-                   window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]))
+                   window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]),
+                   shots_weight=float(m.get("shots_weight", 0.0)), sharpen=float(m.get("sharpen", 1.0)))
 
 
 def fit_current(history: pd.DataFrame, fixtures: pd.DataFrame, settings: ModelSettings,
@@ -38,7 +45,7 @@ def fit_current(history: pd.DataFrame, fixtures: pd.DataFrame, settings: ModelSe
     current = history[history.season == season]
     teams = set(current.home) | set(current.away) | set(fixtures.home) | set(fixtures.away)
     weights = time_weights(train["date"], ref_date, settings.xi) if settings.xi else None
-    model = build_model(settings.kind, ridge=settings.ridge, max_goals=settings.max_goals)
+    model = settings.build()
     return model.fit(train, weights=weights, teams=sorted(teams),
                      priors=season_priors(history, season, teams))
 

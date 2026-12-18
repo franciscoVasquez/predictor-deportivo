@@ -29,7 +29,6 @@ from predictor.data.football_data import (FootballDataError, FootballDataSetting
 from predictor.export import iso, league_payload, write_json
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
-from predictor.models import build_model
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel
 from predictor.nba_backtest import evaluate_nba, evaluate_points
@@ -92,7 +91,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     out_dir = ROOT / cfg["output"]["dir"]
     n_recent = int(cfg["output"]["recent_matches"])
     model_info = {"type": ms.kind, "ridge": ms.ridge, "time_decay_xi": ms.xi,
-                  "train_window_days": ms.window_days, "value_threshold": threshold,
+                  "train_window_days": ms.window_days, "shots_weight": ms.shots_weight,
+                  "sharpen": ms.sharpen, "value_threshold": threshold,
                   "margin_method": margin}
 
     try:
@@ -133,8 +133,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
 
         recent = pd.DataFrame()
         if not args.skip_backtest:
-            factory = lambda: build_model(ms.kind, ridge=ms.ridge, max_goals=ms.max_goals)  # noqa: E731
-            preds = walk_forward(hist, factory, bt)
+            preds = walk_forward(hist, ms.build, bt)
             all_bt.append(preds)
             summary["leagues"][league] = league_summary(name, preds, threshold, margin, b)
             current = preds[preds.season == preds.season.max()]

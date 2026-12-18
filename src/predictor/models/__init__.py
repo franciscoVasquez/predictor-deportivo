@@ -11,9 +11,10 @@ MODELS: dict[str, type[PoissonModel]] = {
 }
 
 
-def build_model(kind: str, *, ridge: float, max_goals: int) -> PoissonModel:
+def build_model(kind: str, *, ridge: float, max_goals: int, shots_weight: float = 0.0,
+                sharpen: float = 1.0) -> PoissonModel:
     try:
         cls = MODELS[kind]
     except KeyError:
         raise ValueError(f"Modelo desconocido {kind!r}; opciones: {sorted(MODELS)}") from None
-    return cls(ridge=ridge, max_goals=max_goals)
+    return cls(ridge=ridge, max_goals=max_goals, shots_weight=shots_weight, sharpen=sharpen)
