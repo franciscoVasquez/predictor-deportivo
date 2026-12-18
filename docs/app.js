@@ -2,7 +2,7 @@
 
 // Los textos de la interfaz están en i18n.js (t, LANG, LOCALE, applyStaticTexts), que se carga antes.
 
-const LEAGUES = { SP1: "LaLiga", E0: "Premier League" };
+const LEAGUES = { SP1: "LaLiga", E0: "Premier League", D1: "Bundesliga" };
 const SOURCES = [...Object.keys(LEAGUES), "NBA"];
 const VIEWS = ["hoy", ...SOURCES, "vm", "perf"];
 const DEFAULT_VIEW = "hoy";
@@ -694,6 +694,7 @@ function renderPerf() {
   if (!s) { el.innerHTML = `<p class="empty">${t("perf.loadError")}</p>`; return; }
   if (state.perfScope === "NBA" && s.nba) { renderPerfNBA(el, s.nba); return; }
   if (state.perfScope === "NBA") state.perfScope = "ALL";
+  if (!s.leagues[state.perfScope]) state.perfScope = "ALL";   // liga aún sin backtest publicado
   const scope = s.leagues[state.perfScope];
   const m = scope.model, bo = scope.bet365_open, bc = scope.bet365_close, u = scope.baseline_uniform;
   const roi = m.roi_value_bets;
@@ -759,7 +760,8 @@ function footballInjuryPerfBlock(scope) {
 }
 
 function scopeButtons(s) {
-  const scopes = [["ALL", t("perf.scopeFootball")], ["SP1", "LaLiga"], ["E0", "Premier"]];
+  const scopes = [["ALL", t("perf.scopeFootball")],
+    ...Object.keys(LEAGUES).filter((k) => s.leagues[k]).map((k) => [k, COMP_SHORT[k]])];
   if (s.nba) scopes.push(["NBA", "NBA"]);
   return `<div class="segmented" role="group" aria-label="${esc(t("perf.scopeLabel"))}">
       ${scopes.map(([k, l]) => `<button data-scope="${k}" aria-pressed="${k === state.perfScope}">${l}</button>`).join("")}
@@ -873,13 +875,13 @@ function injuryPerfBlock(n) {
 // ------------------------------------------------------------------ seguimiento en vivo
 
 // Predicciones publicadas antes de cada partido frente al resultado real (docs/data/live_tracking.json).
-const LIVE_SCOPE = { ALL: "FOOTBALL", SP1: "SP1", E0: "E0", NBA: "NBA" };
+const LIVE_SCOPE = { ALL: "FOOTBALL", SP1: "SP1", E0: "E0", D1: "D1", NBA: "NBA" };
 
 function liveScope() {
   const leagues = state.live?.leagues ?? {};
   const code = LIVE_SCOPE[state.perfScope];
   // Sin el bloque conjunto (solo una liga de fútbol con partidos), el de esa liga.
-  if (code === "FOOTBALL" && !leagues.FOOTBALL) return leagues.SP1 ?? leagues.E0 ?? null;
+  if (code === "FOOTBALL" && !leagues.FOOTBALL) return leagues.SP1 ?? leagues.E0 ?? leagues.D1 ?? null;
   return leagues[code] ?? null;
 }
 
@@ -1024,9 +1026,9 @@ function renderSummary() {
 
 // ------------------------------------------------------------------ hoy
 
-const COMP_SHORT = { SP1: "LaLiga", E0: "Premier", NBA: "NBA" };
+const COMP_SHORT = { SP1: "LaLiga", E0: "Premier", D1: "Bundesliga", NBA: "NBA" };
 const TODAY_WINDOWS = [[24, () => "24 h"], [48, () => "48 h"], [168, () => t("today.days7")]];
-const IN_PLAY_MS = { SP1: 2 * 3600e3, E0: 2 * 3600e3, NBA: 2.5 * 3600e3 }; // tras el inicio sigue en la lista
+const IN_PLAY_MS = { SP1: 2 * 3600e3, E0: 2 * 3600e3, D1: 2 * 3600e3, NBA: 2.5 * 3600e3 }; // tras el inicio sigue en la lista
 
 // football-data da la hora del Reino Unido; se pasa a un instante real para ordenar y mostrarla en tu zona.
 function londonToDate(date, time) {
