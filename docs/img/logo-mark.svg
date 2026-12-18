@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <line x1="40" y1="256" x2="472" y2="256" stroke="#e9efe9" stroke-width="14"/>
-  <g fill="none" stroke-width="44" transform="rotate(-90 256 256)">
-    <circle cx="256" cy="256" r="170" stroke="#4f78d6" stroke-dasharray="480 589"/>
-    <circle cx="256" cy="256" r="170" stroke="#e9efe9" stroke-dasharray="284 785" stroke-dashoffset="-496"/>
-    <circle cx="256" cy="256" r="170" stroke="#e8b80c" stroke-dasharray="256 813" stroke-dashoffset="-796"/>
-  </g>
-  <circle cx="256" cy="256" r="26" fill="#e9efe9"/>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#0d2a2a"/><stop offset="1" stop-color="#050b10"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#3de0c0" stroke-width="1" opacity="0.12"/></pattern>
+  </defs>
+  
+  
+<ellipse cx="256" cy="256" rx="190" ry="68" fill="none" stroke="#3de0c0" stroke-width="7" transform="rotate(0 256 256)" filter="url(#soft)"/><circle cx="411.6" cy="295.0" r="13" fill="#3de0c0" filter="url(#glow)"/><ellipse cx="256" cy="256" rx="190" ry="68" fill="none" stroke="#5b8cff" stroke-width="7" transform="rotate(60 256 256)" filter="url(#soft)"/><circle cx="189.1" cy="275.5" r="13" fill="#5b8cff" filter="url(#glow)"/><ellipse cx="256" cy="256" rx="190" ry="68" fill="none" stroke="#ffd23f" stroke-width="7" transform="rotate(120 256 256)" filter="url(#soft)"/><circle cx="317.2" cy="92.5" r="13" fill="#ffd23f" filter="url(#glow)"/><circle cx="256" cy="256" r="46" fill="#e9fff9" filter="url(#glow)"/>
 </svg>
