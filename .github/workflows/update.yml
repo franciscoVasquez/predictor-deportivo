@@ -39,7 +39,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Siempre el main de ahora, no el commit con el que se encoló la ejecución: un cron puede
+      # esperar horas en la cola (el 18-dic-2026 una arrancó ~10 h tarde con el main de la víspera)
+      # y su commit de docs/data chocaba con los que ya se habían hecho entretanto.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -107,7 +112,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Actualiza predicciones ($(date -u +%Y-%m-%d))"
-          git pull --rebase
+          # Si otra ejecución ha publicado datos mientras tanto, los dos commits tocan los mismos
+          # ficheros generados: se deja el repo limpio (para el paso de alertas) y se falla con un
+          # mensaje claro. La siguiente ejecución lo regenera todo desde el main actualizado.
+          if ! git pull --rebase; then
+            git rebase --abort
+            echo "::error title=Commit::main ha cambiado durante la ejecución y los datos chocan; no se publica. La próxima ejecución lo regenera."
+            exit 1
+          fi
           git push
 
       # Siempre, también si algo ha fallado antes: abre (o actualiza) una única issue con la etiqueta
