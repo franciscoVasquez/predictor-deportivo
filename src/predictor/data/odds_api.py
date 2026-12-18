@@ -1,7 +1,7 @@
 """Cuotas NBA desde The Odds API (v4).
 
 Plan gratuito: 500 créditos/mes; cada llamada a ``/odds`` cuesta mercados × regiones
-(aquí h2h × 1 grupo de casas = 1 crédito). Bet365 no está disponible para la NBA,
+(aquí ganador y puntos totales × 1 grupo de casas = 2 créditos). Bet365 no está disponible para la NBA,
 así que la referencia es Pinnacle. El histórico de cuotas es de pago: por eso cada
 consulta se guarda en ``odds_history.csv`` para comparar con el modelo más adelante.
 """
@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 HttpGet = Callable[..., requests.Response]
 
 ODDS_COLUMNS = ["event_id", "commence_time", "home", "away", "bookmaker", "last_update",
-                "odds_home", "odds_away", "fetched_at"]
+                "odds_home", "odds_away", "fetched_at", "total_line", "odds_over", "odds_under"]
 
 
 class OddsApiError(RuntimeError):
@@ -49,7 +49,7 @@ class OddsSettings:
 
 def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requests.get,
                usage: dict[str, int] | None = None) -> list[dict]:
-    """Eventos NBA próximos con cuotas h2h de la casa configurada (1 crédito).
+    """Eventos NBA próximos con las cuotas de ``settings.market`` de la casa configurada.
 
     Si se pasa ``usage``, se rellena con los créditos restantes y usados del mes (cabeceras
     x-requests-remaining / x-requests-used), cuando la respuesta los trae.
@@ -87,7 +87,11 @@ def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requ
 
 def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.Timestamp,
                aliases: Mapping[str, str] | None = None) -> pd.DataFrame:
-    """Una fila por evento con las cuotas local/visitante de ``bookmaker`` (si las hay)."""
+    """Una fila por evento con las cuotas local/visitante de ``bookmaker`` (si las hay).
+
+    Si la casa da también el mercado de puntos totales, se añaden su línea y las cuotas de
+    más/menos (``total_line``, ``odds_over``, ``odds_under``); si no, quedan vacías.
+    """
     rows = []
     for ev in events:
         try:
@@ -99,7 +103,8 @@ def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.T
             if market is None:
                 continue
             prices = {o["name"]: float(o["price"]) for o in market["outcomes"]}
-            rows.append({"event_id": ev["id"], "commence_time": ev["commence_time"],
+            total = _totals(book["markets"])
+            rows.append({**total, "event_id": ev["id"], "commence_time": ev["commence_time"],
                          "home": home, "away": away, "bookmaker": bookmaker,
                          "last_update": book.get("last_update"),
                          "odds_home": prices.get(home), "odds_away": prices.get(away),
@@ -116,6 +121,20 @@ def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.T
     if started.any():
         log.info("The Odds API: %d eventos ya empezados descartados (cuotas en directo)", int(started.sum()))
     return df[~started].dropna(subset=["odds_home", "odds_away"]).reset_index(drop=True)
+
+
+def _totals(markets: list[Mapping[str, Any]]) -> dict[str, float | None]:
+    """Línea y cuotas de más/menos del mercado ``totals`` (None si no lo hay o está incompleto)."""
+    empty: dict[str, float | None] = {"total_line": None, "odds_over": None, "odds_under": None}
+    market = next((m for m in markets if m.get("key") == "totals"), None)
+    if market is None:
+        return empty
+    by_name = {o.get("name"): o for o in market.get("outcomes", [])}
+    over, under = by_name.get("Over"), by_name.get("Under")
+    if not over or not under or over.get("point") is None or over.get("point") != under.get("point"):
+        return empty
+    return {"total_line": float(over["point"]), "odds_over": float(over["price"]),
+            "odds_under": float(under["price"])}
 
 
 def append_history(snapshot: pd.DataFrame, path: Path) -> pd.DataFrame:

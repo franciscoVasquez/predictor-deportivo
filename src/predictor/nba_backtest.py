@@ -16,6 +16,8 @@ import pandas as pd
 from predictor.backtest import calibration, log_loss
 from predictor.odds import fair_probs
 
+TOTAL_COLS = ("total_line", "odds_over", "odds_under")
+
 
 def binary_metrics(p_home: np.ndarray, home_won: np.ndarray, bins: int = 10) -> dict[str, Any]:
     probs = np.column_stack([p_home, 1 - p_home])
@@ -42,19 +44,25 @@ def home_rate_baseline(preds: pd.DataFrame) -> np.ndarray:
 def attach_odds(preds: pd.DataFrame, odds: pd.DataFrame, margin_method: str = "proportional") -> pd.DataFrame:
     """Une las cuotas guardadas por fecha (UTC → día del partido en EE. UU.) y equipos."""
     out = preds.copy()
-    for col in ("odds_home", "odds_away", "fair_home", "fair_away"):
+    for col in ("odds_home", "odds_away", "fair_home", "fair_away") + TOTAL_COLS + ("fair_over", "fair_under"):
         out[col] = np.nan
     if odds.empty:
         return out
     o = odds.copy()
+    for col in TOTAL_COLS:  # histórico guardado antes de pedir los puntos totales
+        if col not in o:
+            o[col] = np.nan
     # Los partidos de la NBA empiezan por la tarde-noche en EE. UU.: en UTC pueden caer al día siguiente.
     o["date"] = (pd.to_datetime(o["commence_time"], utc=True)
                  .dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize())
     o = o.drop_duplicates(["date", "home", "away"], keep="last")
-    merged = out.drop(columns=["odds_home", "odds_away"]).merge(
-        o[["date", "home", "away", "odds_home", "odds_away"]], on=["date", "home", "away"], how="left")
+    cols = ["odds_home", "odds_away", *TOTAL_COLS]
+    merged = out.drop(columns=cols).merge(o[["date", "home", "away", *cols]], on=["date", "home", "away"],
+                                          how="left")
     fair = fair_probs(merged[["odds_home", "odds_away"]].to_numpy(float), margin_method)
     merged["fair_home"], merged["fair_away"] = fair[:, 0], fair[:, 1]
+    fair = fair_probs(merged[["odds_over", "odds_under"]].to_numpy(float), margin_method)
+    merged["fair_over"], merged["fair_under"] = fair[:, 0], fair[:, 1]
     return merged
 
 
@@ -114,4 +122,77 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
                 "elo_injuries": binary_metrics(both["p_home_inj"].to_numpy(), wb, bins)["log_loss"],
                 "pinnacle": binary_metrics(both["fair_home"].to_numpy(), wb, bins)["log_loss"],
             }
+    return res
+
+
+# --------------------------------------------------------------------------- puntos
+
+
+def recent_mean_total(preds: pd.DataFrame, days: int = 30) -> np.ndarray:
+    """Referencia: media de puntos totales de la liga en los ``days`` días anteriores a cada partido."""
+    done = preds[preds["final"]].sort_values("date")
+    dates = done["date"].to_numpy()
+    cum = np.r_[0.0, np.cumsum((done["home_score"] + done["away_score"]).to_numpy(float))]
+    out = np.full(len(preds), np.nan)
+    for i, d in enumerate(preds["date"].to_numpy()):
+        hi = np.searchsorted(dates, d, side="left")
+        lo = np.searchsorted(dates, d - np.timedelta64(days, "D"), side="left")
+        if hi > lo:
+            out[i] = (cum[hi] - cum[lo]) / (hi - lo)
+    return out
+
+
+def _errors(pred: np.ndarray, real: np.ndarray) -> dict[str, float]:
+    e = pred - real
+    return {"mae": float(np.mean(np.abs(e))), "rmse": float(np.sqrt(np.mean(e ** 2))), "bias": float(np.mean(e))}
+
+
+def evaluate_points(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...]) -> dict[str, Any] | None:
+    """Error del total de puntos (y de los puntos de cada equipo) del modelo de puntos.
+
+    Los puntos de cada equipo se reparten con la diferencia del Elo (sin bajas: no hay bajas
+    guardadas del pasado). ``coverage`` es la parte de los totales reales que cae en los
+    intervalos centrales del 50 % y el 80 % de la normal del modelo (lo ideal: 0,50 y 0,80).
+    """
+    if "total_pred" not in preds:
+        return None
+    base = recent_mean_total(preds)
+    sel = (preds["final"] & preds["season"].isin(seasons) & preds["total_pred"].notna()).to_numpy() & ~np.isnan(base)
+    df = preds[sel]
+    if df.empty:
+        return None
+    real = (df["home_score"] + df["away_score"]).to_numpy(float)
+    pred = df["total_pred"].to_numpy(float)
+    z = (real - pred) / df["total_sd"].to_numpy(float)
+    team_pred = np.r_[(pred + df["spread_pred"]) / 2, (pred - df["spread_pred"]) / 2]
+    team_real = np.r_[df["home_score"].to_numpy(float), df["away_score"].to_numpy(float)]
+    res: dict[str, Any] = {
+        "games": int(len(df)),
+        "total": _errors(pred, real),
+        "baseline_total": _errors(base[sel], real),
+        "team": _errors(team_pred, team_real),
+        "sd": float(df["total_sd"].mean()),
+        "coverage": {"50": float(np.mean(np.abs(z) < 0.6745)), "80": float(np.mean(np.abs(z) < 1.2816))},
+        "by_season": [],
+    }
+    for season, grp in df.groupby("season"):
+        r = (grp["home_score"] + grp["away_score"]).to_numpy(float)
+        res["by_season"].append({"season": int(season), "games": int(len(grp)),
+                                 "mae": _errors(grp["total_pred"].to_numpy(float), r)["mae"],
+                                 "baseline_mae": _errors(base[sel][df["season"].to_numpy() == season], r)["mae"]})
+    if "fair_over" in df and df["fair_over"].notna().any():
+        w = df[df["fair_over"].notna() & df["p_over"].notna()]
+        tot = (w["home_score"] + w["away_score"]).to_numpy(float)
+        line = w["total_line"].to_numpy(float)
+        played = tot != line  # con línea entera, el empate devuelve la apuesta: fuera
+        over = (tot > line)[played].astype(float)
+        pm, pf = w["p_over"].to_numpy(float)[played], w["fair_over"].to_numpy(float)[played]
+        res["vs_pinnacle"] = {
+            "games": int(len(w)),
+            "mae_model": _errors(w["total_pred"].to_numpy(float), tot)["mae"],
+            "mae_line": _errors(line, tot)["mae"],
+            "over_rate": float(over.mean()) if len(over) else None,
+            "log_loss_model": binary_metrics(pm, over)["log_loss"] if len(over) else None,
+            "log_loss_pinnacle": binary_metrics(pf, over)["log_loss"] if len(over) else None,
+        }
     return res

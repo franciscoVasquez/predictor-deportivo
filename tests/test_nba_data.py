@@ -193,3 +193,31 @@ def test_fix_dates_uses_new_york_day_of_tipoff():
 def test_parse_odds_drops_started_events():
     # A las 00:45 UTC el partido de las 00:30 ya ha empezado: serían cuotas en directo
     assert oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-05T00:45Z")).empty
+
+
+def test_parse_odds_reads_totals_when_present(tmp_path):
+    ev = dict(EVENTS[0])
+    ev["bookmakers"] = [{"key": "pinnacle", "markets": [
+        {"key": "h2h", "outcomes": [{"name": "Boston Celtics", "price": 1.50},
+                                    {"name": "Los Angeles Clippers", "price": 2.70}]},
+        {"key": "totals", "outcomes": [{"name": "Over", "price": 1.95, "point": 228.5},
+                                       {"name": "Under", "price": 1.87, "point": 228.5}]}]}]
+    r = oa.parse_odds([ev], "pinnacle", pd.Timestamp("2026-12-04T12:00Z")).iloc[0]
+    assert (r.total_line, r.odds_over, r.odds_under) == (228.5, 1.95, 1.87)
+    # Sin mercado de totales (o con líneas distintas) la fila se conserva con los totales vacíos
+    plain = oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-04T12:00Z")).iloc[0]
+    assert pd.isna(plain.total_line) and pd.isna(plain.odds_over)
+    ev["bookmakers"][0]["markets"][1]["outcomes"][1]["point"] = 229.5
+    assert pd.isna(oa.parse_odds([ev], "pinnacle", pd.Timestamp("2026-12-04T12:00Z")).iloc[0].total_line)
+
+
+def test_append_history_accepts_old_file_without_totals(tmp_path):
+    path = tmp_path / "odds.csv"
+    old = oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-04T08:00Z"))
+    old.drop(columns=["total_line", "odds_over", "odds_under"]).to_csv(path, index=False)
+    ev = dict(EVENTS[0], id="e9", commence_time="2026-12-06T00:30:00Z")
+    ev["bookmakers"] = [{"key": "pinnacle", "markets": [
+        {"key": "h2h", "outcomes": [{"name": "Boston Celtics", "price": 1.5}, {"name": "Los Angeles Clippers", "price": 2.7}]},
+        {"key": "totals", "outcomes": [{"name": "Over", "price": 1.9, "point": 230}, {"name": "Under", "price": 1.9, "point": 230}]}]}]
+    hist = oa.append_history(oa.parse_odds([ev], "pinnacle", pd.Timestamp("2026-12-05T08:00Z")), path)
+    assert len(hist) == 2 and hist["total_line"].isna().sum() == 1 and hist["total_line"].max() == 230
