@@ -87,6 +87,9 @@ h1 {
   letter-spacing: -.01em;
 }
 /* Cabecera: título y selector de idioma en la misma fila (también en el móvil). */
+/* Logo: el círculo central del campo convertido en gráfico 1/X/2. */
+.brand { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+.brand-mark { width: clamp(2.6rem, 7vw, 3.6rem); height: auto; flex-shrink: 0; }
 .head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
 .lang-switch {
   display: inline-flex; flex-shrink: 0; margin-top: .25rem;
