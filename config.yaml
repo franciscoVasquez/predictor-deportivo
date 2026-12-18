@@ -146,6 +146,18 @@ model:
   # 2023-25 la diferencia con los mejores era < 0,0005.
   shots_weight: 0.3          # objetivo = 70 % goles + 30 % tiros a puerta × conversión media
   sharpen: 1.25              # estira log(λ_local / λ_visitante) un 25 %
+  # Parámetros propios de una liga: sustituyen a los de arriba solo en esa liga.
+  # Bundesliga (18-dic-2026), misma convención: rejilla walk-forward (ridge 1,5/3/6/10 × ξ 0,002/0,004 ×
+  # tiros 0/0,3 × sharpen 0,85–1,25 × ventana 730/1460), ESCOGIENDO CON 2023-24 Y 2024-25 Y MIDIENDO
+  # EN 2025-26 Y 2026-27. Con los parámetros de LaLiga y la Premier el modelo exageraba a los
+  # favoritos claros (Bayern). Sin sharpen, log loss 1X2 en 2023-25: 1,0022 → 0,9962 (Bet365 0,9674);
+  # en 2025-27 apenas cambia: 0,9797 → 0,9794 (Bet365 0,9597), y el más/menos 2,5 empeora un poco
+  # (0,6426 → 0,6446). Ridge, ξ, tiros y ventana se quedan: los que ganaban en 2023-25 (ξ 0,004)
+  # eran peores en 2025-27. La distancia a Bet365 (≈ 2 pp de log loss) no la cierra ningún parámetro.
+  # Ninguna combinación gana dinero con la regla de «valor» en la Bundesliga (−8 % a −34 %).
+  leagues:
+    D1:
+      sharpen: 1.0
 
 backtest:
   seasons: ["2324", "2425", "2526", "2627"]

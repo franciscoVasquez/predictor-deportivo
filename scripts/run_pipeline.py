@@ -84,9 +84,6 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     fd = FootballDataSettings.from_config(cfg, root=ROOT)
     ms = ModelSettings.from_config(cfg)
     b = cfg["backtest"]
-    bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=ms.window_days,
-                          refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
-                          xi=ms.xi)
     fv = cfg["odds"]["football_value"]
     # Regla de «valor» del fútbol: umbral y, opcionalmente, solo el favorito de la casa
     vrule = {"value_threshold": float(fv["threshold"]),
@@ -94,9 +91,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     margin = cfg["odds"]["margin_method"]
     out_dir = ROOT / cfg["output"]["dir"]
     n_recent = int(cfg["output"]["recent_matches"])
-    model_info = {"type": ms.kind, "ridge": ms.ridge, "time_decay_xi": ms.xi,
-                  "train_window_days": ms.window_days, "shots_weight": ms.shots_weight,
-                  "sharpen": ms.sharpen, **vrule, "margin_method": margin}
+    model_info = settings_info(ms, vrule, margin)
 
     try:
         histories = {lg: load_history(fd, lg, refresh_current=not args.no_refresh) for lg in fd.leagues}
@@ -112,14 +107,19 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     log.info("Partidos pendientes: %d", len(fixtures))
 
     summary: dict[str, Any] = {"generated_at": iso(now), "model": model_info,
-                               "seasons": list(bt.seasons), "leagues": {}}
+                               "seasons": list(b["seasons"]), "leagues": {}}
     all_bt = []
     upcoming_by_league: dict[str, pd.DataFrame] = {}
     injury_perf: dict[str, dict[str, Any]] = {}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
         fx = fixtures[fixtures.league == league]
-        model = fit_current(hist, fx, ms, ref)
+        lms = ModelSettings.from_config(cfg, league)   # con los parámetros propios de la liga, si tiene
+        bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=lms.window_days,
+                              refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
+                              xi=lms.xi)
+        lg_info = settings_info(lms, vrule, margin)
+        model = fit_current(hist, fx, lms, ref)
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
         upcoming = predict_fixtures(model, fx, **vrule, margin_method=margin)
@@ -136,9 +136,11 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
 
         recent = pd.DataFrame()
         if not args.skip_backtest:
-            preds = walk_forward(hist, ms.build, bt)
+            preds = walk_forward(hist, lms.build, bt)
             all_bt.append(preds)
             summary["leagues"][league] = league_summary(name, preds, vrule, margin, b)
+            if lg_info != model_info:
+                summary["leagues"][league]["model_params"] = lg_info
             current = preds[preds.season == preds.season.max()]
             recent = add_market(current.tail(n_recent), **vrule,
                                 margin_method=margin).iloc[::-1]
@@ -151,7 +153,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             upcoming = drop_finished(upcoming, prov)
             upcoming_by_league[league] = upcoming
         write_json(out_dir / f"predictions_{league}.json",
-                   league_payload(league, name, model_info, upcoming, recent, now, fpl.by_team, fpl.source,
+                   league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
                                   form, form_source, impacts=impacts, injury_adjustment=adj_info))
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
 
@@ -180,6 +182,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         write_json(summary_path, summary)
         log.info("Resumen de rendimiento exportado")
     return 0
+
+
+def settings_info(ms: ModelSettings, vrule: dict[str, Any], margin: str) -> dict[str, Any]:
+    """Parámetros del modelo de fútbol que se publican en los JSON."""
+    return {"type": ms.kind, "ridge": ms.ridge, "time_decay_xi": ms.xi,
+            "train_window_days": ms.window_days, "shots_weight": ms.shots_weight,
+            "sharpen": ms.sharpen, **vrule, "margin_method": margin}
 
 
 def warn(msg: str, title: str = "NBA") -> None:
