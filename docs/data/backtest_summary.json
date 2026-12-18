@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T19:17:20Z",
+ "generated_at": "2026-12-18T07:33:36Z",
  "model": {
   "type": "dixon-coles",
   "ridge": 3.0,
@@ -630,7 +630,7 @@
  },
  "nba": {
   "model": {
-   "games": 4358,
+   "games": 4361,
    "log_loss": 0.6078,
    "brier": 0.2103,
    "accuracy": 0.6657,
@@ -666,23 +666,23 @@
     {
      "bin_low": 0.4,
      "bin_high": 0.5,
-     "mean_pred": 0.4525,
-     "freq": 0.4513,
-     "n": 678
+     "mean_pred": 0.4524,
+     "freq": 0.4507,
+     "n": 679
     },
     {
      "bin_low": 0.5,
      "bin_high": 0.6,
-     "mean_pred": 0.5494,
-     "freq": 0.5529,
-     "n": 841
+     "mean_pred": 0.5493,
+     "freq": 0.5523,
+     "n": 842
     },
     {
      "bin_low": 0.6,
      "bin_high": 0.7,
      "mean_pred": 0.6496,
-     "freq": 0.6387,
-     "n": 775
+     "freq": 0.6392,
+     "n": 776
     },
     {
      "bin_low": 0.7,
@@ -708,17 +708,17 @@
    ]
   },
   "baseline_home_rate": {
-   "games": 4358,
+   "games": 4361,
    "log_loss": 0.6894,
    "brier": 0.2481,
-   "accuracy": 0.5457,
+   "accuracy": 0.5455,
    "calibration": [
     {
      "bin_low": 0.5,
      "bin_high": 0.6,
      "mean_pred": 0.5592,
-     "freq": 0.5457,
-     "n": 4358
+     "freq": 0.5455,
+     "n": 4361
     }
    ]
   },
@@ -750,19 +750,19 @@
    },
    {
     "season": 2026,
-    "games": 396,
-    "model_log_loss": 0.632,
-    "model_brier": 0.221,
-    "accuracy": 0.6465
+    "games": 399,
+    "model_log_loss": 0.6317,
+    "model_brier": 0.2209,
+    "accuracy": 0.6466
    }
   ],
   "vs_pinnacle": {
-   "games": 71,
+   "games": 74,
    "model": {
-    "games": 71,
-    "log_loss": 0.6657,
-    "brier": 0.2355,
-    "accuracy": 0.6338,
+    "games": 74,
+    "log_loss": 0.6625,
+    "brier": 0.2339,
+    "accuracy": 0.6351,
     "calibration": [
      {
       "bin_low": 0.1,
@@ -788,23 +788,23 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4521,
-      "freq": 0.4167,
-      "n": 12
+      "mean_pred": 0.4495,
+      "freq": 0.3846,
+      "n": 13
      },
      {
       "bin_low": 0.5,
       "bin_high": 0.6,
-      "mean_pred": 0.5447,
-      "freq": 0.5294,
-      "n": 17
+      "mean_pred": 0.5437,
+      "freq": 0.5,
+      "n": 18
      },
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.6393,
-      "freq": 0.5556,
-      "n": 9
+      "mean_pred": 0.6378,
+      "freq": 0.6,
+      "n": 10
      },
      {
       "bin_low": 0.7,
@@ -823,10 +823,10 @@
     ]
    },
    "pinnacle": {
-    "games": 71,
-    "log_loss": 0.6343,
-    "brier": 0.2221,
-    "accuracy": 0.5915,
+    "games": 74,
+    "log_loss": 0.6334,
+    "brier": 0.2217,
+    "accuracy": 0.5946,
     "calibration": [
      {
       "bin_low": 0.2,
@@ -845,9 +845,9 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4663,
-      "freq": 0.6429,
-      "n": 14
+      "mean_pred": 0.4648,
+      "freq": 0.6,
+      "n": 15
      },
      {
       "bin_low": 0.5,
@@ -859,16 +859,16 @@
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.6424,
-      "freq": 0.375,
-      "n": 8
+      "mean_pred": 0.6394,
+      "freq": 0.3333,
+      "n": 9
      },
      {
       "bin_low": 0.7,
       "bin_high": 0.8,
-      "mean_pred": 0.7424,
-      "freq": 0.7,
-      "n": 10
+      "mean_pred": 0.7426,
+      "freq": 0.7273,
+      "n": 11
      },
      {
       "bin_low": 0.8,
@@ -880,18 +880,18 @@
     ]
    },
    "roi_value_bets": {
-    "bets": 36,
-    "profit": -8.11,
-    "roi": -0.2253
+    "bets": 38,
+    "profit": -7.58,
+    "roi": -0.1995
    }
   },
   "injuries": {
-   "games": 26,
+   "games": 29,
    "elo": {
-    "games": 26,
-    "log_loss": 0.5731,
-    "brier": 0.1963,
-    "accuracy": 0.7308,
+    "games": 29,
+    "log_loss": 0.5745,
+    "brier": 0.1965,
+    "accuracy": 0.7241,
     "calibration": [
      {
       "bin_low": 0.2,
@@ -910,23 +910,23 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4196,
-      "freq": 1.0,
-      "n": 1
+      "mean_pred": 0.4185,
+      "freq": 0.5,
+      "n": 2
      },
      {
       "bin_low": 0.5,
       "bin_high": 0.6,
-      "mean_pred": 0.5531,
-      "freq": 0.625,
-      "n": 8
+      "mean_pred": 0.5502,
+      "freq": 0.5556,
+      "n": 9
      },
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.636,
-      "freq": 0.6667,
-      "n": 3
+      "mean_pred": 0.633,
+      "freq": 0.75,
+      "n": 4
      },
      {
       "bin_low": 0.7,
@@ -945,10 +945,10 @@
     ]
    },
    "elo_injuries": {
-    "games": 26,
-    "log_loss": 0.5531,
-    "brier": 0.1862,
-    "accuracy": 0.6923,
+    "games": 29,
+    "log_loss": 0.5654,
+    "brier": 0.1919,
+    "accuracy": 0.6897,
     "calibration": [
      {
       "bin_low": 0.2,
@@ -967,9 +967,9 @@
      {
       "bin_low": 0.4,
       "bin_high": 0.5,
-      "mean_pred": 0.4615,
-      "freq": 0.4,
-      "n": 5
+      "mean_pred": 0.4637,
+      "freq": 0.3333,
+      "n": 6
      },
      {
       "bin_low": 0.5,
@@ -981,9 +981,9 @@
      {
       "bin_low": 0.6,
       "bin_high": 0.7,
-      "mean_pred": 0.6187,
-      "freq": 0.6667,
-      "n": 3
+      "mean_pred": 0.629,
+      "freq": 0.6,
+      "n": 5
      },
      {
       "bin_low": 0.7,
@@ -1002,11 +1002,60 @@
     ]
    },
    "with_odds": {
-    "games": 26,
-    "elo": 0.5731,
-    "elo_injuries": 0.5531,
-    "pinnacle": 0.585
+    "games": 29,
+    "elo": 0.5745,
+    "elo_injuries": 0.5654,
+    "pinnacle": 0.5878
    }
+  },
+  "points": {
+   "games": 4352,
+   "total": {
+    "mae": 14.9154,
+    "rmse": 18.7002,
+    "bias": 0.718
+   },
+   "baseline_total": {
+    "mae": 15.8841,
+    "rmse": 19.8588,
+    "bias": 0.5521
+   },
+   "team": {
+    "mae": 9.4102,
+    "rmse": 11.7828,
+    "bias": 0.359
+   },
+   "sd": 18.7861,
+   "coverage": {
+    "50": 0.5053,
+    "80": 0.8056
+   },
+   "by_season": [
+    {
+     "season": 2023,
+     "games": 1317,
+     "mae": 14.8894,
+     "baseline_mae": 15.944
+    },
+    {
+     "season": 2024,
+     "games": 1319,
+     "mae": 14.7744,
+     "baseline_mae": 15.8911
+    },
+    {
+     "season": 2025,
+     "games": 1320,
+     "mae": 15.1277,
+     "baseline_mae": 16.0541
+    },
+    {
+     "season": 2026,
+     "games": 396,
+     "mae": 14.7642,
+     "baseline_mae": 15.0952
+    }
+   ]
   },
   "name": "NBA",
   "seasons": [
@@ -1022,6 +1071,11 @@
    "carryover": 0.6,
    "b2b_penalty": 50,
    "points_per_elo": 21,
+   "points": {
+    "time_decay_xi": 0.01,
+    "ridge": 20,
+    "window_days": 730
+   },
    "value_threshold": 0.05,
    "margin_method": "proportional",
    "bookmaker": "Pinnacle"

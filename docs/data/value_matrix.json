@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T19:17:20Z",
+ "generated_at": "2026-12-18T07:33:36Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -104,7 +104,7 @@
       "log_loss_base": 0.702
      }
     ],
-    "dispersion": 64.4283
+    "dispersion": 64.4281
    }
   },
   "E0": {
@@ -176,7 +176,7 @@
      {
       "season": "2526",
       "matches": 380,
-      "dispersion": 79.6021,
+      "dispersion": 79.6018,
       "log_loss_nb": 0.695,
       "log_loss_poisson": 0.6947,
       "log_loss_base": 0.6856
@@ -190,7 +190,7 @@
       "log_loss_base": 0.7026
      }
     ],
-    "dispersion": 82.0212
+    "dispersion": 82.0215
    }
   }
  },
@@ -240,140 +240,38 @@
   "bookmaker": "Pinnacle",
   "moneyline": [
    {
-    "date": "2026-12-17",
-    "tipoff": "2026-12-18T00:00:00.000Z",
-    "home": "Indiana Pacers",
-    "away": "Portland Trail Blazers",
-    "market": "moneyline",
-    "projection": {
-     "spread": -0.8376,
-     "b2b_home": true,
-     "b2b_away": false,
-     "injury_home": 1.79,
-     "injury_away": 3.71
-    },
-    "pick": "home",
-    "status": "VALOR",
-    "odds": {
-     "home": 2.2,
-     "away": 1.75
-    },
-    "margin": 0.026,
-    "p_model": {
-     "home": 0.4747,
-     "away": 0.5253
-    },
-    "p_fair": {
-     "home": 0.443,
-     "away": 0.557
-    },
-    "ev": {
-     "home": 0.0444,
-     "away": -0.0807
-    },
-    "edge": 0.0317,
-    "stake": 0.009,
-    "why": "El modelo da un 47 % a la victoria de Indiana Pacers y Pinnacle sin margen un 44 % (+3,2 puntos). El modelo espera que gane Portland Trail Blazers por 0,8 puntos. Juega el segundo día seguido: Indiana Pacers. Por sus bajas se restan 1,8 puntos a Indiana Pacers y 3,7 puntos a Portland Trail Blazers. Con cuota 2,20, el valor esperado es +4,4 % por unidad; 1/4 de Kelly sugiere un 0,9 % del bankroll (tope 2 %)."
-   },
-   {
-    "date": "2026-12-17",
-    "tipoff": "2026-12-18T00:00:00.000Z",
-    "home": "Philadelphia 76ers",
-    "away": "Dallas Mavericks",
-    "market": "moneyline",
-    "projection": {
-     "spread": 5.7746,
-     "b2b_home": false,
-     "b2b_away": true,
-     "injury_home": 2.06,
-     "injury_away": 3.64
-    },
-    "pick": "away",
-    "status": "VALOR",
-    "odds": {
-     "home": 1.3,
-     "away": 3.8
-    },
-    "margin": 0.0324,
-    "p_model": {
-     "home": 0.6678,
-     "away": 0.3322
-    },
-    "p_fair": {
-     "home": 0.7451,
-     "away": 0.2549
-    },
-    "ev": {
-     "home": -0.1319,
-     "away": 0.2625
-    },
-    "edge": 0.0773,
-    "stake": 0.02,
-    "why": "El modelo da un 33 % a la victoria de Dallas Mavericks y Pinnacle sin margen un 25 % (+7,7 puntos). El modelo espera que gane Philadelphia 76ers por 5,8 puntos. Juega el segundo día seguido: Dallas Mavericks. Por sus bajas se restan 2,1 puntos a Philadelphia 76ers y 3,6 puntos a Dallas Mavericks. Con cuota 3,80, el valor esperado es +26,3 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
-   },
-   {
-    "date": "2026-12-17",
-    "tipoff": "2026-12-18T02:00:00.000Z",
-    "home": "Denver Nuggets",
-    "away": "Atlanta Hawks",
-    "market": "moneyline",
-    "projection": {
-     "spread": 4.0896,
-     "b2b_home": false,
-     "b2b_away": false,
-     "injury_home": 0.66,
-     "injury_away": 3.87
-    },
-    "pick": "home",
-    "status": "SIN VALOR",
-    "odds": {
-     "home": 1.58,
-     "away": 2.53
-    },
-    "margin": 0.0282,
-    "p_model": {
-     "home": 0.6211,
-     "away": 0.3789
-    },
-    "p_fair": {
-     "home": 0.6156,
-     "away": 0.3844
-    },
-    "ev": {
-     "home": -0.0186,
-     "away": -0.0415
-    },
-    "edge": 0.0056,
-    "stake": 0.0,
-    "why": null
-   },
-   {
     "date": "2026-12-18",
     "tipoff": "2026-12-19T00:00:00.000Z",
     "home": "Charlotte Hornets",
     "away": "Oklahoma City Thunder",
     "market": "moneyline",
     "projection": {
-     "spread": -2.532,
+     "spread": -3.802,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 0.0,
-     "injury_away": 0.84
+     "injury_home": 1.31,
+     "injury_away": 0.88
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "SIN VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 2.48,
+     "away": 1.59
     },
-    "margin": null,
+    "margin": 0.0322,
     "p_model": {
-     "home": 0.4241,
-     "away": 0.5759
+     "home": 0.3871,
+     "away": 0.6129
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
+    "p_fair": {
+     "home": 0.3907,
+     "away": 0.6093
+    },
+    "ev": {
+     "home": -0.04,
+     "away": -0.0255
+    },
+    "edge": 0.0036,
     "stake": 0.0,
     "why": null
    },
@@ -384,26 +282,32 @@
     "away": "LA Clippers",
     "market": "moneyline",
     "projection": {
-     "spread": 10.1323,
+     "spread": 10.4723,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 0.0,
-     "injury_away": 0.14
+     "injury_away": 0.48
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "home",
+    "status": "SIN VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.24,
+     "away": 4.34
     },
-    "margin": null,
+    "margin": 0.0369,
     "p_model": {
-     "home": 0.7729,
-     "away": 0.2271
+     "home": 0.78,
+     "away": 0.22
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
+    "p_fair": {
+     "home": 0.7778,
+     "away": 0.2222
+    },
+    "ev": {
+     "home": -0.0327,
+     "away": -0.0454
+    },
+    "edge": 0.0023,
     "stake": 0.0,
     "why": null
    },
@@ -420,22 +324,28 @@
      "injury_home": 0.12,
      "injury_away": 0.0
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 3.09,
+     "away": 1.41
     },
-    "margin": null,
+    "margin": 0.0328,
     "p_model": {
      "home": 0.23,
      "away": 0.77
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.3133,
+     "away": 0.6867
+    },
+    "ev": {
+     "home": -0.2891,
+     "away": 0.0856
+    },
+    "edge": 0.0833,
+    "stake": 0.02,
+    "why": "El modelo da un 77 % a la victoria de New York Knicks y Pinnacle sin margen un 69 % (+8,3 puntos). El modelo espera que gane New York Knicks por 10,0 puntos. Por sus bajas se restan 0,1 puntos a Washington Wizards. Con cuota 1,41, el valor esperado es +8,6 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -444,28 +354,34 @@
     "away": "Utah Jazz",
     "market": "moneyline",
     "projection": {
-     "spread": 15.964,
+     "spread": 16.974,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 2.06,
+     "injury_home": 1.05,
      "injury_away": 1.63
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "home",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.17,
+     "away": 5.49
     },
-    "margin": null,
+    "margin": 0.0369,
     "p_model": {
-     "home": 0.8732,
-     "away": 0.1268
+     "home": 0.8861,
+     "away": 0.1139
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.8243,
+     "away": 0.1757
+    },
+    "ev": {
+     "home": 0.0368,
+     "away": -0.3749
+    },
+    "edge": 0.0618,
+    "stake": 0.02,
+    "why": "El modelo da un 89 % a la victoria de Boston Celtics y Pinnacle sin margen un 82 % (+6,2 puntos). El modelo espera que gane Boston Celtics por 17,0 puntos. Por sus bajas se restan 1,1 puntos a Boston Celtics y 1,6 puntos a Utah Jazz. Con cuota 1,17, el valor esperado es +3,7 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -480,22 +396,28 @@
      "injury_home": 0.75,
      "injury_away": 5.02
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "home",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 2.34,
+     "away": 1.66
     },
-    "margin": null,
+    "margin": 0.0298,
     "p_model": {
      "home": 0.489,
      "away": 0.511
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.415,
+     "away": 0.585
+    },
+    "ev": {
+     "home": 0.1442,
+     "away": -0.1517
+    },
+    "edge": 0.074,
+    "stake": 0.02,
+    "why": "El modelo da un 49 % a la victoria de Brooklyn Nets y Pinnacle sin margen un 42 % (+7,4 puntos). El modelo espera que gane Orlando Magic por 0,4 puntos. Por sus bajas se restan 0,8 puntos a Brooklyn Nets y 5,0 puntos a Orlando Magic. Con cuota 2,34, el valor esperado es +14,4 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -510,22 +432,28 @@
      "injury_home": 4.46,
      "injury_away": 0.0
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "home",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.93,
+     "away": 1.95
     },
-    "margin": null,
+    "margin": 0.031,
     "p_model": {
      "home": 0.5435,
      "away": 0.4565
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.5026,
+     "away": 0.4974
+    },
+    "ev": {
+     "home": 0.0489,
+     "away": -0.1097
+    },
+    "edge": 0.0409,
+    "stake": 0.013,
+    "why": "El modelo da un 54 % a la victoria de Detroit Pistons y Pinnacle sin margen un 50 % (+4,1 puntos). El modelo espera que gane Detroit Pistons por 1,4 puntos. Por sus bajas se restan 4,5 puntos a Detroit Pistons. Con cuota 1,93, el valor esperado es +4,9 % por unidad; 1/4 de Kelly sugiere un 1,3 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -534,28 +462,34 @@
     "away": "Golden State Warriors",
     "market": "moneyline",
     "projection": {
-     "spread": 1.7468,
+     "spread": -1.3632,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.87,
+     "injury_home": 4.98,
      "injury_away": 1.22
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.95,
+     "away": 1.93
     },
-    "margin": null,
+    "margin": 0.031,
     "p_model": {
-     "home": 0.5526,
-     "away": 0.4474
+     "home": 0.4589,
+     "away": 0.5411
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.4974,
+     "away": 0.5026
+    },
+    "ev": {
+     "home": -0.1052,
+     "away": 0.0443
+    },
+    "edge": 0.0385,
+    "stake": 0.012,
+    "why": "El modelo da un 54 % a la victoria de Golden State Warriors y Pinnacle sin margen un 50 % (+3,9 puntos). El modelo espera que gane Golden State Warriors por 1,4 puntos. Por sus bajas se restan 5,0 puntos a Toronto Raptors y 1,2 puntos a Golden State Warriors. Con cuota 1,93, el valor esperado es +4,4 % por unidad; 1/4 de Kelly sugiere un 1,2 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -570,22 +504,28 @@
      "injury_home": 3.94,
      "injury_away": 0.0
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 2.5,
+     "away": 1.58
     },
-    "margin": null,
+    "margin": 0.0329,
     "p_model": {
      "home": 0.3268,
      "away": 0.6732
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.3873,
+     "away": 0.6127
+    },
+    "ev": {
+     "home": -0.183,
+     "away": 0.0636
+    },
+    "edge": 0.0604,
+    "stake": 0.02,
+    "why": "El modelo da un 67 % a la victoria de Houston Rockets y Pinnacle sin margen un 61 % (+6,0 puntos). El modelo espera que gane Houston Rockets por 6,0 puntos. Por sus bajas se restan 3,9 puntos a Memphis Grizzlies. Con cuota 1,58, el valor esperado es +6,4 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -594,28 +534,34 @@
     "away": "Phoenix Suns",
     "market": "moneyline",
     "projection": {
-     "spread": -7.1142,
+     "spread": -8.4042,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.08,
-     "injury_away": 0.22
+     "injury_home": 2.89,
+     "injury_away": 0.74
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 2.92,
+     "away": 1.45
     },
-    "margin": null,
+    "margin": 0.0321,
     "p_model": {
-     "home": 0.2973,
-     "away": 0.7027
+     "home": 0.2658,
+     "away": 0.7342
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.3318,
+     "away": 0.6682
+    },
+    "ev": {
+     "home": -0.2238,
+     "away": 0.0646
+    },
+    "edge": 0.066,
+    "stake": 0.02,
+    "why": "El modelo da un 73 % a la victoria de Phoenix Suns y Pinnacle sin margen un 67 % (+6,6 puntos). El modelo espera que gane Phoenix Suns por 8,4 puntos. Por sus bajas se restan 2,9 puntos a Milwaukee Bucks y 0,7 puntos a Phoenix Suns. Con cuota 1,45, el valor esperado es +6,5 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -624,26 +570,32 @@
     "away": "Los Angeles Lakers",
     "market": "moneyline",
     "projection": {
-     "spread": 0.033,
+     "spread": 1.663,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 2.19,
-     "injury_away": 0.0
+     "injury_home": 2.54,
+     "injury_away": 1.98
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "SIN VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.76,
+     "away": 2.16
     },
-    "margin": null,
+    "margin": 0.0311,
     "p_model": {
-     "home": 0.501,
-     "away": 0.499
+     "home": 0.5501,
+     "away": 0.4499
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
+    "p_fair": {
+     "home": 0.551,
+     "away": 0.449
+    },
+    "ev": {
+     "home": -0.0318,
+     "away": -0.0282
+    },
+    "edge": 0.0009,
     "stake": 0.0,
     "why": null
    },
@@ -654,28 +606,34 @@
     "away": "Sacramento Kings",
     "market": "moneyline",
     "projection": {
-     "spread": 6.0078,
+     "spread": 6.0978,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 0.0,
-     "injury_away": 0.0
+     "injury_away": 0.09
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "away",
+    "status": "VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.34,
+     "away": 3.46
     },
-    "margin": null,
+    "margin": 0.0353,
     "p_model": {
-     "home": 0.674,
-     "away": 0.326
+     "home": 0.6764,
+     "away": 0.3236
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
-    "stake": 0.0,
-    "why": null
+    "p_fair": {
+     "home": 0.7208,
+     "away": 0.2792
+    },
+    "ev": {
+     "home": -0.0937,
+     "away": 0.1198
+    },
+    "edge": 0.0445,
+    "stake": 0.012,
+    "why": "El modelo da un 32 % a la victoria de Sacramento Kings y Pinnacle sin margen un 28 % (+4,4 puntos). El modelo espera que gane New Orleans Pelicans por 6,1 puntos. Por sus bajas se restan 0,1 puntos a Sacramento Kings. Con cuota 3,46, el valor esperado es +12,0 % por unidad; 1/4 de Kelly sugiere un 1,2 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-18",
@@ -684,26 +642,32 @@
     "away": "Chicago Bulls",
     "market": "moneyline",
     "projection": {
-     "spread": 13.4887,
+     "spread": 13.4987,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.32,
+     "injury_home": 1.31,
      "injury_away": 0.83
     },
-    "pick": null,
-    "status": "SIN CUOTA",
+    "pick": "home",
+    "status": "SIN VALOR",
     "odds": {
-     "home": null,
-     "away": null
+     "home": 1.17,
+     "away": 5.47
     },
-    "margin": null,
+    "margin": 0.0375,
     "p_model": {
-     "home": 0.8362,
-     "away": 0.1638
+     "home": 0.8364,
+     "away": 0.1636
     },
-    "p_fair": null,
-    "ev": null,
-    "edge": null,
+    "p_fair": {
+     "home": 0.8238,
+     "away": 0.1762
+    },
+    "ev": {
+     "home": -0.0214,
+     "away": -0.1052
+    },
+    "edge": 0.0126,
     "stake": 0.0,
     "why": null
    },
@@ -714,11 +678,11 @@
     "away": "Portland Trail Blazers",
     "market": "moneyline",
     "projection": {
-     "spread": -0.3788,
+     "spread": -2.1738,
      "b2b_home": true,
      "b2b_away": false,
-     "injury_home": 0.0,
-     "injury_away": 3.71
+     "injury_home": 1.31,
+     "injury_away": 3.57
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -728,8 +692,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.4886,
-     "away": 0.5114
+     "home": 0.4347,
+     "away": 0.5653
     },
     "p_fair": null,
     "ev": null,
@@ -744,10 +708,10 @@
     "away": "Orlando Magic",
     "market": "moneyline",
     "projection": {
-     "spread": 6.4654,
+     "spread": 6.7636,
      "b2b_home": false,
      "b2b_away": true,
-     "injury_home": 3.87,
+     "injury_home": 4.0,
      "injury_away": 5.02
     },
     "pick": null,
@@ -758,8 +722,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.686,
-     "away": 0.314
+     "home": 0.6937,
+     "away": 0.3063
     },
     "p_fair": null,
     "ev": null,
@@ -774,10 +738,10 @@
     "away": "Chicago Bulls",
     "market": "moneyline",
     "projection": {
-     "spread": 4.7961,
+     "spread": 6.3791,
      "b2b_home": false,
      "b2b_away": true,
-     "injury_home": 3.64,
+     "injury_home": 1.87,
      "injury_away": 0.83
     },
     "pick": null,
@@ -788,8 +752,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.641,
-     "away": 0.359
+     "home": 0.6838,
+     "away": 0.3162
     },
     "p_fair": null,
     "ev": null,
@@ -804,10 +768,70 @@
     "away": "Los Angeles Lakers",
     "market": "moneyline",
     "projection": {
-     "spread": -0.538,
+     "spread": 1.0338,
      "b2b_home": false,
      "b2b_away": true,
-     "injury_home": 0.66,
+     "injury_home": 0.64,
+     "injury_away": 1.98
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.5312,
+     "away": 0.4688
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T20:00:00.000Z",
+    "home": "Brooklyn Nets",
+    "away": "Washington Wizards",
+    "market": "moneyline",
+    "projection": {
+     "spread": 3.2345,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 0.75,
+     "injury_away": 0.12
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.5965,
+     "away": 0.4035
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T20:30:00.000Z",
+    "home": "Toronto Raptors",
+    "away": "Houston Rockets",
+    "market": "moneyline",
+    "projection": {
+     "spread": -9.963,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 4.98,
      "injury_away": 0.0
     },
     "pick": null,
@@ -818,8 +842,248 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.4837,
-     "away": 0.5163
+     "home": 0.2307,
+     "away": 0.7693
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T21:00:00.000Z",
+    "home": "Memphis Grizzlies",
+    "away": "Phoenix Suns",
+    "market": "moneyline",
+    "projection": {
+     "spread": 0.5491,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 3.94,
+     "injury_away": 0.74
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.5166,
+     "away": 0.4834
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T23:00:00.000Z",
+    "home": "Cleveland Cavaliers",
+    "away": "Utah Jazz",
+    "market": "moneyline",
+    "projection": {
+     "spread": 8.9617,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 0.0,
+     "injury_away": 1.63
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.7471,
+     "away": 0.2529
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T23:00:00.000Z",
+    "home": "Miami Heat",
+    "away": "Sacramento Kings",
+    "market": "moneyline",
+    "projection": {
+     "spread": 14.8959,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 0.0,
+     "injury_away": 0.09
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.8582,
+     "away": 0.1418
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T00:00:00.000Z",
+    "home": "Atlanta Hawks",
+    "away": "Oklahoma City Thunder",
+    "market": "moneyline",
+    "projection": {
+     "spread": -3.7885,
+     "b2b_home": true,
+     "b2b_away": false,
+     "injury_home": 4.0,
+     "injury_away": 0.88
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.3875,
+     "away": 0.6125
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T00:00:00.000Z",
+    "home": "New Orleans Pelicans",
+    "away": "San Antonio Spurs",
+    "market": "moneyline",
+    "projection": {
+     "spread": -11.9013,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 0.0,
+     "injury_away": 1.31
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.1917,
+     "away": 0.8083
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T01:00:00.000Z",
+    "home": "Boston Celtics",
+    "away": "Detroit Pistons",
+    "market": "moneyline",
+    "projection": {
+     "spread": 10.3803,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 1.05,
+     "injury_away": 4.46
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.7781,
+     "away": 0.2219
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T01:00:00.000Z",
+    "home": "Milwaukee Bucks",
+    "away": "Golden State Warriors",
+    "market": "moneyline",
+    "projection": {
+     "spread": -6.3314,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 2.89,
+     "injury_away": 1.22
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.3175,
+     "away": 0.6825
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T03:00:00.000Z",
+    "home": "LA Clippers",
+    "away": "Indiana Pacers",
+    "market": "moneyline",
+    "projection": {
+     "spread": -1.3674,
+     "b2b_home": false,
+     "b2b_away": false,
+     "injury_home": 0.48,
+     "injury_away": 0.75
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "home": null,
+     "away": null
+    },
+    "margin": null,
+    "p_model": {
+     "home": 0.4588,
+     "away": 0.5412
     },
     "p_fair": null,
     "ev": null,
@@ -831,29 +1095,910 @@
   "history": {
    "by_status": {
     "VALOR": {
-     "picks": 39,
-     "hits": 18,
-     "hit_rate": 0.4615,
-     "profit": -2.74,
-     "roi": -0.0703
+     "picks": 40,
+     "hits": 19,
+     "hit_rate": 0.475,
+     "profit": -1.21,
+     "roi": -0.0303
     },
     "SIN VALOR": {
-     "picks": 18,
-     "hits": 10,
-     "hit_rate": 0.5556,
-     "profit": 1.31,
-     "roi": 0.0728
+     "picks": 19,
+     "hits": 11,
+     "hit_rate": 0.5789,
+     "profit": 2.06,
+     "roi": 0.1084
     },
     "REVISAR": {
-     "picks": 14,
+     "picks": 15,
      "hits": 7,
-     "hit_rate": 0.5,
-     "profit": -2.44,
-     "roi": -0.1743
+     "hit_rate": 0.4667,
+     "profit": -3.44,
+     "roi": -0.2293
     }
    },
-   "matches": 71,
+   "matches": 74,
    "since": "2026-12-04"
+  },
+  "totals": [
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T00:00:00.000Z",
+    "home": "Charlotte Hornets",
+    "away": "Oklahoma City Thunder",
+    "market": "total_points",
+    "line": 212.0,
+    "projection": {
+     "total": 213.0272,
+     "sd": 18.897,
+     "home": 104.6126,
+     "away": 108.4146
+    },
+    "pick": "over",
+    "status": "SIN VALOR",
+    "odds": {
+     "over": 1.89,
+     "under": 1.98
+    },
+    "margin": 0.0342,
+    "p_model": {
+     "over": 0.5221,
+     "under": 0.4779
+    },
+    "p_fair": {
+     "over": 0.5116,
+     "under": 0.4884
+    },
+    "ev": {
+     "over": -0.0132,
+     "under": -0.0538
+    },
+    "edge": 0.0105,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T01:00:00.000Z",
+    "home": "Miami Heat",
+    "away": "LA Clippers",
+    "market": "total_points",
+    "line": 228.0,
+    "projection": {
+     "total": 232.3182,
+     "sd": 18.897,
+     "home": 121.3953,
+     "away": 110.9229
+    },
+    "pick": "over",
+    "status": "VALOR",
+    "odds": {
+     "over": 1.87,
+     "under": 2.0
+    },
+    "margin": 0.0348,
+    "p_model": {
+     "over": 0.5922,
+     "under": 0.4078
+    },
+    "p_fair": {
+     "over": 0.5168,
+     "under": 0.4832
+    },
+    "ev": {
+     "over": 0.1075,
+     "under": -0.1845
+    },
+    "edge": 0.0754,
+    "stake": 0.02,
+    "why": "El modelo da un 59 % a Más de 228,0 puntos y Pinnacle sin margen un 52 % (+7,5 puntos). El modelo espera 232,3 puntos (Miami Heat 121,4, LA Clippers 110,9). Con cuota 1,87, el valor esperado es +10,7 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T00:00:00.000Z",
+    "home": "Washington Wizards",
+    "away": "New York Knicks",
+    "market": "total_points",
+    "line": 219.5,
+    "projection": {
+     "total": 220.2689,
+     "sd": 18.897,
+     "home": 105.1378,
+     "away": 115.131
+    },
+    "pick": "over",
+    "status": "SIN VALOR",
+    "odds": {
+     "over": 1.96,
+     "under": 1.91
+    },
+    "margin": 0.0338,
+    "p_model": {
+     "over": 0.5162,
+     "under": 0.4838
+    },
+    "p_fair": {
+     "over": 0.4935,
+     "under": 0.5065
+    },
+    "ev": {
+     "over": 0.0118,
+     "under": -0.076
+    },
+    "edge": 0.0227,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T00:30:00.000Z",
+    "home": "Boston Celtics",
+    "away": "Utah Jazz",
+    "market": "total_points",
+    "line": 223.5,
+    "projection": {
+     "total": 218.245,
+     "sd": 18.897,
+     "home": 117.6095,
+     "away": 100.6355
+    },
+    "pick": "under",
+    "status": "REVISAR",
+    "odds": {
+     "over": 1.89,
+     "under": 1.98
+    },
+    "margin": 0.0342,
+    "p_model": {
+     "over": 0.3905,
+     "under": 0.6095
+    },
+    "p_fair": {
+     "over": 0.5116,
+     "under": 0.4884
+    },
+    "ev": {
+     "over": -0.262,
+     "under": 0.2069
+    },
+    "edge": 0.1212,
+    "stake": 0.0,
+    "why": "El modelo da un 61 % a Menos de 223,5 puntos y Pinnacle sin margen un 49 % (+12,1 puntos). El modelo espera 218,2 puntos (Boston Celtics 117,6, Utah Jazz 100,6). Se marca para revisar porque la diferencia supera los 12 puntos: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T00:30:00.000Z",
+    "home": "Brooklyn Nets",
+    "away": "Orlando Magic",
+    "market": "total_points",
+    "line": 215.0,
+    "projection": {
+     "total": 222.8214,
+     "sd": 18.897,
+     "home": 111.2284,
+     "away": 111.5929
+    },
+    "pick": "over",
+    "status": "REVISAR",
+    "odds": {
+     "over": 1.93,
+     "under": 1.94
+    },
+    "margin": 0.0336,
+    "p_model": {
+     "over": 0.6636,
+     "under": 0.3364
+    },
+    "p_fair": {
+     "over": 0.5013,
+     "under": 0.4987
+    },
+    "ev": {
+     "over": 0.2808,
+     "under": -0.3475
+    },
+    "edge": 0.1624,
+    "stake": 0.0,
+    "why": "El modelo da un 66 % a Más de 215,0 puntos y Pinnacle sin margen un 50 % (+16,2 puntos). El modelo espera 222,8 puntos (Brooklyn Nets 111,2, Orlando Magic 111,6). Se marca para revisar porque la diferencia supera los 12 puntos: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T00:30:00.000Z",
+    "home": "Detroit Pistons",
+    "away": "Cleveland Cavaliers",
+    "market": "total_points",
+    "line": 222.5,
+    "projection": {
+     "total": 224.8922,
+     "sd": 18.897,
+     "home": 113.1669,
+     "away": 111.7253
+    },
+    "pick": "over",
+    "status": "VALOR",
+    "odds": {
+     "over": 1.93,
+     "under": 1.94
+    },
+    "margin": 0.0336,
+    "p_model": {
+     "over": 0.5504,
+     "under": 0.4496
+    },
+    "p_fair": {
+     "over": 0.5013,
+     "under": 0.4987
+    },
+    "ev": {
+     "over": 0.0622,
+     "under": -0.1277
+    },
+    "edge": 0.0491,
+    "stake": 0.017,
+    "why": "El modelo da un 55 % a Más de 222,5 puntos y Pinnacle sin margen un 50 % (+4,9 puntos). El modelo espera 224,9 puntos (Detroit Pistons 113,2, Cleveland Cavaliers 111,7). Con cuota 1,93, el valor esperado es +6,2 % por unidad; 1/4 de Kelly sugiere un 1,7 % del bankroll (tope 2 %)."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T00:00:00.000Z",
+    "home": "Toronto Raptors",
+    "away": "Golden State Warriors",
+    "market": "total_points",
+    "line": 223.5,
+    "projection": {
+     "total": 225.5266,
+     "sd": 18.897,
+     "home": 112.0817,
+     "away": 113.4449
+    },
+    "pick": "over",
+    "status": "VALOR",
+    "odds": {
+     "over": 1.93,
+     "under": 1.93
+    },
+    "margin": 0.0363,
+    "p_model": {
+     "over": 0.5427,
+     "under": 0.4573
+    },
+    "p_fair": {
+     "over": 0.5,
+     "under": 0.5
+    },
+    "ev": {
+     "over": 0.0474,
+     "under": -0.1174
+    },
+    "edge": 0.0427,
+    "stake": 0.013,
+    "why": "El modelo da un 54 % a Más de 223,5 puntos y Pinnacle sin margen un 50 % (+4,3 puntos). El modelo espera 225,5 puntos (Toronto Raptors 112,1, Golden State Warriors 113,4). Con cuota 1,93, el valor esperado es +4,7 % por unidad; 1/4 de Kelly sugiere un 1,3 % del bankroll (tope 2 %)."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T01:00:00.000Z",
+    "home": "Memphis Grizzlies",
+    "away": "Houston Rockets",
+    "market": "total_points",
+    "line": 223.5,
+    "projection": {
+     "total": 225.7335,
+     "sd": 18.897,
+     "home": 109.8778,
+     "away": 115.8557
+    },
+    "pick": "over",
+    "status": "SIN VALOR",
+    "odds": {
+     "over": 1.88,
+     "under": 2.0
+    },
+    "margin": 0.0319,
+    "p_model": {
+     "over": 0.547,
+     "under": 0.453
+    },
+    "p_fair": {
+     "over": 0.5155,
+     "under": 0.4845
+    },
+    "ev": {
+     "over": 0.0284,
+     "under": -0.0941
+    },
+    "edge": 0.0316,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T01:00:00.000Z",
+    "home": "Milwaukee Bucks",
+    "away": "Phoenix Suns",
+    "market": "total_points",
+    "line": 227.5,
+    "projection": {
+     "total": 231.8568,
+     "sd": 18.897,
+     "home": 111.7263,
+     "away": 120.1305
+    },
+    "pick": "over",
+    "status": "VALOR",
+    "odds": {
+     "over": 1.95,
+     "under": 1.92
+    },
+    "margin": 0.0337,
+    "p_model": {
+     "over": 0.5912,
+     "under": 0.4088
+    },
+    "p_fair": {
+     "over": 0.4961,
+     "under": 0.5039
+    },
+    "ev": {
+     "over": 0.1528,
+     "under": -0.215
+    },
+    "edge": 0.095,
+    "stake": 0.02,
+    "why": "El modelo da un 59 % a Más de 227,5 puntos y Pinnacle sin margen un 50 % (+9,5 puntos). El modelo espera 231,9 puntos (Milwaukee Bucks 111,7, Phoenix Suns 120,1). Con cuota 1,95, el valor esperado es +15,3 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T01:00:00.000Z",
+    "home": "Minnesota Timberwolves",
+    "away": "Los Angeles Lakers",
+    "market": "total_points",
+    "line": 225.5,
+    "projection": {
+     "total": 226.5353,
+     "sd": 18.897,
+     "home": 114.0992,
+     "away": 112.4362
+    },
+    "pick": "over",
+    "status": "SIN VALOR",
+    "odds": {
+     "over": 1.93,
+     "under": 1.94
+    },
+    "margin": 0.0336,
+    "p_model": {
+     "over": 0.5218,
+     "under": 0.4782
+    },
+    "p_fair": {
+     "over": 0.5013,
+     "under": 0.4987
+    },
+    "ev": {
+     "over": 0.0072,
+     "under": -0.0724
+    },
+    "edge": 0.0206,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T01:00:00.000Z",
+    "home": "New Orleans Pelicans",
+    "away": "Sacramento Kings",
+    "market": "total_points",
+    "line": 232.5,
+    "projection": {
+     "total": 231.8933,
+     "sd": 18.897,
+     "home": 118.9955,
+     "away": 112.8978
+    },
+    "pick": "under",
+    "status": "VALOR",
+    "odds": {
+     "over": 1.85,
+     "under": 2.03
+    },
+    "margin": 0.0332,
+    "p_model": {
+     "over": 0.4872,
+     "under": 0.5128
+    },
+    "p_fair": {
+     "over": 0.5232,
+     "under": 0.4768
+    },
+    "ev": {
+     "over": -0.0987,
+     "under": 0.041
+    },
+    "edge": 0.036,
+    "stake": 0.01,
+    "why": "El modelo da un 51 % a Menos de 232,5 puntos y Pinnacle sin margen un 48 % (+3,6 puntos). El modelo espera 231,9 puntos (New Orleans Pelicans 119,0, Sacramento Kings 112,9). Con cuota 2,03, el valor esperado es +4,1 % por unidad; 1/4 de Kelly sugiere un 1,0 % del bankroll (tope 2 %)."
+   },
+   {
+    "date": "2026-12-18",
+    "tipoff": "2026-12-19T01:00:00.000Z",
+    "home": "San Antonio Spurs",
+    "away": "Chicago Bulls",
+    "market": "total_points",
+    "line": 226.0,
+    "projection": {
+     "total": 230.1918,
+     "sd": 18.897,
+     "home": 121.8452,
+     "away": 108.3466
+    },
+    "pick": "over",
+    "status": "VALOR",
+    "odds": {
+     "over": 1.97,
+     "under": 1.9
+    },
+    "margin": 0.0339,
+    "p_model": {
+     "over": 0.5896,
+     "under": 0.4104
+    },
+    "p_fair": {
+     "over": 0.491,
+     "under": 0.509
+    },
+    "ev": {
+     "over": 0.1615,
+     "under": -0.2202
+    },
+    "edge": 0.0986,
+    "stake": 0.02,
+    "why": "El modelo da un 59 % a Más de 226,0 puntos y Pinnacle sin margen un 49 % (+9,9 puntos). El modelo espera 230,2 puntos (San Antonio Spurs 121,8, Chicago Bulls 108,3). Con cuota 1,97, el valor esperado es +16,1 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+   },
+   {
+    "date": "2026-12-19",
+    "tipoff": "2026-12-19T23:00:00.000Z",
+    "home": "Charlotte Hornets",
+    "away": "Portland Trail Blazers",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 212.8918,
+     "sd": 18.897,
+     "home": 105.359,
+     "away": 107.5328
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-19",
+    "tipoff": "2026-12-20T00:00:00.000Z",
+    "home": "Atlanta Hawks",
+    "away": "Orlando Magic",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 222.0073,
+     "sd": 18.897,
+     "home": 114.3854,
+     "away": 107.6218
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-19",
+    "tipoff": "2026-12-20T01:00:00.000Z",
+    "home": "Dallas Mavericks",
+    "away": "Chicago Bulls",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 233.9669,
+     "sd": 18.897,
+     "home": 120.173,
+     "away": 113.7939
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-19",
+    "tipoff": "2026-12-20T02:00:00.000Z",
+    "home": "Denver Nuggets",
+    "away": "Los Angeles Lakers",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 233.5782,
+     "sd": 18.897,
+     "home": 117.306,
+     "away": 116.2722
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T20:00:00.000Z",
+    "home": "Brooklyn Nets",
+    "away": "Washington Wizards",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 231.1579,
+     "sd": 18.897,
+     "home": 117.1962,
+     "away": 113.9617
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T20:30:00.000Z",
+    "home": "Toronto Raptors",
+    "away": "Houston Rockets",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 225.0461,
+     "sd": 18.897,
+     "home": 107.5415,
+     "away": 117.5045
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T21:00:00.000Z",
+    "home": "Memphis Grizzlies",
+    "away": "Phoenix Suns",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 226.6275,
+     "sd": 18.897,
+     "home": 113.5883,
+     "away": 113.0392
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T23:00:00.000Z",
+    "home": "Cleveland Cavaliers",
+    "away": "Utah Jazz",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 233.5802,
+     "sd": 18.897,
+     "home": 121.2709,
+     "away": 112.3093
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-20T23:00:00.000Z",
+    "home": "Miami Heat",
+    "away": "Sacramento Kings",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 233.2189,
+     "sd": 18.897,
+     "home": 124.0574,
+     "away": 109.1615
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T00:00:00.000Z",
+    "home": "Atlanta Hawks",
+    "away": "Oklahoma City Thunder",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 224.8375,
+     "sd": 18.897,
+     "home": 110.5245,
+     "away": 114.313
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T00:00:00.000Z",
+    "home": "New Orleans Pelicans",
+    "away": "San Antonio Spurs",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 229.9116,
+     "sd": 18.897,
+     "home": 109.0052,
+     "away": 120.9065
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T01:00:00.000Z",
+    "home": "Boston Celtics",
+    "away": "Detroit Pistons",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 209.5606,
+     "sd": 18.897,
+     "home": 109.9704,
+     "away": 99.5902
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T01:00:00.000Z",
+    "home": "Milwaukee Bucks",
+    "away": "Golden State Warriors",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 231.4407,
+     "sd": 18.897,
+     "home": 112.5547,
+     "away": 118.8861
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   },
+   {
+    "date": "2026-12-20",
+    "tipoff": "2026-12-21T03:00:00.000Z",
+    "home": "LA Clippers",
+    "away": "Indiana Pacers",
+    "market": "total_points",
+    "line": null,
+    "projection": {
+     "total": 224.9905,
+     "sd": 18.897,
+     "home": 111.8116,
+     "away": 113.179
+    },
+    "pick": null,
+    "status": "SIN CUOTA",
+    "odds": {
+     "over": null,
+     "under": null
+    },
+    "margin": null,
+    "p_model": {
+     "over": null,
+     "under": null
+    },
+    "p_fair": null,
+    "ev": null,
+    "edge": null,
+    "stake": 0.0,
+    "why": null
+   }
+  ],
+  "totals_history": {
+   "by_status": {
+    "VALOR": {
+     "picks": 0,
+     "hits": 0,
+     "hit_rate": null,
+     "profit": 0.0,
+     "roi": null
+    },
+    "SIN VALOR": {
+     "picks": 0,
+     "hits": 0,
+     "hit_rate": null,
+     "profit": 0.0,
+     "roi": null
+    },
+    "REVISAR": {
+     "picks": 0,
+     "hits": 0,
+     "hit_rate": null,
+     "profit": 0.0,
+     "roi": null
+    }
+   },
+   "matches": 0,
+   "since": null
   }
  }
 }
