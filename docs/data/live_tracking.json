@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-18T11:27:21Z",
- "logged": 140,
+ "generated_at": "2026-12-18T19:14:24Z",
+ "logged": 169,
  "played": 114,
  "log_since": "2026-12-04T19:27:45Z",
- "pending": 26,
+ "pending": 55,
  "leagues": {
   "SP1": {
    "name": "LaLiga",
@@ -28,6 +28,14 @@
      "log_loss": 0.9615,
      "brier": 0.5813,
      "accuracy": 0.45
+    },
+    "diff": {
+     "matches": 20,
+     "log_loss": 0.0204,
+     "se": 0.0231,
+     "low": -0.028,
+     "high": 0.0689,
+     "significant": false
     }
    },
    "weeks": [
@@ -331,6 +339,14 @@
      "log_loss": 1.1367,
      "brier": 0.6918,
      "accuracy": 0.35
+    },
+    "diff": {
+     "matches": 20,
+     "log_loss": -0.0967,
+     "se": 0.0482,
+     "low": -0.1975,
+     "high": 0.0041,
+     "significant": false
     }
    },
    "weeks": [
@@ -634,6 +650,14 @@
      "log_loss": 0.6383,
      "brier": 0.224,
      "accuracy": 0.589
+    },
+    "diff": {
+     "matches": 73,
+     "log_loss": 0.0258,
+     "se": 0.0194,
+     "low": -0.013,
+     "high": 0.0645,
+     "significant": false
     }
    },
    "weeks": [
@@ -937,6 +961,14 @@
      "log_loss": 1.0491,
      "brier": 0.6366,
      "accuracy": 0.4
+    },
+    "diff": {
+     "matches": 40,
+     "log_loss": -0.0381,
+     "se": 0.028,
+     "low": -0.0948,
+     "high": 0.0185,
+     "significant": false
     }
    },
    "weeks": [
