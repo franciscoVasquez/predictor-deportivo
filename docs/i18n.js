@@ -178,13 +178,14 @@ const I18N = {
       ${a.ppgs} puntos por cada punto de Game Score (estadísticas de ${a.source}) por
       encima de un suplente (${a.repl}), según la probabilidad de que no juegue y la parte de la
       temporada que ha jugado: si apenas ha jugado, su ausencia ya está en el Elo. Es una aproximación: no sabe de
-      rotaciones ni de quién sustituye a quién.${a.gap ? ` Hoy, en ${a.gap.games} partidos con cuota, el ajuste deja al modelo
+      rotaciones ni de quién sustituye a quién.${a.offense ? ` Las bajas también restan puntos: el ${a.offense} de lo que cuesta cada una son puntos que su equipo deja de anotar y el resto, puntos de más del rival, así que el total esperado baja.` : ""}${a.gap ? ` Hoy, en ${a.gap.games} partidos con cuota, el ajuste deja al modelo
       a ${a.gap.withInj} pp de media de Pinnacle, frente a ${a.gap.without} pp del Elo solo.` : ""}
       Esos parámetros se eligieron acercándose al mercado; si mejoran de verdad se verá en
       <a href="#perf">Rendimiento</a> cuando haya partidos jugados con bajas registradas.`,
     "nba.pts": "Puntos esp.",
     "nba.ptsTitle": "Puntos esperados de cada equipo (local – visitante): total del modelo de puntos repartido con la diferencia del Elo",
     "nba.total": "Total esp.",
+    "nba.totalNoInj": (v) => `sin bajas ${v}`,
     "nba.totalTitle": (sd) => `Puntos totales esperados (modelo de ataque y defensa por equipo). Desviación típica ≈ ${sd} puntos`,
     "nba.over": (line) => `Más de ${line}`,
     "nba.overTitle": "Probabilidad del modelo de que se supere la línea de puntos totales de Pinnacle (y Pinnacle sin margen)",
@@ -288,6 +289,7 @@ const I18N = {
     "vm.whyPoints": (side, line) => `${side} ${line} puntos`,
     "why.nbaTotalMarket": (side, line) => `${side} ${line} puntos`,
     "why.nbaTotalContext": (total, home, h, away, a) => `El modelo espera ${total} puntos (${home} ${h}, ${away} ${a}).`,
+    "why.nbaTotalInjuries": (v) => `Las bajas le restan ${v} puntos al total.`,
     "vm.nbaTitle": "NBA · ganador del partido",
     "vm.nbaNote": (b) => `${b} publica las cuotas de la NBA más o menos un día antes de cada
       partido; hasta entonces el partido aparece como SIN CUOTA y solo se muestra el favorito del Elo.`,
@@ -655,13 +657,14 @@ const I18N = {
       ${a.ppgs} points per Game Score point (stats from ${a.source}) above a
       replacement player (${a.repl}), weighted by the probability that they do not play and the share of the
       season they have played: if they have barely played, their absence is already in the Elo. It is an approximation:
-      it knows nothing of rotation or of who replaces whom.${a.gap ? ` Today, across ${a.gap.games} games with odds, the adjustment
+      it knows nothing of rotation or of who replaces whom.${a.offense ? ` Absences also take points off: ${a.offense} of what each one costs is points their team stops scoring and the rest is extra points for the opponent, so the expected total drops.` : ""}${a.gap ? ` Today, across ${a.gap.games} games with odds, the adjustment
       leaves the model on average ${a.gap.withInj} pp from Pinnacle, against ${a.gap.without} pp for Elo alone.` : ""}
       Those parameters were chosen by moving closer to the market; whether they really improve it will show in
       <a href="#perf">Performance</a> once games with recorded absences have been played.`,
     "nba.pts": "Exp. points",
     "nba.ptsTitle": "Expected points for each team (home – away): total from the points model split with the Elo margin",
     "nba.total": "Exp. total",
+    "nba.totalNoInj": (v) => `without absences ${v}`,
     "nba.totalTitle": (sd) => `Expected total points (attack and defence model per team). Standard deviation ≈ ${sd} points`,
     "nba.over": (line) => `Over ${line}`,
     "nba.overTitle": "Model probability of going over Pinnacle's total points line (and margin-free Pinnacle)",
@@ -764,6 +767,7 @@ const I18N = {
     "vm.whyPoints": (side, line) => `${side} ${line} points`,
     "why.nbaTotalMarket": (side, line) => `${side} ${line} points`,
     "why.nbaTotalContext": (total, home, h, away, a) => `The model expects ${total} points (${home} ${h}, ${away} ${a}).`,
+    "why.nbaTotalInjuries": (v) => `Absences take ${v} points off the total.`,
     "vm.nbaTitle": "NBA · game winner",
     "vm.nbaNote": (b) => `${b} publishes NBA odds roughly a day before each game; until then the game shows
       as NO ODDS and only the Elo favourite is shown.`,

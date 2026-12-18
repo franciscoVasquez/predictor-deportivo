@@ -136,3 +136,10 @@ def test_nba_total_status_history_skips_pushes():
     v = h["by_status"]["VALOR"]
     assert h["matches"] == 3 and v["picks"] == 2 and v["hits"] == 1
     assert h["since"] == "2026-12-19"
+
+
+def test_nba_total_rows_explain_injuries():
+    up = _upcoming().assign(total_raw=229.0)
+    row = vm.nba_total_rows(up, vm.ValueRules())[0]
+    assert row["projection"]["total_no_injuries"] == 229.0
+    assert row["why"] and "Las bajas le restan 3,0 puntos al total." in row["why"]

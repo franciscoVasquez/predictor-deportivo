@@ -11,7 +11,11 @@ cada jugador de baja se estima cuántos puntos de diferencia cuesta su ausencia:
 - ``cuota_jugada`` = partidos jugados / partidos del equipo. Si un jugador apenas ha jugado
   esta temporada, el Elo del equipo ya refleja su ausencia y no hay que restarla otra vez.
 
-Los puntos se pasan a Elo con ``points_per_elo`` y se restan del equipo afectado. Las
+Los puntos se pasan a Elo con ``points_per_elo`` y se restan del equipo afectado.
+
+También bajan los puntos esperados: de los puntos de diferencia que cuesta una baja, la parte
+``offense_share`` son puntos que su equipo deja de anotar y el resto, puntos de más del rival.
+Así el total baja ``(2 · offense_share − 1) · (bajas_local + bajas_visitante)``. Las
 predicciones con y sin bajas se guardan en ``injury_history.csv`` (versionado) para poder
 comparar más adelante, con resultados reales, si el ajuste mejora al Elo solo.
 """
@@ -26,7 +30,8 @@ import numpy as np
 import pandas as pd
 
 from predictor.models.elo import EloModel
-from predictor.nba_forecast import add_value
+from predictor.models.nba_points import p_over
+from predictor.nba_forecast import add_totals, add_value
 
 HISTORY_COLUMNS = ["fetched_at", "date", "home", "away", "injury_home", "injury_away"]
 
@@ -38,6 +43,12 @@ class InjuryAdjustment:
     availability: Mapping[str, float] = field(default_factory=lambda: {"Out": 1.0})
     default_availability: float = 0.5
     history_path: Path | None = None
+    offense_share: float = 0.75
+
+    @property
+    def total_factor(self) -> float:
+        """Puntos de total que se pierden por cada punto de diferencia de las bajas."""
+        return 2.0 * self.offense_share - 1.0
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any], root: Path | None = None) -> "InjuryAdjustment":
@@ -47,6 +58,7 @@ class InjuryAdjustment:
                    replacement=float(a["replacement_game_score"]),
                    availability={str(k): float(v) for k, v in a["availability"].items()},
                    default_availability=float(a.get("default_availability", 0.5)),
+                   offense_share=float(a.get("offense_share", 0.75)),
                    history_path=(root / hist if root and hist else Path(hist) if hist else None))
 
     def missing_prob(self, status: str | None) -> float:
@@ -95,10 +107,11 @@ def team_impacts(injuries: Mapping[str, list[dict[str, Any]]], players: pd.DataF
 
 
 def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, Any]], model: EloModel,
-                   threshold: float) -> pd.DataFrame:
-    """Recalcula probabilidad, diferencia esperada y valor de los próximos partidos.
+                   threshold: float, total_factor: float = 0.5) -> pd.DataFrame:
+    """Recalcula probabilidad, diferencia esperada, puntos totales y valor de los próximos partidos.
 
-    Conserva la predicción del Elo solo en ``p_home_elo`` / ``elo_diff_raw``.
+    Conserva la predicción del Elo solo en ``p_home_elo`` / ``elo_diff_raw`` y el total sin
+    bajas en ``total_raw``; el total baja ``total_factor`` · (bajas local + visitante).
     """
     out = upcoming.copy()
     imp = lambda t: float((impacts.get(t) or {}).get("points", 0.0))  # noqa: E731
@@ -110,6 +123,10 @@ def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, An
     out["p_home"] = [model.prob(d) for d in out["elo_diff"]]
     out["p_away"] = 1.0 - out["p_home"]
     out["spread_pred"] = out["elo_diff"] / model.points_per_elo
+    if "total_pred" in out:
+        out["total_raw"] = out["total_pred"]
+        out["total_pred"] = out["total_raw"] - total_factor * (out["injury_home"] + out["injury_away"])
+        out = add_totals(out)
     return add_value(out, threshold) if "fair_home" in out else out
 
 
@@ -145,20 +162,29 @@ def read_history(path: Path | None) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def attach_history(preds: pd.DataFrame, history: pd.DataFrame, model: EloModel) -> pd.DataFrame:
-    """Añade ``p_home_inj``: la predicción con las bajas de la última consulta antes del partido.
+def attach_history(preds: pd.DataFrame, history: pd.DataFrame, model: EloModel,
+                   total_factor: float = 0.5) -> pd.DataFrame:
+    """Añade ``p_home_inj`` (y ``p_over_inj``): la predicción con las bajas de la última consulta
+    antes del partido. ``p_over_inj`` solo si hay modelo de puntos y línea de la casa.
 
     Solo se guardan partidos pendientes, así que la última consulta es anterior al inicio.
     """
     out = preds.copy()
     out["p_home_inj"] = np.nan
+    out["p_over_inj"] = np.nan
     if history.empty:
         return out
     h = history.copy()
     h["date"] = pd.to_datetime(h["date"])
     h = h.sort_values("fetched_at").drop_duplicates(["date", "home", "away"], keep="last")
-    merged = out.drop(columns=["p_home_inj"]).merge(h[["date", "home", "away", "injury_home", "injury_away"]],
+    merged = out.drop(columns=["p_home_inj", "p_over_inj"]).merge(h[["date", "home", "away", "injury_home", "injury_away"]],
                                                     on=["date", "home", "away"], how="left")
     diff = merged["elo_diff"] - (merged["injury_home"] - merged["injury_away"]) * model.points_per_elo
     merged["p_home_inj"] = [model.prob(d) if pd.notna(d) else np.nan for d in diff]
+    merged["p_over_inj"] = np.nan
+    if {"total_pred", "total_line"} <= set(merged.columns):
+        ok = (merged["total_pred"].notna() & merged["total_line"].notna()
+              & merged["injury_home"].notna()).to_numpy()
+        tot = merged["total_pred"] - total_factor * (merged["injury_home"] + merged["injury_away"])
+        merged.loc[ok, "p_over_inj"] = p_over(tot[ok], merged.loc[ok, "total_sd"], merged.loc[ok, "total_line"])
     return merged.drop(columns=["injury_home", "injury_away"])

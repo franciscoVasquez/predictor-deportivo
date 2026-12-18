@@ -150,3 +150,37 @@ def test_nba_record_exports_adjustment_and_player_impact():
     assert rec["injury_points"] == {"home": 3.0, "away": 0.0}
     assert rec["injuries"]["home"][0]["impact"] == 3.0
     assert "impact" not in rec["injuries"]["home"][1]
+
+
+def _with_points(df):
+    return df.assign(total_pred=[224.0, 220.0], total_sd=[18.0, 18.0], total_line=[223.5, np.nan],
+                     odds_over=[1.9, np.nan], odds_under=[1.9, np.nan], fair_over=[0.5, np.nan],
+                     fair_under=[0.5, np.nan])
+
+
+def test_apply_injuries_lowers_total_and_each_teams_points():
+    model = EloModel(points_per_elo=21)
+    out = ni.apply_injuries(_with_points(upcoming()), {"A": {"points": 3.0}}, model, 0.05, total_factor=0.5)
+    # El total baja 0,5 por punto de bajas y se conserva el de sin bajas
+    assert out.loc[0, "total_raw"] == 224.0 and out.loc[0, "total_pred"] == pytest.approx(222.5)
+    assert out.loc[0, "p_over"] < 0.5 and out.loc[1, "total_pred"] == 220.0
+    rec = nba_record({**out.iloc[0].to_dict(), "elo_home": 1600, "elo_away": 1500,
+                      "b2b_home": False, "b2b_away": False, "odds_home": 1.8, "odds_away": 2.1})
+    p = rec["points"]
+    # Antes: (224 + 100/21)/2 = 114,38 local; A pierde 3 · 0,75 = 2,25 → 112,1
+    assert p["home"] == pytest.approx((224 + 100 / 21) / 2 - 2.25, abs=0.06)
+    assert p["away"] == pytest.approx((224 - 100 / 21) / 2 + 0.75, abs=0.06)
+    assert p["total"] == 222.5 and p["total_no_injuries"] == 224.0
+    assert ni.InjuryAdjustment(offense_share=0.75).total_factor == 0.5
+
+
+def test_attach_history_adds_published_over_probability(tmp_path):
+    model = EloModel(points_per_elo=21)
+    path = tmp_path / "injury_history.csv"
+    adj = ni.apply_injuries(_with_points(upcoming()), {"A": {"points": 3.0}}, model, 0.05)
+    ni.append_history(adj, pd.Timestamp("2026-12-14T05:00:00Z"), path)
+    preds = _with_points(upcoming()).assign(final=True, season=2026, home_score=[120, 90],
+                                            away_score=[110, 100], p_over=[0.52, np.nan])
+    att = ni.attach_history(preds, ni.read_history(path), model, total_factor=0.5)
+    assert att.loc[0, "p_over_inj"] == pytest.approx(adj.loc[0, "p_over"])
+    assert np.isnan(att.loc[1, "p_over_inj"])

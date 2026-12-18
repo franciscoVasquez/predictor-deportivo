@@ -533,6 +533,7 @@ def nba_total_rows(upcoming: pd.DataFrame, rules: ValueRules, margin_method: str
                "home": m["home"], "away": m["away"], "market": "total_points",
                "line": None if _missing(line) else float(line),
                "projection": {"total": total if has else None, "sd": m.get("total_sd") if has else None,
+                              "total_no_injuries": m.get("total_raw") if has else None,
                               "home": (total + spread) / 2 if has else None,
                               "away": (total - spread) / 2 if has else None},
                **pick}
@@ -549,6 +550,9 @@ def explain_nba_total(row: Mapping[str, Any], rules: ValueRules, bookmaker: str 
     proj = row["projection"]
     context = (f"El modelo espera {_num(proj['total'], 1)} puntos ({row['home']} {_num(proj['home'], 1)}, "
                f"{row['away']} {_num(proj['away'], 1)}).")
+    raw = proj.get("total_no_injuries")
+    if not _missing(raw) and raw - proj["total"] >= 0.05:
+        context += f" Las bajas le restan {_num(raw - proj['total'], 1)} puntos al total."
     return _why(row, rules, f"{SIDE_TEXT[side]} {_num(row['line'], 1)} puntos", bookmaker, context)
 
 
@@ -561,9 +565,11 @@ def nba_total_status_history(preds: pd.DataFrame, rules: ValueRules,
     if "p_over" not in preds or "odds_over" not in preds:
         return {"by_status": _by_status([]), "matches": 0, "since": None}
     done = preds[preds["final"] & preds["odds_over"].notna() & preds["p_over"].notna()]
+    # Con bajas registradas antes del partido, la probabilidad que se publicó es la ajustada.
+    p_pub = done["p_over_inj"].fillna(done["p_over"]) if "p_over_inj" in done else done["p_over"]
     rows = []
-    for m in done.itertuples(index=False):
-        pick = two_way_pick(m.p_over, m.odds_over, m.odds_under, ("over", "under"), rules, margin_method)
+    for m, p in zip(done.itertuples(index=False), p_pub):
+        pick = two_way_pick(p, m.odds_over, m.odds_under, ("over", "under"), rules, margin_method)
         tot = m.home_score + m.away_score
         if pick["status"] not in STATUSES or tot == m.total_line:
             continue

@@ -255,7 +255,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     if injuries is not None:
         upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, model,
                                                           threshold, now, status)
-    preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), model)
+    preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), model, adj.total_factor)
     write_json(out_dir / "predictions_NBA.json",
                nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
                            impacts, adj_info))
@@ -283,7 +283,7 @@ def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, game
         return upcoming, None, None
     status.ok("espn_players", players=len(players))
     impacts = nba_inj.team_impacts(injuries, players, nba_inj.team_games_played(games), adj)
-    adjusted = nba_inj.apply_injuries(upcoming, impacts, model, threshold)
+    adjusted = nba_inj.apply_injuries(upcoming, impacts, model, threshold, adj.total_factor)
     nba_inj.append_history(adjusted, pd.Timestamp(now), adj.history_path)
     gap = nba_inj.market_gap(adjusted)
     n_inj = sum(len(v) for v in injuries.values())
@@ -295,6 +295,7 @@ def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, game
                  gap["games"], 100 * gap["elo"], 100 * gap["elo_injuries"])
     info = {"source": "ESPN", "points_per_game_score": adj.points_per_game_score,
             "replacement_game_score": adj.replacement, "availability": dict(adj.availability),
+            "offense_share": adj.offense_share,
             "market_gap": gap}
     return adjusted, impacts, info
 
