@@ -266,6 +266,12 @@ nba:
     players_url: "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=1000&season={season}&seasontype=2"
     timeout: 60
     points_per_game_score: 0.4    # puntos de diferencia por punto de Game Score perdido
+    # Parte de esos puntos de diferencia que el equipo deja de anotar; el resto los anota de más el
+    # rival. El total baja (2 · 0,75 − 1) = 0,5 puntos por punto de bajas. Elegido el 18-dic-2026
+    # con los 12 partidos con línea de Pinnacle de ese día: distancia media del total a la línea
+    # 3,0 puntos sin bajas; 2,1 con 0,75; 2,6 con 1 (todo para el equipo con bajas); 3,4 con 1,25.
+    # Muestra mínima y de un solo día: se revisará con el historial de líneas en Rendimiento.
+    offense_share: 0.75
     replacement_game_score: 7     # Game Score de un suplente típico (la mediana con 15+ min es ≈ 9)
     availability:                 # P(no juega) según el estado de ESPN
       "Out": 1.0

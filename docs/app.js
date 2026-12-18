@@ -308,7 +308,9 @@ function pointsFacts(m) {
       ? `<span class="muted">Pin. ${pct(fair.over)}</span>` : ""}</div>`
     : `<div title="${esc(t("nba.overTitle"))}">${t("nba.line")}<b>–</b><span class="muted">${t("nba.noLine")}</span></div>`;
   return `<div title="${esc(t("nba.ptsTitle"))}">${t("nba.pts")}<b>${dec(p.home, 1)} – ${dec(p.away, 1)}</b></div>
-    <div title="${esc(t("nba.totalTitle", dec(p.sd, 1)))}">${t("nba.total")}<b>${dec(p.total, 1)}</b></div>
+    <div title="${esc(t("nba.totalTitle", dec(p.sd, 1)))}">${t("nba.total")}<b>${dec(p.total, 1)}</b>${
+      p.total_no_injuries != null && p.total_no_injuries - p.total >= 0.05
+        ? `<span class="muted">${t("nba.totalNoInj", dec(p.total_no_injuries, 1))}</span>` : ""}</div>
     ${over}`;
 }
 
@@ -346,6 +348,7 @@ function injuryAdjText(d) {
   const g = a.market_gap;
   return t("nba.adj", {
     ppgs: dec(a.points_per_game_score, 1), source: esc(a.source), repl: dec1(a.replacement_game_score),
+    offense: a.offense_share != null ? pct(a.offense_share) : null,
     gap: g ? { games: g.games, withInj: dec(g.elo_injuries * 100, 1), without: dec(g.elo * 100, 1) } : null,
   });
 }
@@ -567,6 +570,8 @@ function whyText(g, rules, bookmaker) {
   } else if (g.market === "total_points") {
     market = t("why.nbaTotalMarket", t("vm.side")[side].toLowerCase(), dec(g.line, 1));
     context = t("why.nbaTotalContext", dec(proj.total, 1), g.home, dec(proj.home, 1), g.away, dec(proj.away, 1));
+    const lostTotal = proj.total_no_injuries != null ? proj.total_no_injuries - proj.total : 0;
+    if (lostTotal >= 0.05) context += ` ${t("why.nbaTotalInjuries", dec(lostTotal, 1))}`;
   } else {
     market = t("why.goalsMarket", t("vm.side")[side].toLowerCase(), LINE25());
     context = t("why.goalsContext", dec(proj.model_total), proj.xg_total != null ? dec(proj.xg_total) : null);

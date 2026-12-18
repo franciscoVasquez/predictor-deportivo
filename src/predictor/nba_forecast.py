@@ -136,6 +136,7 @@ def points_block(row: Mapping[str, Any]) -> dict[str, Any] | None:
     """Puntos esperados de cada equipo (total del modelo de puntos, diferencia del Elo con bajas).
 
     Con línea de la casa, ``over`` es P(más de esa línea) según el modelo. None sin modelo de puntos.
+    Si las bajas han bajado el total, ``total_no_injuries`` es el del modelo sin ellas.
     """
     total, spread = _num(row, "total_pred"), _num(row, "spread_pred")
     if total is None or spread is None:
@@ -145,6 +146,8 @@ def points_block(row: Mapping[str, Any]) -> dict[str, Any] | None:
                            "sd": round(float(row["total_sd"]), 1), "line": None, "over": None}
     if _num(row, "p_over") is not None:
         out.update(line=row["total_line"], over=row["p_over"])
+    if _num(row, "total_raw") is not None:  # ajustado por bajas: el total del modelo sin ellas
+        out["total_no_injuries"] = round(float(row["total_raw"]), 1)
     return out
 
 

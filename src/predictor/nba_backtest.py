@@ -186,7 +186,9 @@ def evaluate_points(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...]) -
         line = w["total_line"].to_numpy(float)
         played = tot != line  # con línea entera, el empate devuelve la apuesta: fuera
         over = (tot > line)[played].astype(float)
-        pm, pf = w["p_over"].to_numpy(float)[played], w["fair_over"].to_numpy(float)[played]
+        # La probabilidad publicada: con las bajas registradas antes del partido si las hay.
+        pub = w["p_over_inj"].fillna(w["p_over"]) if "p_over_inj" in w else w["p_over"]
+        pm, pf = pub.to_numpy(float)[played], w["fair_over"].to_numpy(float)[played]
         res["vs_pinnacle"] = {
             "games": int(len(w)),
             "mae_model": _errors(w["total_pred"].to_numpy(float), tot)["mae"],
