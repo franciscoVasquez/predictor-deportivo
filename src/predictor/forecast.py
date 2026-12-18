@@ -29,8 +29,11 @@ class ModelSettings:
                            shots_weight=self.shots_weight, sharpen=self.sharpen)
 
     @classmethod
-    def from_config(cls, cfg: Mapping[str, Any]) -> "ModelSettings":
-        m = cfg["model"]
+    def from_config(cls, cfg: Mapping[str, Any], league: str | None = None) -> "ModelSettings":
+        """Parámetros de ``model``; con ``league``, los de ``model.leagues.<liga>`` los sustituyen."""
+        m = dict(cfg["model"])
+        if league is not None:
+            m.update((m.get("leagues") or {}).get(league) or {})
         return cls(kind=m["type"], ridge=float(m["ridge"]), max_goals=int(m["max_goals"]),
                    window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]),
                    shots_weight=float(m.get("shots_weight", 0.0)), sharpen=float(m.get("sharpen", 1.0)))
