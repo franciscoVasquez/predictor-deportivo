@@ -31,6 +31,7 @@ from predictor.forecast import ModelSettings, add_market, fit_current, predict_f
 from predictor.env import MissingApiKeyError, require_key
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel
+from predictor.models.nba_win import WinModel
 from predictor.nba_backtest import evaluate_nba, evaluate_points
 from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
@@ -238,13 +239,15 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     margin = cfg["odds"]["margin_method"]
     model = EloModel.from_config(cfg)
     points = PointsModel.from_config(cfg)
+    win = WinModel.from_config(cfg)
     preds, upcoming, recent = predict_nba(
         games, odds_history, model, pd.Timestamp(now), days_ahead=int(n["upcoming_days"]),
         n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin,
-        points=points)
+        points=points, win=win)
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
                   "points": {k: n["points"][k] for k in ("time_decay_xi", "ridge", "window_days")},
+                  "win": {"elo_weight": win.elo_weight, "prob_scale": win.prob_scale},
                   "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
     injuries, injuries_updated = load_injuries(cfg, status)
     unknown = set(injuries or {}) - (set(games.home) | set(games.away))
@@ -254,9 +257,9 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     impacts, adj_info = None, None
     adj = nba_inj.InjuryAdjustment.from_config(cfg, root=ROOT)
     if injuries is not None:
-        upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, model,
+        upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, win,
                                                           threshold, now, status)
-    preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), model, adj.total_factor)
+    preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), win, adj.total_factor)
     write_json(out_dir / "predictions_NBA.json",
                nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
                            impacts, adj_info))
@@ -271,7 +274,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
 
 
 def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, games: pd.DataFrame,
-                        upcoming: pd.DataFrame, injuries: dict[str, list[dict[str, Any]]], model: EloModel,
+                        upcoming: pd.DataFrame, injuries: dict[str, list[dict[str, Any]]], model: WinModel,
                         threshold: float, now: datetime, status: StatusTracker
                         ) -> tuple[pd.DataFrame, dict[str, Any] | None, dict[str, Any] | None]:
     """Ajusta los próximos partidos por las bajas. Si ESPN falla, los deja como estaban."""

@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+from scipy.stats import t as student_t
 
 from predictor.backtest import brier, log_loss
 
@@ -170,7 +171,9 @@ def league_block(df: pd.DataFrame, recent_n: int) -> dict[str, Any]:
         "since": df.date.min(), "until": df.date.max(), "book": _first(df.book.dropna()),
         "model": _metrics(model, onehot, binary),
         "with_book": {"model": _metrics(model[with_book], onehot[with_book], binary),
-                      "book": _metrics(_probs(df[with_book], "fair"), onehot[with_book], binary)},
+                      "book": _metrics(_probs(df[with_book], "fair"), onehot[with_book], binary),
+                      "diff": paired_diff(_ll_terms(model[with_book], onehot[with_book]),
+                                          _ll_terms(_probs(df[with_book], "fair"), onehot[with_book]))},
     }
     weeks: list[dict[str, Any]] = []
     cm: list[float] = []
@@ -196,6 +199,25 @@ def league_block(df: pd.DataFrame, recent_n: int) -> dict[str, Any]:
     out["weeks"] = weeks
     out["recent"] = [_recent_row(r) for r in df.tail(recent_n).iloc[::-1].to_dict("records")]
     return out
+
+
+def paired_diff(model_terms: Iterable[float], book_terms: Iterable[float],
+                level: float = 0.95) -> dict[str, Any] | None:
+    """Diferencia de log loss modelo − casa en los mismos partidos, con su intervalo de confianza.
+
+    Es la media de las diferencias partido a partido ± t · error típico, con la t de Student de
+    n − 1 grados de libertad (con 20 partidos, 2,09 en vez del 1,96 de la normal: más prudente
+    con muestras pequeñas). No depende de una semilla aleatoria. Negativa = el modelo va mejor.
+    Si el intervalo incluye el 0, la diferencia aún no se distingue del azar. Con menos de 2
+    partidos no hay intervalo.
+    """
+    d = np.asarray(list(model_terms), float) - np.asarray(list(book_terms), float)
+    if len(d) < 2:
+        return None
+    mean, se = float(d.mean()), float(d.std(ddof=1) / np.sqrt(len(d)))
+    half = float(student_t.ppf(0.5 + level / 2, len(d) - 1)) * se
+    return {"matches": int(len(d)), "log_loss": mean, "se": se, "low": mean - half, "high": mean + half,
+            "significant": bool(mean + half < 0 or mean - half > 0)}
 
 
 def _ll_terms(probs: np.ndarray, onehot: np.ndarray, eps: float = 1e-15) -> list[float]:
