@@ -80,3 +80,42 @@ def test_promoted_prior_is_negative_for_weak_newcomers() -> None:
     att, dfn = promoted_prior(pd.DataFrame(rows))
     assert att < 0 and dfn < 0
     assert promoted_prior(pd.DataFrame(rows)[lambda d: d.season == "2122"]) is None
+
+
+def test_shots_weight_mixes_goals_and_shots_on_target() -> None:
+    df = pd.DataFrame({"home": ["A", "B"], "away": ["B", "A"], "home_goals": [2, 0],
+                       "away_goals": [0, 1], "home_sot": [4, 2], "away_sot": [np.nan, 4]})
+    m = PoissonModel(shots_weight=0.5)
+    yh, ya = df.home_goals.to_numpy(float), df.away_goals.to_numpy(float)
+    th, ta = m._targets(df, yh, ya, np.ones(2))
+    # solo el 2.º partido tiene los dos tiros: conversión = (0 + 1) / (2 + 4)
+    assert m.conversion == pytest.approx(1 / 6)
+    assert th.tolist() == pytest.approx([2.0, 0.5 * 0 + 0.5 * 2 / 6])
+    assert ta.tolist() == pytest.approx([0.0, 0.5 * 1 + 0.5 * 4 / 6])
+    # sin peso o sin columnas: los goles tal cual
+    assert PoissonModel()._targets(df, yh, ya, np.ones(2))[0] is yh
+    assert PoissonModel(shots_weight=0.5)._targets(df.drop(columns="home_sot"), yh, ya,
+                                                   np.ones(2))[0] is yh
+
+
+def test_shots_on_target_drive_ratings() -> None:
+    # Mismos goles para todos; el equipo A tira mucho más a puerta
+    rows = [{"home": h, "away": a, "home_goals": 1, "away_goals": 1,
+             "home_sot": 8 if h == "A" else 4, "away_sot": 8 if a == "A" else 4}
+            for _ in range(10) for h in "ABC" for a in "ABC" if h != a]
+    df = pd.DataFrame(rows)
+    plain = PoissonModel(ridge=0.1).fit(df)
+    shots = PoissonModel(ridge=0.1, shots_weight=0.6).fit(df)
+    assert plain.attack["A"] == pytest.approx(plain.attack["B"], abs=1e-3)
+    assert shots.attack["A"] > shots.attack["B"] + 0.1
+
+
+def test_sharpen_stretches_goal_ratio_keeping_geometric_mean() -> None:
+    df, _, _ = simulate(20)
+    m = PoissonModel(ridge=1.0).fit(df)
+    lh, la = m.expected_goals("T7", "T0")
+    m.sharpen = 1.5
+    sh, sa = m.expected_goals("T7", "T0")
+    assert sh * sa == pytest.approx(lh * la)
+    assert np.log(sh / sa) == pytest.approx(1.5 * np.log(lh / la))
+    assert m.predict("T7", "T0").home > PoissonModel.predict_from_goals(m, lh, la).home

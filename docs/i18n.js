@@ -120,9 +120,14 @@ const I18N = {
     "league.noMatches": `No hay próximos partidos publicados todavía. football-data.co.uk publica cada jornada
       con unos días de antelación; la web se actualiza automáticamente.`,
     "legend.bet365": "* Bet365 sin margen",
-    "league.flagged": (thr) => `Se marcan los partidos en los que el modelo da a un resultado más de
-      ${thr} puntos por encima de Bet365. En el backtest, apostar a esas diferencias
-      ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).`,
+    "league.flagged": (thr, fav) => fav
+      ? `Se marcan los partidos en los que el modelo da al favorito de Bet365 más de ${thr} puntos por
+        encima de la casa. Es la regla que menos perdía en las temporadas de prueba del backtest: marcar
+        cualquier resultado con más de 5 puntos perdía bastante más, sobre todo con los no favoritos. Aun así,
+        ninguna regla ha ganado dinero con claridad: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).`
+      : `Se marcan los partidos en los que el modelo da a un resultado más de
+        ${thr} puntos por encima de Bet365. En el backtest, apostar a esas diferencias
+        ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).`,
     "league.injuries": (src) => `<b>Bajas</b>: lesionados, sancionados y dudosos (con su probabilidad de jugar) según
       ${src}. Pasa el ratón (o mantén pulsado) sobre un jugador para ver el detalle.`,
     "league.injuriesFailed": "No se han podido descargar las bajas en esta actualización: el modelo va sin ajustar.",
@@ -369,10 +374,16 @@ const I18N = {
         y con las de cierre.`,
       `El modelo queda <b>por detrás de Bet365</b>, como era de esperar: la casa incorpora lesiones, alineaciones y
         mucha más información. El objetivo es acercarse, no superarla.`,
-      `El <b>ROI</b> apuesta 1 unidad a cada resultado en el que el modelo supera a Bet365 en más de
-        ${p.threshold} puntos. Es negativo: esas diferencias suelen ser errores del modelo.`,
-      `Parámetros: ${p.type}, decaimiento ξ = ${p.xi}/día, ventana de ${p.window} días. Se eligieron con este mismo
-        backtest, así que las cifras son algo optimistas.`,
+      p.fav
+        ? `El <b>ROI</b> apuesta 1 unidad al favorito de Bet365 cuando el modelo le da más de ${p.threshold} puntos
+          por encima de la casa. La regla se eligió con 2023-24 y 2024-25 y en las temporadas siguientes perdía un
+          poco: esas diferencias suelen ser errores del modelo, no oportunidades.`
+        : `El <b>ROI</b> apuesta 1 unidad a cada resultado en el que el modelo supera a Bet365 en más de
+          ${p.threshold} puntos. Es negativo: esas diferencias suelen ser errores del modelo.`,
+      `Parámetros: ${p.type}, decaimiento ξ = ${p.xi}/día, ventana de ${p.window} días${p.shots
+        ? `, tiros a puerta con un peso del ${p.shots} % y confianza en los favoritos ×${p.sharpen}` : ""}.
+        Se eligieron con las temporadas 2023-24 y 2024-25 de este mismo backtest, así que en ellas las cifras
+        son algo optimistas.`,
     ],
     "perf.injTitle": "Ajuste por bajas",
     "perf.injEmptyFootball": `El ajuste por bajas de cada partido se guarda antes de jugarse desde el 14 de diciembre de 2026.
@@ -448,7 +459,7 @@ const I18N = {
 
     // ---------------------------------------------------------------- resumen de cabecera
     "sum.toPlay": (n, per) => `<b>${n}</b> partidos por jugar <span class="small">(${per})</span>`,
-    "sum.flagged": (n, thr) => `<b>${n}</b> con el modelo a más de ${thr} puntos de la casa`,
+    "sum.flagged": (n) => `<b>${n}</b> marcados como valor`,
 
     // ---------------------------------------------------------------- hoy
     "today.title": "Lo que se juega",
@@ -598,9 +609,14 @@ const I18N = {
     "league.noMatches": `No upcoming matches published yet. football-data.co.uk publishes each matchday
       a few days in advance; the site updates automatically.`,
     "legend.bet365": "* Bet365 without margin",
-    "league.flagged": (thr) => `Matches are flagged when the model gives an outcome more than
-      ${thr} points above Bet365. In the backtest, betting on those gaps has lost money:
-      the bookmaker is almost always right (see <a href="#perf">Performance</a>).`,
+    "league.flagged": (thr, fav) => fav
+      ? `Matches are flagged when the model gives the Bet365 favourite more than ${thr} points above the
+        bookmaker. It is the rule that lost least in the test seasons of the backtest: flagging any outcome more
+        than 5 points above lost much more, especially on the underdogs. Even so, no rule has clearly made
+        money: the bookmaker is almost always right (see <a href="#perf">Performance</a>).`
+      : `Matches are flagged when the model gives an outcome more than
+        ${thr} points above Bet365. In the backtest, betting on those gaps has lost money:
+        the bookmaker is almost always right (see <a href="#perf">Performance</a>).`,
     "league.injuries": (src) => `<b>Absences</b>: injured, suspended and doubtful players (with their chance of playing)
       according to ${src}. Hover over (or long-press) a player to see the details.`,
     "league.injuriesFailed": "Absences could not be downloaded in this update: the model is unadjusted.",
@@ -845,10 +861,16 @@ const I18N = {
         and the closing odds.`,
       `The model is <b>behind Bet365</b>, as expected: the bookmaker factors in injuries, line-ups and
         much more information. The goal is to get close, not to beat it.`,
-      `The <b>ROI</b> bets 1 unit on every outcome where the model beats Bet365 by more than
-        ${p.threshold} points. It is negative: those gaps are usually model errors.`,
-      `Parameters: ${p.type}, decay ξ = ${p.xi}/day, ${p.window}-day window. They were chosen with this same
-        backtest, so the figures are somewhat optimistic.`,
+      p.fav
+        ? `The <b>ROI</b> bets 1 unit on the Bet365 favourite when the model gives it more than ${p.threshold}
+          points above the bookmaker. The rule was chosen with 2023-24 and 2024-25 and lost a little in the
+          following seasons: those gaps are usually model errors, not opportunities.`
+        : `The <b>ROI</b> bets 1 unit on every outcome where the model beats Bet365 by more than
+          ${p.threshold} points. It is negative: those gaps are usually model errors.`,
+      `Parameters: ${p.type}, decay ξ = ${p.xi}/day, ${p.window}-day window${p.shots
+        ? `, shots on target weighted at ${p.shots}% and confidence in favourites ×${p.sharpen}` : ""}.
+        They were chosen with the 2023-24 and 2024-25 seasons of this same backtest, so the figures for those
+        seasons are somewhat optimistic.`,
     ],
     "perf.injTitle": "Absence adjustment",
     "perf.injEmptyFootball": `Each match's absence adjustment has been saved before kick-off since 14 December 2026.
@@ -923,7 +945,7 @@ const I18N = {
 
     // ---------------------------------------------------------------- header summary
     "sum.toPlay": (n, per) => `<b>${n}</b> matches to play <span class="small">(${per})</span>`,
-    "sum.flagged": (n, thr) => `<b>${n}</b> with the model more than ${thr} points from the bookmaker`,
+    "sum.flagged": (n) => `<b>${n}</b> flagged as value`,
 
     // ---------------------------------------------------------------- today
     "today.title": "What's on",

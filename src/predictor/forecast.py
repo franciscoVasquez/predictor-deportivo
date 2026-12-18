@@ -11,7 +11,7 @@ import pandas as pd
 from predictor.backtest import season_priors, time_weights
 from predictor.models import build_model
 from predictor.models.poisson import PoissonModel
-from predictor.odds import fair_probs, value
+from predictor.odds import fair_probs, value, value_mask
 
 
 @dataclass(frozen=True)
@@ -21,12 +21,19 @@ class ModelSettings:
     max_goals: int
     window_days: int
     xi: float
+    shots_weight: float = 0.0
+    sharpen: float = 1.0
+
+    def build(self) -> PoissonModel:
+        return build_model(self.kind, ridge=self.ridge, max_goals=self.max_goals,
+                           shots_weight=self.shots_weight, sharpen=self.sharpen)
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any]) -> "ModelSettings":
         m = cfg["model"]
         return cls(kind=m["type"], ridge=float(m["ridge"]), max_goals=int(m["max_goals"]),
-                   window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]))
+                   window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]),
+                   shots_weight=float(m.get("shots_weight", 0.0)), sharpen=float(m.get("sharpen", 1.0)))
 
 
 def fit_current(history: pd.DataFrame, fixtures: pd.DataFrame, settings: ModelSettings,
@@ -38,13 +45,13 @@ def fit_current(history: pd.DataFrame, fixtures: pd.DataFrame, settings: ModelSe
     current = history[history.season == season]
     teams = set(current.home) | set(current.away) | set(fixtures.home) | set(fixtures.away)
     weights = time_weights(train["date"], ref_date, settings.xi) if settings.xi else None
-    model = build_model(settings.kind, ridge=settings.ridge, max_goals=settings.max_goals)
+    model = settings.build()
     return model.fit(train, weights=weights, teams=sorted(teams),
                      priors=season_priors(history, season, teams))
 
 
 def predict_fixtures(model: PoissonModel, fixtures: pd.DataFrame, *, value_threshold: float,
-                     margin_method: str = "proportional") -> pd.DataFrame:
+                     market_favorite_only: bool = False, margin_method: str = "proportional") -> pd.DataFrame:
     """Añade probabilidades del modelo, de Bet365 sin margen y el valor a cada partido."""
     preds = [model.predict(r.home, r.away) for r in fixtures.itertuples(index=False)]
     out = fixtures.copy()
@@ -55,12 +62,17 @@ def predict_fixtures(model: PoissonModel, fixtures: pd.DataFrame, *, value_thres
     out["xg_home_pred"] = [p.xg_home for p in preds]
     out["xg_away_pred"] = [p.xg_away for p in preds]
     out["top_score"] = [p.top_score for p in preds]
-    return add_market(out, value_threshold=value_threshold, margin_method=margin_method)
+    return add_market(out, value_threshold=value_threshold, market_favorite_only=market_favorite_only,
+                      margin_method=margin_method)
 
 
-def add_market(df: pd.DataFrame, *, value_threshold: float,
+def add_market(df: pd.DataFrame, *, value_threshold: float, market_favorite_only: bool = False,
                margin_method: str = "proportional") -> pd.DataFrame:
-    """Columnas fair_* (Bet365 sin margen), value_* y flag (resultado con más valor > umbral)."""
+    """Columnas fair_* (Bet365 sin margen), value_* y flag (resultado marcado con más valor).
+
+    Un resultado se marca si P_modelo − P_justa > ``value_threshold`` y, con
+    ``market_favorite_only``, además es el favorito de la casa (``odds.value_mask``).
+    """
     out = df.copy()
     fair = fair_probs(out[["b365_home", "b365_draw", "b365_away"]].to_numpy(float), margin_method)
     model = out[["p_home", "p_draw", "p_away"]].to_numpy(float)
@@ -73,10 +85,11 @@ def add_market(df: pd.DataFrame, *, value_threshold: float,
     out["value_over25"] = out["p_over25"] - out["fair_over25"]
 
     names = ("home", "draw", "away")
+    mask = value_mask(model, fair, value_threshold, market_favorite_only)
     flags = []
-    for row in val:
-        k = int(np.argmax(np.where(np.isnan(row), -np.inf, row)))
-        flags.append(names[k] if row[k] > value_threshold else None)
+    for row, ok in zip(val, mask):
+        k = int(np.argmax(np.where(ok, row, -np.inf)))
+        flags.append(names[k] if ok[k] else None)
     # dtype object: pandas 3 convertiría None en NaN al inferir una columna de texto
     out["flag"] = pd.Series(flags, index=out.index, dtype=object)
     return out

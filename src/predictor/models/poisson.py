@@ -6,6 +6,16 @@
 Se ajusta por máxima verosimilitud ponderada (los pesos permiten el decaimiento
 temporal de Dixon-Coles) con una penalización L2 que encoge cada equipo hacia su
 prior: 0 (equipo medio) o el prior de ascendidos si el equipo acaba de subir.
+
+Con ``shots_weight`` > 0 la parte de Poisson no se ajusta a los goles sino a una mezcla de goles y
+tiros a puerta convertidos en goles (``conversión · tiros a puerta``, con la conversión media del
+entrenamiento): los tiros son más estables que los goles y dicen antes quién genera ocasiones.
+Los partidos sin tiros a puerta usan sus goles. La corrección de marcadores bajos de Dixon-Coles
+sigue usando los goles reales.
+
+Con ``sharpen`` ≠ 1 la diferencia entre los goles esperados de los dos equipos se estira (> 1) o
+se encoge (< 1) en escala log, conservando su media geométrica: es la recalibración de la confianza
+del modelo (con la penalización hacia el prior, el modelo infravaloraba a los favoritos claros).
 """
 
 from __future__ import annotations
@@ -36,6 +46,9 @@ class MatchPrediction:
 class PoissonModel:
     ridge: float = 1.0
     max_goals: int = 10
+    shots_weight: float = 0.0   # peso de los tiros a puerta en el objetivo (0 = solo goles)
+    sharpen: float = 1.0        # factor sobre log(λ_local / λ_visitante) al predecir
+    conversion: float = float("nan")  # goles por tiro a puerta en el entrenamiento
     mu: float = 0.0
     home_adv: float = 0.0
     attack: dict[str, float] = field(default_factory=dict)
@@ -67,14 +80,15 @@ class PoissonModel:
         yh = matches["home_goals"].to_numpy(float)
         ya = matches["away_goals"].to_numpy(float)
         w = np.ones(len(matches)) if weights is None else np.asarray(weights, float)
+        th, ta = self._targets(matches, yh, ya, w)
 
         x0 = np.zeros(2 + 2 * n + self.n_extra)
-        x0[0] = np.log(max((yh @ w + ya @ w) / (2 * w.sum()), 1e-3)) if len(w) else 0.0
+        x0[0] = np.log(max((th @ w + ta @ w) / (2 * w.sum()), 1e-3)) if len(w) else 0.0
         x0[2:2 + n], x0[2 + n:2 + 2 * n] = pa, pd_
         x0[2 + 2 * n:] = self._extra_init()
         bounds = [(None, None)] * (2 + 2 * n) + self._extra_bounds()
 
-        res = minimize(self._objective, x0, args=(h, a, yh, ya, w, n, pa, pd_),
+        res = minimize(self._objective, x0, args=(h, a, th, ta, yh, ya, w, n, pa, pd_),
                        jac=True, method="L-BFGS-B", bounds=bounds)
         if not np.isfinite(res.fun):
             raise RuntimeError(f"El ajuste de {type(self).__name__} no converge: {res.message}")
@@ -86,15 +100,33 @@ class PoissonModel:
         self.priors = priors
         return self
 
-    def _objective(self, x, h, a, yh, ya, w, n, pa, pd_):
+    def _targets(self, matches: pd.DataFrame, yh: np.ndarray, ya: np.ndarray,
+                 w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Objetivo de la parte de Poisson: goles, o mezcla de goles y tiros a puerta."""
+        self.conversion = float("nan")
+        if self.shots_weight <= 0 or not {"home_sot", "away_sot"} <= set(matches.columns):
+            return yh, ya
+        sh = pd.to_numeric(matches["home_sot"], errors="coerce").to_numpy(float)
+        sa = pd.to_numeric(matches["away_sot"], errors="coerce").to_numpy(float)
+        ok = np.isfinite(sh) & np.isfinite(sa)
+        shots = (sh[ok] + sa[ok]) @ w[ok]
+        if not ok.any() or shots <= 0:
+            return yh, ya
+        self.conversion = float((yh[ok] + ya[ok]) @ w[ok] / shots)
+        k = self.shots_weight
+        th = np.where(ok, (1 - k) * yh + k * self.conversion * np.nan_to_num(sh), yh)
+        ta = np.where(ok, (1 - k) * ya + k * self.conversion * np.nan_to_num(sa), ya)
+        return th, ta
+
+    def _objective(self, x, h, a, th, ta, yh, ya, w, n, pa, pd_):
         mu, home = x[0], x[1]
         att, dfn, extra = x[2:2 + n], x[2 + n:2 + 2 * n], x[2 + 2 * n:]
         log_lh = mu + home + att[h] - dfn[a]
         log_la = mu + att[a] - dfn[h]
         lh, la = np.exp(log_lh), np.exp(log_la)
-        nll = np.sum(w * (lh - yh * log_lh + la - ya * log_la))
+        nll = np.sum(w * (lh - th * log_lh + la - ta * log_la))
         nll += self.ridge * (np.sum((att - pa) ** 2) + np.sum((dfn - pd_) ** 2))
-        gh, ga = w * (lh - yh), w * (la - ya)
+        gh, ga = w * (lh - th), w * (la - ta)
 
         # Término adicional de log-verosimilitud (p. ej. la corrección τ de Dixon-Coles)
         ll_add, d_lh, d_la, d_extra = self._extra_loglik(extra, lh, la, yh, ya)
@@ -142,8 +174,12 @@ class PoissonModel:
     def expected_goals(self, home: str, away: str) -> tuple[float, float]:
         ah, dh = self._team(home)
         aa, da = self._team(away)
-        return (float(np.exp(self.mu + self.home_adv + ah - da)),
-                float(np.exp(self.mu + aa - dh)))
+        log_lh = self.mu + self.home_adv + ah - da
+        log_la = self.mu + aa - dh
+        if self.sharpen != 1.0:
+            mid, half = (log_lh + log_la) / 2, self.sharpen * (log_lh - log_la) / 2
+            log_lh, log_la = mid + half, mid - half
+        return float(np.exp(log_lh)), float(np.exp(log_la))
 
     def score_matrix(self, home: str, away: str) -> np.ndarray:
         """Matriz P[i, j] = P(local marca i, visitante marca j), i, j ∈ 0..max_goals."""

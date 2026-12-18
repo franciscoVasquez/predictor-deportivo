@@ -29,8 +29,10 @@ def test_gradient_matches_finite_differences() -> None:
     names = sorted(set(df.home))
     idx = {t: i for i, t in enumerate(names)}
     n = len(names)
+    yh, ya = df.home_goals.to_numpy(float), df.away_goals.to_numpy(float)
+    # Objetivo de Poisson no entero (mezcla con tiros a puerta) y goles reales para la τ
     args = (df.home.map(idx).to_numpy(), df.away.map(idx).to_numpy(),
-            df.home_goals.to_numpy(float), df.away_goals.to_numpy(float),
+            0.7 * yh + 0.4, 0.7 * ya + 0.3, yh, ya,
             np.linspace(0.5, 1.0, len(df)), n, np.full(n, -0.1), np.zeros(n))
     rng = np.random.default_rng(3)
     x = np.concatenate([[0.1, 0.2], rng.normal(0, 0.2, 2 * n), [-0.08]])

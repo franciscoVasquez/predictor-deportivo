@@ -36,7 +36,9 @@ def main() -> None:
     bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=args.window,
                           refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
                           xi=args.xi)
-    factory = lambda: build_model(args.model, ridge=args.ridge, max_goals=m["max_goals"])  # noqa: E731
+    factory = lambda: build_model(args.model, ridge=args.ridge, max_goals=m["max_goals"],  # noqa: E731
+                                  shots_weight=float(m.get("shots_weight", 0.0)),
+                                  sharpen=float(m.get("sharpen", 1.0)))
     print(f"Modelo {args.model} | ridge={args.ridge} xi={args.xi} ventana={args.window} días")
 
     out_dir = ROOT / "data" / "backtest"
@@ -51,7 +53,8 @@ def main() -> None:
 
 
 def report(name: str, preds: pd.DataFrame, cfg: dict) -> None:
-    res = evaluate(preds, value_threshold=cfg["odds"]["value_threshold"],
+    fv = cfg["odds"]["football_value"]
+    res = evaluate(preds, value_threshold=fv["threshold"], market_favorite_only=fv["market_favorite_only"],
                    margin_method=cfg["odds"]["margin_method"],
                    bins=cfg["backtest"]["calibration_bins"])
     print(f"\n== {name}: {res['matches']} partidos")

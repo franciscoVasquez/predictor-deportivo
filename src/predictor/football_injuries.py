@@ -128,7 +128,7 @@ def adjusted_goals(lh: float, la: float, red_home: float, red_away: float,
 
 def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, Any]], model: PoissonModel,
                    adj: FootballInjuryAdjustment | None = None, *, value_threshold: float,
-                   margin_method: str = "proportional") -> pd.DataFrame:
+                   market_favorite_only: bool = False, margin_method: str = "proportional") -> pd.DataFrame:
     """Recalcula goles esperados, 1X2, más/menos 2,5, marcador más probable y valor con las bajas.
 
     La predicción sin bajas se conserva en las columnas ``*_raw``.
@@ -151,7 +151,8 @@ def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, An
     out["top_score"] = [p.top_score for p in preds]
     if "b365_home" not in out:
         return out
-    return add_market(out, value_threshold=value_threshold, margin_method=margin_method)
+    return add_market(out, value_threshold=value_threshold, market_favorite_only=market_favorite_only,
+                      margin_method=margin_method)
 
 
 def market_gap(df: pd.DataFrame) -> dict[str, Any] | None:

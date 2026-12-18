@@ -22,6 +22,13 @@ La NBA necesita dos claves gratuitas: `BALLDONTLIE_API_KEY` ([balldontlie](https
 (`CLAVE=valor`, ignorado por git); en Actions, en GitHub Secrets. Sin ellas el pipeline omite la NBA con
 un aviso y actualiza solo el fútbol.
 
+El Dixon-Coles del fútbol no se ajusta solo a los goles: el objetivo de la parte de Poisson es un 70 % goles
+y un 30 % tiros a puerta por la conversión media (football-data trae `HST`/`AST`), y al predecir se estira
+un 25 % la diferencia entre los goles esperados de los dos equipos, porque el modelo se quedaba corto con
+los favoritos. Un partido se marca como «valor» si el modelo da al favorito de Bet365 más de 3 puntos que la
+casa sin margen. Los tres parámetros se eligieron con las temporadas 2023-24 y 2024-25 y se midieron en
+2025-26 y 2026-27 (detalle en `config.yaml` → `model` y `odds.football_value`).
+
 El Elo de los próximos partidos NBA se ajusta por las bajas (`src/predictor/nba_injuries.py`): con las
 bajas y las estadísticas de la temporada de cada jugador de ESPN (JSON sin clave, no oficial), cada baja
 resta puntos según su Game Score por encima de un suplente, la probabilidad de que no juegue y la parte de

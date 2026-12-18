@@ -29,7 +29,6 @@ from predictor.data.football_data import (FootballDataError, FootballDataSetting
 from predictor.export import iso, league_payload, write_json
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
-from predictor.models import build_model
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel
 from predictor.nba_backtest import evaluate_nba, evaluate_points
@@ -87,13 +86,16 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=ms.window_days,
                           refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
                           xi=ms.xi)
-    threshold = float(cfg["odds"]["value_threshold"])
+    fv = cfg["odds"]["football_value"]
+    # Regla de «valor» del fútbol: umbral y, opcionalmente, solo el favorito de la casa
+    vrule = {"value_threshold": float(fv["threshold"]),
+             "market_favorite_only": bool(fv["market_favorite_only"])}
     margin = cfg["odds"]["margin_method"]
     out_dir = ROOT / cfg["output"]["dir"]
     n_recent = int(cfg["output"]["recent_matches"])
     model_info = {"type": ms.kind, "ridge": ms.ridge, "time_decay_xi": ms.xi,
-                  "train_window_days": ms.window_days, "value_threshold": threshold,
-                  "margin_method": margin}
+                  "train_window_days": ms.window_days, "shots_weight": ms.shots_weight,
+                  "sharpen": ms.sharpen, **vrule, "margin_method": margin}
 
     try:
         histories = {lg: load_history(fd, lg, refresh_current=not args.no_refresh) for lg in fd.leagues}
@@ -119,12 +121,12 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         model = fit_current(hist, fx, ms, ref)
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
-        upcoming = predict_fixtures(model, fx, value_threshold=threshold, margin_method=margin)
+        upcoming = predict_fixtures(model, fx, **vrule, margin_method=margin)
         fpl = load_football_injuries(cfg, league, hist, status)
         impacts, adj_info = None, None
         if fpl.stats is not None:
             upcoming, impacts, adj_info = adjust_football_injuries(cfg, league, model, upcoming, fpl.stats,
-                                                                   hist, threshold, margin, now)
+                                                                   hist, vrule, margin, now)
         if adj_info is not None or fpl.source is not None:
             ev = football_injury_eval(cfg, league, hist, margin)
             if ev is not None:
@@ -133,16 +135,15 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
 
         recent = pd.DataFrame()
         if not args.skip_backtest:
-            factory = lambda: build_model(ms.kind, ridge=ms.ridge, max_goals=ms.max_goals)  # noqa: E731
-            preds = walk_forward(hist, factory, bt)
+            preds = walk_forward(hist, ms.build, bt)
             all_bt.append(preds)
-            summary["leagues"][league] = league_summary(name, preds, threshold, margin, b)
+            summary["leagues"][league] = league_summary(name, preds, vrule, margin, b)
             current = preds[preds.season == preds.season.max()]
-            recent = add_market(current.tail(n_recent), value_threshold=threshold,
+            recent = add_market(current.tail(n_recent), **vrule,
                                 margin_method=margin).iloc[::-1]
 
         form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
-        prov = provisional(league, model, hist, all_fixtures, form_df, threshold, margin, today,
+        prov = provisional(league, model, hist, all_fixtures, form_df, vrule, margin, today,
                            lag_limit, status)
         if len(prov):
             recent = pd.concat([prov, recent], ignore_index=True) if len(recent) else prov
@@ -157,7 +158,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     previous = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
     if all_bt:
         summary["leagues"]["ALL"] = league_summary("Total", pd.concat(all_bt, ignore_index=True),
-                                                   threshold, margin, b)
+                                                   vrule, margin, b)
     else:
         # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
         summary = previous or summary
@@ -357,13 +358,13 @@ def load_football_injuries(cfg: dict[str, Any], league: str, hist: pd.DataFrame,
 
 
 def adjust_football_injuries(cfg: dict[str, Any], league: str, model: Any, upcoming: pd.DataFrame,
-                             stats: pd.DataFrame, hist: pd.DataFrame, threshold: float, margin: str,
+                             stats: pd.DataFrame, hist: pd.DataFrame, vrule: dict[str, Any], margin: str,
                              now: datetime) -> tuple[pd.DataFrame, dict[str, Any], dict[str, Any]]:
     """Ajusta los goles esperados de los próximos partidos por las bajas y guarda el registro."""
     icfg = cfg["football"]["injuries"][league]
     adj = fb_inj.FootballInjuryAdjustment.from_config(icfg["adjustment"], root=ROOT)
     impacts = fb_inj.team_impacts(stats, adj, fb_inj.team_games_played(hist))
-    adjusted = fb_inj.apply_injuries(upcoming, impacts, model, adj, value_threshold=threshold,
+    adjusted = fb_inj.apply_injuries(upcoming, impacts, model, adj, **vrule,
                                      margin_method=margin)
     fb_inj.append_history(adjusted, now, adj.history_path)
     gap = fb_inj.market_gap(adjusted)
@@ -394,7 +395,7 @@ def football_injury_eval(cfg: dict[str, Any], league: str, hist: pd.DataFrame,
 
 
 def provisional(league: str, model: Any, hist: pd.DataFrame, all_fixtures: pd.DataFrame,
-                espn: pd.DataFrame | None, threshold: float, margin: str, today: date, lag_limit: int,
+                espn: pd.DataFrame | None, vrule: dict[str, Any], margin: str, today: date, lag_limit: int,
                 status: StatusTracker) -> pd.DataFrame:
     """Resultados que ESPN ya tiene y football-data aún no, con la predicción del modelo (vacío si no hay).
 
@@ -408,7 +409,7 @@ def provisional(league: str, model: Any, hist: pd.DataFrame, all_fixtures: pd.Da
     prov = provisional_results(espn, all_fixtures, hist, league)
     if prov.empty:
         return prov
-    prov = predict_fixtures(model, prov, value_threshold=threshold, margin_method=margin)
+    prov = predict_fixtures(model, prov, **vrule, margin_method=margin)
     days = lag_days(prov, today)
     log.info("%s: %d resultados provisionales de ESPN (football-data publica hasta el %s)",
              league, len(prov), last.date())
@@ -544,14 +545,14 @@ def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: 
              payload["logged"], payload["played"], payload["pending"])
 
 
-def league_summary(name: str, preds: pd.DataFrame, threshold: float, margin: str,
+def league_summary(name: str, preds: pd.DataFrame, vrule: dict[str, Any], margin: str,
                    b: dict[str, Any]) -> dict[str, Any]:
-    res = evaluate(preds, value_threshold=threshold, margin_method=margin,
+    res = evaluate(preds, **vrule, margin_method=margin,
                    bins=b["calibration_bins"])
     res["name"] = name
     res["by_season"] = []
     for season, grp in preds.groupby("season"):
-        r = evaluate(grp, value_threshold=threshold, margin_method=margin, bins=b["calibration_bins"])
+        r = evaluate(grp, **vrule, margin_method=margin, bins=b["calibration_bins"])
         res["by_season"].append({"season": season, "matches": r["matches"],
                                  "model_log_loss": r["model"]["log_loss"],
                                  "bet365_log_loss": r["bet365_open"]["log_loss"],
