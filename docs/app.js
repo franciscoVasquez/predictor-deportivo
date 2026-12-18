@@ -290,11 +290,26 @@ function nbaCard(m) {
         <div title="${esc(t("nba.spreadTitle"))}">${t("nba.spread")}<b>${spreadText(m.model.spread, m.home, m.away)}</b></div>
         <div title="${esc(t("nba.eloTitle"))}">Elo<b>${Math.round(m.model.elo_home)}–${Math.round(m.model.elo_away)}</b></div>
         <div title="${esc(t("nba.b2bTitle"))}">Back-to-back<b>${b2b.length ? esc(joinAnd(b2b)) : t("nba.no")}</b></div>
+        ${pointsFacts(m)}
       </div>
       ${values}
       ${adjusted}
       ${injuriesBlock(m)}
     </article>`;
+}
+
+// Puntos esperados (modelo de puntos para el total, Elo para la diferencia), como los goles del fútbol.
+function pointsFacts(m) {
+  const p = m.points;
+  if (!p) return "";
+  const fair = m.pinnacle_total?.fair_prob;
+  const over = p.line != null
+    ? `<div title="${esc(t("nba.overTitle"))}">${t("nba.over", dec(p.line, 1))}<b>${pct(p.over)}</b>${fair
+      ? `<span class="muted">Pin. ${pct(fair.over)}</span>` : ""}</div>`
+    : `<div title="${esc(t("nba.overTitle"))}">${t("nba.line")}<b>–</b><span class="muted">${t("nba.noLine")}</span></div>`;
+  return `<div title="${esc(t("nba.ptsTitle"))}">${t("nba.pts")}<b>${dec(p.home, 1)} – ${dec(p.away, 1)}</b></div>
+    <div title="${esc(t("nba.totalTitle", dec(p.sd, 1)))}">${t("nba.total")}<b>${dec(p.total, 1)}</b></div>
+    ${over}`;
 }
 
 function nbaRecentTable(rows) {
@@ -312,12 +327,15 @@ function nbaRecentTable(rows) {
       <td class="num ${better === "casa" ? "better" : ""}">${pct(pb)}</td>
       <td class="num">${signed(m.model.spread)}</td>
       <td class="num">${signed(m.result.home_score - m.result.away_score, 0)}</td>
+      <td class="num">${m.points ? dec(m.points.total, 1) : "–"}</td>
+      <td class="num">${m.result.home_score + m.result.away_score}</td>
     </tr>`;
   }).join("");
   return `<div class="table-scroll"><table>
     <thead><tr><th>${t("th.date")}</th><th>${t("th.match")}</th><th class="num">${t("th.result")}</th>
       <th class="num">${t("nba.pElo")}</th><th class="num">${t("nba.pPinnacle")}</th>
-      <th class="num">${t("nba.spreadPred")}</th><th class="num">${t("nba.spreadReal")}</th></tr></thead>
+      <th class="num">${t("nba.spreadPred")}</th><th class="num">${t("nba.spreadReal")}</th>
+      <th class="num">${t("nba.totalPred")}</th><th class="num">${t("nba.totalReal")}</th></tr></thead>
     <tbody>${body}</tbody></table></div>
     <p class="muted small">${t("nba.recentNote")}</p>`;
 }
@@ -359,6 +377,7 @@ function renderNBA() {
       ? t("nba.injuries", esc(d.injuries_source), d.injuries_updated ? esc(formatTipoff(d.injuries_updated)) : null)
       : t("nba.injuriesFailed")}
     ${injuryAdjText(d)}</p>
+    ${d.matches.some((m) => m.points) ? `<p class="muted small">${t("nba.pointsNote", d.model_params?.points?.window_days)}</p>` : ""}
     <h2>${t("lastResults")}</h2>
     ${nbaRecentTable(d.recent)}`;
 }
@@ -450,6 +469,40 @@ function nbaVmTable(rows, bookmaker) {
     <tbody>${body}</tbody></table></div>`;
 }
 
+function nbaTotalsTable(rows, bookmaker) {
+  if (!rows.length) return `<p class="empty">${t("nba.noMatches")}</p>`;
+  const proj = (m) => {
+    const pr = m.projection || {};
+    return pr.total == null ? "–"
+      : `${dec(pr.total, 1)}<span class="sub">${dec(pr.home, 1)} – ${dec(pr.away, 1)}</span>`;
+  };
+  const body = rows.map((m) => {
+    const side = m.pick;
+    if (!side) {
+      return `<tr>${matchCell(m)}<td>${t("vm.overUnder")}</td><td class="num">${m.line != null ? dec(m.line, 1) : "–"}</td>
+        <td class="num">–</td><td class="num">${proj(m)}</td><td class="num">–</td>
+        <td class="num">–</td><td class="num">–</td><td>${statusBadge(m.status)}</td><td class="num">–</td></tr>`;
+    }
+    return `<tr class="${m.status === "VALOR" ? "row-value" : m.status === "REVISAR" ? "row-review" : ""}">
+      ${matchCell(m)}
+      <td>${t("vm.side")[side]}</td>
+      <td class="num">${dec(m.line, 1)}</td>
+      <td class="num">${dec(m.odds[side])}<span class="sub">${t("vm.margin", pct(m.margin, 1))}</span></td>
+      <td class="num">${proj(m)}</td>
+      <td class="num">${pct(m.p_model[side], 1)}</td>
+      <td class="num">${pct(m.p_fair[side], 1)}</td>
+      <td class="num ${m.ev[side] > 0 ? "pos" : ""}">${evText(m.ev[side])}</td>
+      <td>${statusBadge(m.status)}</td>
+      <td class="num">${m.stake ? pct(m.stake, 1) : "–"}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="table-scroll"><table class="vm-table">
+    <thead><tr><th>${t("th.match")}</th><th>${t("vm.th.market")}</th><th class="num">${t("vm.th.line")}</th><th class="num">${t("vm.th.odds", esc(bookmaker))}</th>
+      <th class="num">${t("vm.th.projection")}<span class="sub">${t("vm.th.projPts")}</span></th><th class="num">${t("vm.th.pModel")}</th>
+      <th class="num">${t("vm.th.pFair")}</th><th class="num">${t("vm.th.ev")}</th><th>${t("th.status")}</th><th class="num">${t("vm.th.stake")}</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+
 function statusRows(h) {
   return ["VALOR", "SIN VALOR", "REVISAR"].map((s) => {
     const r = h.by_status[s];
@@ -462,11 +515,11 @@ function statusRows(h) {
 const statusHead = () => `<thead><tr><th>${t("th.status")}</th><th class="num">ROI<span class="sub">${t("th.flat")}</span></th>
   <th class="num">Picks</th><th class="num">${t("th.hits")}</th><th class="num">%</th></tr></thead>`;
 
-function nbaHistoryBlock(nba) {
-  const h = nba?.history;
+function nbaHistoryBlock(nba, key = "history", title = "vm.nbaHistTitle") {
+  const h = nba?.[key];
   if (!h || !h.matches) return "";
   return `
-    <h3 class="sub-h">${t("vm.nbaHistTitle", esc(nba.bookmaker))}</h3>
+    <h3 class="sub-h">${t(title, esc(nba.bookmaker))}</h3>
     <div class="table-scroll narrow"><table>
       ${statusHead()}
       <tbody>${statusRows(h)}</tbody></table></div>
@@ -511,6 +564,9 @@ function whyText(g, rules, bookmaker) {
       .map((k) => t("why.nbaInjury", dec(proj[`injury_${k}`], 1), g[k]));
     if (lost.length) parts.push(t("why.nbaInjuries", joinAnd(lost)));
     context = parts.join(" ");
+  } else if (g.market === "total_points") {
+    market = t("why.nbaTotalMarket", t("vm.side")[side].toLowerCase(), dec(g.line, 1));
+    context = t("why.nbaTotalContext", dec(proj.total, 1), g.home, dec(proj.home, 1), g.away, dec(proj.away, 1));
   } else {
     market = t("why.goalsMarket", t("vm.side")[side].toLowerCase(), LINE25());
     context = t("why.goalsContext", dec(proj.model_total), proj.xg_total != null ? dec(proj.xg_total) : null);
@@ -530,12 +586,15 @@ function whyText(g, rules, bookmaker) {
 
 function whyBlock(leagues, nba, rules) {
   const all = leagues.flatMap(([, e]) => (e.goals || []).map((g) => ({ ...g, league: e.name, book: "Bet365" })))
-    .concat((nba?.moneyline || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })));
+    .concat((nba?.moneyline || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })))
+    .concat((nba?.totals || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })));
   const withWhy = all.map((g) => ({ ...g, text: whyText(g, rules, g.book) })).filter((g) => g.text);
   const value = withWhy.filter((g) => g.status === "VALOR");
   const review = withWhy.filter((g) => g.status === "REVISAR");
   const item = (g) => `<li><b>${esc(g.home)} – ${esc(g.away)}</b> <span class="muted">(${esc(g.league)},
-    ${g.market === "moneyline" ? esc(t("vm.whyWins", g[g.pick])) : `${t("vm.side")[g.pick].toLowerCase()} ${LINE25()}`})</span>:
+    ${g.market === "moneyline" ? esc(t("vm.whyWins", g[g.pick]))
+      : g.market === "total_points" ? t("vm.whyPoints", t("vm.side")[g.pick].toLowerCase(), dec(g.line, 1))
+      : `${t("vm.side")[g.pick].toLowerCase()} ${LINE25()}`})</span>:
     ${esc(g.text)}</li>`;
   return `
     <h2>${t("vm.whyTitle")}</h2>
@@ -595,7 +654,10 @@ function renderVM() {
   const nbaSection = nba ? `
     <h2>${t("vm.nbaTitle")}</h2>
     ${nbaVmTable(nba.moneyline || [], nba.bookmaker)}
-    <p class="muted small">${t("vm.nbaNote", esc(nba.bookmaker))}</p>` : "";
+    <p class="muted small">${t("vm.nbaNote", esc(nba.bookmaker))}</p>
+    ${nba.totals ? `<h2>${t("vm.nbaTotalsTitle")}</h2>
+    ${nbaTotalsTable(nba.totals, nba.bookmaker)}
+    <p class="muted small">${t("vm.nbaTotalsNote", esc(nba.bookmaker))}</p>` : ""}` : "";
   const sections = leagues.map(([, e]) => `
     <h2>${t("vm.goalsTitle", esc(e.name), LINE25())}</h2>
     ${goalsTable(e.goals || [])}
@@ -611,6 +673,7 @@ function renderVM() {
     ${whyBlock(leagues, nba, r)}
     ${historyBlock(d.history)}
     ${nbaHistoryBlock(nba)}
+    ${nbaHistoryBlock(nba, "totals_history", "vm.nbaTotalsHistTitle")}
     ${cornersBacktestBlock(leagues)}`;
 }
 
@@ -735,6 +798,8 @@ function renderPerfNBA(el, n) {
 
     ${injuryPerfBlock(n)}
 
+    ${pointsPerfBlock(n.points)}
+
     <h2>${t("perf.calibTitle")}</h2>
     <p class="muted small prose">${t("perf.nbaCalibText")}</p>
     <div class="chart-box"><canvas id="calib" aria-label="${esc(t("perf.calibLabel"))}"></canvas></div>
@@ -758,6 +823,28 @@ function renderPerfNBA(el, n) {
   if (vp) series.push(["Pinnacle", vp.pinnacle.calibration, "--away"]);
   drawCalibration(series);
   drawLive();
+}
+
+function pointsPerfBlock(r) {
+  if (!r) return "";
+  const vp = r.vs_pinnacle;
+  const pin = vp
+    ? `<div class="kpis">
+        ${kpi(t("perf.ptsMaeLine"), dec(vp.mae_model, 1), `Pinnacle ${dec(vp.mae_line, 1)} · ${t("perf.nGames", vp.games)}`)}
+        ${vp.log_loss_model != null ? kpi(t("perf.ptsLlOver"), num(vp.log_loss_model), `Pinnacle ${num(vp.log_loss_pinnacle)}`) : ""}
+      </div>
+      <p class="muted small prose">${t("perf.smallSample")}</p>`
+    : `<p class="muted small prose">${t("perf.ptsNoPin")}</p>`;
+  return `
+    <h2>${t("perf.ptsTitle")}</h2>
+    <p class="muted prose">${t("perf.ptsIntro", int(r.games))}</p>
+    <div class="kpis">
+      ${kpi(t("perf.ptsMae"), dec(r.total.mae, 1), `${t("perf.ptsBase")} ${dec(r.baseline_total.mae, 1)}`)}
+      ${kpi(t("perf.ptsTeam"), dec(r.team.mae, 1), t("perf.ptsBias", signed(r.total.bias, 1)))}
+      ${kpi(t("perf.ptsCoverage"), pct(r.coverage["80"], 1), t("perf.ptsCoverage50", pct(r.coverage["50"], 1)))}
+    </div>
+    <p class="muted small prose">${t("perf.ptsText", dec(r.sd, 1))}</p>
+    ${pin}`;
 }
 
 function injuryPerfBlock(n) {

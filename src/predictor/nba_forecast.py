@@ -14,6 +14,7 @@ import pandas as pd
 
 from predictor.export import clean, iso
 from predictor.models.elo import EloModel
+from predictor.models.nba_points import PointsModel, p_over, split_points
 from predictor.nba_backtest import attach_odds
 
 NBA_TZ = "America/New_York"
@@ -37,15 +38,31 @@ def add_value(preds: pd.DataFrame, threshold: float) -> pd.DataFrame:
     return out
 
 
+def add_totals(preds: pd.DataFrame) -> pd.DataFrame:
+    """P(más de la línea de la casa) del modelo de puntos y su valor frente a la casa sin margen."""
+    out = preds.copy()
+    out["p_over"] = np.nan
+    if "total_pred" in out and "total_line" in out:
+        ok = out["total_pred"].notna() & out["total_line"].notna()
+        out.loc[ok, "p_over"] = p_over(out.loc[ok, "total_pred"], out.loc[ok, "total_sd"],
+                                       out.loc[ok, "total_line"])
+    out["value_over"] = out["p_over"] - out["fair_over"] if "fair_over" in out else np.nan
+    return out
+
+
 def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel, now: pd.Timestamp,
                 *, days_ahead: int, n_recent: int, threshold: float,
-                margin_method: str = "proportional") -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Recorre todo el histórico con el Elo y separa próximos partidos y últimos resultados.
+                margin_method: str = "proportional", points: PointsModel | None = None
+                ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Recorre todo el histórico con el Elo (y el modelo de puntos) y separa próximos y últimos.
 
     Devuelve ``(preds, upcoming, recent)``: ``preds`` son todas las predicciones previas a
     cada partido (para el backtest), ya cruzadas con las cuotas guardadas.
     """
-    preds = attach_odds(model.run(games), odds_history, margin_method)
+    preds = model.run(games)
+    if points is not None:
+        preds = points.run(preds)
+    preds = add_totals(attach_odds(preds, odds_history, margin_method))
     preds = add_value(preds, threshold)
     today = nba_today(now)
     pending = preds[~preds["final"]]
@@ -88,6 +105,7 @@ def nba_record(row: Mapping[str, Any],
         "model": {"home": row["p_home"], "away": row["p_away"], "spread": row["spread_pred"],
                   "elo_home": row["elo_home"], "elo_away": row["elo_away"],
                   "b2b_home": bool(row["b2b_home"]), "b2b_away": bool(row["b2b_away"])},
+        "points": points_block(row),
         "injury_points": None,
         "pinnacle": None,
         "value": None,
@@ -97,6 +115,10 @@ def nba_record(row: Mapping[str, Any],
         rec["pinnacle"] = {"odds": {"home": row["odds_home"], "away": row["odds_away"]},
                            "fair_prob": {"home": row["fair_home"], "away": row["fair_away"]}}
         rec["value"] = {"home": row["value_home"], "away": row["value_away"]}
+    if _num(row, "fair_over") is not None:
+        rec["pinnacle_total"] = {"line": row["total_line"],
+                                 "odds": {"over": row["odds_over"], "under": row["odds_under"]},
+                                 "fair_prob": {"over": row["fair_over"], "under": row["fair_under"]}}
     if row.get("final"):
         hs, as_ = int(row["home_score"]), int(row["away_score"])
         rec["result"] = {"home_score": hs, "away_score": as_, "outcome": "home" if hs > as_ else "away"}
@@ -108,6 +130,22 @@ def nba_record(row: Mapping[str, Any],
         rec["injuries"] = {"home": _with_impact(injuries.get(row["home"], []), imp.get(row["home"])),
                            "away": _with_impact(injuries.get(row["away"], []), imp.get(row["away"]))}
     return clean(rec)
+
+
+def points_block(row: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Puntos esperados de cada equipo (total del modelo de puntos, diferencia del Elo con bajas).
+
+    Con línea de la casa, ``over`` es P(más de esa línea) según el modelo. None sin modelo de puntos.
+    """
+    total, spread = _num(row, "total_pred"), _num(row, "spread_pred")
+    if total is None or spread is None:
+        return None
+    home, away = split_points(total, spread)
+    out: dict[str, Any] = {"home": round(home, 1), "away": round(away, 1), "total": round(float(total), 1),
+                           "sd": round(float(row["total_sd"]), 1), "line": None, "over": None}
+    if _num(row, "p_over") is not None:
+        out.update(line=row["total_line"], over=row["p_over"])
+    return out
 
 
 def odds_since(odds_history: pd.DataFrame) -> str | None:

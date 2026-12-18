@@ -182,6 +182,21 @@ const I18N = {
       a ${a.gap.withInj} pp de media de Pinnacle, frente a ${a.gap.without} pp del Elo solo.` : ""}
       Esos parámetros se eligieron acercándose al mercado; si mejoran de verdad se verá en
       <a href="#perf">Rendimiento</a> cuando haya partidos jugados con bajas registradas.`,
+    "nba.pts": "Puntos esp.",
+    "nba.ptsTitle": "Puntos esperados de cada equipo (local – visitante): total del modelo de puntos repartido con la diferencia del Elo",
+    "nba.total": "Total esp.",
+    "nba.totalTitle": (sd) => `Puntos totales esperados (modelo de ataque y defensa por equipo). Desviación típica ≈ ${sd} puntos`,
+    "nba.over": (line) => `Más de ${line}`,
+    "nba.overTitle": "Probabilidad del modelo de que se supere la línea de puntos totales de Pinnacle (y Pinnacle sin margen)",
+    "nba.line": "Línea",
+    "nba.noLine": "sin cuota",
+    "nba.totalPred": "Total prev.",
+    "nba.totalReal": "Total real",
+    "nba.pointsNote": (days) => `<b>Puntos esperados</b>: como los goles del fútbol, cada equipo tiene una fuerza de ataque y otra de
+      defensa (más la ventaja de local y el back-to-back), ajustadas con sus partidos de los últimos ${days ?? 730} días;
+      los recientes pesan más. De ahí sale el <b>total</b>; el reparto entre los dos equipos usa la diferencia del Elo (con
+      bajas), para que las dos cifras cuenten lo mismo. <b>Más de</b>: probabilidad de pasar la línea de puntos totales de
+      Pinnacle, con una normal de la desviación típica de los errores pasados del modelo.`,
     "nba.title": "Próximos partidos de la NBA",
     "nba.noMatches": "No hay partidos de la NBA en los próximos días.",
     "nba.reference": (since) => `La referencia es <b>Pinnacle</b> sin margen: Bet365 no está disponible para la NBA en
@@ -265,6 +280,14 @@ const I18N = {
       parámetros se eligieron con este mismo backtest, así que las cifras son algo optimistas.
       No hay cuotas de córners en la fuente, así que aquí no se calcula valor (SIN CUOTA).`,
     "vm.loadError": "No se ha podido cargar la matriz de valor.",
+    "vm.th.projPts": "total (local – visitante)",
+    "vm.nbaTotalsTitle": "NBA · puntos totales (más/menos)",
+    "vm.nbaTotalsNote": (b) => `Línea de puntos totales de ${b} frente al modelo de puntos. Mismas reglas que el más/menos
+      de goles; sin línea guardada el partido aparece como SIN CUOTA con la proyección.`,
+    "vm.nbaTotalsHistTitle": (b) => `NBA · puntos totales frente a ${b}`,
+    "vm.whyPoints": (side, line) => `${side} ${line} puntos`,
+    "why.nbaTotalMarket": (side, line) => `${side} ${line} puntos`,
+    "why.nbaTotalContext": (total, home, h, away, a) => `El modelo espera ${total} puntos (${home} ${h}, ${away} ${a}).`,
     "vm.nbaTitle": "NBA · ganador del partido",
     "vm.nbaNote": (b) => `${b} publica las cuotas de la NBA más o menos un día antes de cada
       partido; hasta entonces el partido aparece como SIN CUOTA y solo se muestra el favorito del Elo.`,
@@ -371,6 +394,22 @@ const I18N = {
       concluyentes.`,
     "perf.noPinnacle": (since) => `Aún no hay partidos terminados con cuotas de Pinnacle guardadas. Las cuotas se guardan
       ${since} en cada actualización; esta comparación irá apareciendo con el tiempo.`,
+    "perf.ptsTitle": "Puntos totales",
+    "perf.ptsIntro": (n) => `Modelo de puntos (ataque y defensa por equipo), reentrenado cada día solo con partidos
+      anteriores. ${n} partidos evaluados.`,
+    "perf.ptsMae": "Error medio del total (puntos)",
+    "perf.ptsBase": "Media de la liga (30 días)",
+    "perf.ptsTeam": "Error medio por equipo",
+    "perf.ptsBias": (b) => `sesgo del total ${b}`,
+    "perf.ptsCoverage": "Totales en el intervalo del 80 %",
+    "perf.ptsCoverage50": (v) => `en el del 50 %: ${v}`,
+    "perf.ptsText": (sd) => `El error medio es la diferencia absoluta media entre los puntos previstos y los reales. Si la
+      incertidumbre está bien medida (desviación típica ≈ ${sd} puntos), el 80 % de los totales reales cae en el intervalo
+      central del 80 % y el 50 % en el del 50 %. Los parámetros se eligieron con este mismo backtest.`,
+    "perf.ptsMaeLine": "Error medio con línea guardada",
+    "perf.ptsLlOver": "Log loss de más/menos",
+    "perf.ptsNoPin": `Las líneas de puntos totales de Pinnacle se guardan desde diciembre de 2026. Cuando haya
+      partidos terminados con línea, aquí se comparará el modelo con ella.`,
     "perf.nbaTitle": "Rendimiento del Elo NBA",
     "perf.nbaIntro": (n) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados anteriores.
       ${n} partidos evaluados.`,
@@ -620,6 +659,21 @@ const I18N = {
       leaves the model on average ${a.gap.withInj} pp from Pinnacle, against ${a.gap.without} pp for Elo alone.` : ""}
       Those parameters were chosen by moving closer to the market; whether they really improve it will show in
       <a href="#perf">Performance</a> once games with recorded absences have been played.`,
+    "nba.pts": "Exp. points",
+    "nba.ptsTitle": "Expected points for each team (home – away): total from the points model split with the Elo margin",
+    "nba.total": "Exp. total",
+    "nba.totalTitle": (sd) => `Expected total points (attack and defence model per team). Standard deviation ≈ ${sd} points`,
+    "nba.over": (line) => `Over ${line}`,
+    "nba.overTitle": "Model probability of going over Pinnacle's total points line (and margin-free Pinnacle)",
+    "nba.line": "Line",
+    "nba.noLine": "no odds",
+    "nba.totalPred": "Pred. total",
+    "nba.totalReal": "Actual total",
+    "nba.pointsNote": (days) => `<b>Expected points</b>: like goals in football, each team has an attack and a defence
+      strength (plus home advantage and back-to-backs), fitted on its games from the last ${days ?? 730} days, with
+      recent games weighing more. That gives the <b>total</b>; the split between the two teams uses the Elo margin (with
+      injuries), so both figures tell the same story. <b>Over</b>: probability of beating Pinnacle's total points line,
+      from a normal with the standard deviation of the model's past errors.`,
     "nba.title": "Upcoming NBA games",
     "nba.noMatches": "No NBA games in the coming days.",
     "nba.reference": (since) => `The reference is margin-free <b>Pinnacle</b>: Bet365 is not available for the NBA on
@@ -702,6 +756,14 @@ const I18N = {
       with this same backtest, so the figures are somewhat optimistic.
       The source has no corners odds, so no value is computed here (NO ODDS).`,
     "vm.loadError": "Could not load the value matrix.",
+    "vm.th.projPts": "total (home – away)",
+    "vm.nbaTotalsTitle": "NBA · total points (over/under)",
+    "vm.nbaTotalsNote": (b) => `${b}'s total points line against the points model. Same rules as the goals over/under;
+      without a saved line the game shows as NO ODDS with the projection.`,
+    "vm.nbaTotalsHistTitle": (b) => `NBA · total points against ${b}`,
+    "vm.whyPoints": (side, line) => `${side} ${line} points`,
+    "why.nbaTotalMarket": (side, line) => `${side} ${line} points`,
+    "why.nbaTotalContext": (total, home, h, away, a) => `The model expects ${total} points (${home} ${h}, ${away} ${a}).`,
     "vm.nbaTitle": "NBA · game winner",
     "vm.nbaNote": (b) => `${b} publishes NBA odds roughly a day before each game; until then the game shows
       as NO ODDS and only the Elo favourite is shown.`,
@@ -807,6 +869,22 @@ const I18N = {
     "perf.smallSample": `Still a small sample: with a few hundred games the differences are not conclusive.`,
     "perf.noPinnacle": (since) => `No finished games with saved Pinnacle odds yet. Odds are saved
       ${since} on every update; this comparison will fill in over time.`,
+    "perf.ptsTitle": "Total points",
+    "perf.ptsIntro": (n) => `Points model (attack and defence per team), refitted every day using only earlier games.
+      ${n} games evaluated.`,
+    "perf.ptsMae": "Mean total error (points)",
+    "perf.ptsBase": "League average (30 days)",
+    "perf.ptsTeam": "Mean error per team",
+    "perf.ptsBias": (b) => `total bias ${b}`,
+    "perf.ptsCoverage": "Totals inside the 80% interval",
+    "perf.ptsCoverage50": (v) => `inside the 50% one: ${v}`,
+    "perf.ptsText": (sd) => `Mean error is the mean absolute difference between predicted and actual points. If the
+      uncertainty is well measured (standard deviation ≈ ${sd} points), 80% of actual totals fall in the central 80%
+      interval and 50% in the 50% one. The parameters were chosen with this same backtest.`,
+    "perf.ptsMaeLine": "Mean error with saved line",
+    "perf.ptsLlOver": "Over/under log loss",
+    "perf.ptsNoPin": `Pinnacle's total points lines have been saved since December 2026. Once there are finished games with a
+      line, the model will be compared with it here.`,
     "perf.nbaTitle": "NBA Elo performance",
     "perf.nbaIntro": (n) => `Elo is updated game by game, so each prediction only uses earlier results.
       ${n} games evaluated.`,

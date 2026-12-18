@@ -30,6 +30,14 @@ acercándose a Pinnacle, no con resultados; `data/nba/injury_history.csv` (versi
 cada partido antes de jugarse, y la pestaña Rendimiento compara Elo solo frente a Elo con bajas a medida
 que hay partidos terminados.
 
+Los puntos de cada equipo en la NBA salen de un modelo como el de los goles del fútbol
+(`src/predictor/models/nba_points.py`): ataque y defensa por equipo, ventaja de local y back-to-back,
+ajustados por mínimos cuadrados con decaimiento temporal y reentrenados cada día. De él se toma el total
+esperado; el reparto entre los dos equipos usa la diferencia del Elo (con bajas). P(más de la línea de
+puntos totales de Pinnacle) sale de una normal con la desviación típica de los errores pasados. En el
+backtest 2023-24 a 2025-26 el error medio del total es de 14,9 puntos (16,0 con la media de la liga).
+Parámetros en `config.yaml` → `nba.points`.
+
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
 

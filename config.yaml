@@ -197,6 +197,23 @@ nba:
     b2b_penalty: 50             # puntos Elo que resta jugar el segundo día seguido
     points_per_elo: 21          # diferencia de puntos esperada = diferencia Elo / 21 (ajustado por mínimos cuadrados)
     use_mov: true               # multiplicador por margen de victoria
+  # Puntos de cada equipo (src/predictor/models/nba_points.py), como los goles del fútbol: ataque y
+  # defensa por equipo + ventaja de local + back-to-back, mínimos cuadrados con decaimiento temporal.
+  # Del modelo sale el total; la diferencia entre equipos es la del Elo (con bajas), que en el
+  # backtest acierta igual (error cuadrático medio 14,31 puntos frente a 14,36).
+  # Elegidos el 18-dic-2026 con una rejilla walk-forward sobre 2023-24 a 2025-26 (3.962 partidos;
+  # la temporada en curso no estaba en la caché local): ξ 0,005 / 0,008 / 0,01 / 0,012 / 0,015 /
+  # 0,02 × ridge 0,5–100. Error cuadrático medio del total: 18,70 puntos con ξ 0,01 y ridge 20
+  # (18,90 con ξ 0,005; 18,88 con 0,02). La superficie es plana entre ξ 0,008 y 0,012 y ridge
+  # 2–30. Como se eligen con el mismo backtest que se publica, las métricas son algo optimistas.
+  points:
+    time_decay_xi: 0.01         # por día: un partido de hace 70 días pesa la mitad
+    ridge: 20                   # penalización de ataque/defensa, en partidos de peso medio
+    window_days: 730            # ventana de entrenamiento (≈ 2 temporadas)
+    refit_days: 1               # se reentrena cada día con partidos
+    min_train_games: 300
+    sd_games: 1500              # P(más/menos) con la desviación típica de los errores de estos partidos
+    default_sd: 18.5            # si aún no hay errores suficientes
   backtest:
     seasons: [2023, 2024, 2025, 2026]
     calibration_bins: 10
@@ -204,7 +221,9 @@ nba:
     # Bet365 no está disponible para la NBA en The Odds API; la referencia es Pinnacle (región eu).
     url: "https://api.the-odds-api.com/v4/sports/basketball_nba/odds/"
     bookmaker: "pinnacle"
-    market: "h2h"
+    # Ganador (h2h) y puntos totales (totals). Cada mercado cuesta 1 crédito por llamada:
+    # 2 por ejecución, ~120 al mes de los 500 gratis.
+    market: "h2h,totals"
     history_path: "data/nba/odds_history.csv"
   # Bajas (lesiones y descansos) para las tarjetas de próximos partidos. balldontlie solo las
   # da en planes de pago; ESPN las ofrece sin clave, pero no es una API oficial ni documentada:

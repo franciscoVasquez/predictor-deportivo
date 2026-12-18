@@ -31,7 +31,8 @@ from predictor.forecast import ModelSettings, add_market, fit_current, predict_f
 from predictor.env import MissingApiKeyError, require_key
 from predictor.models import build_model
 from predictor.models.elo import EloModel
-from predictor.nba_backtest import evaluate_nba
+from predictor.models.nba_points import PointsModel
+from predictor.nba_backtest import evaluate_nba, evaluate_points
 from predictor.nba_forecast import nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
@@ -235,11 +236,14 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     threshold = float(cfg["odds"]["value_threshold"])
     margin = cfg["odds"]["margin_method"]
     model = EloModel.from_config(cfg)
+    points = PointsModel.from_config(cfg)
     preds, upcoming, recent = predict_nba(
         games, odds_history, model, pd.Timestamp(now), days_ahead=int(n["upcoming_days"]),
-        n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin)
+        n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin,
+        points=points)
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
+                  "points": {k: n["points"][k] for k in ("time_decay_xi", "ridge", "window_days")},
                   "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
     injuries, injuries_updated = load_injuries(cfg, status)
     unknown = set(injuries or {}) - (set(games.home) | set(games.away))
@@ -259,6 +263,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
 
     bt = n["backtest"]
     res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold)
+    res["points"] = evaluate_points(preds, bt["seasons"])
     res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
                odds_since=odds_since(odds_history))
     return NbaRun(res, upcoming, preds, games)
@@ -493,7 +498,9 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
         try:
             out["nba"] = {"name": "NBA", "bookmaker": nba.summary["params"]["bookmaker"],
                           "moneyline": vm.nba_rows(nba.upcoming, rules, margin),
-                          "history": vm.nba_status_history(nba.preds, rules, margin)}
+                          "history": vm.nba_status_history(nba.preds, rules, margin),
+                          "totals": vm.nba_total_rows(nba.upcoming, rules, margin),
+                          "totals_history": vm.nba_total_status_history(nba.preds, rules, margin)}
         except Exception as exc:  # noqa: BLE001
             warn(f"Matriz de valor NBA: fallo ({exc}); se conserva la anterior", "Matriz")
     write_json(path, out)
