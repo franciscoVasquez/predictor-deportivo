@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from predictor.live_tracking import (LOG_COLUMNS, football_results, live_payload, log_rows, nba_results,
-                                     read_log, update_log, write_log)
+                                     paired_diff, read_log, update_log, write_log)
 
 
 def _foot_payload(generated_at, matches):
@@ -132,6 +132,11 @@ def test_live_payload_metrics():
     nba = p["leagues"]["NBA"]["model"]
     assert nba["brier"] == pytest.approx(0.3 ** 2) and nba["accuracy"] == 1.0
     assert "FOOTBALL" not in p["leagues"]                              # una sola liga de fútbol
+    # Diferencia modelo − casa en los mismos partidos, con su intervalo.
+    d = wb["diff"]
+    assert d["matches"] == 2
+    assert d["log_loss"] == pytest.approx(wb["model"]["log_loss"] - wb["book"]["log_loss"])
+    assert d["low"] <= d["log_loss"] <= d["high"]
 
 
 def test_weeks_and_recent():
@@ -158,3 +163,16 @@ def test_football_total_when_two_leagues():
         "home_goals": [1], "away_goals": [0], "result": ["H"]}), "SP1")
     p = live_payload(log, _results() + [sp1], {"SP1": "LaLiga", "E0": "Premier League", "NBA": "NBA"}, "x", 5)
     assert p["leagues"]["FOOTBALL"]["model"]["matches"] == 4
+
+
+def test_paired_diff_interval():
+    assert paired_diff([0.5], [0.6]) is None                           # un partido: sin intervalo
+    d = paired_diff([1.0, 0.8, 1.2, 0.6], [1.1, 0.9, 1.0, 0.9])
+    diffs = np.array([-0.1, -0.1, 0.2, -0.3])
+    se = diffs.std(ddof=1) / 2
+    assert d["log_loss"] == pytest.approx(diffs.mean()) and d["se"] == pytest.approx(se)
+    t3 = 3.182446                                                      # t de Student, 3 g. l., 97,5 %
+    assert (d["low"], d["high"]) == pytest.approx((diffs.mean() - t3 * se, diffs.mean() + t3 * se))
+    assert d["significant"] is False                                   # el intervalo incluye el 0
+    # Siempre mejor por lo mismo: el intervalo no toca el 0.
+    assert paired_diff([0.5, 0.6, 0.55, 0.5], [0.7, 0.75, 0.7, 0.72])["significant"] is True

@@ -40,10 +40,23 @@ que hay partidos terminados.
 Los puntos de cada equipo en la NBA salen de un modelo como el de los goles del fútbol
 (`src/predictor/models/nba_points.py`): ataque y defensa por equipo, ventaja de local y back-to-back,
 ajustados por mínimos cuadrados con decaimiento temporal y reentrenados cada día. De él se toma el total
-esperado; el reparto entre los dos equipos usa la diferencia del Elo (con bajas). P(más de la línea de
+esperado; el reparto entre los dos equipos usa la diferencia esperada del modelo (con bajas). P(más de la línea de
 puntos totales de Pinnacle) sale de una normal con la desviación típica de los errores pasados. En el
 backtest 2023-24 a 2025-26 el error medio del total es de 14,9 puntos (16,0 con la media de la liga).
 Parámetros en `config.yaml` → `nba.points`.
+
+La probabilidad de victoria NBA no sale solo del Elo (`src/predictor/models/nba_win.py`): la diferencia
+de puntos esperada mezcla un 75 % la del Elo y un 25 % la del modelo de puntos, y se pasa a probabilidad
+con la logística del Elo un 10 % más pronunciada. Elegido con 2023-24 y medido en 2024-25 y 2025-26:
+log loss 0,6036 (Elo solo) → 0,6024 (`config.yaml` → `nba.win`).
+
+Las cuotas se quitan de margen con el método de la potencia (`odds.margin_method`; también hay `shin` y
+`proportional`): la normalización proporcional deja demasiada probabilidad a las sorpresas. Con Bet365, el
+log loss 1X2 baja de 0,9452 a 0,9431 en 2023-25 y de 0,9897 a 0,9892 en 2025-27.
+
+La pestaña Rendimiento da, para el seguimiento en vivo, la diferencia de log loss entre el modelo y la casa
+en los mismos partidos con su intervalo de confianza del 95 % (t de Student): mientras incluya el 0, la
+diferencia no se distingue de la suerte.
 
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.

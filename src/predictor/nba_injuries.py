@@ -11,7 +11,8 @@ cada jugador de baja se estima cuántos puntos de diferencia cuesta su ausencia:
 - ``cuota_jugada`` = partidos jugados / partidos del equipo. Si un jugador apenas ha jugado
   esta temporada, el Elo del equipo ya refleja su ausencia y no hay que restarla otra vez.
 
-Los puntos se pasan a Elo con ``points_per_elo`` y se restan del equipo afectado.
+Los puntos se pasan a Elo con ``points_per_elo`` y se restan del equipo afectado (sobre la
+diferencia ya mezclada con el modelo de puntos si se pasa un ``WinModel``).
 
 También bajan los puntos esperados: de los puntos de diferencia que cuesta una baja, la parte
 ``offense_share`` son puntos que su equipo deja de anotar y el resto, puntos de más del rival.
@@ -31,6 +32,7 @@ import pandas as pd
 
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import p_over
+from predictor.models.nba_win import WinModel
 from predictor.nba_forecast import add_totals, add_value
 
 HISTORY_COLUMNS = ["fetched_at", "date", "home", "away", "injury_home", "injury_away"]
@@ -106,7 +108,7 @@ def team_impacts(injuries: Mapping[str, list[dict[str, Any]]], players: pd.DataF
     return out
 
 
-def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, Any]], model: EloModel,
+def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, Any]], model: EloModel | WinModel,
                    threshold: float, total_factor: float = 0.5) -> pd.DataFrame:
     """Recalcula probabilidad, diferencia esperada, puntos totales y valor de los próximos partidos.
 
@@ -162,7 +164,7 @@ def read_history(path: Path | None) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def attach_history(preds: pd.DataFrame, history: pd.DataFrame, model: EloModel,
+def attach_history(preds: pd.DataFrame, history: pd.DataFrame, model: EloModel | WinModel,
                    total_factor: float = 0.5) -> pd.DataFrame:
     """Añade ``p_home_inj`` (y ``p_over_inj``): la predicción con las bajas de la última consulta
     antes del partido. ``p_over_inj`` solo si hay modelo de puntos y línea de la casa.

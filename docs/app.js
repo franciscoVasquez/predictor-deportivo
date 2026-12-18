@@ -735,7 +735,7 @@ function renderPerf() {
       uniform: num(u.log_loss), threshold: Math.round(s.model.value_threshold * 100), type: esc(s.model.type),
       xi: decSep(String(s.model.time_decay_xi)), window: s.model.train_window_days,
       fav: s.model.market_favorite_only, shots: s.model.shots_weight ? Math.round(s.model.shots_weight * 100) : 0,
-      sharpen: decSep(String(s.model.sharpen ?? 1)),
+      sharpen: decSep(String(s.model.sharpen ?? 1)), margin: s.model.margin_method,
     }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
 
   bindScopes(el);
@@ -792,7 +792,7 @@ function renderPerfNBA(el, n) {
 
     <h2>${t("perf.btTitle")}</h2>
     <p class="muted prose">${t("seasonsRange", seasons[0], seasons[seasons.length - 1])}
-      ${t("perf.nbaIntro", int(m.games))}</p>
+      ${t("perf.nbaIntro", int(m.games), winBlend(p, n))}</p>
     <div class="kpis">
       ${kpi(t("perf.ll"), num(m.log_loss), `${home} ${num(base.log_loss)} · ${rnd} ${num(coin.log_loss)}`)}
       ${kpi(t("perf.brier"), num(m.brier), `${home} ${num(base.brier)} · ${rnd} ${num(coin.brier)}`)}
@@ -826,10 +826,17 @@ function renderPerfNBA(el, n) {
       b2b: p.b2b_penalty, ppe: p.points_per_elo,
     }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
   bindScopes(el);
-  const series = [["Elo", m.calibration, "--home"]];
+  const series = [[t("model"), m.calibration, "--home"]];
   if (vp) series.push(["Pinnacle", vp.pinnacle.calibration, "--away"]);
   drawCalibration(series);
   drawLive();
+}
+
+// Mezcla Elo + modelo de puntos de la probabilidad de victoria (null si el JSON es anterior).
+function winBlend(p, n) {
+  const w = p?.win;
+  if (!w || w.elo_weight == null || w.elo_weight >= 1 || !n.elo_only) return null;
+  return { elo: pct(w.elo_weight), points: pct(1 - w.elo_weight), eloLl: num(n.elo_only.log_loss) };
 }
 
 function pointsPerfBlock(r) {
@@ -901,6 +908,15 @@ function liveCmp(L, key, fmt) {
     ? book : `${book} · ${t("live.sameMatches", wb.book.matches, fmt(wb.model[key]))}`;
 }
 
+// Diferencia de log loss modelo − casa con su intervalo del 95 % (live_tracking.py: paired_diff).
+function liveDiff(L) {
+  const d = L.with_book?.diff;
+  if (!d) return `<p class="muted small prose">${t("live.sample")}</p>`;
+  const verdict = !d.significant ? "live.diffNoise" : d.log_loss < 0 ? "live.diffBetter" : "live.diffWorse";
+  return `<p class="muted small prose">${t("live.diff", esc(L.book ?? t("live.book")), int(d.matches),
+    signed(d.log_loss, 3), signed(d.low, 3), signed(d.high, 3))} ${t(verdict)}</p>`;
+}
+
 function liveBlock() {
   const head = `<h3 class="live-title">${t("live.title")}</h3>`;
   if (!state.live) return `${head}<p class="empty">${t("live.loadError")}</p>`;
@@ -922,7 +938,7 @@ function liveBlock() {
       ${kpi(t("perf.brier"), num(m.brier), liveCmp(L, "brier", (v) => num(v)))}
       ${kpi(t("perf.favHits"), pct(m.accuracy, 1), liveCmp(L, "accuracy", (v) => pct(v, 1)))}
     </div>
-    <p class="muted small prose">${t("live.sample")}</p>
+    ${liveDiff(L)}
     ${L.weeks.length > 1 ? `<div class="chart-box chart-short"><canvas id="liveChart" aria-label="${esc(t("live.chartLabel"))}"></canvas></div>` : ""}
     <h3>${t("live.recentTitle")}</h3>
     <div class="table-scroll"><table>

@@ -79,6 +79,9 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
         "baseline_coin": {"log_loss": float(np.log(2)), "brier": 0.25},
         "by_season": [],
     }
+    # Con la mezcla Elo + modelo de puntos, el Elo solo como referencia en los mismos partidos.
+    if "p_home_pure" in df:
+        res["elo_only"] = binary_metrics(df["p_home_pure"].to_numpy(), won, bins)
     for season, grp in df.groupby("season"):
         w = (grp.home_score > grp.away_score).to_numpy(float)
         m = binary_metrics(grp["p_home"].to_numpy(), w, bins)
@@ -99,6 +102,8 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
             "games": int(len(with_odds)),
             "model": binary_metrics(model_p, w, bins),
             "pinnacle": binary_metrics(fair, w, bins),
+            **({"elo_only": binary_metrics(with_odds["p_home_pure"].to_numpy(), w, bins)}
+               if "p_home_pure" in with_odds else {}),
             "roi_value_bets": {"bets": n, "profit": float(profit[bets].sum()),
                                "roi": float(profit[bets].sum() / n) if n else None},
         }

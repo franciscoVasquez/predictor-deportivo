@@ -157,12 +157,12 @@ const I18N = {
 
     // ---------------------------------------------------------------- NBA
     "nba.barLabel": (h, a) => `Local ${h}, visitante ${a}`,
-    "nba.badgeTitle": (v) => `El Elo da ${v} más que Pinnacle sin margen`,
+    "nba.badgeTitle": (v) => `El modelo da ${v} más que Pinnacle sin margen`,
     "nba.badge": (side, v) => `Diferencia ${side}: ${v}`,
     "nba.diff": (model) => `${model} − Pinnacle:`,
     "nba.odds": (h, a) => `(cuotas ${h} / ${a})`,
     "nba.noOdds": "Sin cuotas de Pinnacle para este partido todavía.",
-    "nba.eloOnly": (home, lost) => `Elo sin bajas: local ${home} · ${lost ? `bajas: ${lost}` : "sin bajas que cuenten"}`,
+    "nba.eloOnly": (home, lost) => `Sin bajas: local ${home} · ${lost ? `bajas: ${lost}` : "sin bajas que cuenten"}`,
     "nba.lostPts": (v, team) => `−${v} pts ${team}`,
     "nba.playoffs": "playoffs",
     "nba.spreadTitle": "Diferencia de puntos esperada",
@@ -179,7 +179,7 @@ const I18N = {
       Diferencias de puntos desde el punto de vista del local. El Elo de cada partido se calcula solo con los
       resultados anteriores.`,
     "nba.adjFailed": "El Elo no se ha podido ajustar por bajas en esta actualización.",
-    "nba.adj": (a) => `<b>Modelo</b> = Elo ajustado por bajas: cada jugador de baja resta
+    "nba.adj": (a) => `<b>Modelo</b> = Elo y modelo de puntos, ajustados por bajas: cada jugador de baja resta
       ${a.ppgs} puntos por cada punto de Game Score (estadísticas de ${a.source}) por
       encima de un suplente (${a.repl}), según la probabilidad de que no juegue y la parte de la
       temporada que ha jugado: si apenas ha jugado, su ausencia ya está en el Elo. Es una aproximación: no sabe de
@@ -188,7 +188,7 @@ const I18N = {
       Esos parámetros se eligieron acercándose al mercado; si mejoran de verdad se verá en
       <a href="#perf">Rendimiento</a> cuando haya partidos jugados con bajas registradas.`,
     "nba.pts": "Puntos esp.",
-    "nba.ptsTitle": "Puntos esperados de cada equipo (local – visitante): total del modelo de puntos repartido con la diferencia del Elo",
+    "nba.ptsTitle": "Puntos esperados de cada equipo (local – visitante): total del modelo de puntos repartido con la diferencia esperada del modelo",
     "nba.total": "Total esp.",
     "nba.totalNoInj": (v) => `sin bajas ${v}`,
     "nba.totalTitle": (sd) => `Puntos totales esperados (modelo de ataque y defensa por equipo). Desviación típica ≈ ${sd} puntos`,
@@ -200,8 +200,8 @@ const I18N = {
     "nba.totalReal": "Total real",
     "nba.pointsNote": (days) => `<b>Puntos esperados</b>: como los goles del fútbol, cada equipo tiene una fuerza de ataque y otra de
       defensa (más la ventaja de local y el back-to-back), ajustadas con sus partidos de los últimos ${days ?? 730} días;
-      los recientes pesan más. De ahí sale el <b>total</b>; el reparto entre los dos equipos usa la diferencia del Elo (con
-      bajas), para que las dos cifras cuenten lo mismo. <b>Más de</b>: probabilidad de pasar la línea de puntos totales de
+      los recientes pesan más. De ahí sale el <b>total</b>; el reparto entre los dos equipos usa la diferencia esperada del
+      modelo (Elo mezclado con este modelo de puntos, con bajas), la misma que da la probabilidad de victoria. <b>Más de</b>: probabilidad de pasar la línea de puntos totales de
       Pinnacle, con una normal de la desviación típica de los errores pasados del modelo.`,
     "nba.title": "Próximos partidos de la NBA",
     "nba.noMatches": "No hay partidos de la NBA en los próximos días.",
@@ -209,7 +209,7 @@ const I18N = {
       The Odds API. No hay cuotas históricas gratuitas, así que la comparación con Pinnacle solo cubre los
       partidos con cuotas guardadas ${since}.`,
     "legend.pinnacle": "* Pinnacle sin margen",
-    "nba.flagged": (thr, b2b) => `Se marcan los partidos en los que el Elo da a un equipo más de
+    "nba.flagged": (thr, b2b) => `Se marcan los partidos en los que el modelo da a un equipo más de
       ${thr} puntos por encima de Pinnacle. Pinnacle es de las casas más afinadas: lo
       normal es que la diferencia sea un error del modelo (lesiones, descansos, rotaciones), no una oportunidad.
       <b>Dif. esperada</b>: puntos por los que se espera que gane el favorito. <b>Back-to-back</b>: equipo que jugó
@@ -341,6 +341,14 @@ const I18N = {
     "live.sameMatches": (n, v) => `modelo ${v} en esos ${n}`,
     "live.sample": `Muestra todavía pequeña: con pocas decenas de partidos las diferencias entre el modelo y la casa
       son sobre todo ruido. Lo útil es ver la tendencia según pasan las semanas.`,
+    "live.diff": (book, n, d, lo, hi) => `<b>Modelo − ${book}</b> en log loss, en los mismos ${n} partidos: ${d}
+      (intervalo de confianza del 95 %: de ${lo} a ${hi}). Negativo = el modelo va mejor.`,
+    "live.diffNoise": `El intervalo incluye el 0: con estos partidos, la diferencia todavía no se distingue de la suerte.`,
+    "live.diffBetter": `El intervalo queda por debajo de 0: el modelo va mejor que la casa con bastante seguridad.`,
+    "live.diffWorse": `El intervalo queda por encima de 0: la casa va mejor que el modelo con bastante seguridad.`,
+    "margin.proportional": "normalización proporcional",
+    "margin.shin": "método de Shin, que quita más margen a las sorpresas",
+    "margin.power": "método de la potencia, que quita más margen a las sorpresas",
     "live.chartLabel": "Log loss acumulado del modelo y de la casa por semana",
     "live.chartX": "Semana (lunes)",
     "live.chartY": "Log loss acumulado (menor es mejor)",
@@ -372,8 +380,8 @@ const I18N = {
     "perf.howItems": (p) => [
       `<b>Log loss</b> penaliza dar poca probabilidad a lo que ocurre; <b>Brier</b> es el error cuadrático de las
         probabilidades. En ambos, menor es mejor. Repartir 1/3 a cada resultado da ${p.uniform} de log loss.`,
-      `<b>Bet365</b> se compara sin margen (normalización proporcional) con las cuotas disponibles antes del partido
-        y con las de cierre.`,
+      `<b>Bet365</b> se compara sin margen (${t("margin." + (p.margin ?? "proportional"))}) con las cuotas disponibles
+        antes del partido y con las de cierre.`,
       `El modelo queda <b>por detrás de Bet365</b>, como era de esperar: la casa incorpora lesiones, alineaciones y
         mucha más información. El objetivo es acercarse, no superarla.`,
       p.fav
@@ -423,9 +431,11 @@ const I18N = {
     "perf.ptsLlOver": "Log loss de más/menos",
     "perf.ptsNoPin": `Las líneas de puntos totales de Pinnacle se guardan desde diciembre de 2026. Cuando haya
       partidos terminados con línea, aquí se comparará el modelo con ella.`,
-    "perf.nbaTitle": "Rendimiento del Elo NBA",
-    "perf.nbaIntro": (n) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados anteriores.
-      ${n} partidos evaluados.`,
+    "perf.nbaTitle": "Rendimiento del modelo NBA",
+    "perf.nbaIntro": (n, w) => `El Elo se actualiza partido a partido y el modelo de puntos se reajusta cada día, así que
+      cada predicción usa solo resultados anteriores. ${n} partidos evaluados.${w ? ` La probabilidad de victoria mezcla la
+      diferencia de puntos esperada del Elo (${w.elo}) con la del modelo de puntos (${w.points}); el Elo solo daría
+      ${w.eloLl} de log loss en los mismos partidos.` : ""}`,
     "perf.ll": "Log loss (menor es mejor)",
     "perf.brier": "Brier (menor es mejor)",
     "perf.homeRate": "Tasa local histórica",
@@ -442,16 +452,16 @@ const I18N = {
         se conserva el ${p.carry} del Elo entre temporadas, penalización por jugar el
         segundo día seguido ${p.b2b} puntos, ${p.ppe} puntos Elo ≈ 1 punto de diferencia.
         Se eligieron con este mismo backtest, así que las cifras son algo optimistas.`,
-      "El Elo solo sabe de resultados: no conoce lesiones, descansos ni traspasos. Las casas sí.",
+      "El Elo y el modelo de puntos solo saben de resultados: no conocen lesiones (salvo el ajuste por bajas de los próximos partidos), descansos ni traspasos. Las casas sí.",
     ],
     "perf.injEmptyNBA": `Las bajas de cada partido se guardan antes de jugarse desde el 14 de diciembre de 2026. Cuando
-      haya partidos terminados con bajas registradas, aquí se comparará el Elo solo con el Elo ajustado por bajas.`,
+      haya partidos terminados con bajas registradas, aquí se comparará el modelo sin bajas con el ajustado por bajas.`,
     "perf.llInj": "Log loss con bajas",
     "perf.brierInj": "Brier con bajas",
-    "perf.eloOnly": "Elo solo",
+    "perf.eloOnly": "Sin bajas",
     "perf.llSavedOdds": "Log loss con cuotas guardadas",
     "perf.injNBANote": (better) => `Solo partidos con las bajas guardadas antes de jugarse. ${better
-      ? "Por ahora el ajuste mejora al Elo solo" : "Por ahora el ajuste no mejora al Elo solo"}; con pocos
+      ? "Por ahora el ajuste mejora al modelo sin bajas" : "Por ahora el ajuste no mejora al modelo sin bajas"}; con pocos
       partidos la diferencia puede ser ruido.`,
     "chart.missing": "No se ha podido cargar la librería de gráficos.",
     "chart.perfect": "Calibración perfecta",
@@ -648,12 +658,12 @@ const I18N = {
 
     // ---------------------------------------------------------------- NBA
     "nba.barLabel": (h, a) => `Home ${h}, away ${a}`,
-    "nba.badgeTitle": (v) => `Elo gives ${v} more than margin-free Pinnacle`,
+    "nba.badgeTitle": (v) => `The model gives ${v} more than margin-free Pinnacle`,
     "nba.badge": (side, v) => `Gap ${side}: ${v}`,
     "nba.diff": (model) => `${model} − Pinnacle:`,
     "nba.odds": (h, a) => `(odds ${h} / ${a})`,
     "nba.noOdds": "No Pinnacle odds for this game yet.",
-    "nba.eloOnly": (home, lost) => `Elo without absences: home ${home} · ${lost ? `absences: ${lost}` : "no absences that count"}`,
+    "nba.eloOnly": (home, lost) => `Without absences: home ${home} · ${lost ? `absences: ${lost}` : "no absences that count"}`,
     "nba.lostPts": (v, team) => `−${v} pts ${team}`,
     "nba.playoffs": "playoffs",
     "nba.spreadTitle": "Expected points margin",
@@ -669,7 +679,7 @@ const I18N = {
     "nba.recentNote": `P. = probability each one gave to the winner (in green, whoever gave it more).
       Points margins from the home team's point of view. Each game's Elo is computed only from earlier results.`,
     "nba.adjFailed": "Elo could not be adjusted for absences in this update.",
-    "nba.adj": (a) => `<b>Model</b> = Elo adjusted for absences: each absent player takes off
+    "nba.adj": (a) => `<b>Model</b> = Elo and points model, adjusted for absences: each absent player takes off
       ${a.ppgs} points per Game Score point (stats from ${a.source}) above a
       replacement player (${a.repl}), weighted by the probability that they do not play and the share of the
       season they have played: if they have barely played, their absence is already in the Elo. It is an approximation:
@@ -678,7 +688,7 @@ const I18N = {
       Those parameters were chosen by moving closer to the market; whether they really improve it will show in
       <a href="#perf">Performance</a> once games with recorded absences have been played.`,
     "nba.pts": "Exp. points",
-    "nba.ptsTitle": "Expected points for each team (home – away): total from the points model split with the Elo margin",
+    "nba.ptsTitle": "Expected points for each team (home – away): total from the points model split with the model's expected margin",
     "nba.total": "Exp. total",
     "nba.totalNoInj": (v) => `without absences ${v}`,
     "nba.totalTitle": (sd) => `Expected total points (attack and defence model per team). Standard deviation ≈ ${sd} points`,
@@ -690,8 +700,8 @@ const I18N = {
     "nba.totalReal": "Actual total",
     "nba.pointsNote": (days) => `<b>Expected points</b>: like goals in football, each team has an attack and a defence
       strength (plus home advantage and back-to-backs), fitted on its games from the last ${days ?? 730} days, with
-      recent games weighing more. That gives the <b>total</b>; the split between the two teams uses the Elo margin (with
-      injuries), so both figures tell the same story. <b>Over</b>: probability of beating Pinnacle's total points line,
+      recent games weighing more. That gives the <b>total</b>; the split between the two teams uses the model's expected
+      margin (Elo blended with this points model, with absences), the same one behind the win probability. <b>Over</b>: probability of beating Pinnacle's total points line,
       from a normal with the standard deviation of the model's past errors.`,
     "nba.title": "Upcoming NBA games",
     "nba.noMatches": "No NBA games in the coming days.",
@@ -699,7 +709,7 @@ const I18N = {
       The Odds API. There are no free historical odds, so the comparison with Pinnacle only covers games with
       odds saved ${since}.`,
     "legend.pinnacle": "* Pinnacle without margin",
-    "nba.flagged": (thr, b2b) => `Games are flagged when Elo gives a team more than
+    "nba.flagged": (thr, b2b) => `Games are flagged when the model gives a team more than
       ${thr} points above Pinnacle. Pinnacle is one of the sharpest bookmakers: the gap is
       usually a model error (injuries, rest, rotation), not an opportunity.
       <b>Exp. margin</b>: points by which the favourite is expected to win. <b>Back-to-back</b>: a team that played
@@ -830,6 +840,14 @@ const I18N = {
     "live.sameMatches": (n, v) => `model ${v} on those ${n}`,
     "live.sample": `Still a small sample: with a few dozen matches the gap between model and bookmaker is mostly
       noise. What matters is the trend over the weeks.`,
+    "live.diff": (book, n, d, lo, hi) => `<b>Model − ${book}</b> in log loss, on the same ${n} matches: ${d}
+      (95% confidence interval: ${lo} to ${hi}). Negative = the model is doing better.`,
+    "live.diffNoise": `The interval includes 0: with these matches the gap cannot yet be told apart from luck.`,
+    "live.diffBetter": `The interval is below 0: the model is doing better than the bookmaker with reasonable confidence.`,
+    "live.diffWorse": `The interval is above 0: the bookmaker is doing better than the model with reasonable confidence.`,
+    "margin.proportional": "proportional normalisation",
+    "margin.shin": "Shin's method, which takes more margin off the underdogs",
+    "margin.power": "power method, which takes more margin off the underdogs",
     "live.chartLabel": "Cumulative log loss of the model and the bookmaker by week",
     "live.chartX": "Week (Monday)",
     "live.chartY": "Cumulative log loss (lower is better)",
@@ -861,8 +879,8 @@ const I18N = {
     "perf.howItems": (p) => [
       `<b>Log loss</b> penalises giving little probability to what happens; <b>Brier</b> is the squared error of the
         probabilities. For both, lower is better. Giving 1/3 to each outcome scores ${p.uniform} log loss.`,
-      `<b>Bet365</b> is compared without margin (proportional normalisation) using the odds available before the match
-        and the closing odds.`,
+      `<b>Bet365</b> is compared without margin (${t("margin." + (p.margin ?? "proportional"))}) using the odds available
+        before the match and the closing odds.`,
       `The model is <b>behind Bet365</b>, as expected: the bookmaker factors in injuries, line-ups and
         much more information. The goal is to get close, not to beat it.`,
       p.fav
@@ -911,9 +929,11 @@ const I18N = {
     "perf.ptsLlOver": "Over/under log loss",
     "perf.ptsNoPin": `Pinnacle's total points lines have been saved since December 2026. Once there are finished games with a
       line, the model will be compared with it here.`,
-    "perf.nbaTitle": "NBA Elo performance",
-    "perf.nbaIntro": (n) => `Elo is updated game by game, so each prediction only uses earlier results.
-      ${n} games evaluated.`,
+    "perf.nbaTitle": "NBA model performance",
+    "perf.nbaIntro": (n, w) => `Elo is updated game by game and the points model is refitted every day, so each
+      prediction only uses earlier results. ${n} games evaluated.${w ? ` The win probability blends Elo's expected points
+      margin (${w.elo}) with the points model's (${w.points}); Elo alone would score ${w.eloLl} log loss on the same
+      games.` : ""}`,
     "perf.ll": "Log loss (lower is better)",
     "perf.brier": "Brier (lower is better)",
     "perf.homeRate": "Historical home rate",
@@ -930,16 +950,16 @@ const I18N = {
         ${p.carry} of Elo carried over between seasons, penalty for playing the
         second day in a row ${p.b2b} points, ${p.ppe} Elo points ≈ 1 point of margin.
         They were chosen with this same backtest, so the figures are somewhat optimistic.`,
-      "Elo only knows results: it knows nothing of injuries, rest or trades. The bookmakers do.",
+      "Elo and the points model only know results: they know nothing of injuries (apart from the absence adjustment for upcoming games), rest or trades. The bookmakers do.",
     ],
     "perf.injEmptyNBA": `Each game's absences have been saved before tip-off since 14 December 2026. Once there are
-      finished games with recorded absences, Elo alone will be compared here with Elo adjusted for absences.`,
+      finished games with recorded absences, the model without absences will be compared here with the adjusted one.`,
     "perf.llInj": "Log loss with absences",
     "perf.brierInj": "Brier with absences",
-    "perf.eloOnly": "Elo alone",
+    "perf.eloOnly": "Without absences",
     "perf.llSavedOdds": "Log loss with saved odds",
     "perf.injNBANote": (better) => `Only games with absences saved before tip-off. ${better
-      ? "So far the adjustment improves on Elo alone" : "So far the adjustment does not improve on Elo alone"}; with few
+      ? "So far the adjustment improves on the model without absences" : "So far the adjustment does not improve on the model without absences"}; with few
       games the difference may be noise.`,
     "chart.missing": "Could not load the charting library.",
     "chart.perfect": "Perfect calibration",

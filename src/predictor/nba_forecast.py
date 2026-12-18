@@ -15,6 +15,7 @@ import pandas as pd
 from predictor.export import clean, iso
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel, p_over, split_points
+from predictor.models.nba_win import WinModel
 from predictor.nba_backtest import attach_odds
 
 NBA_TZ = "America/New_York"
@@ -52,9 +53,12 @@ def add_totals(preds: pd.DataFrame) -> pd.DataFrame:
 
 def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel, now: pd.Timestamp,
                 *, days_ahead: int, n_recent: int, threshold: float,
-                margin_method: str = "proportional", points: PointsModel | None = None
-                ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+                margin_method: str = "proportional", points: PointsModel | None = None,
+                win: WinModel | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Recorre todo el histórico con el Elo (y el modelo de puntos) y separa próximos y últimos.
+
+    Con ``win``, la probabilidad de victoria y la diferencia esperada son las de la mezcla del Elo
+    con el modelo de puntos (``models/nba_win.py``); el Elo solo queda en ``p_home_pure``.
 
     Devuelve ``(preds, upcoming, recent)``: ``preds`` son todas las predicciones previas a
     cada partido (para el backtest), ya cruzadas con las cuotas guardadas.
@@ -62,6 +66,8 @@ def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel
     preds = model.run(games)
     if points is not None:
         preds = points.run(preds)
+    if win is not None:
+        preds = win.combine(preds)
     preds = add_totals(attach_odds(preds, odds_history, margin_method))
     preds = add_value(preds, threshold)
     today = nba_today(now)

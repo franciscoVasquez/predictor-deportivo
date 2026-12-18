@@ -131,7 +131,17 @@ backtest:
 
 odds:
   bookmaker: "Bet365"
-  margin_method: "proportional"   # proportional | shin
+  # Cómo se quita el margen (src/predictor/odds.py). La normalización proporcional reparte el margen
+  # en proporción a cada probabilidad y deja a los no favoritos con demasiada (sesgo favorito-
+  # sorpresa). Elegido el 18-dic-2026 con el backtest de fútbol (Bet365 antes del partido),
+  # ESCOGIENDO CON 2023-25 Y MIDIENDO EN 2025-27. Log loss 1X2 de Bet365 sin margen:
+  #   2023-25: proporcional 0,9452 · Shin 0,9437 · potencia 0,9431
+  #   2025-27: proporcional 0,9897 · Shin 0,9894 · potencia 0,9892 (Premier sola: 1,0249 · 1,0260 · 1,0266)
+  # Más/menos 2,5: 0,6610 → 0,6605 (2023-25), igual en 2025-27. Mejora pequeña, menos clara en
+  # 2025-27. Con la regla de «valor» de football_value (no se ha vuelto a elegir), las apuestas
+  # marcadas en 2025-27 pasan de 381 (−2,9 %) a 313 (−6,1 %): dentro del ruido (±5 pp con ~300
+  # apuestas), pero no mejora. Afecta también a Pinnacle en la NBA y a la matriz de valor.
+  margin_method: "power"          # proportional | shin | power
   value_threshold: 0.05           # 5 pp (NBA, frente a Pinnacle)
   # «Valor» del fútbol (1X2 frente a Bet365). Con la regla anterior (cualquier resultado a más
   # de 5 pp) el backtest perdía: −17 % en LaLiga y −5,5 % en la Premier. Elegida el 18-dic-2026
@@ -234,6 +244,17 @@ nba:
     min_train_games: 300
     sd_games: 1500              # P(más/menos) con la desviación típica de los errores de estos partidos
     default_sd: 18.5            # si aún no hay errores suficientes
+  # Probabilidad de victoria (src/predictor/models/nba_win.py): la diferencia de puntos esperada es
+  # una mezcla de la del Elo y la del modelo de puntos, y pasa a probabilidad con la logística del
+  # Elo estirada por prob_scale. Elegidos el 18-dic-2026 con una rejilla walk-forward (peso 0–1 ×
+  # escala 0,8–1,2) ESCOGIENDO CON 2023-24 Y MIDIENDO EN 2024-25 Y 2025-26 (2.643 partidos; la
+  # temporada en curso no estaba en la caché local). Log loss en 2024-26: Elo solo 0,6036; solo la
+  # escala 1,1 0,6035; mezcla 75/25 con escala 1,1 0,6024 (modelo de puntos solo: 0,6032). Error
+  # cuadrático medio de la diferencia: 14,37 → 14,36 puntos. Mejora pequeña pero en las dos muestras
+  # (2023-24: 0,6091 → 0,6084); la superficie es plana entre peso 0,5 y 0,8.
+  win:
+    elo_weight: 0.75            # diferencia = 75 % Elo + 25 % modelo de puntos
+    prob_scale: 1.1             # P(local) = logística(1,1 · diferencia en puntos Elo)
   backtest:
     seasons: [2023, 2024, 2025, 2026]
     calibration_bins: 10
