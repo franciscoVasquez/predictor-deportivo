@@ -4,7 +4,8 @@ import { t, LANG, LOCALE } from "../i18n.js?v=12";
 
 export const LEAGUES = { SP1: "LaLiga", E0: "Premier League", D1: "Bundesliga" };
 export const SOURCES = [...Object.keys(LEAGUES), "NBA"];
-export const VIEWS = ["hoy", ...SOURCES, "vm", "perf"];
+export const COMP_NAMES = { ...LEAGUES, NBA: "NBA" };
+export const VIEWS = ["hoy", ...SOURCES, "vm", "compare", "perf"];
 export const DEFAULT_VIEW = "hoy";
 export const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };
 export const sideText = (k) => t(`side.${k}`);
@@ -54,4 +55,15 @@ export async function fetchJSON(path) {
   // Sin conexión, el service worker (sw.js) devuelve la última copia y lo marca con esta cabecera.
   if (res.headers.get("X-SW-Cache")) state.fromCache = true;
   return res.json();
+}
+
+// Fichas de equipo (teams_<liga>.json, ~200 KB): se cargan solo al abrir una ficha o el comparador.
+export function loadTeams(code) {
+  state.teams ??= {};
+  state.teams[code] ??= fetchJSON(`data/teams_${code}.json`).catch(() => {
+    // Sin fichas aún (se generan en la próxima actualización): la vista lo dice.
+    delete state.teams[code];
+    return null;
+  });
+  return state.teams[code];
 }

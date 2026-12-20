@@ -3,6 +3,8 @@
 // import y en index.html a la vez.
 import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=12";
 import { toggleFav } from "./js/favorites.js?v=12";
+import { renderCompare } from "./js/compare.js?v=12";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=12";
 import { registerServiceWorker, renderOffline } from "./js/offline.js?v=12";
 import { renderLeague } from "./js/football.js?v=12";
 import { renderNBA } from "./js/nba.js?v=12";
@@ -15,12 +17,17 @@ import { renderVM } from "./js/vm.js?v=12";
 // ------------------------------------------------------------------ navegación e idioma
 
 function show(view) {
-  if (!VIEWS.includes(view)) view = DEFAULT_VIEW;
+  // Ficha de equipo: #team/<competición>/<equipo> (sin pestaña propia; queda marcada la de su liga)
+  const team = parseTeamRoute(view);
+  const tab = team ? team[0] : view;
+  if (!team && !VIEWS.includes(view)) view = DEFAULT_VIEW;
   document.querySelectorAll("[role=tab][data-view]").forEach((b) =>
-    b.setAttribute("aria-selected", String(b.dataset.view === view)));
-  document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== `view-${view}`; });
+    b.setAttribute("aria-selected", String(b.dataset.view === (team ? tab : view))));
+  document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== (team ? "view-team" : `view-${view}`); });
+  if (team) renderTeam(...team);
   if (view === "perf") renderPerf();
   if (view === "hoy") renderToday();
+  if (view === "compare") renderCompare();
 }
 
 function route() { show(location.hash.slice(1) || DEFAULT_VIEW); }
@@ -72,6 +79,10 @@ async function init() {
     fetchJSON("data/status.json"),
     fetchJSON("data/live_tracking.json"),
   ]);
+  // Clasificaciones: opcionales (si aún no existen, las pestañas se pintan sin ellas)
+  const standings = await Promise.allSettled(SOURCES.map((c) => fetchJSON(`data/standings_${c}.json`)));
+  state.standings = {};
+  SOURCES.forEach((c, i) => { if (standings[i].status === "fulfilled") state.standings[c] = standings[i].value; });
   SOURCES.forEach((c, i) => {
     if (results[i].status === "fulfilled") state.data[c] = results[i].value;
     else console.error(results[i].reason);

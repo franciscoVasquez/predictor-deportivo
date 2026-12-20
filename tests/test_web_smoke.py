@@ -19,8 +19,9 @@ import pytest
 
 sync_api = pytest.importorskip("playwright.sync_api")
 
-DOCS = Path(__file__).resolve().parents[1] / "docs"
-VIEWS = ["hoy", "SP1", "E0", "D1", "NBA", "vm", "perf"]
+# WEB_DOCS: probar otra copia de docs/ (p. ej. con JSON generados en local)
+DOCS = Path(os.environ.get("WEB_DOCS") or Path(__file__).resolve().parents[1] / "docs")
+VIEWS = ["hoy", "SP1", "E0", "D1", "NBA", "vm", "compare", "perf"]
 CHART_STUB = ("window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } destroy() {} update() {} };"
               "window.Chart.defaults = { font: {}, plugins: {} };")
 
@@ -51,6 +52,15 @@ def browser():
         b.close()
 
 
+# Ficheros que pueden no existir aún (los crea la próxima actualización): su 404 no es un error de la web.
+OPTIONAL_DATA = ("/data/standings_", "/data/teams_")
+
+
+def expected_noise(msg) -> bool:
+    url = (msg.location or {}).get("url", "")
+    return "blocked by Playwright" in msg.text or any(p in url for p in OPTIONAL_DATA)
+
+
 def open_page(browser, server, lang="es", width=1280):
     ctx = browser.new_context(viewport={"width": width, "height": 900}, locale="es-ES",
                               service_workers="block")
@@ -58,7 +68,7 @@ def open_page(browser, server, lang="es", width=1280):
     problems: list[str] = []
     page.on("pageerror", lambda e: problems.append(f"pageerror: {e}"))
     page.on("console", lambda m: problems.append(f"console.{m.type}: {m.text}")
-            if m.type in ("error", "warning") and "blocked by Playwright" not in m.text else None)
+            if m.type in ("error", "warning") and not expected_noise(m) else None)
 
     def route(r):
         url = r.request.url
@@ -82,6 +92,19 @@ def test_every_tab_renders_without_errors(browser, server, lang):
         page.wait_for_function(f"!document.getElementById('view-{view}').hidden")
         html = page.inner_html(f"#view-{view}")
         assert len(html) > 200, f"la pestaña {view} está vacía"
+    # Ficha de equipo desde un nombre (sin teams_<liga>.json aún, dice que se generará)
+    page.click("[role=tab][data-view='SP1']")
+    page.click("#view-SP1 .team-link")
+    page.wait_for_function("!document.getElementById('view-team').hidden")
+    page.wait_for_function("!document.getElementById('view-team').textContent.includes('…')")
+    assert page.inner_text("#view-team h2")
+    # Estrella de favorito: persiste al recargar
+    page.click("[role=tab][data-view='SP1']")
+    team = page.get_attribute("#view-SP1 [data-fav]", "data-team")
+    page.click("#view-SP1 [data-fav]")
+    page.reload()
+    page.wait_for_function("document.querySelector('#view-SP1').children.length > 0")
+    assert page.get_attribute(f"#view-SP1 [data-fav][data-team='{team}']", "aria-pressed") == "true"
     # Cambio de idioma en caliente
     page.click("[data-lang='en']" if lang == "es" else "[data-lang='es']")
     page.wait_for_timeout(100)

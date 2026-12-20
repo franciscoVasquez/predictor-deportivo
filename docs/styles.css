@@ -451,3 +451,28 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 /* Aviso de datos guardados (PWA sin conexión) */
 .offline { margin: .5rem 0 0; padding: .45rem .75rem; border-radius: var(--radius); background: var(--warn-bg);
   color: #3a2e05; border-left: 4px solid var(--tarjeta); font-size: .9rem; }
+
+/* ------------------------------------------------------------------ clasificación, ficha y comparador */
+table.standings td, table.standings th { white-space: nowrap; }
+table.standings .team-cell { min-width: 11rem; }
+table.standings .pos-cell { font-weight: 600; box-shadow: inset 4px 0 0 transparent; }
+.z-ucl, .z-playoffs { box-shadow: inset 4px 0 0 var(--home) !important; }
+.z-europe, .z-playin { box-shadow: inset 4px 0 0 var(--value) !important; }
+.z-relegation_playoff { box-shadow: inset 4px 0 0 var(--tarjeta) !important; }
+.z-relegation { box-shadow: inset 4px 0 0 var(--neg) !important; }
+tr.fav-row td { background: color-mix(in srgb, var(--tarjeta) 12%, transparent); }
+.neg { color: var(--neg); }
+.back { display: inline-block; margin: .5rem 0; color: var(--accent); text-decoration: none; font-weight: 600; }
+.team-title { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 1.5rem; }
+.up-row { padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.up-row .t-teams { font-weight: 600; margin: .2rem 0; }
+.h2h { list-style: none; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+.h2h li { padding: .15rem 0; }
+.inj-list { margin: .25rem 0; padding-left: 1.1rem; font-size: .9rem; }
+.form-avg.narrow-t { max-width: 26rem; }
+.compare-pick select { max-width: 13rem; }
+table.compare-t { max-width: 40rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+table.compare-t th { text-align: center; color: var(--muted); font-weight: 600; }
+table.compare-t td.best { color: var(--value); font-weight: 700; }
+@media (max-width: 560px) { .hide-sm { display: none; } table.standings .team-cell { min-width: 8.5rem; } }
