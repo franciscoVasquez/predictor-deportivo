@@ -110,6 +110,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
                                "seasons": list(b["seasons"]), "leagues": {}}
     all_bt = []
     upcoming_by_league: dict[str, pd.DataFrame] = {}
+    provisional_by_league: dict[str, pd.DataFrame] = {}
     injury_perf: dict[str, dict[str, Any]] = {}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
@@ -148,6 +149,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
         prov = provisional(league, model, hist, all_fixtures, form_df, vrule, margin, today,
                            lag_limit, status)
+        provisional_by_league[league] = prov
         if len(prov):
             recent = pd.concat([prov, recent], ignore_index=True) if len(recent) else prov
             upcoming = drop_finished(upcoming, prov)
@@ -169,7 +171,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     nba = None if args.skip_nba else run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh)
     nba_summary = nba.summary if nba is not None else None
     run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
-    run_live_tracking(cfg, fd, histories, nba, now, out_dir)
+    run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
 
     if nba_summary is not None:
         summary["nba"] = nba_summary
@@ -522,8 +524,12 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
 
 
 def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],
-                      nba: NbaRun | None, now: datetime, out_dir: Path) -> None:
+                      provisional_by_league: dict[str, pd.DataFrame], nba: NbaRun | None, now: datetime,
+                      out_dir: Path) -> None:
     """Apunta en el registro las predicciones recién publicadas y exporta live_tracking.json.
+
+    En fútbol cuentan también los resultados provisionales de ESPN (los que football-data aún no ha
+    publicado), para que los últimos aciertos y fallos no se queden días atrás.
 
     Lee los predictions_*.json que hay en docs/data (si la NBA se ha omitido, su JSON anterior: lo
     que ya estaba apuntado no cambia). Sin resultados NBA nuevos se conserva su bloque anterior.
@@ -538,7 +544,7 @@ def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: 
             log_df = live.update_log(log_df, live.log_rows(json.loads(f.read_text(encoding="utf-8")), league))
     live.write_log(log_df, path)
 
-    results = [live.football_results(histories[lg], lg) for lg in fd.leagues]
+    results = [live.football_results(histories[lg], lg, provisional_by_league.get(lg)) for lg in fd.leagues]
     if nba is not None:
         results.append(live.nba_results(nba.games))
     payload = live.live_payload(log_df, results, names, iso(now), int(lc["recent_matches"]))

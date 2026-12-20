@@ -9,6 +9,9 @@ El backtest dice cómo *habría* ido el modelo; esto mide cómo va con lo que de
 - Al cruzarlo con los resultados oficiales (football-data y balldontlie) salen las métricas de la
   temporada en curso: log loss, Brier y aciertos del modelo y de la casa, su evolución semana a semana
   y los últimos aciertos y fallos (``docs/data/live_tracking.json``).
+- football-data publica con unos días de retraso: mientras tanto cuentan los marcadores de ESPN
+  (los mismos resultados provisionales que la tabla de últimos resultados de cada liga), marcados con
+  ``provisional``. Cuando football-data publica la jornada pasan a ser oficiales.
 """
 
 from __future__ import annotations
@@ -103,15 +106,26 @@ def write_log(log: pd.DataFrame, path: Path) -> None:
 # --------------------------------------------------------------------------- resultados
 
 
-def football_results(hist: pd.DataFrame, league: str) -> pd.DataFrame:
-    """Resultados oficiales de la temporada en curso (football-data)."""
-    cur = hist[hist.season == hist.season.max()]
+def _football_frame(df: pd.DataFrame, league: str, provisional: bool) -> pd.DataFrame:
     return pd.DataFrame({
-        "league": league, "date": pd.to_datetime(cur.date).dt.strftime("%Y-%m-%d"),
-        "home": cur.home, "away": cur.away,
-        "outcome": cur.result.map({"H": "home", "D": "draw", "A": "away"}),
-        "score": cur.home_goals.astype(int).astype(str) + "-" + cur.away_goals.astype(int).astype(str),
+        "league": league, "date": pd.to_datetime(df.date).dt.strftime("%Y-%m-%d"),
+        "home": df.home, "away": df.away,
+        "outcome": df.result.map({"H": "home", "D": "draw", "A": "away"}),
+        "score": df.home_goals.astype(int).astype(str) + "-" + df.away_goals.astype(int).astype(str),
+        "provisional": provisional,
     }).dropna(subset=["outcome"])
+
+
+def football_results(hist: pd.DataFrame, league: str,
+                     provisional: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Resultados de la temporada en curso: los oficiales de football-data y, si se pasan, los
+    provisionales de ESPN que football-data aún no ha publicado (``provisional_results``)."""
+    cur = hist[hist.season == hist.season.max()]
+    out = _football_frame(cur, league, False)
+    if provisional is not None and len(provisional):
+        prov = _football_frame(provisional, league, True)
+        out = pd.concat([out, prov], ignore_index=True).drop_duplicates(KEY, keep="first")
+    return out
 
 
 def nba_results(games: pd.DataFrame) -> pd.DataFrame:
@@ -244,7 +258,8 @@ def _recent_row(r: Mapping[str, Any]) -> dict[str, Any]:
             "pick": pick, "p": p, "p_outcome": _num(r.get(f"p_{r['outcome']}")),
             "book_pick": bpick, "book_p": bp, "book_p_outcome": _num(r.get(f"fair_{r['outcome']}")),
             "outcome": r["outcome"], "score": r["score"], "hit": pick == r["outcome"],
-            "book_hit": None if bpick is None else bpick == r["outcome"]}
+            "book_hit": None if bpick is None else bpick == r["outcome"],
+            "provisional": bool(r.get("provisional") is True)}
 
 
 def _num(v: Any) -> float | None:
