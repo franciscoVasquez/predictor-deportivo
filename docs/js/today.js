@@ -1,7 +1,9 @@
 import { t, LOCALE } from "../i18n.js?v=12";
+import { favFirst, hasFav, star } from "./favorites.js?v=12";
+import { teamLink } from "./team.js?v=12";
 import { bar, formPill } from "./football.js?v=12";
 import { bar2 } from "./nba.js?v=12";
-import { LEAGUES, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, savePref, state } from "./util.js?v=12";
+import { LEAGUES, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=12";
 import { statusBadge } from "./vm.js?v=12";
 
 // ------------------------------------------------------------------ resumen de cabecera
@@ -101,14 +103,14 @@ export function todayRow(it) {
   const formLine = m.form && (m.form.home || m.form.away)
     ? `<div class="t-form"><span>${form("home")}</span><span class="muted small">${t("form.short")}</span><span>${form("away")}</span></div>` : "";
   return `
-    <article class="t-row${hot ? " flagged" : ""}">
+    <article class="t-row${hot ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}">
       <div class="t-when">
         <b>${esc(time)}</b>
         <span class="comp comp-${code}">${COMP_SHORT[code]}</span>
         ${started ? `<span class="live">${t("today.started")}</span>` : ""}
       </div>
       <div class="t-main">
-        <div class="t-teams"><span>${esc(nick(code, m.home))}</span><span class="vs">vs</span><span>${esc(nick(code, m.away))}</span></div>
+        <div class="t-teams"><span>${star(code, m.home)}${teamLink(code, m.home, nick(code, m.home))}</span><span class="vs">vs</span><span>${teamLink(code, m.away, nick(code, m.away))}${star(code, m.away)}</span></div>
         <div class="prob-row"><span class="label">${code === "NBA" && !m.model.elo_only ? "Elo" : t("model")}</span>${draw(m.model)}</div>
         ${fair ? `<div class="prob-row"><span class="label">${house}</span>${draw(fair)}</div>` : ""}
         ${formLine}
@@ -141,7 +143,9 @@ export function renderToday() {
   const limit = now.getTime() + state.todayHours * 3600e3;
   const inWindow = all.filter((it) => it.at.getTime() <= limit);
   const highlighted = inWindow.filter((it) => it.tags.some((tg) => tg.hot));
-  const shown = state.todayOnlyHighlights ? highlighted : inWindow;
+  const favs = inWindow.filter((it) => hasFav(it.code, it.m));
+  const onlyFav = readPref("todayOnlyFav") === "1";
+  const shown = (state.todayOnlyHighlights ? highlighted : inWindow).filter((it) => !onlyFav || hasFav(it.code, it.m));
 
   const groups = [];
   shown.forEach((it) => {
@@ -149,6 +153,8 @@ export function renderToday() {
     if (groups.at(-1)?.label !== label) groups.push({ label, items: [] });
     groups.at(-1).items.push(it);
   });
+  // Dentro de cada día, los partidos de «Mis equipos» primero.
+  groups.forEach((g) => { g.items = favFirst(g.items, (it) => it.code, (it) => it.m); });
 
   const next = all.find((it) => it.at.getTime() > limit);
   const empty = inWindow.length
@@ -169,6 +175,9 @@ export function renderToday() {
         <button data-only="0" aria-pressed="${!state.todayOnlyHighlights}">${t("today.all")} <span class="n">${inWindow.length}</span></button>
         <button data-only="1" aria-pressed="${state.todayOnlyHighlights}">${t("today.highlights")} <span class="n">${highlighted.length}</span></button>
       </div>
+      <div class="segmented" role="group">
+        <button data-only-fav aria-pressed="${onlyFav}" title="${esc(t("fav.help"))}">★ ${t("filter.fav")} <span class="n">${favs.length}</span></button>
+      </div>
     </div>
     <div class="legend">
       <span><i style="background:var(--home)"></i>${t("legend.home")}</span>
@@ -187,6 +196,9 @@ export function renderToday() {
   el.querySelectorAll("[data-only]").forEach((b) => b.addEventListener("click", () => {
     state.todayOnlyHighlights = b.dataset.only === "1"; savePref("todayOnlyHighlights", b.dataset.only); renderToday();
   }));
+  el.querySelector("[data-only-fav]")?.addEventListener("click", () => {
+    savePref("todayOnlyFav", onlyFav ? "0" : "1"); renderToday();
+  });
   el.querySelector("[data-today-all]")?.addEventListener("click", () => {
     state.todayOnlyHighlights = false; savePref("todayOnlyHighlights", "0"); renderToday();
   });

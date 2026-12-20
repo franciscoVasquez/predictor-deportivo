@@ -398,6 +398,23 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 
 /* ---------------------------------------------------------------- móvil */
 
+/* ------------------------------------------------------------------ filtros y «Mis equipos» */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 0 0 1rem;
+  padding: .6rem .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.filters input[type="search"] { flex: 1 1 12rem; min-width: 10rem; font: inherit; padding: .4rem .6rem;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.filters select { font: inherit; padding: .3rem .4rem; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg); color: var(--text); }
+.filters .chk, .filters .sort { font-size: .9rem; white-space: nowrap; display: inline-flex; gap: .35rem; align-items: center; }
+.filters .chk input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.fav { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 1.05em; line-height: 1;
+  padding: .15rem .3rem; min-width: 1.9rem; min-height: 1.9rem; vertical-align: middle; touch-action: manipulation; }
+.fav.on { color: var(--tarjeta); }
+.fav:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
+.card.fav-match, .t-row.fav-match { outline: 2px solid var(--tarjeta); outline-offset: -2px; }
+.team-link { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.team-link:hover, .team-link:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+
 @media (max-width: 560px) {
   body { font-size: 14.5px; }
   .site-header .wrap:first-child { padding-top: 1.1rem; }

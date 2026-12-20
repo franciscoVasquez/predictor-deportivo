@@ -505,6 +505,24 @@ export const I18N = {
       del umbral. Recuerda que en el backtest esas diferencias casi siempre son
       errores del modelo, no oportunidades (ver <a href="#perf">Rendimiento</a>). <b>Forma</b>: últimos partidos de
       cada equipo, el más reciente a la izquierda.`,
+    "filter.search": "Buscar equipo",
+    "filter.sort": "Ordenar:",
+    "filter.byDate": "fecha",
+    "filter.byValue": "diferencia modelo − casa",
+    "filter.byOver": (line) => `más de ${line} goles`,
+    "filter.byTotal": "puntos totales",
+    "filter.byEdge": "diferencia con la prob. justa",
+    "filter.byPOver": "P(más)",
+    "filter.value": "Solo con valor",
+    "filter.vmValue": "Solo VALOR o REVISAR",
+    "filter.injuries": "Solo con bajas",
+    "filter.today": "Solo hoy",
+    "filter.fav": "Mis equipos",
+    "filter.count": (n, total) => `${n} de ${total}`,
+    "filter.none": "Ningún partido cumple el filtro.",
+    "fav.add": (team) => `Añadir ${team} a Mis equipos`,
+    "fav.remove": (team) => `Quitar ${team} de Mis equipos`,
+    "fav.help": "Marca equipos con la estrella ☆ junto a su nombre: se guardan en este navegador.",
   },
 
   en: {
@@ -1003,6 +1021,24 @@ export const I18N = {
       more than the threshold. Remember that in the backtest those gaps are almost always
       model errors, not opportunities (see <a href="#perf">Performance</a>). <b>Form</b>: each team's latest
       matches, most recent on the left.`,
+    "filter.search": "Search team",
+    "filter.sort": "Sort:",
+    "filter.byDate": "date",
+    "filter.byValue": "model − bookmaker gap",
+    "filter.byOver": (line) => `over ${line} goals`,
+    "filter.byTotal": "total points",
+    "filter.byEdge": "gap to the fair prob.",
+    "filter.byPOver": "P(over)",
+    "filter.value": "Only with value",
+    "filter.vmValue": "Only VALUE or REVIEW",
+    "filter.injuries": "Only with absences",
+    "filter.today": "Only today",
+    "filter.fav": "My teams",
+    "filter.count": (n, total) => `${n} of ${total}`,
+    "filter.none": "No match fits the filter.",
+    "fav.add": (team) => `Add ${team} to My teams`,
+    "fav.remove": (team) => `Remove ${team} from My teams`,
+    "fav.help": "Mark teams with the ☆ star next to their name: they are saved in this browser.",
   },
 };
 

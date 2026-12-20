@@ -1,6 +1,9 @@
 import { t } from "../i18n.js?v=12";
+import { hasFav, star } from "./favorites.js?v=12";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=12";
+import { teamLink } from "./team.js?v=12";
 import { bar } from "./football.js?v=12";
-import { nick } from "./today.js?v=12";
+import { kickoff, nick } from "./today.js?v=12";
 import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=12";
 
 // ------------------------------------------------------------------ NBA
@@ -43,7 +46,7 @@ export function injuriesBlock(m, shortName = true, fmtImpact = pointsImpact) {
   return `<div class="injuries"><b>${t("inj.title")}</b>${side("home", m.home)}${side("away", m.away)}</div>`;
 }
 
-export function nbaCard(m) {
+export function nbaCard(m, code = "NBA") {
   const flag = m.flag;
   const fair = m.pinnacle?.fair_prob;
   const when = m.tipoff ? formatTipoff(m.tipoff) : formatDate(m.date);
@@ -65,9 +68,9 @@ export function nbaCard(m) {
     ? `<div class="values">${t("nba.eloOnly", pct(m.model.elo_only.home), lost.length ? lost.join(", ") : null)}</div>`
     : "";
   return `
-    <article class="card${flag ? " flagged" : ""}">
+    <article class="card${flag ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}">
       <div class="card-top"><span class="muted small">${esc(when)}${m.postseason ? ` · ${t("nba.playoffs")}` : ""}</span>${badge}</div>
-      <div class="teams">${esc(m.home)}<span class="vs">vs</span>${esc(m.away)}</div>
+      <div class="teams">${star(code, m.home)}${teamLink(code, m.home)}<span class="vs">vs</span>${teamLink(code, m.away)}${star(code, m.away)}</div>
       <div class="prob-row"><span class="label">${model}</span>${bar2(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Pinnacle*</span>${bar2(fair)}</div>` : ""}
       <div class="facts">
@@ -147,7 +150,7 @@ export function renderNBA() {
   if (!d) { el.innerHTML = `<p class="empty">${t("loadError", t("theNBA"))}</p>`; return; }
   const threshold = d.model_params?.value_threshold ?? 0.05;
   const cards = d.matches.length
-    ? `<div class="cards">${d.matches.map(nbaCard).join("")}</div>`
+    ? `${toolbar("NBA", nbaSorts())}<div class="cards" data-list="NBA"></div>`
     : `<p class="empty">${t("nba.noMatches")}</p>`;
   el.innerHTML = `
     <h2>${t("nba.title")}</h2>
@@ -167,4 +170,21 @@ export function renderNBA() {
     ${d.matches.some((m) => m.points) ? `<p class="muted small">${t("nba.pointsNote", d.model_params?.points?.window_days)}</p>` : ""}
     <h2>${t("lastResults")}</h2>
     ${nbaRecentTable(d.recent)}`;
+  bindToolbar(el, "NBA", () => {
+    const shown = applyFilter("NBA", d.matches, nbaAcc);
+    el.querySelector('[data-list="NBA"]').innerHTML = shown.length
+      ? shown.map((m) => nbaCard(m)).join("") : `<p class="empty">${t("filter.none")}</p>`;
+    setCount(el, "NBA", shown.length, d.matches.length);
+  });
 }
+
+export const nbaSorts = () => ({ sorts: [["date", t("filter.byDate")], ["value", t("filter.byValue")],
+  ["over", t("filter.byTotal")]], injuries: true });
+
+// Cómo leer un partido NBA para los filtros (js/filters.js).
+export const nbaAcc = {
+  code: () => "NBA", match: (m) => m, at: (m) => kickoff("NBA", m).at,
+  value: (m) => (m.value ? Math.max(m.value.home, m.value.away) : null),
+  over: (m) => m.points?.total ?? null, flagged: (m) => Boolean(m.flag),
+  injured: (m) => Boolean(m.injuries && (m.injuries.home?.length || m.injuries.away?.length)),
+};

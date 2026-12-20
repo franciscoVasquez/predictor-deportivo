@@ -1,4 +1,6 @@
 import { t } from "../i18n.js?v=12";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=12";
+import { kickoff } from "./today.js?v=12";
 import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=12";
 
 // ------------------------------------------------------------------ matriz de valor
@@ -271,28 +273,53 @@ export function renderVM() {
   const r = d.rules;
   const leagues = Object.entries(d.leagues);
   const nba = d.nba;
-  const nbaSection = nba ? `
+  // Las tablas se repintan con cada cambio de la barra de filtros (js/filters.js).
+  let shown = 0, total = 0;
+  const f = (code, rows) => {
+    const out = applyFilter("vm", rows || [], vmAcc(code));
+    shown += out.length; total += (rows || []).length;
+    return out;
+  };
+  const tables = () => {
+    shown = 0; total = 0;
+    const nbaSection = nba ? `
     <h2>${t("vm.nbaTitle")}</h2>
-    ${nbaVmTable(nba.moneyline || [], nba.bookmaker)}
+    ${nbaVmTable(f("NBA", nba.moneyline), nba.bookmaker)}
     <p class="muted small">${t("vm.nbaNote", esc(nba.bookmaker))}</p>
     ${nba.totals ? `<h2>${t("vm.nbaTotalsTitle")}</h2>
-    ${nbaTotalsTable(nba.totals, nba.bookmaker)}
+    ${nbaTotalsTable(f("NBA", nba.totals), nba.bookmaker)}
     <p class="muted small">${t("vm.nbaTotalsNote", esc(nba.bookmaker))}</p>` : ""}` : "";
-  const sections = leagues.map(([, e]) => `
+    const sections = leagues.map(([code, e]) => {
+      const corners = f(code, e.corners);
+      return `
     <h2>${t("vm.goalsTitle", esc(e.name), LINE25())}</h2>
-    ${goalsTable(e.goals || [])}
-    ${(e.corners || []).length ? `<h3 class="sub-h">${t("vm.cornersSub", esc(e.name))}</h3>${cornersTable(e.corners)}` : ""}`).join("");
+    ${goalsTable(f(code, e.goals))}
+    ${corners.length ? `<h3 class="sub-h">${t("vm.cornersSub", esc(e.name))}</h3>${cornersTable(corners)}` : ""}`;
+    }).join("");
+    return sections + nbaSection;
+  };
   el.innerHTML = `
     <p class="nota small">${t("vm.intro", {
       nbaBook: nba ? esc(nba.bookmaker) : null, evMin: pct(r.ev_min),
       edgeMin: Math.round(r.edge_min * 100), edgeMax: Math.round(r.edge_max * 100),
       reviewModel: pct(r.review_model_min), reviewMarket: pct(r.review_market_max), cap: pct(r.stake_cap) })}</p>
     <div class="legend"><span>${t("vm.legendEv")}</span><span>${t("vm.legendProj")}</span><span>${t("vm.legendScroll")}</span></div>
-    ${sections}
-    ${nbaSection}
+    ${toolbar("vm", { sorts: [["date", t("filter.byDate")], ["value", t("filter.byEdge")], ["over", t("filter.byPOver")]],
+      valueLabel: t("filter.vmValue") })}
+    <div data-list="vm"></div>
     ${whyBlock(leagues, nba, r)}
     ${historyBlock(d.history)}
     ${nbaHistoryBlock(nba)}
     ${nbaHistoryBlock(nba, "totals_history", "vm.nbaTotalsHistTitle")}
     ${cornersBacktestBlock(leagues)}`;
+  bindToolbar(el, "vm", () => {
+    el.querySelector('[data-list="vm"]').innerHTML = tables();
+    setCount(el, "vm", shown, total);
+  });
 }
+
+// Cómo leer una fila de la matriz para los filtros: «diferencia» = prob. del modelo − prob. justa del lado elegido.
+export const vmAcc = (code) => ({
+  code: () => code, match: (m) => m, at: (m) => kickoff(code, m).at, value: (m) => m.edge ?? null,
+  over: (m) => m.p_model?.over ?? null, flagged: (m) => m.status === "VALOR" || m.status === "REVISAR",
+});

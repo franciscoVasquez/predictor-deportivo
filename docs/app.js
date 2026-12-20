@@ -2,6 +2,7 @@
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
 import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=12";
+import { toggleFav } from "./js/favorites.js?v=12";
 import { renderLeague } from "./js/football.js?v=12";
 import { renderNBA } from "./js/nba.js?v=12";
 import { renderPerf } from "./js/perf.js?v=12";
@@ -52,6 +53,14 @@ async function init() {
     b.addEventListener("click", () => { location.hash = b.dataset.view; }));
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
   window.addEventListener("hashchange", route);
+  // Estrellas de «Mis equipos» (en tarjetas, «Hoy» y fichas): un solo listener para toda la página.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fav]");
+    if (!b) return;
+    e.preventDefault();
+    toggleFav(b.dataset.fav, b.dataset.team);
+    renderAll();
+  });
 
   const results = await Promise.allSettled([
     ...SOURCES.map((c) => fetchJSON(`data/predictions_${c}.json`)),

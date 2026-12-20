@@ -1,4 +1,8 @@
 import { t } from "../i18n.js?v=12";
+import { hasFav, star } from "./favorites.js?v=12";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=12";
+import { teamLink } from "./team.js?v=12";
+import { kickoff } from "./today.js?v=12";
 import { injuriesBlock } from "./nba.js?v=12";
 import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=12";
 
@@ -13,7 +17,7 @@ export function bar(p) {
     seg("h", p.home) + seg("d", p.draw) + seg("a", p.away) + "</div>";
 }
 
-export function matchCard(m) {
+export function matchCard(m, code) {
   const flag = m.flag;
   const fair = m.bet365?.fair_prob;
   const badge = flag
@@ -26,9 +30,9 @@ export function matchCard(m) {
       `</div>`
     : `<div class="values">${t("card.noOdds")}</div>`;
   return `
-    <article class="card${flag ? " flagged" : ""}">
+    <article class="card${flag ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}">
       <div class="card-top"><span class="muted small">${esc(formatDate(m.date, m.time))}</span>${badge}</div>
-      <div class="teams">${esc(m.home)}<span class="vs">vs</span>${esc(m.away)}</div>
+      <div class="teams">${star(code, m.home)}${teamLink(code, m.home)}<span class="vs">vs</span>${teamLink(code, m.away)}${star(code, m.away)}</div>
       <div class="prob-row"><span class="label">${t("model")}</span>${bar(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Bet365*</span>${bar(fair)}</div>` : ""}
       ${rawModelLine(m)}
@@ -136,7 +140,7 @@ export function renderLeague(code) {
   if (!d) { el.innerHTML = `<p class="empty">${t("loadError", LEAGUES[code])}</p>`; return; }
   const threshold = d.model_params?.value_threshold ?? 0.05;
   const cards = d.matches.length
-    ? `<div class="cards">${d.matches.map(matchCard).join("")}</div>`
+    ? `${toolbar(code, footballSorts())}<div class="cards" data-list="${code}"></div>`
     : `<p class="empty">${t("league.noMatches")}</p>`;
   el.innerHTML = `
     <h2>${t("league.title", esc(d.name))}</h2>
@@ -155,7 +159,25 @@ export function renderLeague(code) {
     <h2>${t("lastResults")}</h2>
     ${resultsUntil(d.recent)}
     ${recentTable(d.recent)}`;
+  bindToolbar(el, code, () => {
+    const shown = applyFilter(code, d.matches, footballAcc(code));
+    el.querySelector(`[data-list="${code}"]`).innerHTML = shown.length
+      ? shown.map((m) => matchCard(m, code)).join("") : `<p class="empty">${t("filter.none")}</p>`;
+    setCount(el, code, shown.length, d.matches.length);
+  });
 }
+
+export const footballSorts = () => ({ sorts: [["date", t("filter.byDate")], ["value", t("filter.byValue")],
+  ["over", t("filter.byOver", LINE25())]], injuries: true });
+
+const maxValue = (v) => (v ? Math.max(...["home", "draw", "away"].map((k) => v[k] ?? -Infinity)) : null);
+const injured = (m) => Boolean(m.injuries && (m.injuries.home?.length || m.injuries.away?.length));
+
+// Cómo leer un partido de fútbol para los filtros (js/filters.js).
+export const footballAcc = (code) => ({
+  code: () => code, match: (m) => m, at: (m) => kickoff(code, m).at,
+  value: (m) => maxValue(m.value), over: (m) => m.model.over25, flagged: (m) => Boolean(m.flag), injured,
+});
 
 export function footballAdjText(d) {
   const a = d.injury_adjustment;
