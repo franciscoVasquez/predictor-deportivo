@@ -347,12 +347,48 @@ nba:
       "Day-To-Day": 0.3
     default_availability: 0.5
     history_path: "data/nba/injury_history.csv"
+  # Conferencia de cada equipo (nombres de balldontlie) para la clasificación proyectada.
+  conferences:
+    East: ["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
+           "Cleveland Cavaliers", "Detroit Pistons", "Indiana Pacers", "Miami Heat", "Milwaukee Bucks",
+           "New York Knicks", "Orlando Magic", "Philadelphia 76ers", "Toronto Raptors", "Washington Wizards"]
+    West: ["Dallas Mavericks", "Denver Nuggets", "Golden State Warriors", "Houston Rockets", "LA Clippers",
+           "Los Angeles Lakers", "Memphis Grizzlies", "Minnesota Timberwolves", "New Orleans Pelicans",
+           "Oklahoma City Thunder", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings",
+           "San Antonio Spurs", "Utah Jazz"]
   # Nombres de equipo de The Odds API → balldontlie. Verificado con datos reales (dic. 2026):
   # coinciden todos salvo los Clippers: The Odds API devuelve "Los Angeles Clippers" (visto por
   # primera vez en la consulta del 6-dic-2026) y balldontlie "LA Clippers".
   # El pipeline avisa si aparece un equipo de las cuotas que no esté en balldontlie.
   team_aliases:
     "Los Angeles Clippers": "LA Clippers"
+
+# Fichas de equipo y comparador (src/predictor/teams.py → docs/data/teams_<liga>.json).
+teams:
+  recent: 10                # últimos partidos por equipo
+  upcoming: 5               # próximos partidos con probabilidades (los que ya tienen fecha)
+  evolution_days: 14        # la fuerza del modelo se recalcula cada 14 días de la temporada (gráfico)
+  h2h_seasons: 4            # temporadas de resultados para el cara a cara
+
+# Clasificación real y proyectada (src/predictor/standings.py → docs/data/standings_<liga>.json).
+# Monte Carlo con semilla fija (reproducible). Zonas: posiciones [primera, última], ambas incluidas.
+# Las plazas europeas son las habituales; las extra (coeficiente UEFA, copas) no se modelan.
+standings:
+  simulations: 10000
+  seed: 2026
+  previous_days: 7          # «cambio» frente a la proyección de hace una semana
+  leagues:
+    SP1:
+      tiebreak: head_to_head        # LaLiga: enfrentamientos directos antes que la diferencia general
+      zones: {title: [1, 1], ucl: [1, 4], europe: [5, 7], relegation: [18, 20]}
+    E0:
+      tiebreak: goal_difference
+      zones: {title: [1, 1], ucl: [1, 4], europe: [5, 7], relegation: [18, 20]}
+    D1:
+      tiebreak: goal_difference
+      zones: {title: [1, 1], ucl: [1, 4], europe: [5, 7], relegation_playoff: [16, 16], relegation: [17, 18]}
+    NBA:
+      zones: {best: [1, 1], playoffs: [1, 6], playin: [7, 10]}
 
 # Seguimiento en vivo (src/predictor/live_tracking.py): la última predicción publicada antes de cada
 # partido (modelo y casa) se guarda en log_path, versionado, y se cruza con los resultados oficiales

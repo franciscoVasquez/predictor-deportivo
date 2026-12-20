@@ -54,6 +54,8 @@ OPTIONAL_COLUMNS: dict[str, str] = {
     "B365C<2.5": "b365c_under25",
     "HxG": "home_xg",
     "AxG": "away_xg",
+    "HS": "home_shots",
+    "AS": "away_shots",
     "HST": "home_sot",
     "AST": "away_sot",
     "HC": "home_corners",

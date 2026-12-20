@@ -43,6 +43,8 @@ from predictor import value_matrix as vm
 from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
 from predictor.timing import PhaseTimer
+from predictor.standings import StandingsSettings, football_standings_payload, nba_standings_payload
+from predictor.teams import TeamSettings, attach_injuries, football_teams_payload, nba_teams_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 log = logging.getLogger("pipeline")
@@ -174,10 +176,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             recent = pd.concat([prov, recent], ignore_index=True) if len(recent) else prov
             upcoming = drop_finished(upcoming, prov)
             upcoming_by_league[league] = upcoming
-        write_json(out_dir / f"predictions_{league}.json",
-                   league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
-                                  form, form_source, impacts=impacts, injury_adjustment=adj_info))
+        payload = league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
+                                 form, form_source, impacts=impacts, injury_adjustment=adj_info)
+        write_json(out_dir / f"predictions_{league}.json", payload)
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
+        with TIMER.phase("fútbol · fichas y clasificación"):
+            run_football_extras(cfg, league, name, hist, prov, model, fx, lms, payload, form_df, fpl.by_team,
+                                ref, now, out_dir)
 
     summary_path = out_dir / "backtest_summary.json"
     previous = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
@@ -209,6 +214,77 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         write_json(summary_path, summary)
         log.info("Resumen de rendimiento exportado")
     return 0
+
+
+def optional_step(what: str, title: str, fn: Any, *args: Any, **kwargs: Any) -> Any:
+    """Ejecuta una parte opcional: si falla, aviso y se conserva su JSON anterior (salvo un JSON que no
+    cumple el esquema, que sí para la Action)."""
+    try:
+        return fn(*args, **kwargs)
+    except SchemaError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - una parte opcional rota no debe tumbar el resto
+        warn(f"{what}: fallo ({exc}); se conserva el JSON anterior", title)
+        return None
+
+
+def read_previous(path: Path) -> dict[str, Any] | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def run_football_extras(cfg: dict[str, Any], league: str, name: str, hist: pd.DataFrame, prov: pd.DataFrame,
+                        model: Any, fx: pd.DataFrame, lms: ModelSettings, payload: dict[str, Any],
+                        espn: pd.DataFrame | None, injuries: dict[str, Any] | None, ref: pd.Timestamp,
+                        now: datetime, out_dir: Path) -> None:
+    """Fichas de equipo (teams_<liga>.json) y clasificación proyectada (standings_<liga>.json)."""
+    ts = TeamSettings.from_config(cfg)
+
+    def teams_json() -> None:
+        data = football_teams_payload(league, name, hist, prov, model,
+                                      lambda day: fit_current(hist, fx, lms, day), payload["matches"],
+                                      espn, now, ts, ref)
+        write_json(out_dir / f"teams_{league}.json", attach_injuries(data, injuries))
+        log.info("%s: fichas de %d equipos exportadas", league, len(data["teams"]))
+
+    def standings_json() -> None:
+        ss = StandingsSettings.from_config(cfg, league)
+        season = hist.season.max()
+        current = hist[hist.season == season]
+        played = pd.concat([current, prov], ignore_index=True) if len(prov) else current
+        teams = sorted(set(current.home) | set(current.away))
+        path = out_dir / f"standings_{league}.json"
+        data = football_standings_payload(league, name, played, teams, model.score_matrix, ss, now,
+                                          read_previous(path))
+        write_json(path, data)
+        leader = data["table"][0]
+        log.info("%s: clasificación con %d partidos por jugar (%d simulaciones); líder %s con %d puntos",
+                 league, data["remaining"], ss.simulations, leader["team"], leader["points"])
+
+    optional_step(f"Fichas de equipo {league}", league, teams_json)
+    optional_step(f"Clasificación {league}", league, standings_json)
+
+
+def run_nba_extras(cfg: dict[str, Any], preds: pd.DataFrame, injuries: dict[str, Any] | None,
+                   win: WinModel, model: EloModel, now: datetime, out_dir: Path) -> None:
+    """Fichas de equipo y clasificación proyectada de la NBA."""
+    def teams_json() -> None:
+        data = nba_teams_payload(preds, win.prob, model.home_adv, win.points_per_elo, now,
+                                 TeamSettings.from_config(cfg))
+        write_json(out_dir / "teams_NBA.json", attach_injuries(data, injuries))
+        log.info("NBA: fichas de %d equipos exportadas", len(data["teams"]))
+
+    def standings_json() -> None:
+        conf = {t: c for c, teams in (cfg["nba"].get("conferences") or {}).items() for t in teams}
+        path = out_dir / "standings_NBA.json"
+        data = nba_standings_payload(preds, conf, StandingsSettings.from_config(cfg, "NBA"), now,
+                                     read_previous(path))
+        if data["unknown_conference"]:
+            warn(f"Equipos sin conferencia en nba.conferences: {data['unknown_conference']}")
+        write_json(path, data)
+        log.info("NBA: clasificación con %d partidos por jugar", data["remaining"])
+
+    optional_step("Fichas de equipo NBA", "NBA", teams_json)
+    optional_step("Clasificación NBA", "NBA", standings_json)
 
 
 def settings_info(ms: ModelSettings, vrule: dict[str, Any], margin: str) -> dict[str, Any]:
@@ -305,6 +381,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
         upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, win,
                                                           threshold, now, status)
     preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), win, adj.total_factor)
+    run_nba_extras(cfg, preds, injuries, win, model, now, out_dir)
     write_json(out_dir / "predictions_NBA.json",
                nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
                            impacts, adj_info))

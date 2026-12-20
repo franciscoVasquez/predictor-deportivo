@@ -157,9 +157,13 @@ LIVE = {
     "leagues": Map({"name": str, "model": {"matches": int}, "recent": [dict]}),
 }
 CALENDAR_INDEX = {"generated_at": str, "calendars": [{"key": str, "file": str, "events": int}]}
-TEAMS = {"league": str, "generated_at": str, "teams": Map({"name": str, "upcoming": [dict], "recent": [dict]})}
-STANDINGS = {"league": str, "generated_at": str, "simulations": int,
-             "table": [{"team": str, "played": int, "points": NUM}]}
+TEAMS = {"league": str, "kind": str, "generated_at": str,
+         "teams": Map({"name": str, "form": [str], "stats": dict, "upcoming": [dict], "recent": [dict]}),
+         "evolution": [{"date": str, "teams": dict}], "pairs": Map([Opt(NUM)]), "matches": [list]}
+STANDINGS = {"league": str, "kind": str, "generated_at": str, "simulations": int, "remaining": int,
+             "zones": [{"key": str, "first": int, "last": int}],
+             "table": [{"team": str, "position": int, "exp_position": NUM, "zones": Map(NUM)}],
+             "previous": Opt({"date": str, "teams": dict})}
 
 
 def schema_for(filename: str) -> Any | None:
