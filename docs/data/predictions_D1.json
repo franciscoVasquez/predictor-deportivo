@@ -1,7 +1,7 @@
 {
  "league": "D1",
  "name": "Bundesliga",
- "generated_at": "2026-12-20T10:55:19Z",
+ "generated_at": "2026-12-20T18:47:47Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -20,420 +20,6 @@
  "form_source": "ESPN",
  "form_ok": true,
  "matches": [
-  {
-   "date": "2026-12-20",
-   "time": "14:30",
-   "home": "Freiburg",
-   "away": "Stuttgart",
-   "model": {
-    "home": 0.4129,
-    "draw": 0.2469,
-    "away": 0.3401,
-    "over25": 0.6245,
-    "xg_home": 1.6961,
-    "xg_away": 1.5251,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.91,
-     "draw": 3.8,
-     "away": 3.7,
-     "over25": 1.53,
-     "under25": 2.5
-    },
-    "fair_prob": {
-     "home": 0.5048,
-     "draw": 0.2441,
-     "away": 0.2511,
-     "over25": 0.6302
-    }
-   },
-   "value": {
-    "home": -0.0919,
-    "draw": 0.0028,
-    "away": 0.0891,
-    "over25": -0.0057
-   },
-   "flag": null,
-   "form": {
-    "home": {
-     "matches": [
-      {
-       "date": "2026-12-13",
-       "opponent": "Mainz",
-       "venue": "A",
-       "goals_for": 4,
-       "goals_against": 1,
-       "result": "W",
-       "possession": 55.2,
-       "shots": 13.0,
-       "shots_on_target": 9.0,
-       "corners": 3.0,
-       "shots_against": 11.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-12-05",
-       "opponent": "Hoffenheim",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 53.2,
-       "shots": 14.0,
-       "shots_on_target": 7.0,
-       "corners": 3.0,
-       "shots_against": 12.0,
-       "shots_on_target_against": 2.0
-      },
-      {
-       "date": "2026-11-29",
-       "opponent": "RB Leipzig",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 2,
-       "result": "D",
-       "possession": 46.9,
-       "shots": 13.0,
-       "shots_on_target": 3.0,
-       "corners": 4.0,
-       "shots_against": 16.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-21",
-       "opponent": "Elversberg",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 42.4,
-       "shots": 9.0,
-       "shots_on_target": 1.0,
-       "corners": 3.0,
-       "shots_against": 10.0,
-       "shots_on_target_against": 2.0
-      },
-      {
-       "date": "2026-11-08",
-       "opponent": "Union Berlin",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 59.2,
-       "shots": 20.0,
-       "shots_on_target": 9.0,
-       "corners": 5.0,
-       "shots_against": 4.0,
-       "shots_on_target_against": 0.0
-      }
-     ],
-     "avg": {
-      "possession": 51.4,
-      "shots": 13.8,
-      "shots_on_target": 5.8,
-      "corners": 3.6,
-      "shots_against": 10.6,
-      "shots_on_target_against": 3.2,
-      "goals_for": 2.0,
-      "goals_against": 0.8
-     }
-    },
-    "away": {
-     "matches": [
-      {
-       "date": "2026-12-12",
-       "opponent": "Union Berlin",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 1,
-       "result": "W",
-       "possession": 65.7,
-       "shots": 27.0,
-       "shots_on_target": 9.0,
-       "corners": 9.0,
-       "shots_against": 7.0,
-       "shots_on_target_against": 1.0
-      },
-      {
-       "date": "2026-12-06",
-       "opponent": "Elversberg",
-       "venue": "A",
-       "goals_for": 2,
-       "goals_against": 5,
-       "result": "L",
-       "possession": 65.0,
-       "shots": 21.0,
-       "shots_on_target": 4.0,
-       "corners": 7.0,
-       "shots_against": 24.0,
-       "shots_on_target_against": 10.0
-      },
-      {
-       "date": "2026-11-28",
-       "opponent": "Ein Frankfurt",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 2,
-       "result": "D",
-       "possession": 47.5,
-       "shots": 19.0,
-       "shots_on_target": 5.0,
-       "corners": 6.0,
-       "shots_against": 20.0,
-       "shots_on_target_against": 7.0
-      },
-      {
-       "date": "2026-11-21",
-       "opponent": "Schalke 04",
-       "venue": "A",
-       "goals_for": 0,
-       "goals_against": 0,
-       "result": "D",
-       "possession": 56.9,
-       "shots": 15.0,
-       "shots_on_target": 4.0,
-       "corners": 5.0,
-       "shots_against": 21.0,
-       "shots_on_target_against": 7.0
-      },
-      {
-       "date": "2026-11-07",
-       "opponent": "Werder Bremen",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 42.4,
-       "shots": 13.0,
-       "shots_on_target": 5.0,
-       "corners": 4.0,
-       "shots_against": 24.0,
-       "shots_on_target_against": 5.0
-      }
-     ],
-     "avg": {
-      "possession": 55.5,
-      "shots": 19.0,
-      "shots_on_target": 5.4,
-      "corners": 6.2,
-      "shots_against": 19.2,
-      "shots_on_target_against": 6.0,
-      "goals_for": 1.4,
-      "goals_against": 1.6
-     }
-    }
-   }
-  },
-  {
-   "date": "2026-12-20",
-   "time": "16:30",
-   "home": "Union Berlin",
-   "away": "Hoffenheim",
-   "model": {
-    "home": 0.3359,
-    "draw": 0.2588,
-    "away": 0.4054,
-    "over25": 0.5724,
-    "xg_home": 1.4113,
-    "xg_away": 1.5689,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 4.0,
-     "draw": 4.33,
-     "away": 1.75,
-     "over25": 1.44,
-     "under25": 2.75
-    },
-    "fair_prob": {
-     "home": 0.232,
-     "draw": 0.2135,
-     "away": 0.5545,
-     "over25": 0.6703
-    }
-   },
-   "value": {
-    "home": 0.1038,
-    "draw": 0.0453,
-    "away": -0.1491,
-    "over25": -0.098
-   },
-   "flag": null,
-   "form": {
-    "home": {
-     "matches": [
-      {
-       "date": "2026-12-12",
-       "opponent": "Stuttgart",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 34.3,
-       "shots": 7.0,
-       "shots_on_target": 1.0,
-       "corners": 3.0,
-       "shots_against": 27.0,
-       "shots_on_target_against": 9.0
-      },
-      {
-       "date": "2026-12-05",
-       "opponent": "Hamburg",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 49.1,
-       "shots": 22.0,
-       "shots_on_target": 4.0,
-       "corners": 3.0,
-       "shots_against": 14.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-28",
-       "opponent": "Mainz",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 48.2,
-       "shots": 10.0,
-       "shots_on_target": 4.0,
-       "corners": 4.0,
-       "shots_against": 17.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-21",
-       "opponent": "RB Leipzig",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 5,
-       "result": "L",
-       "possession": 33.2,
-       "shots": 13.0,
-       "shots_on_target": 8.0,
-       "corners": 4.0,
-       "shots_against": 32.0,
-       "shots_on_target_against": 10.0
-      },
-      {
-       "date": "2026-11-08",
-       "opponent": "Freiburg",
-       "venue": "A",
-       "goals_for": 0,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 40.8,
-       "shots": 4.0,
-       "shots_on_target": 0.0,
-       "corners": 1.0,
-       "shots_against": 20.0,
-       "shots_on_target_against": 9.0
-      }
-     ],
-     "avg": {
-      "possession": 41.1,
-      "shots": 11.2,
-      "shots_on_target": 3.4,
-      "corners": 3.0,
-      "shots_against": 22.0,
-      "shots_on_target_against": 8.0,
-      "goals_for": 0.8,
-      "goals_against": 2.6
-     }
-    },
-    "away": {
-     "matches": [
-      {
-       "date": "2026-12-13",
-       "opponent": "Bayern Munich",
-       "venue": "H",
-       "goals_for": 3,
-       "goals_against": 1,
-       "result": "W",
-       "possession": 38.4,
-       "shots": 19.0,
-       "shots_on_target": 9.0,
-       "corners": 4.0,
-       "shots_against": 8.0,
-       "shots_on_target_against": 2.0
-      },
-      {
-       "date": "2026-12-05",
-       "opponent": "Freiburg",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 46.8,
-       "shots": 12.0,
-       "shots_on_target": 2.0,
-       "corners": 5.0,
-       "shots_against": 14.0,
-       "shots_on_target_against": 7.0
-      },
-      {
-       "date": "2026-11-29",
-       "opponent": "Augsburg",
-       "venue": "H",
-       "goals_for": 0,
-       "goals_against": 4,
-       "result": "L",
-       "possession": 47.2,
-       "shots": 13.0,
-       "shots_on_target": 4.0,
-       "corners": 8.0,
-       "shots_against": 19.0,
-       "shots_on_target_against": 8.0
-      },
-      {
-       "date": "2026-11-21",
-       "opponent": "Ein Frankfurt",
-       "venue": "A",
-       "goals_for": 0,
-       "goals_against": 1,
-       "result": "L",
-       "possession": 58.5,
-       "shots": 16.0,
-       "shots_on_target": 4.0,
-       "corners": 5.0,
-       "shots_against": 21.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-08",
-       "opponent": "Schalke 04",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 1,
-       "result": "W",
-       "possession": 48.8,
-       "shots": 15.0,
-       "shots_on_target": 7.0,
-       "corners": 6.0,
-       "shots_against": 23.0,
-       "shots_on_target_against": 6.0
-      }
-     ],
-     "avg": {
-      "possession": 47.9,
-      "shots": 15.0,
-      "shots_on_target": 5.2,
-      "corners": 5.6,
-      "shots_against": 17.0,
-      "shots_on_target_against": 5.8,
-      "goals_for": 1.2,
-      "goals_against": 1.6
-     }
-    }
-   }
-  },
   {
    "date": "2026-12-20",
    "time": "18:30",
@@ -643,6 +229,92 @@
   }
  ],
  "recent": [
+  {
+   "date": "2026-12-20",
+   "time": "16:30",
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "model": {
+    "home": 0.3359,
+    "draw": 0.2588,
+    "away": 0.4054,
+    "over25": 0.5724,
+    "xg_home": 1.4113,
+    "xg_away": 1.5689,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 4.0,
+     "draw": 4.33,
+     "away": 1.75,
+     "over25": 1.44,
+     "under25": 2.75
+    },
+    "fair_prob": {
+     "home": 0.232,
+     "draw": 0.2135,
+     "away": 0.5545,
+     "over25": 0.6703
+    }
+   },
+   "value": {
+    "home": 0.1038,
+    "draw": 0.0453,
+    "away": -0.1491,
+    "over25": -0.098
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 1,
+    "away_goals": 5,
+    "outcome": "away"
+   },
+   "provisional": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:30",
+   "home": "Freiburg",
+   "away": "Stuttgart",
+   "model": {
+    "home": 0.4129,
+    "draw": 0.2469,
+    "away": 0.3401,
+    "over25": 0.6245,
+    "xg_home": 1.6961,
+    "xg_away": 1.5251,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.91,
+     "draw": 3.8,
+     "away": 3.7,
+     "over25": 1.53,
+     "under25": 2.5
+    },
+    "fair_prob": {
+     "home": 0.5048,
+     "draw": 0.2441,
+     "away": 0.2511,
+     "over25": 0.6302
+    }
+   },
+   "value": {
+    "home": -0.0919,
+    "draw": 0.0028,
+    "away": 0.0891,
+    "over25": -0.0057
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 2,
+    "away_goals": 1,
+    "outcome": "home"
+   },
+   "provisional": true
+  },
   {
    "date": "2026-12-19",
    "time": "17:30",

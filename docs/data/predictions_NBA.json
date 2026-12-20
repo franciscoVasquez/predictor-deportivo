@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-20T10:55:19Z",
+ "generated_at": "2026-12-20T18:47:47Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -26,7 +26,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-20T10:58:35Z",
+ "injuries_updated": "2026-12-20T18:51:13Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -41,8 +41,8 @@
   "offense_share": 0.75,
   "market_gap": {
    "games": 10,
-   "elo": 0.0247,
-   "elo_injuries": 0.0526
+   "elo": 0.0481,
+   "elo_injuries": 0.0582
   }
  },
  "matches": [
@@ -70,8 +70,8 @@
     "away": 112.4,
     "total": 228.7,
     "sd": 18.9,
-    "line": 223.5,
-    "over": 0.6086,
+    "line": 222.5,
+    "over": 0.6288,
     "total_no_injuries": 229.8
    },
    "injury_points": {
@@ -80,28 +80,28 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.67,
-     "away": 2.32
+     "home": 1.79,
+     "away": 2.13
     },
     "fair_prob": {
-     "home": 0.5851,
-     "away": 0.4149
+     "home": 0.5452,
+     "away": 0.4548
     }
    },
    "value": {
-    "home": 0.0452,
-    "away": -0.0452
+    "home": 0.085,
+    "away": -0.085
    },
-   "flag": null,
+   "flag": "home",
    "pinnacle_total": {
-    "line": 223.5,
+    "line": 222.5,
     "odds": {
-     "over": 1.91,
-     "under": 1.96
+     "over": 1.98,
+     "under": 1.89
     },
     "fair_prob": {
-     "over": 0.5068,
-     "under": 0.4932
+     "over": 0.4878,
+     "under": 0.5122
     }
    },
    "injuries": {
@@ -197,28 +197,28 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.27,
-     "away": 1.37
+     "home": 3.66,
+     "away": 1.32
     },
     "fair_prob": {
-     "home": 0.2842,
-     "away": 0.7158
+     "home": 0.2541,
+     "away": 0.7459
     }
    },
    "value": {
-    "home": -0.081,
-    "away": 0.081
+    "home": -0.051,
+    "away": 0.051
    },
    "flag": "away",
    "pinnacle_total": {
     "line": 223.5,
     "odds": {
-     "over": 1.93,
-     "under": 1.93
+     "over": 2.0,
+     "under": 1.89
     },
     "fair_prob": {
-     "over": 0.5,
-     "under": 0.5
+     "over": 0.4853,
+     "under": 0.5147
     }
    },
    "injuries": {
@@ -323,8 +323,8 @@
     "away": 111.8,
     "total": 224.3,
     "sd": 18.9,
-    "line": 221.5,
-    "over": 0.5585,
+    "line": 220.0,
+    "over": 0.5914,
     "total_no_injuries": 226.8
    },
    "injury_points": {
@@ -333,28 +333,28 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.57,
-     "away": 2.53
+     "home": 1.53,
+     "away": 2.72
     },
     "fair_prob": {
-     "home": 0.6227,
-     "away": 0.3773
+     "home": 0.6444,
+     "away": 0.3556
     }
    },
    "value": {
-    "home": -0.1022,
-    "away": 0.1022
+    "home": -0.1239,
+    "away": 0.1239
    },
    "flag": "away",
    "pinnacle_total": {
-    "line": 221.5,
+    "line": 220.0,
     "odds": {
-     "over": 1.91,
-     "under": 1.96
+     "over": 1.88,
+     "under": 2.0
     },
     "fair_prob": {
-     "over": 0.5068,
-     "under": 0.4932
+     "over": 0.5162,
+     "under": 0.4838
     }
    },
    "injuries": {
@@ -364,8 +364,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-20",
-      "comment": "Boozer (ankle) is listed as doubtful for Sunday's game against the Suns.",
+      "return_date": "2026-12-21",
+      "comment": "Boozer (ankle) has been ruled out for Sunday's game against the Suns.",
       "impact": 1.58
      },
      {
@@ -417,7 +417,7 @@
       "position": "C",
       "status": "Day-To-Day",
       "injury": "Toe",
-      "return_date": "2026-12-19",
+      "return_date": "2026-12-21",
       "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
      }
@@ -494,8 +494,8 @@
     "away": 113.5,
     "total": 235.1,
     "sd": 18.9,
-    "line": 238.5,
-    "over": 0.4296,
+    "line": 237.0,
+    "over": 0.4601,
     "total_no_injuries": 235.9
    },
    "injury_points": {
@@ -505,27 +505,27 @@
    "pinnacle": {
     "odds": {
      "home": 1.36,
-     "away": 3.36
+     "away": 3.49
     },
     "fair_prob": {
-     "home": 0.7224,
-     "away": 0.2776
+     "home": 0.7268,
+     "away": 0.2732
     }
    },
    "value": {
-    "home": 0.0239,
-    "away": -0.0239
+    "home": 0.0196,
+    "away": -0.0196
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 238.5,
+    "line": 237.0,
     "odds": {
-     "over": 1.97,
-     "under": 1.89
+     "over": 1.91,
+     "under": 1.98
     },
     "fair_prob": {
-     "over": 0.4891,
-     "under": 0.5109
+     "over": 0.5094,
+     "under": 0.4906
     }
    },
    "injuries": {
@@ -568,9 +568,9 @@
    "away": "Sacramento Kings",
    "postseason": false,
    "model": {
-    "home": 0.849,
-    "away": 0.151,
-    "spread": 12.9875,
+    "home": 0.8633,
+    "away": 0.1367,
+    "spread": 13.8575,
     "elo_home": 1573.9819,
     "elo_away": 1315.2291,
     "b2b_home": false,
@@ -581,65 +581,46 @@
     }
    },
    "points": {
-    "home": 122.7,
-    "away": 109.7,
-    "total": 232.5,
+    "home": 123.4,
+    "away": 109.5,
+    "total": 232.9,
     "sd": 18.9,
-    "line": 233.5,
-    "over": 0.4784,
+    "line": 232.0,
+    "over": 0.5196,
     "total_no_injuries": 233.0
    },
    "injury_points": {
-    "home": 0.87,
+    "home": 0.0,
     "away": 0.09
    },
    "pinnacle": {
     "odds": {
      "home": 1.16,
-     "away": 5.75
+     "away": 6.04
     },
     "fair_prob": {
-     "home": 0.8509,
-     "away": 0.1491
+     "home": 0.8534,
+     "away": 0.1466
     }
    },
    "value": {
-    "home": -0.0019,
-    "away": 0.0019
+    "home": 0.0098,
+    "away": -0.0098
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 233.5,
+    "line": 232.0,
     "odds": {
-     "over": 1.91,
-     "under": 1.96
+     "over": 1.87,
+     "under": 2.02
     },
     "fair_prob": {
-     "over": 0.5068,
-     "under": 0.4932
+     "over": 0.5201,
+     "under": 0.4799
     }
    },
    "injuries": {
-    "home": [
-     {
-      "player": "Andrew Wiggins",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Personal",
-      "return_date": "2026-12-20",
-      "comment": "Wiggins (personal) is listed as questionable for Sunday's game versus Sacramento.",
-      "impact": 0.0
-     },
-     {
-      "player": "Davion Mitchell",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Hamstring",
-      "return_date": "2026-12-20",
-      "comment": "Mitchell (hamstring) is probable for Sunday's game against the Kings.",
-      "impact": 0.87
-     }
-    ],
+    "home": [],
     "away": [
      {
       "player": "Ben Simmons",
@@ -685,8 +666,8 @@
     "away": 110.7,
     "total": 220.4,
     "sd": 18.9,
-    "line": 224.5,
-    "over": 0.4146,
+    "line": 228.5,
+    "over": 0.3348,
     "total_no_injuries": 224.1
    },
    "injury_points": {
@@ -695,28 +676,28 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.89,
-     "away": 2.0
+     "home": 2.0,
+     "away": 1.93
     },
     "fair_prob": {
-     "home": 0.5147,
-     "away": 0.4853
+     "home": 0.4909,
+     "away": 0.5091
     }
    },
    "value": {
-    "home": -0.0495,
-    "away": 0.0495
+    "home": -0.0256,
+    "away": 0.0256
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 224.5,
+    "line": 228.5,
     "odds": {
-     "over": 1.93,
-     "under": 1.94
+     "over": 1.89,
+     "under": 1.99
     },
     "fair_prob": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.5135,
+     "under": 0.4865
     }
    },
    "injuries": {
@@ -864,8 +845,8 @@
     "away": 120.2,
     "total": 228.8,
     "sd": 18.9,
-    "line": 226.0,
-    "over": 0.5595,
+    "line": 225.0,
+    "over": 0.5806,
     "total_no_injuries": 229.4
    },
    "injury_points": {
@@ -874,24 +855,24 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 4.29,
-     "away": 1.24
+     "home": 4.4,
+     "away": 1.25
     },
     "fair_prob": {
-     "home": 0.2074,
-     "away": 0.7926
+     "home": 0.2097,
+     "away": 0.7903
     }
    },
    "value": {
-    "home": -0.0313,
-    "away": 0.0313
+    "home": -0.0336,
+    "away": 0.0336
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 226.0,
+    "line": 225.0,
     "odds": {
-     "over": 1.93,
-     "under": 1.93
+     "over": 1.94,
+     "under": 1.94
     },
     "fair_prob": {
      "over": 0.5,
@@ -992,9 +973,9 @@
    "away": "Detroit Pistons",
    "postseason": false,
    "model": {
-    "home": 0.7999,
-    "away": 0.2001,
-    "spread": 10.4185,
+    "home": 0.8032,
+    "away": 0.1968,
+    "spread": 10.5785,
     "elo_home": 1677.2224,
     "elo_away": 1574.114,
     "b2b_home": false,
@@ -1006,41 +987,41 @@
    },
    "points": {
     "home": 110.2,
-    "away": 99.7,
-    "total": 209.9,
+    "away": 99.6,
+    "total": 209.8,
     "sd": 18.9,
     "line": 213.5,
-    "over": 0.4246,
+    "over": 0.423,
     "total_no_injuries": 212.1
    },
    "injury_points": {
     "home": 0.3,
-    "away": 4.07
+    "away": 4.23
    },
    "pinnacle": {
     "odds": {
-     "home": 1.36,
-     "away": 3.34
+     "home": 1.29,
+     "away": 3.84
     },
     "fair_prob": {
-     "home": 0.7217,
-     "away": 0.2783
+     "home": 0.7621,
+     "away": 0.2379
     }
    },
    "value": {
-    "home": 0.0781,
-    "away": -0.0781
+    "home": 0.0412,
+    "away": -0.0412
    },
-   "flag": "home",
+   "flag": null,
    "pinnacle_total": {
     "line": 213.5,
     "odds": {
-     "over": 1.93,
-     "under": 1.94
+     "over": 1.88,
+     "under": 1.99
     },
     "fair_prob": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.5149,
+     "under": 0.4851
     }
    },
    "injuries": {
@@ -1064,6 +1045,15 @@
       "return_date": "2026-12-27",
       "comment": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.",
       "impact": 2.87
+     },
+     {
+      "player": "Jalen Duren",
+      "position": "C",
+      "status": "Out",
+      "injury": "Hamstring",
+      "return_date": "2026-12-22",
+      "comment": "Duren (hamstring) has been ruled out for Sunday's game against the Celtics.",
+      "impact": 0.23
      },
      {
       "player": "Javonte Green",
@@ -1091,15 +1081,6 @@
       "return_date": "2026-12-27",
       "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Jalen Duren",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Hamstring",
-      "return_date": "2026-12-20",
-      "comment": "Duren (hamstring) is questionable for Sunday's game in Boston.",
-      "impact": 0.07
      }
     ]
    }
@@ -1128,8 +1109,8 @@
     "away": 117.5,
     "total": 230.1,
     "sd": 18.9,
-    "line": 232.5,
-    "over": 0.4504,
+    "line": 231.5,
+    "over": 0.4714,
     "total_no_injuries": 231.4
    },
    "injury_points": {
@@ -1138,32 +1119,41 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.66,
-     "away": 1.53
+     "home": 2.35,
+     "away": 1.65
     },
     "fair_prob": {
-     "home": 0.3592,
-     "away": 0.6408
+     "home": 0.4084,
+     "away": 0.5916
     }
    },
    "value": {
-    "home": -0.0173,
-    "away": 0.0173
+    "home": -0.0665,
+    "away": 0.0665
    },
-   "flag": null,
+   "flag": "away",
    "pinnacle_total": {
-    "line": 232.5,
+    "line": 231.5,
     "odds": {
-     "over": 1.93,
-     "under": 1.93
+     "over": 1.88,
+     "under": 1.99
     },
     "fair_prob": {
-     "over": 0.5,
-     "under": 0.5
+     "over": 0.5149,
+     "under": 0.4851
     }
    },
    "injuries": {
     "home": [
+     {
+      "player": "Caris LeVert",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-21",
+      "comment": "LeVert (knee) has been ruled out for Sunday's game against the Warriors.",
+      "impact": 0.0
+     },
      {
       "player": "Jaime Jaquez Jr.",
       "position": "F",
@@ -1183,21 +1173,12 @@
       "impact": 0.0
      },
      {
-      "player": "Caris LeVert",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-20",
-      "comment": "LeVert (knee) is questionable for Sunday's game versus the Warriors.",
-      "impact": 0.0
-     },
-     {
       "player": "Nate Ament",
       "position": "F",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Back",
-      "return_date": "2026-12-20",
-      "comment": "Ament (back) is questionable for Sunday's game against Golden State.",
+      "return_date": "2026-12-21",
+      "comment": "Ament (back) has been ruled out for Sunday's game against Golden State.",
       "impact": 0.0
      }
     ],
@@ -1240,7 +1221,7 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Abdomen",
-      "return_date": "2026-12-20",
+      "return_date": "2026-12-22",
       "comment": "Green (abdomen) is questionable to face the Bucks on Sunday.",
       "impact": 0.0
      },
@@ -1299,28 +1280,28 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.52,
-     "away": 1.58
+     "home": 2.72,
+     "away": 1.51
     },
     "fair_prob": {
-     "home": 0.3803,
-     "away": 0.6197
+     "home": 0.3506,
+     "away": 0.6494
     }
    },
    "value": {
-    "home": 0.096,
-    "away": -0.096
+    "home": 0.1257,
+    "away": -0.1257
    },
    "flag": "home",
    "pinnacle_total": {
     "line": 224.0,
     "odds": {
-     "over": 2.01,
-     "under": 1.86
+     "over": 1.98,
+     "under": 1.89
     },
     "fair_prob": {
-     "over": 0.4796,
-     "under": 0.5204
+     "over": 0.4878,
+     "under": 0.5122
     }
    },
    "injuries": {
@@ -1433,9 +1414,9 @@
    "away": "Philadelphia 76ers",
    "postseason": false,
    "model": {
-    "home": 0.4784,
-    "away": 0.5216,
-    "spread": -0.6497,
+    "home": 0.509,
+    "away": 0.491,
+    "spread": 0.2703,
     "elo_home": 1460.2266,
     "elo_away": 1520.5084,
     "b2b_home": false,
@@ -1446,9 +1427,9 @@
     }
    },
    "points": {
-    "home": 107.7,
-    "away": 108.3,
-    "total": 216.0,
+    "home": 107.9,
+    "away": 107.6,
+    "total": 215.5,
     "sd": 18.9,
     "line": null,
     "over": null,
@@ -1456,7 +1437,7 @@
    },
    "injury_points": {
     "home": 0.0,
-    "away": 0.0
+    "away": 0.92
    },
    "pinnacle": null,
    "value": null,
@@ -1483,6 +1464,15 @@
       "comment": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
      },
      {
+      "player": "Dominick Barlow",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Illness",
+      "return_date": "2026-12-21",
+      "comment": "Barlow (illness) didn't practice Sunday, Adam Aaronson of PhillyVoice.com reports.",
+      "impact": 0.07
+     },
+     {
       "player": "Jabari Walker",
       "position": "F",
       "status": "Day-To-Day",
@@ -1490,6 +1480,15 @@
       "return_date": "2026-12-21",
       "comment": "Walker (illness) is out Thursday against Dallas.",
       "impact": 0.0
+     },
+     {
+      "player": "Joel Embiid",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-21",
+      "comment": "Embiid didn't practice Sunday due to a left ankle injury, Adam Aaronson of PhillyVoice.com reports.",
+      "impact": 0.85
      }
     ]
    }
@@ -1627,15 +1626,6 @@
       "impact": 4.19
      },
      {
-      "player": "Goga Bitadze",
-      "position": "C",
-      "status": "Out",
-      "injury": "Shoulder",
-      "return_date": "2026-12-21",
-      "comment": "Bitadze exited Saturday's 99-91 loss to the Hawks with a left shoulder strain and did not return, finishing with four points (2-2 FG), 12 rebounds, one assist and two turnovers in 23 minutes.",
-      "impact": 0.0
-     },
-     {
       "player": "Izaiyah Nelson",
       "position": "F",
       "status": "Out",
@@ -1667,6 +1657,15 @@
       "return_date": "2026-12-23",
       "comment": "Banchero (right high ankle sprain) is out for Wednesday's game against the Cavaliers.",
       "impact": 0.45
+     },
+     {
+      "player": "Goga Bitadze",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Shoulder",
+      "return_date": "2026-12-21",
+      "comment": "Bitadze exited Saturday's 99-91 loss to the Hawks with a left shoulder strain and did not return, finishing with four points (2-2 FG), 12 rebounds, one assist and two turnovers in 23 minutes.",
+      "impact": 0.0
      }
     ],
     "away": [
@@ -1774,9 +1773,9 @@
    "away": "Chicago Bulls",
    "postseason": false,
    "model": {
-    "home": 0.7128,
-    "away": 0.2872,
-    "spread": 6.8367,
+    "home": 0.7087,
+    "away": 0.2913,
+    "spread": 6.6867,
     "elo_home": 1573.9819,
     "elo_away": 1453.3934,
     "b2b_home": true,
@@ -1787,42 +1786,23 @@
     }
    },
    "points": {
-    "home": 122.8,
-    "away": 116.0,
-    "total": 238.8,
+    "home": 123.2,
+    "away": 116.5,
+    "total": 239.7,
     "sd": 18.9,
     "line": null,
     "over": null,
     "total_no_injuries": 240.3
    },
    "injury_points": {
-    "home": 0.87,
-    "away": 2.22
+    "home": 0.0,
+    "away": 1.2
    },
    "pinnacle": null,
    "value": null,
    "flag": null,
    "injuries": {
-    "home": [
-     {
-      "player": "Andrew Wiggins",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Personal",
-      "return_date": "2026-12-20",
-      "comment": "Wiggins (personal) is listed as questionable for Sunday's game versus Sacramento.",
-      "impact": 0.0
-     },
-     {
-      "player": "Davion Mitchell",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Hamstring",
-      "return_date": "2026-12-20",
-      "comment": "Mitchell (hamstring) is probable for Sunday's game against the Kings.",
-      "impact": 0.87
-     }
-    ],
+    "home": [],
     "away": [
      {
       "player": "Caleb Wilson",
@@ -1836,16 +1816,16 @@
      {
       "player": "Jalen Smith",
       "position": "F",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Calf",
       "return_date": "2026-12-21",
       "comment": "Smith (calf) has been ruled out for Saturday's game against the Mavericks, K.C. Johnson of Chicago Sports Network reports.",
-      "impact": 1.45
+      "impact": 0.43
      },
      {
       "player": "Noa Essengue",
       "position": "F",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Pelvis",
       "return_date": "2026-12-21",
       "comment": "Essengue (pelvic contusion) won't play in Saturday's game against the Mavericks, K.C. Johnson of Chicago Sports Network reports.",
@@ -1906,7 +1886,7 @@
       "status": "Out",
       "injury": "Achilles",
       "return_date": "2027-01-03",
-      "comment": "DiVincenzo (Achilles) was recalled from the G League's Iowa Wolves by Minnesota on Monday."
+      "comment": "Head coach Chris Finch said DiVincenzo (Achilles) was a full participant in Sunday's practice, Jack Azoulay-Haron of ClutchPoints.com reports."
      },
      {
       "player": "Joan Beringer",
@@ -2064,8 +2044,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-20",
-      "comment": "Boozer (ankle) is listed as doubtful for Sunday's game against the Suns.",
+      "return_date": "2026-12-21",
+      "comment": "Boozer (ankle) has been ruled out for Sunday's game against the Suns.",
       "impact": 1.58
      },
      {
@@ -2117,7 +2097,7 @@
       "position": "C",
       "status": "Day-To-Day",
       "injury": "Toe",
-      "return_date": "2026-12-19",
+      "return_date": "2026-12-21",
       "comment": "Lovering will come off the bench in Tuesday's tilt with the 76ers.",
       "impact": 0.0
      }
@@ -2199,6 +2179,15 @@
     ],
     "away": [
      {
+      "player": "Caris LeVert",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2026-12-21",
+      "comment": "LeVert (knee) has been ruled out for Sunday's game against the Warriors.",
+      "impact": 0.0
+     },
+     {
       "player": "Jaime Jaquez Jr.",
       "position": "F",
       "status": "Out",
@@ -2217,21 +2206,12 @@
       "impact": 0.0
      },
      {
-      "player": "Caris LeVert",
-      "position": "G",
-      "status": "Day-To-Day",
-      "injury": "Knee",
-      "return_date": "2026-12-20",
-      "comment": "LeVert (knee) is questionable for Sunday's game versus the Warriors.",
-      "impact": 0.0
-     },
-     {
       "player": "Nate Ament",
       "position": "F",
-      "status": "Day-To-Day",
+      "status": "Out",
       "injury": "Back",
-      "return_date": "2026-12-20",
-      "comment": "Ament (back) is questionable for Sunday's game against Golden State.",
+      "return_date": "2026-12-21",
+      "comment": "Ament (back) has been ruled out for Sunday's game against Golden State.",
       "impact": 0.0
      }
     ]
@@ -2244,9 +2224,9 @@
    "away": "Indiana Pacers",
    "postseason": false,
    "model": {
-    "home": 0.6934,
-    "away": 0.3066,
-    "spread": 6.1384,
+    "home": 0.8055,
+    "away": 0.1945,
+    "spread": 10.6884,
     "elo_home": 1641.3714,
     "elo_away": 1474.1897,
     "b2b_home": false,
@@ -2257,16 +2237,16 @@
     }
    },
    "points": {
-    "home": 115.1,
-    "away": 109.0,
-    "total": 224.1,
+    "home": 118.5,
+    "away": 107.9,
+    "total": 226.4,
     "sd": 18.9,
     "line": null,
     "over": null,
     "total_no_injuries": 228.2
    },
    "injury_points": {
-    "home": 6.5,
+    "home": 1.95,
     "away": 1.71
    },
    "pinnacle": null,
@@ -2274,15 +2254,6 @@
    "flag": null,
    "injuries": {
     "home": [
-     {
-      "player": "Adou Thiero",
-      "position": "F",
-      "status": "Out",
-      "injury": "Face",
-      "return_date": "2026-12-21",
-      "comment": "Thiero (face) is out for Saturday's game against the Nuggets.",
-      "impact": 0.0
-     },
      {
       "player": "Bronny James",
       "position": "G",
@@ -2293,18 +2264,27 @@
       "impact": 0.0
      },
      {
+      "player": "Adou Thiero",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Face",
+      "return_date": "2026-12-21",
+      "comment": "Thiero (face) is out for Saturday's game against the Nuggets.",
+      "impact": 0.0
+     },
+     {
       "player": "Luka Doncic",
       "position": "G",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Calf",
       "return_date": "2026-12-21",
       "comment": "Doncic has been ruled out for Saturday's game against the Nuggets due to a right calf contusion, Dave McMenamin of ESPN.com reports.",
-      "impact": 6.5
+      "impact": 1.95
      },
      {
       "player": "Matisse Thybulle",
       "position": "G",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Knee",
       "return_date": "2026-12-21",
       "comment": "Thybulle (knee) has been ruled out for Saturday's game against the Nuggets, Ryan Ward of SI.com reports.",
@@ -2453,7 +2433,7 @@
      {
       "player": "Trevon Brazile",
       "position": "F",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Thumb",
       "return_date": "2026-12-21",
       "comment": "Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain.",
@@ -2616,9 +2596,9 @@
    "away": "Detroit Pistons",
    "postseason": false,
    "model": {
-    "home": 0.5635,
-    "away": 0.4365,
-    "spread": 1.9198,
+    "home": 0.5687,
+    "away": 0.4313,
+    "spread": 2.0798,
     "elo_home": 1549.4741,
     "elo_away": 1574.114,
     "b2b_home": false,
@@ -2630,8 +2610,8 @@
    },
    "points": {
     "home": 108.2,
-    "away": 106.3,
-    "total": 214.5,
+    "away": 106.2,
+    "total": 214.4,
     "sd": 18.9,
     "line": null,
     "over": null,
@@ -2639,7 +2619,7 @@
    },
    "injury_points": {
     "home": 2.97,
-    "away": 4.07
+    "away": 4.23
    },
    "pinnacle": null,
    "value": null,
@@ -2720,6 +2700,15 @@
       "impact": 2.87
      },
      {
+      "player": "Jalen Duren",
+      "position": "C",
+      "status": "Out",
+      "injury": "Hamstring",
+      "return_date": "2026-12-22",
+      "comment": "Duren (hamstring) has been ruled out for Sunday's game against the Celtics.",
+      "impact": 0.23
+     },
+     {
       "player": "Javonte Green",
       "position": "G",
       "status": "Out",
@@ -2745,15 +2734,6 @@
       "return_date": "2026-12-27",
       "comment": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
       "impact": 0.0
-     },
-     {
-      "player": "Jalen Duren",
-      "position": "C",
-      "status": "Day-To-Day",
-      "injury": "Hamstring",
-      "return_date": "2026-12-20",
-      "comment": "Duren (hamstring) is questionable for Sunday's game in Boston.",
-      "impact": 0.07
      }
     ]
    }
@@ -2765,9 +2745,9 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.5523,
-    "away": 0.4477,
-    "spread": 1.5786,
+    "home": 0.5003,
+    "away": 0.4997,
+    "spread": 0.0086,
     "elo_home": 1471.7127,
     "elo_away": 1523.8995,
     "b2b_home": false,
@@ -2778,9 +2758,9 @@
     }
    },
    "points": {
-    "home": 113.4,
-    "away": 111.8,
-    "total": 225.2,
+    "home": 113.0,
+    "away": 113.0,
+    "total": 226.0,
     "sd": 18.9,
     "line": null,
     "over": null,
@@ -2788,7 +2768,7 @@
    },
    "injury_points": {
     "home": 1.23,
-    "away": 3.37
+    "away": 1.8
    },
    "pinnacle": null,
    "value": null,
@@ -2833,7 +2813,7 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Abdomen",
-      "return_date": "2026-12-20",
+      "return_date": "2026-12-22",
       "comment": "Green (abdomen) is questionable to face the Bucks on Sunday.",
       "impact": 0.0
      },
@@ -2875,15 +2855,6 @@
       "impact": 0.0
      },
      {
-      "player": "Kyrie Irving",
-      "position": "G",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-22",
-      "comment": "Irving (knee) has been ruled out for Saturday's game against the Bulls.",
-      "impact": 2.25
-     },
-     {
       "player": "P.J. Washington",
       "position": "F",
       "status": "Out",
@@ -2908,6 +2879,15 @@
       "injury": "Heel",
       "return_date": "2026-12-22",
       "comment": "Biberovic (heel) has been ruled out for Saturday's game against Chicago."
+     },
+     {
+      "player": "Kyrie Irving",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Knee",
+      "return_date": "2026-12-22",
+      "comment": "Irving (knee) has been ruled out for Saturday's game against the Bulls.",
+      "impact": 0.68
      }
     ]
    }
