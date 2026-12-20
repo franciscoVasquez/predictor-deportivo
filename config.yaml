@@ -26,6 +26,10 @@ football:
   # hay fuente gratuita sin clave, así que solo la Premier las tiene. La API de Fantasy Premier
   # League no es oficial ni documentada: si falla, la liga se publica sin bajas y el run lo avisa.
   # Formato verificado el 13-dic-2026.
+  # LaLiga (issue #17, revisado el 20-dic-2026): API-Football gratis solo da temporadas 2022–2024,
+  # Sportmonks gratis no incluye LaLiga, football-data no publica bajas y laliga.com/Transfermarkt/
+  # Sofascore no tienen API pública (sacarlas de su web incumple sus condiciones). Sin bajas.
+  # Serie A, Ligue 1 y Bundesliga: igual. Nueva fuente = módulo como fpl_injuries.py + entrada aquí.
   injuries:
     E0:
       source: "Fantasy Premier League"
