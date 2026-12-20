@@ -335,7 +335,7 @@ const I18N = {
     "live.empty": `Todavía no hay partidos terminados con una predicción guardada antes del inicio. Se guardan
       desde el 4 de diciembre de 2026; las cifras irán apareciendo según se jueguen.`,
     "live.intro": (n, since, book) => `Lo que de verdad se publicó: la última predicción de la web antes de cada
-      partido, guardada desde el ${since} y cruzada con el resultado oficial. ${n} partidos jugados. No es un
+      partido, guardada desde el ${since} y cruzada con el resultado oficial (o el de ESPN, marcado como provisional, mientras football-data no lo publica). ${n} partidos jugados. No es un
       backtest: aquí no hay reajustes a posteriori. ${book ? `La casa es ${book} sin margen.` : ""}`,
     "live.noBook": "Sin cuotas de la casa guardadas",
     "live.sameMatches": (n, v) => `modelo ${v} en esos ${n}`,
@@ -834,7 +834,7 @@ const I18N = {
     "live.empty": `No finished matches with a prediction saved before kick-off yet. They are saved from
       4 December 2026; figures will appear as matches are played.`,
     "live.intro": (n, since, book) => `What was actually published: the site's last prediction before each match,
-      saved since ${since} and checked against the official result. ${n} matches played. Not a backtest: nothing
+      saved since ${since} and checked against the official result (or ESPN's, marked provisional, until football-data publishes it). ${n} matches played. Not a backtest: nothing
       is refitted after the fact. ${book ? `The bookmaker is ${book} without margin.` : ""}`,
     "live.noBook": "No bookmaker odds saved",
     "live.sameMatches": (n, v) => `model ${v} on those ${n}`,

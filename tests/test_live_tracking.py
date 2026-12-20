@@ -176,3 +176,21 @@ def test_paired_diff_interval():
     assert d["significant"] is False                                   # el intervalo incluye el 0
     # Siempre mejor por lo mismo: el intervalo no toca el 0.
     assert paired_diff([0.5, 0.6, 0.55, 0.5], [0.7, 0.75, 0.7, 0.72])["significant"] is True
+
+
+def test_provisional_football_results_count_until_official():
+    prov = pd.DataFrame({"date": ["2026-12-14"], "home": ["Spurs"], "away": ["Hull"],
+                         "home_goals": [2], "away_goals": [2], "result": ["D"], "provisional": [True]})
+    hist = _hist().iloc[:-1]                     # football-data aún no tiene el Spurs-Hull
+    res = football_results(hist, "E0", prov)
+    assert res.provisional.tolist().count(True) == 1
+    p = live_payload(_log(), [res], {"E0": "Premier League"}, "x", 5)["leagues"]["E0"]
+    assert p["model"]["matches"] == 3
+    spurs, *rest = p["recent"]
+    assert spurs["home"] == "Spurs" and spurs["provisional"] is True and spurs["score"] == "2-2"
+    assert all(r["provisional"] is False for r in rest)
+    # Si el resultado ya es oficial, manda el de football-data.
+    dup = prov.assign(home=["Liverpool"], away=["Everton"], date=["2026-12-13"])
+    res2 = football_results(_hist(), "E0", dup)
+    row = res2[(res2.home == "Liverpool")]
+    assert len(row) == 1 and not row.provisional.iloc[0]

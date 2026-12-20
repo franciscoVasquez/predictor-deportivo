@@ -929,7 +929,8 @@ function liveBlock() {
   const rows = L.recent.map((r) => `<tr>
       <td>${esc(formatDate(r.date))}</td>
       <td>${esc(r.home)} – ${esc(r.away)}</td>
-      <td class="num"><b>${esc(r.score)}</b></td>
+      <td class="num"><b>${esc(r.score)}</b>${r.provisional
+        ? ` <span class="tag prov" title="${esc(t("recent.provTitle"))}">${t("recent.prov")}</span>` : ""}</td>
       <td class="num">${livePick(r, r.pick, r.p, nba)} ${liveMark(r.hit)}</td>
       <td class="num">${livePick(r, r.book_pick, r.book_p, nba)} ${liveMark(r.book_hit)}</td>
     </tr>`).join("");
