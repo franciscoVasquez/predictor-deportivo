@@ -8,9 +8,11 @@ inicio (2025 = temporada 2025-26).
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 from dataclasses import dataclass
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterator, Mapping
 
@@ -40,6 +42,8 @@ class NbaSettings:
     timeout: float = 30.0
     max_retries: int = 4
     team_aliases: Mapping[str, str] | None = None
+    full_refresh_days: int = 7            # cada cuántos días se descarga entera la temporada en curso
+    incremental_overlap_days: int = 3     # días antes del último partido terminado que se vuelven a pedir
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any], root: Path | None = None) -> "NbaSettings":
@@ -53,6 +57,8 @@ class NbaSettings:
             cache_dir=cache,
             requests_per_minute=int(n.get("requests_per_minute", 5)),
             team_aliases=n.get("team_aliases") or {},
+            full_refresh_days=int(n.get("full_refresh_days", 7)),
+            incremental_overlap_days=int(n.get("incremental_overlap_days", 3)),
         )
 
 
@@ -174,26 +180,73 @@ def season_cache_path(settings: NbaSettings, season: int) -> Path:
     return settings.cache_dir / f"games_{season}.csv"
 
 
-def load_season(client: BalldontlieClient, season: int, *, refresh: bool) -> pd.DataFrame:
-    """Temporada completa (regular, play-in y playoffs), desde caché si es posible."""
+def load_season(client: BalldontlieClient, season: int, *, refresh: bool,
+                today: date | None = None) -> pd.DataFrame:
+    """Temporada completa (regular, play-in y playoffs), desde caché si es posible.
+
+    Con ``refresh`` y una caché de menos de ``full_refresh_days`` días, solo se vuelven a pedir los
+    partidos desde ``incremental_overlap_days`` días antes del último terminado (1–2 páginas en vez
+    de ~13, a 4 peticiones por minuto) y se juntan con los de la caché. Una vez por semana se
+    descarga la temporada entera, por si balldontlie corrige un partido antiguo.
+    """
     path = season_cache_path(client.s, season)
     if path.is_file() and not refresh:
         df = fix_dates(pd.read_csv(path, parse_dates=["date"]))
         log.info("NBA %s: %d partidos (caché)", season, len(df))
         return df
+    today = today or datetime.now(timezone.utc).date()
+    meta = _read_meta(path)
+    full_at = date.fromisoformat(meta["full_at"]) if meta.get("full_at") else None
+    if path.is_file() and full_at is not None and (today - full_at).days < client.s.full_refresh_days:
+        cached = fix_dates(pd.read_csv(path, parse_dates=["date"]))
+        final = cached[is_final(cached)]
+        if len(final):
+            start = (final["date"].max() - pd.Timedelta(days=client.s.incremental_overlap_days)).date()
+            raw = list(client.iter_games(**{"seasons[]": season, "start_date": start.isoformat()}))
+            fresh = parse_games(raw, client.s.team_aliases)
+            df = merge_games(cached, fresh, start)
+            df.to_csv(path, index=False)
+            log.info("NBA %s: %d partidos (%d actualizados desde el %s; %d peticiones acumuladas)",
+                     season, len(df), len(fresh), start, client.requests_made)
+            return df
     raw = list(client.iter_games(**{"seasons[]": season}))
     df = parse_games(raw, client.s.team_aliases)
     if df.empty:
         raise NbaDataError(f"balldontlie no devolvió partidos para la temporada {season}")
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
+    _write_meta(path, {"full_at": today.isoformat()})
     log.info("NBA %s: %d partidos descargados (%d peticiones acumuladas)", season, len(df),
              client.requests_made)
     return df
 
 
-def load_history(client: BalldontlieClient, *, refresh_current: bool = True) -> pd.DataFrame:
+def merge_games(cached: pd.DataFrame, fresh: pd.DataFrame, start: date) -> pd.DataFrame:
+    """Partidos de la caché anteriores a ``start`` + los recién descargados (estos mandan si se repiten)."""
+    old = cached[(cached["date"] < pd.Timestamp(start)) & ~cached["game_id"].isin(fresh["game_id"])]
+    out = pd.concat([old, fresh], ignore_index=True) if len(fresh) else old
+    return out.drop_duplicates("game_id", keep="last").sort_values(["date", "game_id"]).reset_index(drop=True)
+
+
+def _meta_path(path: Path) -> Path:
+    return path.with_suffix(".meta.json")
+
+
+def _read_meta(path: Path) -> dict[str, Any]:
+    try:
+        return json.loads(_meta_path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_meta(path: Path, meta: Mapping[str, Any]) -> None:
+    _meta_path(path).write_text(json.dumps(dict(meta)), encoding="utf-8")
+
+
+def load_history(client: BalldontlieClient, *, refresh_current: bool = True,
+                 today: date | None = None) -> pd.DataFrame:
     """Todas las temporadas configuradas. La última se vuelve a descargar si ``refresh_current``."""
     seasons = client.s.seasons
-    frames = [load_season(client, s, refresh=refresh_current and s == seasons[-1]) for s in seasons]
+    frames = [load_season(client, s, refresh=refresh_current and s == seasons[-1], today=today)
+              for s in seasons]
     return pd.concat(frames, ignore_index=True).sort_values(["date", "game_id"]).reset_index(drop=True)

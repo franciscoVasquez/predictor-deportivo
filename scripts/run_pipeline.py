@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import sys
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -41,9 +42,12 @@ from predictor import live_tracking as live
 from predictor import value_matrix as vm
 from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
+from predictor.timing import PhaseTimer
 
 ROOT = Path(__file__).resolve().parents[1]
 log = logging.getLogger("pipeline")
+TIMER = PhaseTimer()
+POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="descarga")
 
 
 def parse_args() -> argparse.Namespace:
@@ -73,6 +77,8 @@ def main() -> int:
             print(f"::error title=Esquema JSON::{exc}", flush=True)
         return 1
     finally:
+        POOL.shutdown(wait=True, cancel_futures=True)
+        TIMER.report()
         # Siempre, también si el fútbol falla o hay una excepción: la Action lo lee para avisar.
         write_status(cfg, status, now)
 
@@ -100,10 +106,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     n_recent = int(cfg["output"]["recent_matches"])
     model_info = settings_info(ms, vrule, margin)
 
+    # La descarga de la NBA (la más lenta) va en paralelo con todo el fútbol.
+    nba_games = None if args.skip_nba else POOL.submit(download_nba_games, cfg, not args.no_refresh)
     try:
-        histories = {lg: load_history(fd, lg, refresh_current=not args.no_refresh) for lg in fd.leagues}
-        all_results = pd.concat(histories.values(), ignore_index=True)
-        fixtures = load_fixtures(fd, all_results, today)
+        with TIMER.phase("fútbol · descarga football-data"):
+            histories = {lg: load_history(fd, lg, refresh_current=not args.no_refresh) for lg in fd.leagues}
+            all_results = pd.concat(histories.values(), ignore_index=True)
+            fixtures = load_fixtures(fd, all_results, today)
     except FootballDataError as exc:
         log.error("Fallo en la fuente de datos: %s", exc)
         status.fail("football_data", exc)
@@ -127,11 +136,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
                               refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
                               xi=lms.xi)
         lg_info = settings_info(lms, vrule, margin)
-        model = fit_current(hist, fx, lms, ref)
+        with TIMER.phase("fútbol · modelo actual"):
+            model = fit_current(hist, fx, lms, ref)
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
         upcoming = predict_fixtures(model, fx, **vrule, margin_method=margin)
-        fpl = load_football_injuries(cfg, league, hist, status)
+        with TIMER.phase("fútbol · bajas"):
+            fpl = load_football_injuries(cfg, league, hist, status)
         impacts, adj_info = None, None
         if fpl.stats is not None:
             upcoming, impacts, adj_info = adjust_football_injuries(cfg, league, model, upcoming, fpl.stats,
@@ -144,7 +155,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
 
         recent = pd.DataFrame()
         if not args.skip_backtest:
-            preds = walk_forward(hist, lms.build, bt)
+            with TIMER.phase("fútbol · backtest"):
+                preds = walk_forward(hist, lms.build, bt)
             all_bt.append(preds)
             summary["leagues"][league] = league_summary(name, preds, vrule, margin, b)
             if lg_info != model_info:
@@ -153,7 +165,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             recent = add_market(current.tail(n_recent), **vrule,
                                 margin_method=margin).iloc[::-1]
 
-        form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
+        with TIMER.phase("fútbol · forma ESPN"):
+            form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
         prov = provisional(league, model, hist, all_fixtures, form_df, vrule, margin, today,
                            lag_limit, status)
         provisional_by_league[league] = prov
@@ -175,10 +188,15 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
         summary = previous or summary
 
-    nba = None if args.skip_nba else run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh)
+    nba = None
+    if not args.skip_nba:
+        with TIMER.phase("NBA · cuotas, bajas, modelo y backtest"):
+            nba = run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh, games_future=nba_games)
     nba_summary = nba.summary if nba is not None else None
-    run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
-    run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
+    with TIMER.phase("matriz de valor"):
+        run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
+    with TIMER.phase("seguimiento en vivo"):
+        run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
 
     if nba_summary is not None:
         summary["nba"] = nba_summary
@@ -215,19 +233,28 @@ class NbaRun(NamedTuple):
     games: pd.DataFrame         # partidos de balldontlie (resultados del seguimiento en vivo)
 
 
+def download_nba_games(cfg: dict[str, Any], refresh: bool) -> pd.DataFrame:
+    """Partidos de balldontlie (lanza MissingApiKeyError o NbaDataError). Corre en segundo plano
+    mientras se calcula el fútbol: es la descarga más lenta (4 peticiones por minuto)."""
+    with TIMER.phase("NBA · descarga balldontlie (en paralelo)"):
+        bdl_key = require_key("BALLDONTLIE_API_KEY")
+        settings = nba_data.NbaSettings.from_config(cfg, root=ROOT)
+        return nba_data.load_history(nba_data.BalldontlieClient(settings, bdl_key), refresh_current=refresh)
+
+
 def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTracker, *,
-            refresh: bool) -> NbaRun | None:
-    """Actualiza la NBA. Devuelve su resumen y predicciones, o None si se ha omitido."""
+            refresh: bool, games_future: Future[pd.DataFrame] | None = None) -> NbaRun | None:
+    """Actualiza la NBA. Devuelve su resumen y predicciones, o None si se ha omitido.
+
+    ``games_future``: la descarga de balldontlie ya lanzada en segundo plano (si no, se hace aquí).
+    """
     n = cfg["nba"]
     try:
-        bdl_key = require_key("BALLDONTLIE_API_KEY")
+        games = games_future.result() if games_future is not None else download_nba_games(cfg, refresh)
     except MissingApiKeyError as exc:
         warn(f"NBA omitida: {exc}")
         status.fail("balldontlie", exc)
         return None
-    settings = nba_data.NbaSettings.from_config(cfg, root=ROOT)
-    try:
-        games = nba_data.load_history(nba_data.BalldontlieClient(settings, bdl_key), refresh_current=refresh)
     except nba_data.NbaDataError as exc:
         warn(f"NBA omitida: fallo en balldontlie: {exc}")
         status.fail("balldontlie", exc)
@@ -453,7 +480,7 @@ def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, tod
     lcfg = (fcfg.get("leagues") or {}).get(league)
     if not lcfg:
         return None, None, None
-    settings = espn_form.FormSettings.from_config(fcfg, lcfg)
+    settings = espn_form.FormSettings.from_config(fcfg, lcfg, root=ROOT)
     try:
         df = espn_form.collect_matches(settings, today)
     except espn_form.FormDataError as exc:

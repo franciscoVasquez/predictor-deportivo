@@ -51,14 +51,20 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      # data/ está en .gitignore. La caché solo ahorra descargas de temporadas
-      # cerradas: el pipeline vuelve a descargar siempre la temporada en curso
-      # y fixtures.csv.
+      # data/ está en .gitignore. La caché ahorra descargas: temporadas de fútbol cerradas
+      # (data/raw; la en curso y fixtures.csv se descargan siempre), días de ESPN ya cerrados
+      # (data/espn) y la temporada NBA en curso (data/nba/current: con ella solo se piden a
+      # balldontlie los últimos días, 1–2 peticiones en vez de ~13 a 4 por minuto).
       - uses: actions/cache@v4
         with:
-          path: data/raw
-          key: football-raw-${{ github.run_id }}
-          restore-keys: football-raw-
+          path: |
+            data/raw
+            data/espn
+            data/nba/current
+          key: pipeline-cache-${{ github.run_id }}
+          restore-keys: |
+            pipeline-cache-
+            football-raw-
 
       - run: pip install -e .
 

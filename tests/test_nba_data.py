@@ -128,6 +128,34 @@ def test_load_history_caches_past_seasons(tmp_path):
     assert (tmp_path / "current" / "games_2025.csv").is_file()
 
 
+def test_current_season_refresh_is_incremental_until_weekly_full(tmp_path):
+    from datetime import date
+    calls = []
+    served = {"games": [game(1, "2025-11-01", "A", "B", 100, 90), game(2, "2025-11-05", "C", "D", 99, 98),
+                        game(3, "2025-11-09", "A", "C", None, None, status="7:00 pm")]}
+
+    def get(url, params, timeout, headers):
+        calls.append(dict(params))
+        start = params.get("start_date")
+        data = [g for g in served["games"] if start is None or g["date"] >= start]
+        return Resp(payload={"data": data, "meta": {}})
+
+    s = nba.NbaSettings(games_url="http://x/games", seasons=(2025,), cache_dir=tmp_path)
+    client = nba.BalldontlieClient(s, "K", http_get=get, sleep=lambda _: None, clock=lambda: 0.0)
+    full = nba.load_history(client, today=date(2025, 11, 10))
+    assert "start_date" not in calls[-1] and len(full) == 3
+    # El partido 3 se juega; balldontlie corrige además el 1 (anterior a la ventana: no se vuelve a pedir)
+    served["games"][2] = game(3, "2025-11-09", "A", "C", 101, 95)
+    served["games"][0] = game(1, "2025-11-01", "A", "B", 1, 0)
+    inc = nba.load_history(client, today=date(2025, 11, 12))
+    # último terminado (hora de NY) 2025-11-04 − 3 días
+    assert calls[-1]["start_date"] == "2025-11-01"
+    assert inc.set_index("game_id").loc[3, "home_score"] == 101 and len(inc) == 3
+    # A los 7 días de la descarga completa se vuelve a pedir todo
+    nba.load_history(client, today=date(2025, 11, 17))
+    assert "start_date" not in calls[-1]
+
+
 # ------------------------------------------------------------------ The Odds API
 
 EVENTS = [

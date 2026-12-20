@@ -73,6 +73,10 @@ football:
     matches: 5               # partidos por equipo
     max_days: 25             # tope de días con partidos consultados (una petición por día)
     timeout: 30
+    # Los días cerrados (hace 2 días o más y sin partidos pendientes) se guardan aquí y no se
+    # vuelven a pedir: update.yml conserva la carpeta entre ejecuciones con actions/cache.
+    cache_dir: "data/espn"
+    closed_after_days: 2
     leagues:
       SP1:
         espn_league: "esp.1"
@@ -244,6 +248,11 @@ nba:
   # El plan gratuito permite 5/min, pero a ese ritmo exacto responde 429 cada ~2 min
   # (cada 429 cuesta 60 s de espera); se usa 4/min para dejar margen.
   requests_per_minute: 4
+  # La temporada en curso entera son ~13 páginas (≈ 3 min a 4/min). Con la caché de la ejecución
+  # anterior (actions/cache en update.yml) solo se piden los partidos desde 3 días antes del último
+  # terminado (1–2 páginas); cada 7 días, la temporada entera por si balldontlie corrige alguno.
+  full_refresh_days: 7
+  incremental_overlap_days: 3
   # Año de inicio de cada temporada (2026 = 2026-27). La última es la temporada en curso.
   seasons: [2021, 2022, 2023, 2024, 2025, 2026]
   cache_dir: "data/nba"

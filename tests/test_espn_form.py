@@ -135,3 +135,17 @@ def test_export_includes_form_per_side():
                              pd.Timestamp("2026-12-14", tz="UTC").to_pydatetime(), form=None,
                              form_source="ESPN")
     assert payload["form_source"] == "ESPN" and payload["form_ok"] is False
+
+
+def test_closed_days_are_cached_and_not_requested_again(tmp_path):
+    s = ef.FormSettings(**{**SETTINGS.__dict__, "cache_dir": tmp_path})
+    calls = []
+    first = ef.collect_matches(s, date(2026, 12, 14), http_get=fake_get(calls))
+    assert calls == ["20261214", "20261213", "20261206"]
+    # Solo el 6-dic está cerrado (8 días); el 13-dic es de ayer y puede cambiar
+    assert sorted(p.name for p in (tmp_path / "esp.1").iterdir()) == ["20261206.csv"]
+    calls.clear()
+    again = ef.collect_matches(s, date(2026, 12, 14), http_get=fake_get(calls))
+    assert calls == ["20261214", "20261213"]
+    pd.testing.assert_frame_equal(first, again)
+    assert set(again.home) >= {"Ath Madrid", "Betis"}     # los alias se aplican también a la caché
