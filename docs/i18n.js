@@ -614,6 +614,12 @@ export const I18N = {
     "compare.note": "En verde, el mejor de los dos en cada fila. Ataque y defensa: multiplicadores del modelo frente a un equipo medio (en defensa, menos es mejor).",
     "compare.noteNBA": "En verde, el mejor de los dos en cada fila. Probabilidad: Elo actual con la ventaja de campo, sin bajas.",
     "team.shotsFor": "Tiros",
+    "cal.title": "📅 Partidos en tu calendario (Google, iPhone…)",
+    "cal.subscribe": "Suscribirse",
+    "cal.copy": "Copiar URL",
+    "cal.copied": "¡Copiada!",
+    "cal.all": "Todas las competiciones",
+    "cal.help": "Cada partido lleva las probabilidades del modelo y de la casa, y se actualiza solo con cada actualización de la web. En Google Calendar: Otros calendarios → Desde URL, y pega la URL. Marca equipos con ☆ para tener también su calendario.",
   },
 
   en: {
@@ -1221,6 +1227,12 @@ export const I18N = {
     "compare.note": "Green marks the better of the two on each row. Attack and defence: model multipliers against an average team (for defence, lower is better).",
     "compare.noteNBA": "Green marks the better of the two on each row. Probability: current Elo with home advantage, no absences.",
     "team.shotsFor": "Shots",
+    "cal.title": "📅 Matches in your calendar (Google, iPhone…)",
+    "cal.subscribe": "Subscribe",
+    "cal.copy": "Copy URL",
+    "cal.copied": "Copied!",
+    "cal.all": "All competitions",
+    "cal.help": "Each match carries the model and bookmaker probabilities, and it updates itself with every site update. In Google Calendar: Other calendars → From URL, and paste the URL. Mark teams with ☆ to get their own calendar too.",
   },
 };
 

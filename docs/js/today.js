@@ -1,6 +1,7 @@
 import { t, LOCALE } from "../i18n.js?v=12";
 import { favFirst, hasFav, star } from "./favorites.js?v=12";
 import { teamLink } from "./team.js?v=12";
+import { calendarBlock } from "./calendar.js?v=12";
 import { bar, formPill } from "./football.js?v=12";
 import { bar2 } from "./nba.js?v=12";
 import { LEAGUES, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=12";
@@ -188,7 +189,8 @@ export function renderToday() {
     </div>
     ${groups.length ? groups.map((g) => `<h3 class="t-day">${esc(g.label)}</h3>
       <div class="t-list">${g.items.map(todayRow).join("")}</div>`).join("") : empty}
-    <p class="muted small">${t("today.note")}</p>`;
+    <p class="muted small">${t("today.note")}</p>
+    ${calendarBlock("all")}`;
 
   el.querySelectorAll("[data-hours]").forEach((b) => b.addEventListener("click", () => {
     state.todayHours = Number(b.dataset.hours); savePref("todayHours", b.dataset.hours); renderToday();

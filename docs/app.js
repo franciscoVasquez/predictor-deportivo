@@ -80,7 +80,9 @@ async function init() {
     fetchJSON("data/live_tracking.json"),
   ]);
   // Clasificaciones: opcionales (si aún no existen, las pestañas se pintan sin ellas)
-  const standings = await Promise.allSettled(SOURCES.map((c) => fetchJSON(`data/standings_${c}.json`)));
+  const [cals, ...standings] = await Promise.allSettled([fetchJSON("data/calendars.json"),
+    ...SOURCES.map((c) => fetchJSON(`data/standings_${c}.json`))]);
+  if (cals.status === "fulfilled") state.calendars = cals.value;
   state.standings = {};
   SOURCES.forEach((c, i) => { if (standings[i].status === "fulfilled") state.standings[c] = standings[i].value; });
   SOURCES.forEach((c, i) => {

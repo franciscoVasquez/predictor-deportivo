@@ -363,6 +363,12 @@ nba:
   team_aliases:
     "Los Angeles Clippers": "LA Clippers"
 
+# Calendarios .ics suscribibles (src/predictor/calendar.py → docs/calendar/): uno por competición,
+# uno con todo y uno por equipo. Se suscriben por URL desde Google Calendar o el móvil.
+calendar:
+  dir: "docs/calendar"
+  site_url: "https://franciscovasquez.github.io/predictor-deportivo/"
+
 # Fichas de equipo y comparador (src/predictor/teams.py → docs/data/teams_<liga>.json).
 teams:
   recent: 10                # últimos partidos por equipo

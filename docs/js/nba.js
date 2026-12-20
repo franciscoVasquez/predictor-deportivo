@@ -3,6 +3,7 @@ import { hasFav, star } from "./favorites.js?v=12";
 import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=12";
 import { teamLink } from "./team.js?v=12";
 import { standingsBlock } from "./standings.js?v=12";
+import { calendarBlock } from "./calendar.js?v=12";
 import { bar } from "./football.js?v=12";
 import { kickoff, nick } from "./today.js?v=12";
 import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=12";
@@ -169,6 +170,7 @@ export function renderNBA() {
       : t("nba.injuriesFailed")}
     ${injuryAdjText(d)}</p>
     ${d.matches.some((m) => m.points) ? `<p class="muted small">${t("nba.pointsNote", d.model_params?.points?.window_days)}</p>` : ""}
+    ${calendarBlock("NBA")}
     ${standingsBlock("NBA")}
     <h2>${t("lastResults")}</h2>
     ${nbaRecentTable(d.recent)}`;

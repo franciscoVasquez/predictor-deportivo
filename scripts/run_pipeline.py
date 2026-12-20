@@ -44,6 +44,7 @@ from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
 from predictor.timing import PhaseTimer
 from predictor.standings import StandingsSettings, football_standings_payload, nba_standings_payload
+from predictor.calendar import build_calendars
 from predictor.teams import TeamSettings, attach_injuries, football_teams_payload, nba_teams_payload
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,6 +203,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
     with TIMER.phase("seguimiento en vivo"):
         run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
+    with TIMER.phase("calendarios .ics"):
+        teams = {lg: sorted(set(h[h.season == h.season.max()].home)) for lg, h in histories.items()}
+        if nba is not None:
+            cur = nba.games[nba.games.season == nba.games.season.max()]
+            teams["NBA"] = sorted(set(cur.home) | set(cur.away))
+        optional_step("Calendarios", "Calendario", run_calendars, cfg, {**fd.leagues_named, "NBA": "NBA"},
+                      teams, now, out_dir)
 
     if nba_summary is not None:
         summary["nba"] = nba_summary
@@ -230,6 +238,22 @@ def optional_step(what: str, title: str, fn: Any, *args: Any, **kwargs: Any) -> 
 
 def read_previous(path: Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def run_calendars(cfg: dict[str, Any], names: dict[str, str], teams: dict[str, list[str]], now: datetime,
+                  out_dir: Path) -> None:
+    """docs/calendar/*.ics (desde los predictions_*.json ya escritos) y su índice calendars.json."""
+    c = cfg["calendar"]
+    payloads = {code: json.loads((out_dir / f"predictions_{code}.json").read_text(encoding="utf-8"))
+                for code in names if (out_dir / f"predictions_{code}.json").is_file()}
+    files, index = build_calendars(payloads, names, c["site_url"], now, teams)
+    cal_dir = ROOT / c["dir"]
+    for rel, text in files.items():
+        path = cal_dir / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text.encode("utf-8"))   # CRLF tal cual (write_text lo cambiaría en Windows)
+    write_json(out_dir / "calendars.json", index)
+    log.info("Calendarios: %d ficheros .ics (%d eventos en el combinado)", len(files), index["calendars"][0]["events"])
 
 
 def run_football_extras(cfg: dict[str, Any], league: str, name: str, hist: pd.DataFrame, prov: pd.DataFrame,

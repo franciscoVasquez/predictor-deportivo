@@ -476,3 +476,9 @@ table.compare-t { max-width: 40rem; background: var(--surface); border: 1px soli
 table.compare-t th { text-align: center; color: var(--muted); font-weight: 600; }
 table.compare-t td.best { color: var(--value); font-weight: 700; }
 @media (max-width: 560px) { .hide-sm { display: none; } table.standings .team-cell { min-width: 8.5rem; } }
+
+/* Calendarios .ics */
+details.cal { margin: 1rem 0; padding: .6rem .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+details.cal summary { cursor: pointer; font-weight: 600; }
+.cal-list { list-style: none; padding: 0; margin: .6rem 0 .3rem; display: grid; gap: .35rem; font-size: .92rem; }
+.cal-list a { color: var(--accent); }

@@ -98,6 +98,7 @@ jobs:
       - name: Commit de docs/data y de los registros de data/ si hay cambios
         run: |
           git add docs/data
+          if [ -d docs/calendar ]; then git add docs/calendar; fi
           if [ -f data/nba/odds_history.csv ]; then git add data/nba/odds_history.csv; fi
           if [ -f data/telegram/last_sent.txt ]; then git add data/telegram/last_sent.txt; fi
           if [ -f data/predictions_log.csv ]; then git add data/predictions_log.csv; fi

@@ -156,7 +156,8 @@ LIVE = {
     "generated_at": str, "logged": int, "played": int, "pending": int,
     "leagues": Map({"name": str, "model": {"matches": int}, "recent": [dict]}),
 }
-CALENDAR_INDEX = {"generated_at": str, "calendars": [{"key": str, "file": str, "events": int}]}
+CALENDAR_INDEX = {"generated_at": str, "calendars": [{"key": str, "file": str, "events": int}],
+                  "teams": Map([{"team": str, "file": str, "events": int}])}
 TEAMS = {"league": str, "kind": str, "generated_at": str,
          "teams": Map({"name": str, "form": [str], "stats": dict, "upcoming": [dict], "recent": [dict]}),
          "evolution": [{"date": str, "teams": dict}], "pairs": Map([Opt(NUM)]), "matches": [list]}
