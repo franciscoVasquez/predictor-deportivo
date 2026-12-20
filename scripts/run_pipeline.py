@@ -27,6 +27,7 @@ from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries,
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
                                           load_fixtures, load_history)
 from predictor.export import iso, league_payload, write_json
+from predictor.schema import SchemaError
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
 from predictor.models.elo import EloModel
@@ -65,6 +66,12 @@ def main() -> int:
     status = StatusTracker()
     try:
         return run(args, cfg, now, status)
+    except SchemaError as exc:
+        # Un JSON roto no se publica: la Action falla con el fichero y el campo.
+        log.error("%s", exc)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title=Esquema JSON::{exc}", flush=True)
+        return 1
     finally:
         # Siempre, también si el fútbol falla o hay una excepción: la Action lo lee para avisar.
         write_status(cfg, status, now)

@@ -11,6 +11,8 @@ from typing import Any, Mapping
 import numpy as np
 import pandas as pd
 
+from predictor.schema import validate
+
 PROB_DECIMALS = 4
 OUTCOME_NAMES = {"H": "home", "D": "draw", "A": "away"}
 
@@ -136,7 +138,11 @@ def iso(ts: datetime) -> str:
 
 
 def write_json(path: Path, payload: Any) -> Path:
+    """Escribe un JSON de la web. Si es un fichero con esquema (``predictor.schema``), lo valida antes
+    y lanza ``SchemaError`` (sin escribir nada) si le falta un campo o tiene un tipo erróneo."""
+    data = clean(payload)
+    validate(path.name, data)
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(clean(payload), ensure_ascii=False, indent=1, allow_nan=False)
+    text = json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False)
     path.write_text(text + "\n", encoding="utf-8")
     return path
