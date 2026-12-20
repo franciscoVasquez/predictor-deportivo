@@ -1,6 +1,6 @@
 # Predictor deportivo
 
-Modelo estadístico (Poisson / Dixon-Coles para fútbol, Elo para NBA) que calcula probabilidades para los próximos partidos de **LaLiga**, **Premier League**, **Bundesliga** y **NBA**, y las compara con las probabilidades implícitas (sin margen) en las cuotas de Bet365 (fútbol) y Pinnacle (NBA; Bet365 no está disponible para la NBA en The Odds API).
+Modelo estadístico (Poisson / Dixon-Coles para fútbol, Elo para NBA) que calcula probabilidades para los próximos partidos de **LaLiga**, **Premier League**, **Bundesliga**, **Serie A**, **Ligue 1** y **NBA**, y las compara con las probabilidades implícitas (sin margen) en las cuotas de Bet365 (fútbol) y Pinnacle (NBA; Bet365 no está disponible para la NBA en The Odds API).
 
 Los resultados se publican en GitHub Pages (carpeta `docs/`) y se actualizan a diario con GitHub Actions (`update.yml`).
 
@@ -61,7 +61,7 @@ diferencia no se distingue de la suerte.
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
 
-La web abre en la pestaña **Hoy**: LaLiga, Premier, Bundesliga y NBA juntas en una lista por hora (zona horaria del
+La web abre en la pestaña **Hoy**: todas las ligas de fútbol y la NBA juntas en una lista por hora (zona horaria del
 navegador; las horas de football-data, que son del Reino Unido, se convierten), con ventana de 24 h / 48 h /
 7 días y un filtro de destacados (VALOR o REVISAR en la matriz de valor, o 3+ bajas en un equipo de fútbol).
 Se genera en el navegador a partir de los mismos JSON; no hay fichero nuevo.

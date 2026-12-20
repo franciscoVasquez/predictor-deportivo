@@ -10,6 +10,7 @@ dependa de la red.
 from __future__ import annotations
 
 import functools
+import json
 import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -21,7 +22,11 @@ sync_api = pytest.importorskip("playwright.sync_api")
 
 # WEB_DOCS: probar otra copia de docs/ (p. ej. con JSON generados en local)
 DOCS = Path(os.environ.get("WEB_DOCS") or Path(__file__).resolve().parents[1] / "docs")
-VIEWS = ["hoy", "SP1", "E0", "D1", "NBA", "vm", "compare", "perf"]
+# Las pestañas de fútbol salen de data/leagues.json (lo escribe el pipeline); sin él, las de siempre.
+_LEAGUES = DOCS / "data" / "leagues.json"
+FOOTBALL = ([lg["code"] for lg in json.loads(_LEAGUES.read_text(encoding="utf-8"))["football"]]
+            if _LEAGUES.is_file() else ["SP1", "E0", "D1"])
+VIEWS = ["hoy", *FOOTBALL, "NBA", "vm", "compare", "perf"]
 CHART_STUB = ("window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } destroy() {} update() {} };"
               "window.Chart.defaults = { font: {}, plugins: {} };")
 
@@ -53,7 +58,7 @@ def browser():
 
 
 # Ficheros que pueden no existir aún (los crea la próxima actualización): su 404 no es un error de la web.
-OPTIONAL_DATA = ("/data/standings_", "/data/teams_", "/data/calendars.json")
+OPTIONAL_DATA = ("/data/standings_", "/data/teams_", "/data/calendars.json", "/data/leagues.json")
 
 
 def expected_noise(msg) -> bool:

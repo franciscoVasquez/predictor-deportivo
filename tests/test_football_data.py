@@ -154,7 +154,7 @@ def test_settings_from_project_config() -> None:
     cfg = load_config()
     s = fd.FootballDataSettings.from_config(cfg, root=Path("/repo"))
     assert "www." not in s.base_url
-    assert s.leagues == ("SP1", "E0", "D1")
+    assert s.leagues == ("SP1", "E0", "D1", "I1", "F1")
     assert s.encoding == "utf-8-sig"
     assert fd.season_url(s.base_url, "SP1", "2526").endswith("/mmz4281/2526/SP1.csv")
 

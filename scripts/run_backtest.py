@@ -1,6 +1,6 @@
 """Backtest walk-forward del modelo de goles para cada liga configurada.
 
-Uso: python scripts/run_backtest.py [--model dixon-coles] [--ridge 3] [--xi 0.002] [--window 730]
+Uso: python scripts/run_backtest.py [--league I1] [--model dixon-coles] [--ridge 3] [--xi 0.002] [--window 730]
 
 Sin opciones, cada liga usa sus parámetros de config.yaml (``model`` y ``model.leagues.<liga>``);
 una opción sustituye ese parámetro en todas las ligas.
@@ -32,6 +32,7 @@ def main() -> None:
     ap.add_argument("--ridge", type=float)
     ap.add_argument("--xi", type=float)
     ap.add_argument("--window", type=int, dest="window_days")
+    ap.add_argument("--league", action="append", help="solo esta liga (se puede repetir)")
     ap.add_argument("--refresh", action="store_true", help="volver a descargar la temporada actual")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
@@ -42,7 +43,7 @@ def main() -> None:
     out_dir = ROOT / "data" / "backtest"
     out_dir.mkdir(parents=True, exist_ok=True)
     all_preds = []
-    for league in fd.leagues:
+    for league in args.league or fd.leagues:
         ms = replace(ModelSettings.from_config(cfg, league), **overrides)
         bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=ms.window_days,
                               refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],

@@ -27,7 +27,7 @@ from predictor.data import nba as nba_data
 from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
                                           load_fixtures, load_history)
-from predictor.export import iso, league_payload, write_json
+from predictor.export import iso, league_payload, leagues_payload, write_json
 from predictor.schema import SchemaError
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
@@ -106,6 +106,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
              "market_favorite_only": bool(fv["market_favorite_only"])}
     margin = cfg["odds"]["margin_method"]
     out_dir = ROOT / cfg["output"]["dir"]
+    # Solo depende de config.yaml: la web saca de aquí las pestañas de las ligas.
+    write_json(out_dir / "leagues.json", leagues_payload(cfg["football"]))
     n_recent = int(cfg["output"]["recent_matches"])
     model_info = settings_info(ms, vrule, margin)
 

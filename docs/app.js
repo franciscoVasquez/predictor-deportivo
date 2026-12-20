@@ -1,20 +1,40 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=12";
-import { toggleFav } from "./js/favorites.js?v=12";
-import { renderCompare } from "./js/compare.js?v=12";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=12";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=12";
-import { renderLeague } from "./js/football.js?v=12";
-import { renderNBA } from "./js/nba.js?v=12";
-import { renderPerf } from "./js/perf.js?v=12";
-import { renderStatus } from "./js/status.js?v=12";
-import { renderSummary, renderToday } from "./js/today.js?v=12";
-import { DEFAULT_VIEW, LEAGUES, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=12";
-import { renderVM } from "./js/vm.js?v=12";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=13";
+import { toggleFav } from "./js/favorites.js?v=13";
+import { renderCompare } from "./js/compare.js?v=13";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=13";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=13";
+import { renderLeague } from "./js/football.js?v=13";
+import { renderNBA } from "./js/nba.js?v=13";
+import { renderPerf } from "./js/perf.js?v=13";
+import { renderStatus } from "./js/status.js?v=13";
+import { renderSummary, renderToday } from "./js/today.js?v=13";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=13";
+import { renderVM } from "./js/vm.js?v=13";
 
 // ------------------------------------------------------------------ navegación e idioma
+
+// Una pestaña y una sección por liga de fútbol de config.yaml, antes de la NBA.
+function buildLeagueTabs() {
+  const nbaTab = document.getElementById("tab-NBA");
+  const nbaView = document.getElementById("view-NBA");
+  for (const code of Object.keys(LEAGUES)) {
+    const b = document.createElement("button");
+    Object.assign(b, { id: `tab-${code}`, textContent: LEAGUE_SHORT[code] });
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", `view-${code}`);
+    b.setAttribute("aria-selected", "false");
+    b.dataset.view = code;
+    nbaTab.before(b);
+    const sec = document.createElement("section");
+    Object.assign(sec, { id: `view-${code}`, className: "view", hidden: true });
+    sec.setAttribute("role", "tabpanel");
+    sec.setAttribute("aria-labelledby", `tab-${code}`);
+    nbaView.before(sec);
+  }
+}
 
 function show(view) {
   // Ficha de equipo: #team/<competición>/<equipo> (sin pestaña propia; queda marcada la de su liga)
@@ -58,6 +78,7 @@ function setLang(lang) {
 
 async function init() {
   registerServiceWorker();
+  buildLeagueTabs();
   applyStaticTexts();
   document.querySelectorAll("[role=tab][data-view]").forEach((b) =>
     b.addEventListener("click", () => { location.hash = b.dataset.view; }));

@@ -1,8 +1,8 @@
 // Clasificación real y proyectada (standings_<liga>.json), al final de cada pestaña de liga y de la NBA.
-import { t } from "../i18n.js?v=12";
-import { esc, pct, dec1, signed, state, longDate } from "./util.js?v=12";
-import { hasFav, star } from "./favorites.js?v=12";
-import { teamLink } from "./team.js?v=12";
+import { t } from "../i18n.js?v=13";
+import { esc, pct, dec1, signed, state, longDate } from "./util.js?v=13";
+import { hasFav, star } from "./favorites.js?v=13";
+import { teamLink } from "./team.js?v=13";
 
 // Probabilidad corta para tablas: «<1 %» y «>99 %» en vez de 0 y 100 cuando no es imposible ni segura.
 export function prob(p) {

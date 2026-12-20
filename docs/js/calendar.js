@@ -1,8 +1,8 @@
 // Calendarios .ics suscribibles (docs/calendar/, índice en data/calendars.json): enlaces en «Hoy» y en
 // cada liga, más uno por cada equipo de «Mis equipos».
-import { t } from "../i18n.js?v=12";
-import { COMP_NAMES, esc, state } from "./util.js?v=12";
-import { isFav } from "./favorites.js?v=12";
+import { t } from "../i18n.js?v=13";
+import { COMP_NAMES, esc, state } from "./util.js?v=13";
+import { isFav } from "./favorites.js?v=13";
 
 const absolute = (file) => new URL(`calendar/${file}`, location.href).href;
 const webcal = (url) => url.replace(/^https?:/, "webcal:");

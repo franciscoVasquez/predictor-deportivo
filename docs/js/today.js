@@ -1,11 +1,11 @@
-import { t, LOCALE } from "../i18n.js?v=12";
-import { favFirst, hasFav, star } from "./favorites.js?v=12";
-import { teamLink } from "./team.js?v=12";
-import { calendarBlock } from "./calendar.js?v=12";
-import { bar, formPill } from "./football.js?v=12";
-import { bar2 } from "./nba.js?v=12";
-import { LEAGUES, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=12";
-import { statusBadge } from "./vm.js?v=12";
+import { t, LOCALE } from "../i18n.js?v=13";
+import { favFirst, hasFav, star } from "./favorites.js?v=13";
+import { teamLink } from "./team.js?v=13";
+import { calendarBlock } from "./calendar.js?v=13";
+import { bar, formPill } from "./football.js?v=13";
+import { bar2 } from "./nba.js?v=13";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=13";
+import { statusBadge } from "./vm.js?v=13";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -23,9 +23,9 @@ export function renderSummary() {
 
 // ------------------------------------------------------------------ hoy
 
-export const COMP_SHORT = { SP1: "LaLiga", E0: "Premier", D1: "Bundesliga", NBA: "NBA" };
+export const COMP_SHORT = { ...LEAGUE_SHORT, NBA: "NBA" };
 export const TODAY_WINDOWS = [[24, () => "24 h"], [48, () => "48 h"], [168, () => t("today.days7")]];
-export const IN_PLAY_MS = { SP1: 2 * 3600e3, E0: 2 * 3600e3, D1: 2 * 3600e3, NBA: 2.5 * 3600e3 }; // tras el inicio sigue en la lista
+export const IN_PLAY_MS = { ...Object.fromEntries(Object.keys(LEAGUES).map((c) => [c, 2 * 3600e3])), NBA: 2.5 * 3600e3 }; // tras el inicio sigue en la lista
 
 // football-data da la hora del Reino Unido; se pasa a un instante real para ordenar y mostrarla en tu zona.
 export function londonToDate(date, time) {

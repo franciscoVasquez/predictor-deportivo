@@ -1,8 +1,16 @@
-import { t, LANG, LOCALE } from "../i18n.js?v=12";
+import { t, LANG, LOCALE } from "../i18n.js?v=13";
 
 // Constantes, estado compartido de la web y formatos según el idioma (los textos están en i18n.js).
 
-export const LEAGUES = { SP1: "LaLiga", E0: "Premier League", D1: "Bundesliga" };
+// Ligas de fútbol activas, en el orden de config.yaml (docs/data/leagues.json, lo escribe el pipeline).
+// Sin ese fichero, las de siempre. Al añadir una liga en config.yaml no hay que tocar la web.
+const FALLBACK_LEAGUES = [{ code: "SP1", name: "LaLiga", short: "LaLiga" },
+  { code: "E0", name: "Premier League", short: "Premier" }, { code: "D1", name: "Bundesliga", short: "Bundesliga" }];
+const LEAGUE_LIST = (await fetch("data/leagues.json", { cache: "no-cache" })
+  .then((r) => (r.ok ? r.json() : null)).then((d) => d?.football).catch(() => null)) ?? FALLBACK_LEAGUES;
+export const LEAGUES = Object.fromEntries(LEAGUE_LIST.map((l) => [l.code, l.name]));
+// Nombre corto (pestañas y etiquetas de «Hoy»)
+export const LEAGUE_SHORT = Object.fromEntries(LEAGUE_LIST.map((l) => [l.code, l.short || l.name]));
 export const SOURCES = [...Object.keys(LEAGUES), "NBA"];
 export const COMP_NAMES = { ...LEAGUES, NBA: "NBA" };
 export const VIEWS = ["hoy", ...SOURCES, "vm", "compare", "perf"];

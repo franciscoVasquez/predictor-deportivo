@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=12";
-import { oddsSinceText } from "./nba.js?v=12";
-import { COMP_SHORT, nick } from "./today.js?v=12";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, seasonLabel, signed, state } from "./util.js?v=12";
+import { t, LOCALE } from "../i18n.js?v=13";
+import { oddsSinceText } from "./nba.js?v=13";
+import { COMP_SHORT, nick } from "./today.js?v=13";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, seasonLabel, signed, state } from "./util.js?v=13";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -203,7 +203,7 @@ export function injuryPerfBlock(n) {
 // ------------------------------------------------------------------ seguimiento en vivo
 
 // Predicciones publicadas antes de cada partido frente al resultado real (docs/data/live_tracking.json).
-export const LIVE_SCOPE = { ALL: "FOOTBALL", SP1: "SP1", E0: "E0", D1: "D1", NBA: "NBA" };
+export const LIVE_SCOPE = { ALL: "FOOTBALL", ...Object.fromEntries(Object.keys(LEAGUES).map((c) => [c, c])), NBA: "NBA" };
 
 export function liveScope() {
   const leagues = state.live?.leagues ?? {};

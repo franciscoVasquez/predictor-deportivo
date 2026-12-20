@@ -146,3 +146,10 @@ def write_json(path: Path, payload: Any) -> Path:
     text = json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False)
     path.write_text(text + "\n", encoding="utf-8")
     return path
+
+
+def leagues_payload(football_cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Ligas de fútbol activas, en el orden de config.yaml: la web genera con ellas sus pestañas."""
+    short = football_cfg.get("short_names") or {}
+    return {"football": [{"code": code, "name": name, "short": short.get(code, name)}
+                         for code, name in football_cfg["leagues"].items()]}

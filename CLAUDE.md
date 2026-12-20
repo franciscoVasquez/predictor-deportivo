@@ -35,9 +35,9 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 
 ### Fútbol — football-data.co.uk (gratis, CSV)
 - Resultados por temporada: `https://www.football-data.co.uk/mmz4281/{TEMPORADA}/{LIGA}.csv`
-  - `{LIGA}`: `SP1` (LaLiga), `E0` (Premier League), `D1` (Bundesliga)
+  - `{LIGA}`: `SP1` (LaLiga), `E0` (Premier League), `D1` (Bundesliga), `I1` (Serie A), `F1` (Ligue 1). Activar una liga = añadirla en `config.yaml` (`football.leagues`); la web saca sus pestañas de `docs/data/leagues.json`
   - `{TEMPORADA}`: dos dígitos de cada año, p. ej. `2526` para 2025/26, `2627` para 2026/27
-- Próximos partidos con cuotas: `https://www.football-data.co.uk/fixtures.csv` (filtrar por `Div` = `SP1` / `E0` / `D1`)
+- Próximos partidos con cuotas: `https://www.football-data.co.uk/fixtures.csv` (filtrar por `Div` = `SP1` / `E0` / `D1` / `I1` / `F1`)
 - Columnas clave: `Date`, `HomeTeam`, `AwayTeam`, `FTHG`, `FTAG`, `FTR`, cuotas Bet365 `B365H`, `B365D`, `B365A` (y de cierre `B365CH`, `B365CD`, `B365CA` si existen), más/menos 2.5 `B365>2.5`, `B365<2.5`.
 - ⚠️ **Verificar primero**: descargar los CSV reales y confirmar las URLs, el formato de fecha y los nombres de columna antes de escribir el parser. Las columnas han cambiado entre temporadas.
 - Usar al menos 3–5 temporadas para entrenar y hacer backtest.

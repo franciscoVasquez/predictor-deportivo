@@ -52,3 +52,14 @@ def test_write_json_refuses_broken_payload(tmp_path):
         write_json(tmp_path / "predictions_SP1.json", data)
     assert not (tmp_path / "predictions_SP1.json").exists()
     write_json(tmp_path / "otro.json", {"libre": 1})     # sin esquema: se escribe tal cual
+
+
+def test_leagues_json_follows_config():
+    from predictor.config import load_config
+    from predictor.export import leagues_payload
+
+    data = leagues_payload(load_config()["football"])
+    schema.validate("leagues.json", data)
+    codes = [lg["code"] for lg in data["football"]]
+    assert codes[:3] == ["SP1", "E0", "D1"] and {"I1", "F1"} <= set(codes)
+    assert next(lg for lg in data["football"] if lg["code"] == "E0")["short"] == "Premier"
