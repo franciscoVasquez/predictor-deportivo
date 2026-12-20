@@ -114,3 +114,31 @@ de 2026: se reconstruyó desde el historial de git de los JSON publicados con
 `python scripts/backfill_predictions_log.py` (`--dry-run` para ver qué añadiría).
 
 Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).
+
+## Variantes del modelo de fútbol (issue #16)
+
+`python scripts/compare_variants.py` (unos 8 minutos) prueba cada variante con el backtest walk-forward de las
+cinco ligas. Se elige con 2023-24 y 2024-25 y se mide en 2025-26 y 2026-27, que no se usan para elegir nada
+(2 457 partidos de prueba). Log loss 1X2 (más bajo es mejor); «valor» = regla de la web (favorito de Bet365,
+más de 5 pp), apuesta plana de 1 unidad. Resultados del 20-dic-2026:
+
+| Variante | Log loss 2023-25 (elección) | Log loss 2025-27 (prueba) | Apuestas «valor» 2025-27 | ROI 2025-27 |
+|---|---|---|---|---|
+| Poisson simple, sin decaimiento | 0,9859 | 0,9918 | 592 | −9,8 % |
+| Dixon-Coles, sin decaimiento | 0,9845 | 0,9915 | 553 | −11,2 % |
+| Dixon-Coles + decaimiento (ξ 0,002) | 0,9793 | 0,9920 | 455 | −8,9 % |
+| + tiros a puerta (30 %) | 0,9803 | 0,9910 | 356 | −11,1 % |
+| + favoritos ×1,25 (sharpen) | 0,9780 | 0,9892 | 724 | −6,9 % |
+| **Actual** (`config.yaml`, con ajustes por liga) | 0,9769 | 0,9891 | 653 | −7,9 % |
+| Actual mezclada con Bet365 | 0,9584 | 0,9763 | – | – |
+| Bet365 sin margen (referencia) | 0,9584 | 0,9763 | – | – |
+
+Qué se saca:
+- Cada mejora del modelo resta poco (≈ 0,003 de log loss en la prueba) y la distancia a Bet365 sigue en
+  ≈ 1,3 pp. Ninguna variante gana dinero con la regla de «valor».
+- La sobreconfianza con los favoritos se corrige con el `sharpen` (cuando el modelo dice 75 %, ganan el 73 %),
+  salvo en la Bundesliga, que va sin él.
+- **Mezcla con el mercado**: con las temporadas de elección, el mejor peso del modelo es 0 (todo Bet365); cualquier
+  peso del modelo empeora el log loss (0,9592 con un 10 %). El modelo no aporta información que las cuotas no
+  tengan ya, así que mezclar solo serviría para copiar a la casa y el «valor» dejaría de tener sentido.
+  **No se cambia el modelo.**
