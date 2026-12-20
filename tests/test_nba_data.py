@@ -123,6 +123,9 @@ def test_load_history_caches_past_seasons(tmp_path):
     calls.clear()
     nba.load_history(client)
     assert calls == [2025]
+    # La temporada en curso no queda junto a las cerradas (que se versionan): va a current/
+    assert sorted(p.name for p in tmp_path.glob("games_*.csv")) == ["games_2024.csv"]
+    assert (tmp_path / "current" / "games_2025.csv").is_file()
 
 
 # ------------------------------------------------------------------ The Odds API

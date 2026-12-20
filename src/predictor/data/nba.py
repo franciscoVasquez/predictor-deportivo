@@ -166,6 +166,11 @@ def is_final(df: pd.DataFrame) -> pd.Series:
 
 
 def season_cache_path(settings: NbaSettings, season: int) -> Path:
+    """Caché de una temporada. La que está en curso (la última configurada) va a ``current/``,
+    que no se versiona: se vuelve a descargar en cada ejecución y así no ensucia ``git status``.
+    Las cerradas quedan en ``cache_dir`` y sí se versionan (update.yml las guarda)."""
+    if settings.seasons and season == settings.seasons[-1]:
+        return settings.cache_dir / "current" / f"games_{season}.csv"
     return settings.cache_dir / f"games_{season}.csv"
 
 
