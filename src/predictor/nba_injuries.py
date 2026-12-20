@@ -33,7 +33,7 @@ import pandas as pd
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import p_over
 from predictor.models.nba_win import WinModel
-from predictor.nba_forecast import add_totals, add_value
+from predictor.nba_forecast import add_spreads, add_totals, add_value
 
 HISTORY_COLUMNS = ["fetched_at", "date", "home", "away", "injury_home", "injury_away"]
 
@@ -129,6 +129,7 @@ def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, An
         out["total_raw"] = out["total_pred"]
         out["total_pred"] = out["total_raw"] - total_factor * (out["injury_home"] + out["injury_away"])
         out = add_totals(out)
+    out = add_spreads(out)  # la diferencia esperada ha cambiado: P(cubre el hándicap) también
     return add_value(out, threshold) if "fair_home" in out else out
 
 

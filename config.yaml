@@ -373,6 +373,12 @@ nba:
   win:
     elo_weight: 0.75            # diferencia = 75 % Elo + 25 % modelo de puntos
     prob_scale: 1.1             # P(local) = logística(1,1 · diferencia en puntos Elo)
+  # P(el local cubre el hándicap de Pinnacle): diferencia real ~ Normal(diferencia esperada, sd), con sd
+  # la raíz del error cuadrático medio de los sd_games partidos anteriores (≈ 14,4 puntos en 2024-26).
+  spread:
+    sd_games: 1500
+    min_games: 300
+    default_sd: 14.4
   backtest:
     # Sin sesgo (issue #3): los parámetros se eligen con tune_seasons (2021-22 solo calienta el Elo)
     # y la web publica solo las de evaluación, que no se usan para elegir nada. La rejilla:
@@ -385,9 +391,10 @@ nba:
     # Bet365 no está disponible para la NBA en The Odds API; la referencia es Pinnacle (región eu).
     url: "https://api.the-odds-api.com/v4/sports/basketball_nba/odds/"
     bookmaker: "pinnacle"
-    # Ganador (h2h) y puntos totales (totals). Cada mercado cuesta 1 crédito por llamada:
-    # 2 por ejecución, ~120 al mes de los 500 gratis.
-    market: "h2h,totals"
+    # Ganador (h2h), puntos totales (totals) y hándicap (spreads). Cada mercado cuesta 1 crédito
+    # por llamada: 3 por ejecución × 3 ejecuciones al día (update.yml) ≈ 280 al mes de los 500 gratis.
+    # El 20-dic-2026 quedaban 456 y se habían usado 44 en el mes (2 créditos × 2 ejecuciones al día).
+    market: "h2h,totals,spreads"
     history_path: "data/nba/odds_history.csv"
   # Bajas (lesiones y descansos) para las tarjetas de próximos partidos. balldontlie solo las
   # da en planes de pago; ESPN las ofrece sin clave, pero no es una API oficial ni documentada:

@@ -1,7 +1,7 @@
-import { t } from "../i18n.js?v=14";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=14";
-import { kickoff } from "./today.js?v=14";
-import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=14";
+import { t } from "../i18n.js?v=15";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=15";
+import { kickoff } from "./today.js?v=15";
+import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=15";
 
 // ------------------------------------------------------------------ matriz de valor
 
@@ -162,6 +162,41 @@ export function cornersTable(rows) {
       <th class="num">${t("vm.th.pOver")}</th><th class="num">${t("vm.th.pUnder")}</th><th>${t("th.status")}</th></tr></thead>
     <tbody>${body}</tbody></table></div>`;
 }
+// Hándicap: línea del lado elegido (la del local tal cual; la del visitante, la opuesta)
+export const lineFor = (m, side) => {
+  const l = side === "away" ? -m.line : m.line;
+  return `${l > 0 ? "+" : ""}${dec(l, 1)}`;
+};
+
+export function nbaSpreadsTable(rows, bookmaker) {
+  if (!rows.length) return `<p class="empty">${t("nba.noMatches")}</p>`;
+  const proj = (m) => (m.projection?.spread == null ? "–" : nbaSpread(m));
+  const body = rows.map((m) => {
+    const side = m.pick;
+    if (!side) {
+      return `<tr>${matchCell(m)}<td class="muted">–</td><td class="num">${m.line != null ? lineFor(m, "home") : "–"}</td>
+        <td class="num">–</td><td class="num">${proj(m)}</td><td class="num">–</td>
+        <td class="num">–</td><td class="num">–</td><td>${statusBadge(m.status)}</td><td class="num">–</td></tr>`;
+    }
+    return `<tr class="${m.status === "VALOR" ? "row-value" : m.status === "REVISAR" ? "row-review" : ""}">
+      ${matchCell(m)}
+      <td>${esc(m[side])}</td>
+      <td class="num">${lineFor(m, side)}</td>
+      <td class="num">${dec(m.odds[side])}<span class="sub">${t("vm.margin", pct(m.margin, 1))}</span></td>
+      <td class="num">${proj(m)}</td>
+      <td class="num">${pct(m.p_model[side], 1)}</td>
+      <td class="num">${pct(m.p_fair[side], 1)}</td>
+      <td class="num ${m.ev[side] > 0 ? "pos" : ""}">${evText(m.ev[side])}</td>
+      <td>${statusBadge(m.status)}</td>
+      <td class="num">${m.stake ? pct(m.stake, 1) : "–"}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="table-scroll"><table class="vm-table">
+    <thead><tr><th>${t("th.match")}</th><th>${t("vm.th.team")}</th><th class="num">${t("vm.th.handicap")}</th><th class="num">${t("vm.th.odds", esc(bookmaker))}</th>
+      <th class="num">${t("vm.th.spread")}<span class="sub">${t("vm.th.spreadSub")}</span></th><th class="num">${t("vm.th.pModel")}</th>
+      <th class="num">${t("vm.th.pFair")}</th><th class="num">${t("vm.th.ev")}</th><th>${t("th.status")}</th><th class="num">${t("vm.th.stake")}</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
 
 // "El porqué" de VALOR y REVISAR, montado a partir de los números de value_matrix.json (p_model, p_fair, odds,
 // ev, stake, projection) y de sus reglas, para poder darlo en cada idioma. Es la misma frase que genera
@@ -184,6 +219,9 @@ export function whyText(g, rules, bookmaker) {
       .map((k) => t("why.nbaInjury", dec(proj[`injury_${k}`], 1), g[k]));
     if (lost.length) parts.push(t("why.nbaInjuries", joinAnd(lost)));
     context = parts.join(" ");
+  } else if (g.market === "spread") {
+    market = t("why.nbaSpreadMarket", `${g[side]} ${lineFor(g, side)}`);
+    context = proj.spread != null ? t("why.nbaSpread", proj.spread >= 0 ? g.home : g.away, dec(Math.abs(proj.spread), 1)) : "";
   } else if (g.market === "total_points") {
     market = t("why.nbaTotalMarket", t("vm.side")[side].toLowerCase(), dec(g.line, 1));
     context = t("why.nbaTotalContext", dec(proj.total, 1), g.home, dec(proj.home, 1), g.away, dec(proj.away, 1));
@@ -209,13 +247,15 @@ export function whyText(g, rules, bookmaker) {
 export function whyBlock(leagues, nba, rules) {
   const all = leagues.flatMap(([, e]) => (e.goals || []).map((g) => ({ ...g, league: e.name, book: "Bet365" })))
     .concat((nba?.moneyline || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })))
-    .concat((nba?.totals || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })));
+    .concat((nba?.totals || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })))
+    .concat((nba?.spreads || []).map((g) => ({ ...g, league: "NBA", book: nba.bookmaker })));
   const withWhy = all.map((g) => ({ ...g, text: whyText(g, rules, g.book) })).filter((g) => g.text);
   const value = withWhy.filter((g) => g.status === "VALOR");
   const review = withWhy.filter((g) => g.status === "REVISAR");
   const item = (g) => `<li><b>${esc(g.home)} – ${esc(g.away)}</b> <span class="muted">(${esc(g.league)},
     ${g.market === "moneyline" ? esc(t("vm.whyWins", g[g.pick]))
       : g.market === "total_points" ? t("vm.whyPoints", t("vm.side")[g.pick].toLowerCase(), dec(g.line, 1))
+      : g.market === "spread" ? esc(t("vm.whyHandicap", `${g[g.pick]} ${lineFor(g, g.pick)}`))
       : `${t("vm.side")[g.pick].toLowerCase()} ${LINE25()}`})</span>:
     ${esc(g.text)}</li>`;
   return `
@@ -288,7 +328,10 @@ export function renderVM() {
     <p class="muted small">${t("vm.nbaNote", esc(nba.bookmaker))}</p>
     ${nba.totals ? `<h2>${t("vm.nbaTotalsTitle")}</h2>
     ${nbaTotalsTable(f("NBA", nba.totals), nba.bookmaker)}
-    <p class="muted small">${t("vm.nbaTotalsNote", esc(nba.bookmaker))}</p>` : ""}` : "";
+    <p class="muted small">${t("vm.nbaTotalsNote", esc(nba.bookmaker))}</p>` : ""}
+    ${nba.spreads ? `<h2>${t("vm.nbaSpreadsTitle")}</h2>
+    ${nbaSpreadsTable(f("NBA", nba.spreads), nba.bookmaker)}
+    <p class="muted small">${t("vm.nbaSpreadsNote", esc(nba.bookmaker))}</p>` : ""}` : "";
     const sections = leagues.map(([code, e]) => {
       const corners = f(code, e.corners);
       return `
@@ -311,6 +354,7 @@ export function renderVM() {
     ${historyBlock(d.history)}
     ${nbaHistoryBlock(nba)}
     ${nbaHistoryBlock(nba, "totals_history", "vm.nbaTotalsHistTitle")}
+    ${nbaHistoryBlock(nba, "spreads_history", "vm.nbaSpreadsHistTitle")}
     ${cornersBacktestBlock(leagues)}`;
   bindToolbar(el, "vm", () => {
     el.querySelector('[data-list="vm"]').innerHTML = tables();

@@ -1,7 +1,7 @@
 """Cuotas NBA desde The Odds API (v4).
 
 Plan gratuito: 500 créditos/mes; cada llamada a ``/odds`` cuesta mercados × regiones
-(aquí ganador y puntos totales × 1 grupo de casas = 2 créditos). Bet365 no está disponible para la NBA,
+(aquí ganador, puntos totales y hándicap × 1 grupo de casas = 3 créditos). Bet365 no está disponible para la NBA,
 así que la referencia es Pinnacle. El histórico de cuotas es de pago: por eso cada
 consulta se guarda en ``odds_history.csv`` para comparar con el modelo más adelante.
 """
@@ -21,7 +21,11 @@ log = logging.getLogger(__name__)
 HttpGet = Callable[..., requests.Response]
 
 ODDS_COLUMNS = ["event_id", "commence_time", "home", "away", "bookmaker", "last_update",
-                "odds_home", "odds_away", "fetched_at", "total_line", "odds_over", "odds_under"]
+                "odds_home", "odds_away", "fetched_at", "total_line", "odds_over", "odds_under",
+                "spread_line", "odds_spread_home", "odds_spread_away"]
+# Primera consulta de cada evento («apertura»): el histórico guarda la última («cierre») y estas.
+OPEN_FIELDS = ["fetched_at", "odds_home", "odds_away", "spread_line", "odds_spread_home", "odds_spread_away"]
+OPEN_COLUMNS = [f"open_{c}" for c in OPEN_FIELDS]
 
 
 class OddsApiError(RuntimeError):
@@ -104,7 +108,8 @@ def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.T
                 continue
             prices = {o["name"]: float(o["price"]) for o in market["outcomes"]}
             total = _totals(book["markets"])
-            rows.append({**total, "event_id": ev["id"], "commence_time": ev["commence_time"],
+            spread = _spreads(book["markets"], home, away)
+            rows.append({**total, **spread, "event_id": ev["id"], "commence_time": ev["commence_time"],
                          "home": home, "away": away, "bookmaker": bookmaker,
                          "last_update": book.get("last_update"),
                          "odds_home": prices.get(home), "odds_away": prices.get(away),
@@ -137,17 +142,45 @@ def _totals(markets: list[Mapping[str, Any]]) -> dict[str, float | None]:
             "odds_under": float(under["price"])}
 
 
+def _spreads(markets: list[Mapping[str, Any]], home: str, away: str) -> dict[str, float | None]:
+    """Hándicap del local (``spread_line``, p. ej. −5,5) y sus cuotas (None si falta o no cuadra)."""
+    empty: dict[str, float | None] = {"spread_line": None, "odds_spread_home": None, "odds_spread_away": None}
+    market = next((m for m in markets if m.get("key") == "spreads"), None)
+    if market is None:
+        return empty
+    by_name = {o.get("name"): o for o in market.get("outcomes", [])}
+    h, a = by_name.get(home), by_name.get(away)
+    if not h or not a or h.get("point") is None or a.get("point") is None or h["point"] != -a["point"]:
+        return empty
+    return {"spread_line": float(h["point"]), "odds_spread_home": float(h["price"]),
+            "odds_spread_away": float(a["price"])}
+
+
 def append_history(snapshot: pd.DataFrame, path: Path) -> pd.DataFrame:
-    """Añade la consulta al histórico, conservando la última cuota de cada evento."""
+    """Añade la consulta al histórico: la última cuota de cada evento («cierre») y la primera
+    (``open_*``, «apertura»). Los eventos guardados antes de que existieran las columnas de apertura
+    se quedan sin ella: de esos solo se conoce una consulta."""
+    snap = snapshot.copy()
+    for f in OPEN_FIELDS:  # en la primera consulta de un evento, apertura = cierre
+        snap[f"open_{f}"] = snap[f] if f in snap else None
     if path.is_file():
         old = pd.read_csv(path)
         old["commence_time"] = pd.to_datetime(old["commence_time"], utc=True)
-        combined = pd.concat([old, snapshot], ignore_index=True)
+        for c in ODDS_COLUMNS + OPEN_COLUMNS:
+            if c not in old:
+                old[c] = None
+        combined = pd.concat([old, snap], ignore_index=True)
     else:
-        combined = snapshot
-    combined = (combined.sort_values("fetched_at")
-                .drop_duplicates(["event_id", "bookmaker"], keep="last")
+        combined = snap
+    combined = combined.sort_values("fetched_at")
+    keys = ["event_id", "bookmaker"]
+    # La apertura de cada evento es la de su fila más antigua (la de un evento ya guardado sale del histórico).
+    first = combined.drop_duplicates(keys, keep="first").set_index(keys)[OPEN_COLUMNS]
+    combined = combined.drop_duplicates(keys, keep="last").drop(columns=OPEN_COLUMNS)
+    combined = (combined.join(first, on=keys)
                 .sort_values(["commence_time", "home"]).reset_index(drop=True))
+    combined = combined[[c for c in ODDS_COLUMNS + OPEN_COLUMNS if c in combined]
+                        + [c for c in combined if c not in ODDS_COLUMNS + OPEN_COLUMNS]]
     path.parent.mkdir(parents=True, exist_ok=True)
     combined.to_csv(path, index=False)
     return combined

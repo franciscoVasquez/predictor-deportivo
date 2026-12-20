@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=14";
-import { oddsSinceText } from "./nba.js?v=14";
-import { COMP_SHORT, nick } from "./today.js?v=14";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, seasonLabel, signed, state } from "./util.js?v=14";
+import { t, LOCALE } from "../i18n.js?v=15";
+import { oddsSinceText } from "./nba.js?v=15";
+import { COMP_SHORT, nick } from "./today.js?v=15";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=15";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -131,6 +131,10 @@ export function renderPerfNBA(el, n) {
 
     ${pointsPerfBlock(n.points)}
 
+    ${spreadsPerfBlock(n.spreads)}
+
+    ${clvBlock(n.clv)}
+
     <h2>${t("perf.calibTitle")}</h2>
     <p class="muted small prose">${t("perf.nbaCalibText")}</p>
     <div class="chart-box"><canvas id="calib" aria-label="${esc(t("perf.calibLabel"))}"></canvas></div>
@@ -187,6 +191,32 @@ export function winBlend(p, n) {
   const w = p?.win;
   if (!w || w.elo_weight == null || w.elo_weight >= 1 || !n.elo_only) return null;
   return { elo: pct(w.elo_weight), points: pct(1 - w.elo_weight), eloLl: num(n.elo_only.log_loss) };
+}
+
+export function spreadsPerfBlock(r) {
+  if (!r) return "";
+  const vp = r.vs_pinnacle;
+  return `
+    <h2>${t("perf.spTitle")}</h2>
+    <p class="muted prose">${t("perf.spIntro", int(r.games))}</p>
+    <div class="kpis">
+      ${kpi(t("perf.spRmse"), dec(r.rmse, 1), t("perf.spRmseSub", dec(r.sd, 1)))}
+      ${kpi(t("perf.spCoverage"), pct(r.coverage["80"], 1), t("perf.spCoverage50", pct(r.coverage["50"], 1)))}
+      ${vp ? kpi(t("perf.spLl"), num(vp.model.log_loss), `Pinnacle ${num(vp.pinnacle.log_loss)} · ${t("perf.nGames", vp.games)}`) : ""}
+    </div>
+    ${vp ? `<p class="muted small prose">${t("perf.smallSample")}</p>` : `<p class="muted small prose">${t("perf.spNoPin")}</p>`}`;
+}
+
+export function clvBlock(c) {
+  if (!c) return `<h2>${t("perf.clvTitle")}</h2><p class="empty">${t("perf.clvNone")}</p>`;
+  return `
+    <h2>${t("perf.clvTitle")}</h2>
+    <p class="muted prose">${t("perf.clvIntro", int(c.games), esc(formatDate(c.since)))}</p>
+    <div class="kpis">
+      ${kpi(t("perf.clvToward"), pp(c.toward_model), t("perf.clvTowardSub", pct(c.toward_share)))}
+      ${c.value_bets ? kpi(t("perf.clvValue"), `${c.clv > 0 ? "+" : ""}${pct(c.clv, 1)}`, t("perf.clvValueSub", c.value_bets, pct(c.clv_positive))) : ""}
+    </div>
+    <p class="muted small prose">${t("perf.smallSample")}</p>`;
 }
 
 export function pointsPerfBlock(r) {

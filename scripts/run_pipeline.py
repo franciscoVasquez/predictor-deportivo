@@ -34,8 +34,8 @@ from predictor.env import MissingApiKeyError, require_key
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel
 from predictor.models.nba_win import WinModel
-from predictor.nba_backtest import evaluate_nba, evaluate_points
-from predictor.nba_forecast import nba_payload, odds_since, predict_nba
+from predictor.nba_backtest import evaluate_clv, evaluate_nba, evaluate_points, evaluate_spreads
+from predictor.nba_forecast import SpreadSettings, nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import live_tracking as live
@@ -390,7 +390,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     preds, upcoming, recent = predict_nba(
         games, odds_history, model, pd.Timestamp(now), days_ahead=int(n["upcoming_days"]),
         n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin,
-        points=points, win=win)
+        points=points, win=win, spread=SpreadSettings.from_config(cfg))
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
                   "travel_per_1000km": model.travel_per_1000km,
@@ -419,6 +419,8 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold,
                        early_games=int(bt.get("early_games", 10)))
     res["points"] = evaluate_points(preds, bt["seasons"])
+    res["spreads"] = evaluate_spreads(preds, bt["seasons"], bins=int(bt["calibration_bins"]))
+    res["clv"] = evaluate_clv(preds, threshold)
     res.update(name="NBA", seasons=list(bt["seasons"]), tune_seasons=list(bt.get("tune_seasons") or []),
                params=model_info,
                odds_since=odds_since(odds_history))
@@ -657,7 +659,9 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
                           "moneyline": vm.nba_rows(nba.upcoming, rules, margin),
                           "history": vm.nba_status_history(nba.preds, rules, margin),
                           "totals": vm.nba_total_rows(nba.upcoming, rules, margin),
-                          "totals_history": vm.nba_total_status_history(nba.preds, rules, margin)}
+                          "totals_history": vm.nba_total_status_history(nba.preds, rules, margin),
+                          "spreads": vm.nba_spread_rows(nba.upcoming, rules, margin),
+                          "spreads_history": vm.nba_spread_status_history(nba.preds, rules, margin)}
         except Exception as exc:  # noqa: BLE001
             warn(f"Matriz de valor NBA: fallo ({exc}); se conserva la anterior", "Matriz")
     write_json(path, out)

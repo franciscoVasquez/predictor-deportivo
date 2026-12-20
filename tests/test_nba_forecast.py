@@ -81,3 +81,27 @@ def test_injuries_only_in_upcoming_matches():
     # Si ESPN falla, no hay clave injuries en los partidos y la fuente es None
     none = nba_payload({"type": "elo"}, up, recent, odds(), now.to_pydatetime())
     assert "injuries" not in none["matches"][0] and none["injuries_source"] is None
+
+
+def test_spread_cover_probability_and_clv():
+    import numpy as np
+    import pandas as pd
+    from predictor.nba_backtest import evaluate_clv
+    from predictor.nba_forecast import SpreadSettings, add_spread_sd, add_spreads
+    df = pd.DataFrame({"date": pd.to_datetime(["2026-12-01", "2026-12-02", "2026-12-03"]), "game_id": [1, 2, 3],
+                       "final": [True, True, False], "home_score": [110, 100, np.nan], "away_score": [100, 104, np.nan],
+                       "spread_pred": [4.0, 2.0, 5.5], "spread_line": [np.nan, np.nan, -5.5],
+                       "fair_spread_home": [np.nan, np.nan, 0.5], "fair_spread_away": [np.nan, np.nan, 0.5]})
+    out = add_spreads(add_spread_sd(df, SpreadSettings(min_games=1, default_sd=14.0)))
+    # con la diferencia esperada igual a la línea, P(cubre) = 50 %
+    assert out.loc[2, "p_cover_home"] == pytest.approx(0.5)
+    assert out.loc[2, "spread_sd"] == pytest.approx(np.sqrt((6 ** 2 + 6 ** 2) / 2))
+    assert np.isnan(out.loc[0, "p_cover_home"])
+    preds = pd.DataFrame({"p_home": [0.70, 0.38], "open_fair_home": [0.60, 0.45], "open_fair_away": [0.40, 0.55],
+                          "fair_home": [0.66, 0.47], "open_odds_home": [1.60, 2.15], "open_odds_away": [2.40, 1.75],
+                          "odds_home": [1.45, 2.05], "odds_away": [2.80, 1.82],
+                          "open_fetched_at": ["2026-12-20T05:23Z"] * 2, "fetched_at": ["2026-12-20T22:47Z"] * 2})
+    c = evaluate_clv(preds, 0.05)
+    assert c["games"] == 2 and c["value_bets"] == 2
+    assert c["toward_model"] == pytest.approx((0.06 - 0.02) / 2)       # 1.º hacia el modelo, 2.º en contra
+    assert c["clv"] == pytest.approx(((1.60 / 1.45 - 1) + (1.75 / 1.82 - 1)) / 2)

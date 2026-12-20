@@ -6,6 +6,7 @@ histórico de cuotas ya cargados, para poder probarlas sin claves ni red.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Mapping
 
@@ -51,10 +52,59 @@ def add_totals(preds: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+@dataclass(frozen=True)
+class SpreadSettings:
+    """Desviación típica del error de la diferencia de puntos, para P(cubre el hándicap)."""
+    sd_games: int = 1500
+    min_games: int = 300
+    default_sd: float = 14.4
+
+    @classmethod
+    def from_config(cls, cfg: Mapping[str, Any]) -> "SpreadSettings":
+        sp = cfg["nba"].get("spread") or {}
+        return cls(sd_games=int(sp.get("sd_games", 1500)), min_games=int(sp.get("min_games", 300)),
+                   default_sd=float(sp.get("default_sd", 14.4)))
+
+
+def add_spread_sd(preds: pd.DataFrame, settings: SpreadSettings) -> pd.DataFrame:
+    """``spread_sd``: raíz del error cuadrático medio de la diferencia esperada (local − visitante)
+    en los ``sd_games`` partidos terminados anteriores a cada fecha."""
+    g = preds.sort_values([c for c in ("date", "game_id") if c in preds])
+    done = g["final"].to_numpy(bool) & g["spread_pred"].notna().to_numpy()
+    err = (g["home_score"] - g["away_score"] - g["spread_pred"]).to_numpy(float)
+    dates = g["date"].to_numpy()
+    sd = np.full(len(g), settings.default_sd)
+    done_idx = np.flatnonzero(done)
+    done_dates = dates[done_idx]
+    for day in np.unique(dates):
+        prev = done_idx[: np.searchsorted(done_dates, day, side="left")][-settings.sd_games:]
+        if len(prev) >= settings.min_games:
+            sd[dates == day] = float(np.sqrt(np.mean(err[prev] ** 2)))
+    return preds.assign(spread_sd=pd.Series(sd, index=g.index).reindex(preds.index).to_numpy())
+
+
+def add_spreads(preds: pd.DataFrame) -> pd.DataFrame:
+    """P(el local cubre el hándicap de la casa) con diferencia ~ Normal(spread_pred, spread_sd) y su valor.
+
+    El local cubre si (puntos local − visitante) + línea > 0, o sea, si la diferencia supera −línea.
+    """
+    out = preds.copy()
+    out["p_cover_home"] = np.nan
+    if {"spread_line", "spread_sd"} <= set(out.columns):
+        ok = out["spread_line"].notna() & out["spread_pred"].notna()
+        out.loc[ok, "p_cover_home"] = p_over(out.loc[ok, "spread_pred"], out.loc[ok, "spread_sd"],
+                                             -out.loc[ok, "spread_line"])
+    if "fair_spread_home" in out:
+        out["value_cover_home"] = out["p_cover_home"] - out["fair_spread_home"]
+        out["value_cover_away"] = (1.0 - out["p_cover_home"]) - out["fair_spread_away"]
+    return out
+
+
 def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel, now: pd.Timestamp,
                 *, days_ahead: int, n_recent: int, threshold: float,
                 margin_method: str = "proportional", points: PointsModel | None = None,
-                win: WinModel | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+                win: WinModel | None = None, spread: SpreadSettings | None = None
+                ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Recorre todo el histórico con el Elo (y el modelo de puntos) y separa próximos y últimos.
 
     Con ``win``, la probabilidad de victoria y la diferencia esperada son las de la mezcla del Elo
@@ -68,7 +118,8 @@ def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel
         preds = points.run(preds)
     if win is not None:
         preds = win.combine(preds)
-    preds = add_totals(attach_odds(preds, odds_history, margin_method))
+    preds = add_spread_sd(preds, spread or SpreadSettings())
+    preds = add_spreads(add_totals(attach_odds(preds, odds_history, margin_method)))
     preds = add_value(preds, threshold)
     today = nba_today(now)
     pending = preds[~preds["final"]]
@@ -125,6 +176,13 @@ def nba_record(row: Mapping[str, Any],
         rec["pinnacle_total"] = {"line": row["total_line"],
                                  "odds": {"over": row["odds_over"], "under": row["odds_under"]},
                                  "fair_prob": {"over": row["fair_over"], "under": row["fair_under"]}}
+    if _num(row, "fair_spread_home") is not None:
+        rec["pinnacle_spread"] = {"line": row["spread_line"],
+                                  "odds": {"home": row["odds_spread_home"], "away": row["odds_spread_away"]},
+                                  "fair_prob": {"home": row["fair_spread_home"], "away": row["fair_spread_away"]}}
+        if _num(row, "p_cover_home") is not None:
+            rec["model"]["cover"] = {"home": row["p_cover_home"], "away": 1.0 - row["p_cover_home"],
+                                     "sd": row["spread_sd"]}
     if row.get("final"):
         hs, as_ = int(row["home_score"]), int(row["away_score"])
         rec["result"] = {"home_score": hs, "away_score": as_, "outcome": "home" if hs > as_ else "away"}

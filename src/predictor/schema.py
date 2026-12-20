@@ -146,7 +146,7 @@ BACKTEST = {
 _VM_ROW = {"date": str, "home": str, "away": str, "status": str}
 VALUE_MATRIX = {
     "generated_at": str, "rules": Map(NUM), "leagues": Map({"name": str, "goals": [_VM_ROW]}),
-    "history": Opt(dict), "nba": Opt({"moneyline": [_VM_ROW]}),
+    "history": Opt(dict), "nba": Opt({"moneyline": [_VM_ROW], "spreads?": [_VM_ROW]}),
 }
 STATUS = {
     "generated_at": str, "warn_hours": NUM, "alert_hours": NUM,

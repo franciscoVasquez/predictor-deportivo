@@ -1,18 +1,18 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=14";
-import { toggleFav } from "./js/favorites.js?v=14";
-import { renderCompare } from "./js/compare.js?v=14";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=14";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=14";
-import { renderLeague } from "./js/football.js?v=14";
-import { renderNBA } from "./js/nba.js?v=14";
-import { renderPerf } from "./js/perf.js?v=14";
-import { renderStatus } from "./js/status.js?v=14";
-import { renderSummary, renderToday } from "./js/today.js?v=14";
-import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=14";
-import { renderVM } from "./js/vm.js?v=14";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=15";
+import { toggleFav } from "./js/favorites.js?v=15";
+import { renderCompare } from "./js/compare.js?v=15";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=15";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=15";
+import { renderLeague } from "./js/football.js?v=15";
+import { renderNBA } from "./js/nba.js?v=15";
+import { renderPerf } from "./js/perf.js?v=15";
+import { renderStatus } from "./js/status.js?v=15";
+import { renderSummary, renderToday } from "./js/today.js?v=15";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=15";
+import { renderVM } from "./js/vm.js?v=15";
 
 // ------------------------------------------------------------------ navegación e idioma
 

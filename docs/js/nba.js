@@ -1,12 +1,12 @@
-import { t } from "../i18n.js?v=14";
-import { hasFav, star } from "./favorites.js?v=14";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=14";
-import { teamLink } from "./team.js?v=14";
-import { standingsBlock } from "./standings.js?v=14";
-import { calendarBlock } from "./calendar.js?v=14";
-import { bar } from "./football.js?v=14";
-import { kickoff, nick } from "./today.js?v=14";
-import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=14";
+import { t } from "../i18n.js?v=15";
+import { hasFav, star } from "./favorites.js?v=15";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=15";
+import { teamLink } from "./team.js?v=15";
+import { standingsBlock } from "./standings.js?v=15";
+import { calendarBlock } from "./calendar.js?v=15";
+import { bar } from "./football.js?v=15";
+import { kickoff, nick } from "./today.js?v=15";
+import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=15";
 
 // ------------------------------------------------------------------ NBA
 
@@ -80,11 +80,21 @@ export function nbaCard(m, code = "NBA") {
         <div title="${esc(t("nba.eloTitle"))}">Elo<b>${Math.round(m.model.elo_home)}–${Math.round(m.model.elo_away)}</b></div>
         <div title="${esc(t("nba.b2bTitle"))}">Back-to-back<b>${b2b.length ? esc(joinAnd(b2b)) : t("nba.no")}</b></div>
         ${pointsFacts(m)}
+        ${coverFact(m)}
       </div>
       ${values}
       ${adjusted}
       ${injuriesBlock(m)}
     </article>`;
+}
+
+// Hándicap de Pinnacle (línea del local) y P(el local cubre) del modelo frente a Pinnacle sin margen.
+export function coverFact(m) {
+  const ps = m.pinnacle_spread;
+  if (!ps || ps.line == null) return "";
+  const line = `${ps.line > 0 ? "+" : ""}${dec(ps.line, 1)}`;
+  return `<div title="${esc(t("nba.coverTitle", m.model.cover ? dec(m.model.cover.sd, 1) : "–"))}">${t("nba.cover", esc(nick("NBA", m.home)), line)}<b>${
+    m.model.cover ? pct(m.model.cover.home) : "–"}</b><span class="muted">Pin. ${pct(ps.fair_prob.home)}</span></div>`;
 }
 
 // Puntos esperados (modelo de puntos para el total, Elo para la diferencia), como los goles del fútbol.

@@ -22,9 +22,13 @@ on:
     # GitHub no garantiza la hora de los cron: a las 06:00 en punto (hora punta) llegó
     # a arrancar con 8–17 h de retraso. Por eso se usan minutos poco habituales y una
     # segunda ejecución de respaldo por la tarde; si no hay cambios no se hace commit.
-    # Cada ejecución gasta 1 crédito de The Odds API (~60 al mes de los 500 gratis).
+    # La tercera, a las 22:47 UTC (17:47 en Nueva York), guarda la cuota de Pinnacle cerca del
+    # cierre (la mayoría de partidos empiezan a las 00:00–02:30 UTC) para medir el CLV.
+    # Cada ejecución gasta 3 créditos de The Odds API (ganador, totales y hándicap):
+    # 3 × 3 × 31 ≈ 280 al mes de los 500 gratis.
     - cron: "23 5 * * *"
     - cron: "41 14 * * *"
+    - cron: "47 22 * * *"
 
 permissions:
   contents: write
