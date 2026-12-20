@@ -1,0 +1,97 @@
+"""Test de humo de la web: abre docs/ con los JSON de docs/data en un Chromium sin cabeza y
+comprueba que cada pestaña se pinta sin errores de JavaScript ni de consola.
+
+Necesita ``playwright`` (pip install -e ".[web]" y ``playwright install chromium``); si no está, se
+omite. Chromium se puede indicar con la variable PW_CHROMIUM. Las peticiones a otros dominios
+(fuentes, Chart.js del CDN) no salen: Chart.js se sustituye por un stub para que el test no
+dependa de la red.
+"""
+
+from __future__ import annotations
+
+import functools
+import os
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+sync_api = pytest.importorskip("playwright.sync_api")
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+VIEWS = ["hoy", "SP1", "E0", "D1", "NBA", "vm", "perf"]
+CHART_STUB = ("window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } destroy() {} update() {} };"
+              "window.Chart.defaults = { font: {}, plugins: {} };")
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):  # noqa: D401 - sin ruido en la salida de pytest
+        pass
+
+
+@pytest.fixture(scope="module")
+def server():
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(DOCS)))
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}"
+    httpd.shutdown()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_api.sync_playwright() as p:
+        kw = {"executable_path": os.environ["PW_CHROMIUM"]} if os.environ.get("PW_CHROMIUM") else {}
+        try:
+            b = p.chromium.launch(**kw)
+        except Exception as exc:  # noqa: BLE001 - sin navegador instalado: se omite
+            pytest.skip(f"Chromium no disponible: {exc}")
+        yield b
+        b.close()
+
+
+def open_page(browser, server, lang="es", width=1280):
+    ctx = browser.new_context(viewport={"width": width, "height": 900}, locale="es-ES",
+                              service_workers="block")
+    page = ctx.new_page()
+    problems: list[str] = []
+    page.on("pageerror", lambda e: problems.append(f"pageerror: {e}"))
+    page.on("console", lambda m: problems.append(f"console.{m.type}: {m.text}")
+            if m.type in ("error", "warning") else None)
+
+    def route(r):
+        url = r.request.url
+        if url.startswith(server):
+            return r.continue_()
+        if "chart.js" in url or "chart.umd" in url:
+            return r.fulfill(status=200, content_type="application/javascript", body=CHART_STUB)
+        return r.fulfill(status=204, body="")
+    page.route("**/*", route)
+    page.add_init_script(f"try {{ localStorage.setItem('lang', '{lang}'); }} catch (e) {{}}")
+    page.goto(f"{server}/index.html")
+    page.wait_for_function("document.querySelector('#view-hoy').children.length > 0")
+    return page, problems
+
+
+@pytest.mark.parametrize("lang", ["es", "en"])
+def test_every_tab_renders_without_errors(browser, server, lang):
+    page, problems = open_page(browser, server, lang)
+    for view in VIEWS:
+        page.click(f"[role=tab][data-view='{view}']")
+        page.wait_for_function(f"!document.getElementById('view-{view}').hidden")
+        html = page.inner_html(f"#view-{view}")
+        assert len(html) > 200, f"la pestaña {view} está vacía"
+    # Cambio de idioma en caliente
+    page.click("[data-lang='en']" if lang == "es" else "[data-lang='es']")
+    page.wait_for_timeout(100)
+    assert problems == []
+    page.context.close()
+
+
+def test_mobile_width_renders(browser, server):
+    page, problems = open_page(browser, server, width=390)
+    page.click("[role=tab][data-view='SP1']")
+    assert page.inner_html("#view-SP1")
+    assert problems == []
+    page.context.close()

@@ -152,16 +152,19 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).
 - Aviso visible: proyecto estadístico, no asesoramiento de apuestas.
-- Caché: `index.html` carga `styles.css`, `i18n.js` y `app.js` con `?v=N`. Al cambiar cualquiera de los tres,
-  subir `N` en los tres a la vez: GitHub Pages deja que el navegador guarde los ficheros unos 10 minutos y, sin
+- Módulos ES nativos, sin build: `app.js` (entrada, navegación) importa `i18n.js` y `js/*.js` (`util.js`
+  formatos y estado, `football.js`, `nba.js`, `vm.js`, `perf.js`, `today.js`, `status.js`...). Test de humo
+  con Playwright en `tests/test_web_smoke.py` (abre cada pestaña con los JSON de `docs/data`).
+- Caché: `index.html` carga `styles.css` y `app.js` con `?v=N`, y cada `import` lleva el mismo `?v=N`. Al cambiar cualquier fichero,
+  subir `N` en todos a la vez: GitHub Pages deja que el navegador guarde los ficheros unos 10 minutos y, sin
   eso, puede juntar el `index.html` nuevo con un `app.js` viejo.
 - Idiomas: español e inglés con un selector ES/EN en la cabecera (se guarda en `localStorage`; la primera vez,
   `navigator.language`, con el español por defecto). Todos los textos de interfaz viven en `docs/i18n.js`
-  (`t("clave", ...)`), nunca fijos en `app.js` / `index.html`; los formatos (decimales, %, fechas con
-  `es-ES` / `en-GB`) salen de los helpers de `app.js` según el idioma. Los datos de las fuentes (equipos,
+  (`t("clave", ...)`), nunca fijos en los `.js` / `index.html`; los formatos (decimales, %, fechas con
+  `es-ES` / `en-GB`) salen de los helpers de `js/util.js` según el idioma. Los datos de las fuentes (equipos,
   jugadores, lesiones) se muestran tal cual. Los estados del JSON (`VALOR`, `REVISAR`...) son claves en español
   y la web los traduce al pintarlos.
-- «El porqué» de la matriz de valor lo monta la web (`whyText` en `app.js`) a partir de los números de
+- «El porqué» de la matriz de valor lo monta la web (`whyText` en `js/vm.js`) a partir de los números de
   `value_matrix.json` y sus reglas, en el idioma activo. El campo `why` que sigue generando
   `value_matrix.py` (en español) queda para leer el JSON y para los tests; si cambia una de las dos frases,
   cambiar también la otra.

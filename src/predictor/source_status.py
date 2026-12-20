@@ -5,7 +5,7 @@ exportar se combina con el status.json anterior: una fuente que falla (o que no 
 con --skip-nba) conserva la hora de su última descarga correcta, que es lo que mira la web para el
 semáforo y la Action para abrir una alerta.
 
-Niveles (los mismos en la web, docs/app.js):
+Niveles (los mismos en la web, docs/js/status.js):
 - green: la última consulta fue bien y la última descarga correcta tiene menos de ``warn_hours``.
 - amber: la última consulta falló, la fuente va con retraso (responde pero no trae lo último; p. ej.
          football-data sin la jornada que ESPN ya da por terminada) o la última descarga correcta

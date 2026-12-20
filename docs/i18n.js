@@ -1,13 +1,11 @@
-"use strict";
-
 // Textos de la interfaz en español e inglés. Sin librerías: t("clave", ...args) devuelve el texto del idioma
 // activo; las entradas que dependen de datos son funciones. Los formatos (decimales, %, fechas) están en app.js
-// (pct, dec, num, LOCALE...), que se carga después: estas funciones solo se llaman al pintar, con todo ya cargado.
+// (js/util.js: pct, dec, num...); estas funciones solo reciben los valores ya formateados.
 // Los datos (equipos, jugadores, lesiones de FPL/ESPN) se muestran tal como llegan de las fuentes.
 
-const LANGS = { es: "es-ES", en: "en-GB" };
+export const LANGS = { es: "es-ES", en: "en-GB" };
 
-const I18N = {
+export const I18N = {
   es: {
     // ---------------------------------------------------------------- página fija (index.html)
     "doc.title": "Predictor deportivo · LaLiga, Premier League, Bundesliga y NBA",
@@ -1009,7 +1007,7 @@ const I18N = {
 };
 
 // Idioma activo: el guardado; si no hay, el del navegador (inglés si empieza por "en"); por defecto, español.
-let LANG = (() => {
+export let LANG = (() => {
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch { /* sin persistencia */ }
   if (saved && I18N[saved]) return saved;
@@ -1017,16 +1015,19 @@ let LANG = (() => {
   return nav.startsWith("en") ? "en" : "es";
 })();
 
-const LOCALE = () => LANGS[LANG];
+export const LOCALE = () => LANGS[LANG];
 
-function t(key, ...args) {
+// Cambia el idioma activo (los módulos que importan LANG ven el nuevo valor).
+export function setLanguage(lang) { if (I18N[lang]) LANG = lang; }
+
+export function t(key, ...args) {
   const v = I18N[LANG][key] ?? I18N.es[key];
   if (v === undefined) { console.warn(`i18n: falta la clave ${key}`); return key; }
   return typeof v === "function" ? v(...args) : v;
 }
 
 // Textos fijos de index.html: data-i18n (texto), data-i18n-html (HTML) y data-i18n-aria (aria-label).
-function applyStaticTexts() {
+export function applyStaticTexts() {
   document.documentElement.lang = LANG;
   document.title = t("doc.title");
   document.querySelector('meta[name="description"]')?.setAttribute("content", t("doc.description"));

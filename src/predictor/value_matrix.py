@@ -379,7 +379,7 @@ def explain(row: Mapping[str, Any], rules: ValueRules) -> str | None:
     """Texto "El porqué" a partir de los números (solo VALOR y REVISAR).
 
     Se guarda en español en el campo ``why`` del JSON. La web no lo muestra: monta la misma frase en
-    el idioma elegido a partir de los números de la fila (``whyText`` en ``docs/app.js``).
+    el idioma elegido a partir de los números de la fila (``whyText`` en ``docs/js/vm.js``).
     """
     status, side = row.get("status"), row.get("pick")
     if status not in (VALUE, REVIEW) or side is None:

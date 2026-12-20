@@ -20,5 +20,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,web]"
+      # Chromium para el test de humo de la web (tests/test_web_smoke.py)
+      - run: python -m playwright install --with-deps chromium
       - run: pytest
