@@ -51,5 +51,7 @@ export const longDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString(
 export async function fetchJSON(path) {
   const res = await fetch(path, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  // Sin conexión, el service worker (sw.js) devuelve la última copia y lo marca con esta cabecera.
+  if (res.headers.get("X-SW-Cache")) state.fromCache = true;
   return res.json();
 }

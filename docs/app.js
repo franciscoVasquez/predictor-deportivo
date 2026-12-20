@@ -3,6 +3,7 @@
 // import y en index.html a la vez.
 import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=12";
 import { toggleFav } from "./js/favorites.js?v=12";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=12";
 import { renderLeague } from "./js/football.js?v=12";
 import { renderNBA } from "./js/nba.js?v=12";
 import { renderPerf } from "./js/perf.js?v=12";
@@ -32,6 +33,7 @@ function renderAll() {
   renderVM();
   renderSummary();
   renderStatus();
+  renderOffline();
   const gen = Object.values(state.data)[0]?.generated_at;
   if (gen) {
     document.getElementById("updated").textContent =
@@ -48,6 +50,7 @@ function setLang(lang) {
 }
 
 async function init() {
+  registerServiceWorker();
   applyStaticTexts();
   document.querySelectorAll("[role=tab][data-view]").forEach((b) =>
     b.addEventListener("click", () => { location.hash = b.dataset.view; }));

@@ -58,7 +58,7 @@ def open_page(browser, server, lang="es", width=1280):
     problems: list[str] = []
     page.on("pageerror", lambda e: problems.append(f"pageerror: {e}"))
     page.on("console", lambda m: problems.append(f"console.{m.type}: {m.text}")
-            if m.type in ("error", "warning") else None)
+            if m.type in ("error", "warning") and "blocked by Playwright" not in m.text else None)
 
     def route(r):
         url = r.request.url
@@ -95,3 +95,25 @@ def test_mobile_width_renders(browser, server):
     assert page.inner_html("#view-SP1")
     assert problems == []
     page.context.close()
+
+
+def test_offline_shows_last_data_with_notice(browser, server):
+    """PWA: tras una visita, sin conexión se abre con los datos guardados y avisa de que son de la caché."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 800})
+    page = ctx.new_page()
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(server)
+               else r.fulfill(status=200, content_type="application/javascript", body=CHART_STUB)
+               if "chart" in r.request.url else r.fulfill(status=204, body=""))
+    page.goto(f"{server}/index.html")
+    page.evaluate("async () => { await navigator.serviceWorker.ready; }")
+    page.reload()          # ya controlada por el service worker: los JSON pasan por él y se guardan
+    page.wait_for_function("navigator.serviceWorker.controller !== null")
+    page.wait_for_function("document.querySelector('#view-hoy').children.length > 0")
+    assert page.is_hidden("#offline")
+    ctx.set_offline(True)
+    page.reload()
+    page.wait_for_function("document.querySelector('#view-hoy').children.length > 0")
+    assert page.is_visible("#offline")
+    page.click("[role=tab][data-view='NBA']")
+    assert "card" in page.inner_html("#view-NBA")
+    ctx.close()

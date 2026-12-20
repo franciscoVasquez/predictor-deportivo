@@ -10,6 +10,11 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Predictor">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -30,6 +35,7 @@
         </div>
       </div>
       <p class="subtitle" data-i18n="head.subtitle">Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)</p>
+      <p class="offline" id="offline" role="status" hidden></p>
       <ul class="resumen" id="resumen" aria-label="Resumen de los próximos días" data-i18n-aria="head.summaryLabel"></ul>
       <p class="aviso" role="note" data-i18n-html="head.notice">
         <strong>Aviso:</strong> proyecto de aprendizaje y curiosidad estadística.

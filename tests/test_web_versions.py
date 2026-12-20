@@ -31,3 +31,21 @@ def test_every_module_is_loaded():
     loaded = {(f.parent / p).resolve() for f, p, _ in refs() if p.endswith(".js")}
     for f in SOURCES[1:]:
         assert f.resolve() in loaded, f"{f.name} no se importa desde ningún sitio"
+
+
+def test_service_worker_precaches_every_module():
+    sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+    modules = set(re.search(r"const MODULES = \[([^\]]+)\]", sw).group(1).replace("\n", " ").split(","))
+    names = {m.strip().strip('"') for m in modules}
+    missing = [f.stem for f in (DOCS / "js").glob("*.js") if f.stem not in names]
+    assert missing == [], f"añadir a MODULES en sw.js: {missing}"
+
+
+def test_manifest_is_valid():
+    import json
+    m = json.loads((DOCS / "manifest.webmanifest").read_text(encoding="utf-8"))
+    assert m["display"] == "standalone" and m["start_url"]
+    sizes = {i["sizes"] for i in m["icons"]}
+    assert {"192x192", "512x512"} <= sizes
+    for icon in m["icons"]:
+        assert (DOCS / icon["src"]).is_file()

@@ -523,6 +523,7 @@ export const I18N = {
     "fav.add": (team) => `Añadir ${team} a Mis equipos`,
     "fav.remove": (team) => `Quitar ${team} de Mis equipos`,
     "fav.help": "Marca equipos con la estrella ☆ junto a su nombre: se guardan en este navegador.",
+    "offline.banner": (ago) => `<strong>Sin conexión:</strong> se muestran los últimos datos guardados${ago ? `, de ${ago}` : ""}.`,
   },
 
   en: {
@@ -1039,6 +1040,7 @@ export const I18N = {
     "fav.add": (team) => `Add ${team} to My teams`,
     "fav.remove": (team) => `Remove ${team} from My teams`,
     "fav.help": "Mark teams with the ☆ star next to their name: they are saved in this browser.",
+    "offline.banner": (ago) => `<strong>Offline:</strong> showing the last saved data${ago ? `, from ${ago}` : ""}.`,
   },
 };
 
