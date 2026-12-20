@@ -66,8 +66,39 @@ def attach_odds(preds: pd.DataFrame, odds: pd.DataFrame, margin_method: str = "p
     return merged
 
 
+def early_season_mask(preds: pd.DataFrame, n: int) -> np.ndarray:
+    """Partidos en que alguno de los dos equipos lleva menos de ``n`` partidos terminados en la temporada."""
+    g = preds.sort_values([c for c in ("date", "game_id") if c in preds])
+    played: dict[tuple[int, str], int] = {}
+    early = pd.Series(False, index=g.index)
+    for idx, season, home, away, fin in zip(g.index, g["season"], g["home"], g["away"], g["final"]):
+        early[idx] = min(played.get((season, home), 0), played.get((season, away), 0)) < n
+        if fin:
+            for t in (home, away):
+                played[(season, t)] = played.get((season, t), 0) + 1
+    return early.reindex(preds.index).to_numpy(bool)
+
+
+def _short(p_home: np.ndarray, won: np.ndarray) -> dict[str, Any]:
+    m = binary_metrics(p_home, won)
+    return {k: m[k] for k in ("games", "log_loss", "brier", "accuracy")}
+
+
+def split_metrics(df: pd.DataFrame, base: np.ndarray, mask: np.ndarray) -> dict[str, Any] | None:
+    """Métricas del modelo y de la tasa local en los partidos de ``mask`` (None si no hay)."""
+    if not mask.any():
+        return None
+    sub = df[mask]
+    won = (sub.home_score > sub.away_score).to_numpy(float)
+    out = {**_short(sub["p_home"].to_numpy(), won),
+           "home_rate_log_loss": binary_metrics(base[mask], won)["log_loss"]}
+    if "p_home_pure" in sub:
+        out["elo_only_log_loss"] = binary_metrics(sub["p_home_pure"].to_numpy(), won)["log_loss"]
+    return out
+
+
 def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, bins: int = 10,
-                 value_threshold: float = 0.05) -> dict[str, Any]:
+                 value_threshold: float = 0.05, early_games: int = 10) -> dict[str, Any]:
     """Métricas del Elo y de las referencias en los partidos terminados de ``seasons``."""
     base = home_rate_baseline(preds)
     sel = preds["final"].to_numpy() & preds["season"].isin(seasons).to_numpy()
@@ -87,6 +118,17 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
         m = binary_metrics(grp["p_home"].to_numpy(), w, bins)
         res["by_season"].append({"season": int(season), "games": m["games"], "model_log_loss": m["log_loss"],
                                  "model_brier": m["brier"], "accuracy": m["accuracy"]})
+
+    # Fase regular frente a playoffs (y play-in), y arranque de temporada frente al resto.
+    post = (df["postseason"].fillna(False).astype(bool).to_numpy() if "postseason" in df
+            else np.zeros(len(df), bool))
+    b = base[sel]
+    res["by_phase"] = {k: v for k, v in (("regular", split_metrics(df, b, ~post)),
+                                         ("playoffs", split_metrics(df, b, post))) if v is not None}
+    early = early_season_mask(preds, early_games)[sel]
+    res["early_season"] = {"games_threshold": int(early_games),
+                           **{k: v for k, v in (("early", split_metrics(df, b, early)),
+                                                ("rest", split_metrics(df, b, ~early))) if v is not None}}
 
     if "fair_home" in df and df["fair_home"].notna().any():
         with_odds = df[df["fair_home"].notna()]

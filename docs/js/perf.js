@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=13";
-import { oddsSinceText } from "./nba.js?v=13";
-import { COMP_SHORT, nick } from "./today.js?v=13";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, seasonLabel, signed, state } from "./util.js?v=13";
+import { t, LOCALE } from "../i18n.js?v=14";
+import { oddsSinceText } from "./nba.js?v=14";
+import { COMP_SHORT, nick } from "./today.js?v=14";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, seasonLabel, signed, state } from "./util.js?v=14";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -116,6 +116,7 @@ export function renderPerfNBA(el, n) {
     <h2>${t("perf.btTitle")}</h2>
     <p class="muted prose">${t("seasonsRange", seasons[0], seasons[seasons.length - 1])}
       ${t("perf.nbaIntro", int(m.games), winBlend(p, n))}</p>
+    ${n.tune_seasons?.length ? `<p class="muted small prose">${t("perf.nbaTuned", seasonSpan(n.tune_seasons), seasonSpan(n.seasons))}</p>` : ""}
     <div class="kpis">
       ${kpi(t("perf.ll"), num(m.log_loss), `${home} ${num(base.log_loss)} · ${rnd} ${num(coin.log_loss)}`)}
       ${kpi(t("perf.brier"), num(m.brier), `${home} ${num(base.brier)} · ${rnd} ${num(coin.brier)}`)}
@@ -143,16 +144,42 @@ export function renderPerfNBA(el, n) {
         <td class="num">${pct(r.accuracy, 1)}</td></tr>`).join("")}</tbody>
     </table></div>
 
+    ${splitTable(t("perf.phaseTitle"), t("perf.phaseText"), t("th.phase"),
+      [["regular", t("phase.regular")], ["playoffs", t("phase.playoffs")]], n.by_phase)}
+    ${n.early_season ? splitTable(t("perf.earlyTitle"), t("perf.earlyText", n.early_season.games_threshold,
+      p.early_season?.games ? { games: p.early_season.games, mult: decSep(String(p.early_season.k_mult)) } : null), "",
+      [["early", t("early.early", n.early_season.games_threshold)], ["rest", t("early.rest")]], n.early_season) : ""}
+
     <h2>${t("perf.howTo")}</h2>
     <ul class="prose">${t("perf.nbaHowItems", {
       coin: num(coin.log_loss), k: decSep(String(p.k)), homeAdv: p.home_adv, carry: pct(p.carryover),
-      b2b: p.b2b_penalty, ppe: p.points_per_elo,
+      b2b: p.b2b_penalty, ppe: p.points_per_elo, travel: p.travel_per_1000km || 0,
     }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
   bindScopes(el);
   const series = [[t("model"), m.calibration, "--home"]];
   if (vp) series.push(["Pinnacle", vp.pinnacle.calibration, "--away"]);
   drawCalibration(series);
   drawLive();
+}
+
+// «2022-23 a 2023-24» (o una sola temporada)
+const seasonSpan = (list) => (list.length > 1
+  ? `${seasonLabel(list[0])}–${seasonLabel(list[list.length - 1])}` : seasonLabel(list[0]));
+
+// Tabla de un backtest partido en grupos (fase regular / playoffs, arranque / resto)
+function splitTable(title, text, firstCol, groups, data) {
+  const rows = groups.filter(([k]) => data?.[k]);
+  if (!rows.length) return "";
+  return `
+    <h2>${title}</h2>
+    <p class="muted small prose">${text}</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>${firstCol}</th><th class="num">${t("th.matches")}</th><th class="num">Log loss</th>
+        <th class="num">${t("th.eloOnly")}</th><th class="num">${t("th.homeRate")}</th><th class="num">${t("th.hits")}</th></tr></thead>
+      <tbody>${rows.map(([k, label]) => { const r = data[k]; return `<tr><td>${label}</td><td class="num">${int(r.games)}</td>
+        <td class="num">${num(r.log_loss)}</td><td class="num">${num(r.elo_only_log_loss)}</td>
+        <td class="num">${num(r.home_rate_log_loss)}</td><td class="num">${pct(r.accuracy, 1)}</td></tr>`; }).join("")}</tbody>
+    </table></div>`;
 }
 
 // Mezcla Elo + modelo de puntos de la probabilidad de victoria (null si el JSON es anterior).

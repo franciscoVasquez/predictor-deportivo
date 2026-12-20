@@ -1,5 +1,5 @@
-import { t, LOCALE } from "../i18n.js?v=13";
-import { esc, int, state } from "./util.js?v=13";
+import { t, LOCALE } from "../i18n.js?v=14";
+import { esc, int, state } from "./util.js?v=14";
 
 // ------------------------------------------------------------------ estado de las fuentes (pie)
 

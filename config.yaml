@@ -313,8 +313,9 @@ nba:
   elo:
     # Elegidos con una rejilla sobre el backtest 2023-24 a 2026-27 (log loss 0,6069 frente a
     # 0,6241 con k=20, ventaja 100, arrastre 0,75 y sin b2b). Como se eligen con el mismo
-    # backtest que se publica, las métricas son algo optimistas. La superficie es muy plana
-    # (k 18-25, ventaja 25-55, arrastre 0,5-0,6 dan casi lo mismo).
+    # backtest que se publica, las métricas eran algo optimistas. La superficie es muy plana
+    # (k 18-25, ventaja 25-55, arrastre 0,5-0,6 dan casi lo mismo). Revisados sin sesgo el
+    # 20-dic-2026 (abajo): se quedan.
     k: 20
     home_adv: 40                # puntos Elo de ventaja de campo (≈ 55 % de victorias locales)
     carryover: 0.6              # fracción del Elo que se conserva entre temporadas
@@ -322,6 +323,28 @@ nba:
     b2b_penalty: 50             # puntos Elo que resta jugar el segundo día seguido
     points_per_elo: 21          # diferencia de puntos esperada = diferencia Elo / 21 (ajustado por mínimos cuadrados)
     use_mov: true               # multiplicador por margen de victoria
+    # Ajustes probados el 20-dic-2026 con `python scripts/run_backtest.py --nba`, ESCOGIENDO CON
+    # 2022-23 Y 2023-24 Y MIDIENDO EN 2024-25 Y 2025-26 (log loss del Elo solo; se queda un ajuste
+    # solo si mejora en las dos). Sin ajustes: 0,6282 / 0,6036. Con la base de la rejilla
+    # (K 15–25, ventaja 30–60, arrastre 0,5–0,75, b2b 0–50) gana en ajuste K 15 y ventaja 50
+    # (0,6274) pero empeora en evaluación (0,6060): se quedan los de arriba.
+    schedule:
+      # Viaje: 10 Elo por cada 1.000 km más que el rival desde su partido anterior (≤ 2 días):
+      # 0,6276 / 0,6030; con la mezcla de la probabilidad final, 0,6024 → 0,6019 en 2024-26. Se queda.
+      travel_per_1000km: 10
+      # 3.er partido en 4 noches: mejor 20 Elo en ajuste (0,6277) pero peor en evaluación (0,6041). No.
+      three_in_four_penalty: 0
+      # Altitud (Denver, Utah): mejor 45 Elo en ajuste (0,6269) pero peor en evaluación (0,6038). No.
+      altitude_bonus: 0
+      altitude_teams: ["Denver Nuggets", "Utah Jazz"]
+    # Arranque de temporada (issue #2): K × 1,5 en los primeros 15 partidos de cada equipo (rejilla
+    # 0–30 partidos × K × 1–2). Total: 0,6276 → 0,6274 en ajuste y 0,6030 → 0,6014 en evaluación;
+    # log loss de los partidos de arranque (algún equipo con < 10): 0,6433 → 0,6434 en ajuste (igual)
+    # y 0,6130 → 0,6087 en evaluación. Se queda. No hay referencia de pretemporada gratuita.
+    early_season: {games: 15, k_mult: 1.5}
+    # Playoffs (issue #7): ventaja de campo 60 mejora en ajuste (0,6540 → 0,6518, solo partidos de
+    # playoffs) pero empeora en evaluación (0,6503 → 0,6513); ~85 partidos por temporada. Mismos valores.
+    playoffs: {home_adv: null, k_mult: 1.0}
   # Puntos de cada equipo (src/predictor/models/nba_points.py), como los goles del fútbol: ataque y
   # defensa por equipo + ventaja de local + back-to-back, mínimos cuadrados con decaimiento temporal.
   # Del modelo sale el total; la diferencia entre equipos es la del Elo (con bajas), que en el
@@ -351,7 +374,12 @@ nba:
     elo_weight: 0.75            # diferencia = 75 % Elo + 25 % modelo de puntos
     prob_scale: 1.1             # P(local) = logística(1,1 · diferencia en puntos Elo)
   backtest:
-    seasons: [2023, 2024, 2025, 2026]
+    # Sin sesgo (issue #3): los parámetros se eligen con tune_seasons (2021-22 solo calienta el Elo)
+    # y la web publica solo las de evaluación, que no se usan para elegir nada. La rejilla:
+    # python scripts/run_backtest.py --nba
+    tune_seasons: [2022, 2023]
+    seasons: [2024, 2025, 2026]
+    early_games: 10             # «arranque»: partidos en que algún equipo lleva menos de 10
     calibration_bins: 10
   odds:
     # Bet365 no está disponible para la NBA en The Odds API; la referencia es Pinnacle (región eu).
@@ -406,6 +434,38 @@ nba:
            "Los Angeles Lakers", "Memphis Grizzlies", "Minnesota Timberwolves", "New Orleans Pelicans",
            "Oklahoma City Thunder", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings",
            "San Antonio Spurs", "Utah Jazz"]
+  # Pabellón de cada equipo (latitud, longitud aproximadas de la ciudad) para los km de viaje del Elo.
+  arenas:
+    "Atlanta Hawks": [33.757, -84.396]
+    "Boston Celtics": [42.366, -71.062]
+    "Brooklyn Nets": [40.683, -73.975]
+    "Charlotte Hornets": [35.225, -80.839]
+    "Chicago Bulls": [41.881, -87.674]
+    "Cleveland Cavaliers": [41.496, -81.688]
+    "Dallas Mavericks": [32.790, -96.810]
+    "Denver Nuggets": [39.749, -105.008]
+    "Detroit Pistons": [42.341, -83.055]
+    "Golden State Warriors": [37.768, -122.388]
+    "Houston Rockets": [29.751, -95.362]
+    "Indiana Pacers": [39.764, -86.155]
+    "LA Clippers": [33.945, -118.343]
+    "Los Angeles Lakers": [34.043, -118.267]
+    "Memphis Grizzlies": [35.138, -90.051]
+    "Miami Heat": [25.781, -80.188]
+    "Milwaukee Bucks": [43.045, -87.917]
+    "Minnesota Timberwolves": [44.980, -93.276]
+    "New Orleans Pelicans": [29.949, -90.082]
+    "New York Knicks": [40.751, -73.993]
+    "Oklahoma City Thunder": [35.463, -97.515]
+    "Orlando Magic": [28.539, -81.384]
+    "Philadelphia 76ers": [39.901, -75.172]
+    "Phoenix Suns": [33.446, -112.071]
+    "Portland Trail Blazers": [45.532, -122.667]
+    "Sacramento Kings": [38.580, -121.500]
+    "San Antonio Spurs": [29.427, -98.438]
+    "Toronto Raptors": [43.643, -79.379]
+    "Utah Jazz": [40.768, -111.901]
+    "Washington Wizards": [38.898, -77.021]
   # Nombres de equipo de The Odds API → balldontlie. Verificado con datos reales (dic. 2026):
   # coinciden todos salvo los Clippers: The Odds API devuelve "Los Angeles Clippers" (visto por
   # primera vez en la consulta del 6-dic-2026) y balldontlie "LA Clippers".

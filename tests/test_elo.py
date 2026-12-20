@@ -68,3 +68,40 @@ def test_from_config():
     from predictor.config import load_config
     m = EloModel.from_config(load_config())
     assert m.k > 0 and m.points_per_elo > 0
+
+
+def test_schedule_features_three_in_four_and_travel():
+    from predictor.models.elo import schedule_features
+    arenas = {"A": (40.0, -74.0), "B": (34.0, -118.0), "C": (42.0, -71.0)}
+    g = games([[1, "2025-10-20", 2025, "A", "C", 100, 90],
+               [2, "2025-10-21", 2025, "C", "A", 100, 90],
+               [3, "2025-10-23", 2025, "B", "A", None, None]])
+    f = schedule_features(g, arenas)
+    assert list(f["three_in_four_away"]) == [False, False, True]   # A: 20, 21 y 23 de octubre
+    assert f.loc[1, "travel_away_km"] > 200                         # A viaja de A a C
+    assert f.loc[2, "travel_away_km"] > 3000                        # de C a B (costa oeste)
+    assert f.loc[2, "travel_home_km"] == 0                          # B no había jugado
+
+
+def test_travel_penalty_and_altitude_move_probability():
+    arenas = {"A": (40.0, -74.0), "B": (34.0, -118.0)}
+    g = games([[1, "2025-10-20", 2025, "A", "B", 100, 90],
+               [2, "2025-10-21", 2025, "B", "A", None, None]])
+    base = EloModel(home_adv=0, arenas=arenas).run(g).loc[1, "p_home"]
+    travel = EloModel(home_adv=0, arenas=arenas, travel_per_1000km=10).run(g).loc[1, "p_home"]
+    alt = EloModel(home_adv=0, altitude_bonus=30, altitude_teams=("B",)).run(g).loc[1, "p_home"]
+    assert base == pytest.approx(EloModel(home_adv=0).run(g).loc[1, "p_home"])
+    # los dos viajan lo mismo (A→B y B ya estaba en casa no cuenta: B viene de jugar en A)
+    assert travel == pytest.approx(base)
+    assert alt > base
+
+
+def test_early_season_k_and_playoff_home_advantage():
+    g = games([[1, "2025-10-20", 2025, "A", "B", 120, 100],
+               [2, "2025-10-22", 2025, "A", "B", None, None]])
+    normal = EloModel(home_adv=0).run(g).loc[1, "p_home"]
+    fast = EloModel(home_adv=0, early_games=5, early_k_mult=2.0).run(g).loc[1, "p_home"]
+    assert fast > normal
+    g["postseason"] = [False, True]
+    po = EloModel(home_adv=40, playoff_home_adv=80).run(g).loc[1, "p_home"]
+    assert po > EloModel(home_adv=40).run(g).loc[1, "p_home"]

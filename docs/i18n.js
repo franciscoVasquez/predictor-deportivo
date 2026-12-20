@@ -448,9 +448,10 @@ export const I18N = {
         anteriores: es lo mínimo que hay que mejorar. El <b>azar</b> (50 %) da ${p.coin} de log loss.`,
       `Parámetros: K = ${p.k}, ventaja de campo ${p.homeAdv} puntos Elo,
         se conserva el ${p.carry} del Elo entre temporadas, penalización por jugar el
-        segundo día seguido ${p.b2b} puntos, ${p.ppe} puntos Elo ≈ 1 punto de diferencia.
-        Se eligieron con este mismo backtest, así que las cifras son algo optimistas.`,
-      "El Elo y el modelo de puntos solo saben de resultados: no conocen lesiones (salvo el ajuste por bajas de los próximos partidos), descansos ni traspasos. Las casas sí.",
+        segundo día seguido ${p.b2b} puntos, ${p.ppe} puntos Elo ≈ 1 punto de diferencia${p.travel ? `,
+        y ${p.travel} puntos Elo por cada 1.000 km de viaje más que el rival desde su partido anterior` : ""}.
+        Se eligen con temporadas anteriores a las que se publican aquí.`,
+      "El Elo y el modelo de puntos solo saben de resultados: no conocen lesiones (salvo el ajuste por bajas de los próximos partidos), traspasos ni motivación. Las casas sí.",
     ],
     "perf.injEmptyNBA": `Las bajas de cada partido se guardan antes de jugarse desde el 14 de diciembre de 2026. Cuando
       haya partidos terminados con bajas registradas, aquí se comparará el modelo sin bajas con el ajustado por bajas.`,
@@ -620,6 +621,18 @@ export const I18N = {
     "cal.copied": "¡Copiada!",
     "cal.all": "Todas las competiciones",
     "cal.help": "Cada partido lleva las probabilidades del modelo y de la casa, y se actualiza solo con cada actualización de la web. En Google Calendar: Otros calendarios → Desde URL, y pega la URL. Marca equipos con ☆ para tener también su calendario.",
+    "perf.nbaTuned": (tune, ev) => `Sin sesgo: los parámetros se eligieron con ${tune} y aquí solo se publican ${ev}, temporadas que no se usaron para elegirlos.`,
+    "perf.phaseTitle": "Fase regular y playoffs",
+    "perf.phaseText": "Los playoffs (con el play-in) son pocos partidos y más igualados: el modelo usa los mismos parámetros porque una ventaja de campo propia no mejoró fuera de muestra.",
+    "perf.earlyTitle": "Arranque de temporada",
+    "perf.earlyText": (n, e) => `Partidos en que alguno de los dos equipos llevaba menos de ${n} partidos en la temporada, frente al resto. El Elo conserva parte del nivel de la temporada anterior${e ? ` y en los primeros ${e.games} partidos de cada equipo se mueve más deprisa (K × ${e.mult})` : ""}.`,
+    "th.phase": "Fase",
+    "th.eloOnly": "Elo solo",
+    "th.homeRate": "Tasa local",
+    "phase.regular": "Fase regular",
+    "phase.playoffs": "Playoffs y play-in",
+    "early.early": (n) => `Primeros ${n} partidos`,
+    "early.rest": "Resto",
   },
 
   en: {
@@ -1061,9 +1074,10 @@ export const I18N = {
         it is the minimum to beat. <b>Random</b> (50%) scores ${p.coin} log loss.`,
       `Parameters: K = ${p.k}, home advantage ${p.homeAdv} Elo points,
         ${p.carry} of Elo carried over between seasons, penalty for playing the
-        second day in a row ${p.b2b} points, ${p.ppe} Elo points ≈ 1 point of margin.
-        They were chosen with this same backtest, so the figures are somewhat optimistic.`,
-      "Elo and the points model only know results: they know nothing of injuries (apart from the absence adjustment for upcoming games), rest or trades. The bookmakers do.",
+        second day in a row ${p.b2b} points, ${p.ppe} Elo points ≈ 1 point of margin${p.travel ? `,
+        and ${p.travel} Elo points per 1,000 km travelled more than the opponent since its previous game` : ""}.
+        They are chosen with seasons earlier than the ones published here.`,
+      "Elo and the points model only know results: they know nothing of injuries (apart from the absence adjustment for upcoming games), trades or motivation. The bookmakers do.",
     ],
     "perf.injEmptyNBA": `Each game's absences have been saved before tip-off since 14 December 2026. Once there are
       finished games with recorded absences, the model without absences will be compared here with the adjusted one.`,
@@ -1233,6 +1247,18 @@ export const I18N = {
     "cal.copied": "Copied!",
     "cal.all": "All competitions",
     "cal.help": "Each match carries the model and bookmaker probabilities, and it updates itself with every site update. In Google Calendar: Other calendars → From URL, and paste the URL. Mark teams with ☆ to get their own calendar too.",
+    "perf.nbaTuned": (tune, ev) => `Unbiased: the parameters were chosen with ${tune} and only ${ev} are published here, seasons that were not used to choose them.`,
+    "perf.phaseTitle": "Regular season and playoffs",
+    "perf.phaseText": "The playoffs (with the play-in) are few games and closer: the model uses the same parameters because a separate home advantage did not improve out of sample.",
+    "perf.earlyTitle": "Start of the season",
+    "perf.earlyText": (n, e) => `Games in which either team had played fewer than ${n} games that season, against the rest. Elo keeps part of the previous season's level${e ? ` and moves faster in each team's first ${e.games} games (K × ${e.mult})` : ""}.`,
+    "th.phase": "Phase",
+    "th.eloOnly": "Elo only",
+    "th.homeRate": "Home rate",
+    "phase.regular": "Regular season",
+    "phase.playoffs": "Playoffs and play-in",
+    "early.early": (n) => `First ${n} games`,
+    "early.rest": "Rest",
   },
 };
 

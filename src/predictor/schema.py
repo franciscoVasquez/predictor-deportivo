@@ -140,7 +140,8 @@ BACKTEST = {
     "generated_at": str, "model": dict, "seasons": [str],
     "leagues": Map({"name": str, "matches": int, "model": _METRICS, "bet365_open": _METRICS,
                     "by_season?": [dict]}),
-    "nba?": {"model": _METRICS, "seasons": [int]},
+    "nba?": {"model": _METRICS, "seasons": [int], "tune_seasons?": [int], "by_phase?": dict,
+             "early_season?": {"games_threshold": int}},
 }
 _VM_ROW = {"date": str, "home": str, "away": str, "status": str}
 VALUE_MATRIX = {

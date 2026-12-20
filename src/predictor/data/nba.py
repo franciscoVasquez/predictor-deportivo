@@ -250,3 +250,12 @@ def load_history(client: BalldontlieClient, *, refresh_current: bool = True,
     frames = [load_season(client, s, refresh=refresh_current and s == seasons[-1], today=today)
               for s in seasons]
     return pd.concat(frames, ignore_index=True).sort_values(["date", "game_id"]).reset_index(drop=True)
+
+
+def read_cached(settings: NbaSettings) -> pd.DataFrame:
+    """Las temporadas que haya en la caché, sin pedir nada a balldontlie (para rejillas y pruebas)."""
+    frames = [fix_dates(pd.read_csv(p, parse_dates=["date"]))
+              for s in settings.seasons if (p := season_cache_path(settings, s)).is_file()]
+    if not frames:
+        raise NbaDataError(f"No hay partidos de la NBA en la caché ({settings.cache_dir})")
+    return pd.concat(frames, ignore_index=True).sort_values(["date", "game_id"]).reset_index(drop=True)

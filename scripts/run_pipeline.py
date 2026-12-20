@@ -393,6 +393,8 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
         points=points, win=win)
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
+                  "travel_per_1000km": model.travel_per_1000km,
+                  "early_season": {"games": model.early_games, "k_mult": model.early_k_mult},
                   "points": {k: n["points"][k] for k in ("time_decay_xi", "ridge", "window_days")},
                   "win": {"elo_weight": win.elo_weight, "prob_scale": win.prob_scale},
                   "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
@@ -414,9 +416,11 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     log.info("NBA: %d próximos partidos exportados", len(upcoming))
 
     bt = n["backtest"]
-    res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold)
+    res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold,
+                       early_games=int(bt.get("early_games", 10)))
     res["points"] = evaluate_points(preds, bt["seasons"])
-    res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
+    res.update(name="NBA", seasons=list(bt["seasons"]), tune_seasons=list(bt.get("tune_seasons") or []),
+               params=model_info,
                odds_since=odds_since(odds_history))
     return NbaRun(res, upcoming, preds, games)
 
