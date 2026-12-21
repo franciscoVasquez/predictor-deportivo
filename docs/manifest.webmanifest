@@ -1,0 +1,16 @@
+{
+  "name": "Predictor deportivo",
+  "short_name": "Predictor",
+  "description": "Modelos estadísticos para LaLiga, Premier League, Bundesliga y NBA frente a las cuotas sin margen de las casas.",
+  "lang": "es",
+  "start_url": "./#hoy",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8ebe6",
+  "theme_color": "#123b2c",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -283,3 +283,20 @@ def test_nba_status_history_only_counts_finished_games_with_odds() -> None:
                                         "profit": pytest.approx(-0.1), "roi": pytest.approx(-0.05)}
     assert h["by_status"][vm.NO_VALUE]["roi"] == -1.0
     assert h["by_status"][vm.REVIEW]["picks"] == 0 and h["by_status"][vm.REVIEW]["roi"] is None
+
+
+def test_nba_spread_rows_pick_side_and_explain():
+    import pandas as pd
+    from predictor import value_matrix as vm
+    rules = vm.ValueRules.from_config(__import__("predictor.config", fromlist=["load_config"]).load_config())
+    up = pd.DataFrame([{"date": "2026-12-21", "datetime": "2026-12-22T00:30:00Z", "home": "Boston Celtics",
+                        "away": "LA Clippers", "p_cover_home": 0.62, "odds_spread_home": 1.95,
+                        "odds_spread_away": 1.90, "spread_line": -5.5, "spread_pred": 9.0, "spread_sd": 14.0}])
+    row = vm.nba_spread_rows(up, rules)[0]
+    assert row["market"] == "spread" and row["pick"] == "home" and row["line"] == -5.5
+    if row["status"] in (vm.VALUE, vm.REVIEW):
+        assert "Boston Celtics -5,5 cubra el hándicap" in row["why"]
+    nan = float("nan")
+    none = vm.nba_spread_rows(up.assign(spread_line=nan, odds_spread_home=nan, odds_spread_away=nan,
+                                        p_cover_home=nan), rules)[0]
+    assert none["pick"] is None and none["status"] == vm.NO_ODDS

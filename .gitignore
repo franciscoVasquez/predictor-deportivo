@@ -13,7 +13,7 @@ dist/
 data/*
 !data/.gitkeep
 # NBA: el histórico de cuotas y las temporadas cerradas van al repo (los guarda update.yml);
-# la temporada en curso se vuelve a descargar en cada ejecución.
+# la temporada en curso se vuelve a descargar en cada ejecución y va a data/nba/current/ (ignorado).
 !data/nba/
 data/nba/*
 !data/nba/odds_history.csv

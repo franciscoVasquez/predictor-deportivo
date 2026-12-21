@@ -123,6 +123,37 @@ def test_load_history_caches_past_seasons(tmp_path):
     calls.clear()
     nba.load_history(client)
     assert calls == [2025]
+    # La temporada en curso no queda junto a las cerradas (que se versionan): va a current/
+    assert sorted(p.name for p in tmp_path.glob("games_*.csv")) == ["games_2024.csv"]
+    assert (tmp_path / "current" / "games_2025.csv").is_file()
+
+
+def test_current_season_refresh_is_incremental_until_weekly_full(tmp_path):
+    from datetime import date
+    calls = []
+    served = {"games": [game(1, "2025-11-01", "A", "B", 100, 90), game(2, "2025-11-05", "C", "D", 99, 98),
+                        game(3, "2025-11-09", "A", "C", None, None, status="7:00 pm")]}
+
+    def get(url, params, timeout, headers):
+        calls.append(dict(params))
+        start = params.get("start_date")
+        data = [g for g in served["games"] if start is None or g["date"] >= start]
+        return Resp(payload={"data": data, "meta": {}})
+
+    s = nba.NbaSettings(games_url="http://x/games", seasons=(2025,), cache_dir=tmp_path)
+    client = nba.BalldontlieClient(s, "K", http_get=get, sleep=lambda _: None, clock=lambda: 0.0)
+    full = nba.load_history(client, today=date(2025, 11, 10))
+    assert "start_date" not in calls[-1] and len(full) == 3
+    # El partido 3 se juega; balldontlie corrige además el 1 (anterior a la ventana: no se vuelve a pedir)
+    served["games"][2] = game(3, "2025-11-09", "A", "C", 101, 95)
+    served["games"][0] = game(1, "2025-11-01", "A", "B", 1, 0)
+    inc = nba.load_history(client, today=date(2025, 11, 12))
+    # último terminado (hora de NY) 2025-11-04 − 3 días
+    assert calls[-1]["start_date"] == "2025-11-01"
+    assert inc.set_index("game_id").loc[3, "home_score"] == 101 and len(inc) == 3
+    # A los 7 días de la descarga completa se vuelve a pedir todo
+    nba.load_history(client, today=date(2025, 11, 17))
+    assert "start_date" not in calls[-1]
 
 
 # ------------------------------------------------------------------ The Odds API
@@ -221,3 +252,33 @@ def test_append_history_accepts_old_file_without_totals(tmp_path):
         {"key": "totals", "outcomes": [{"name": "Over", "price": 1.9, "point": 230}, {"name": "Under", "price": 1.9, "point": 230}]}]}]
     hist = oa.append_history(oa.parse_odds([ev], "pinnacle", pd.Timestamp("2026-12-05T08:00Z")), path)
     assert len(hist) == 2 and hist["total_line"].isna().sum() == 1 and hist["total_line"].max() == 230
+
+
+def test_parse_odds_reads_spreads_and_history_keeps_opening(tmp_path):
+    def event(home_price, line):
+        ev = dict(EVENTS[0])
+        ev["bookmakers"] = [{"key": "pinnacle", "markets": [
+            {"key": "h2h", "outcomes": [{"name": "Boston Celtics", "price": home_price},
+                                        {"name": "Los Angeles Clippers", "price": 2.7}]},
+            {"key": "spreads", "outcomes": [{"name": "Boston Celtics", "price": 1.91, "point": line},
+                                            {"name": "Los Angeles Clippers", "price": 1.95, "point": -line}]}]}]
+        return [ev]
+    path = tmp_path / "odds.csv"
+    first = oa.parse_odds(event(1.50, -5.5), "pinnacle", pd.Timestamp("2026-12-04T08:00Z"))
+    assert (first.iloc[0].spread_line, first.iloc[0].odds_spread_home) == (-5.5, 1.91)
+    oa.append_history(first, path)
+    hist = oa.append_history(oa.parse_odds(event(1.40, -7.0), "pinnacle", pd.Timestamp("2026-12-04T20:00Z")), path)
+    r = hist.iloc[0]
+    assert (r.odds_home, r.spread_line) == (1.40, -7.0)                 # cierre: la última consulta
+    assert (r.open_odds_home, r.open_spread_line) == (1.50, -5.5)       # apertura: la primera
+    assert str(r.open_fetched_at).startswith("2026-12-04T08:00")
+
+
+def test_old_history_without_opening_columns_stays_without_opening(tmp_path):
+    path = tmp_path / "odds.csv"
+    old = oa.parse_odds(EVENTS, "pinnacle", pd.Timestamp("2026-12-04T08:00Z"))
+    old.drop(columns=["spread_line", "odds_spread_home", "odds_spread_away"]).to_csv(path, index=False)
+    ev = dict(EVENTS[0], id="e9", commence_time="2026-12-06T00:30:00Z")
+    hist = oa.append_history(oa.parse_odds([ev], "pinnacle", pd.Timestamp("2026-12-05T08:00Z")), path)
+    legacy, new = hist[hist.event_id != "e9"].iloc[0], hist[hist.event_id == "e9"].iloc[0]
+    assert pd.isna(legacy.open_odds_home) and new.open_odds_home == new.odds_home

@@ -22,9 +22,13 @@ on:
     # GitHub no garantiza la hora de los cron: a las 06:00 en punto (hora punta) llegó
     # a arrancar con 8–17 h de retraso. Por eso se usan minutos poco habituales y una
     # segunda ejecución de respaldo por la tarde; si no hay cambios no se hace commit.
-    # Cada ejecución gasta 1 crédito de The Odds API (~60 al mes de los 500 gratis).
+    # La tercera, a las 22:47 UTC (17:47 en Nueva York), guarda la cuota de Pinnacle cerca del
+    # cierre (la mayoría de partidos empiezan a las 00:00–02:30 UTC) para medir el CLV.
+    # Cada ejecución gasta 3 créditos de The Odds API (ganador, totales y hándicap):
+    # 3 × 3 × 31 ≈ 280 al mes de los 500 gratis.
     - cron: "23 5 * * *"
     - cron: "41 14 * * *"
+    - cron: "47 22 * * *"
 
 permissions:
   contents: write
@@ -51,14 +55,20 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      # data/ está en .gitignore. La caché solo ahorra descargas de temporadas
-      # cerradas: el pipeline vuelve a descargar siempre la temporada en curso
-      # y fixtures.csv.
+      # data/ está en .gitignore. La caché ahorra descargas: temporadas de fútbol cerradas
+      # (data/raw; la en curso y fixtures.csv se descargan siempre), días de ESPN ya cerrados
+      # (data/espn) y la temporada NBA en curso (data/nba/current: con ella solo se piden a
+      # balldontlie los últimos días, 1–2 peticiones en vez de ~13 a 4 por minuto).
       - uses: actions/cache@v4
         with:
-          path: data/raw
-          key: football-raw-${{ github.run_id }}
-          restore-keys: football-raw-
+          path: |
+            data/raw
+            data/espn
+            data/nba/current
+          key: pipeline-cache-${{ github.run_id }}
+          restore-keys: |
+            pipeline-cache-
+            football-raw-
 
       - run: pip install -e .
 
@@ -92,6 +102,7 @@ jobs:
       - name: Commit de docs/data y de los registros de data/ si hay cambios
         run: |
           git add docs/data
+          if [ -d docs/calendar ]; then git add docs/calendar; fi
           if [ -f data/nba/odds_history.csv ]; then git add data/nba/odds_history.csv; fi
           if [ -f data/telegram/last_sent.txt ]; then git add data/telegram/last_sent.txt; fi
           if [ -f data/predictions_log.csv ]; then git add data/predictions_log.csv; fi
@@ -100,10 +111,10 @@ jobs:
             [ -e "$f" ] || continue
             git add "$f"
           done
-          current=$(python -c "import yaml; print(yaml.safe_load(open('config.yaml', encoding='utf-8'))['nba']['seasons'][-1])")
+          # La temporada NBA en curso se guarda en data/nba/current/ (ignorado); aquí solo hay cerradas.
           for f in data/nba/games_*.csv; do
             [ -e "$f" ] || continue
-            [ "$f" = "data/nba/games_${current}.csv" ] || git add "$f"
+            git add "$f"
           done
           if git diff --cached --quiet; then
             echo "Sin cambios en docs/data ni en data/; no se hace commit."

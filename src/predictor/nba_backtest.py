@@ -17,6 +17,10 @@ from predictor.backtest import calibration, log_loss
 from predictor.odds import fair_probs
 
 TOTAL_COLS = ("total_line", "odds_over", "odds_under")
+SPREAD_COLS = ("spread_line", "odds_spread_home", "odds_spread_away")
+OPEN_COLS = ("open_fetched_at", "open_odds_home", "open_odds_away", "open_spread_line",
+             "open_odds_spread_home", "open_odds_spread_away")
+EXTRA_COLS = TOTAL_COLS + SPREAD_COLS + OPEN_COLS + ("fetched_at",)
 
 
 def binary_metrics(p_home: np.ndarray, home_won: np.ndarray, bins: int = 10) -> dict[str, Any]:
@@ -44,30 +48,67 @@ def home_rate_baseline(preds: pd.DataFrame) -> np.ndarray:
 def attach_odds(preds: pd.DataFrame, odds: pd.DataFrame, margin_method: str = "proportional") -> pd.DataFrame:
     """Une las cuotas guardadas por fecha (UTC → día del partido en EE. UU.) y equipos."""
     out = preds.copy()
-    for col in ("odds_home", "odds_away", "fair_home", "fair_away") + TOTAL_COLS + ("fair_over", "fair_under"):
+    fair_cols = ("fair_home", "fair_away", "fair_over", "fair_under", "fair_spread_home", "fair_spread_away",
+                 "open_fair_home", "open_fair_away")
+    for col in ("odds_home", "odds_away") + EXTRA_COLS + fair_cols:
         out[col] = np.nan
     if odds.empty:
         return out
     o = odds.copy()
-    for col in TOTAL_COLS:  # histórico guardado antes de pedir los puntos totales
+    for col in EXTRA_COLS:  # histórico guardado antes de pedir totales, hándicap o la apertura
         if col not in o:
             o[col] = np.nan
     # Los partidos de la NBA empiezan por la tarde-noche en EE. UU.: en UTC pueden caer al día siguiente.
     o["date"] = (pd.to_datetime(o["commence_time"], utc=True)
                  .dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize())
     o = o.drop_duplicates(["date", "home", "away"], keep="last")
-    cols = ["odds_home", "odds_away", *TOTAL_COLS]
+    cols = ["odds_home", "odds_away", *EXTRA_COLS]
     merged = out.drop(columns=cols).merge(o[["date", "home", "away", *cols]], on=["date", "home", "away"],
                                           how="left")
     fair = fair_probs(merged[["odds_home", "odds_away"]].to_numpy(float), margin_method)
     merged["fair_home"], merged["fair_away"] = fair[:, 0], fair[:, 1]
     fair = fair_probs(merged[["odds_over", "odds_under"]].to_numpy(float), margin_method)
     merged["fair_over"], merged["fair_under"] = fair[:, 0], fair[:, 1]
+    fair = fair_probs(merged[["odds_spread_home", "odds_spread_away"]].to_numpy(float), margin_method)
+    merged["fair_spread_home"], merged["fair_spread_away"] = fair[:, 0], fair[:, 1]
+    fair = fair_probs(merged[["open_odds_home", "open_odds_away"]].to_numpy(float), margin_method)
+    merged["open_fair_home"], merged["open_fair_away"] = fair[:, 0], fair[:, 1]
     return merged
 
 
+def early_season_mask(preds: pd.DataFrame, n: int) -> np.ndarray:
+    """Partidos en que alguno de los dos equipos lleva menos de ``n`` partidos terminados en la temporada."""
+    g = preds.sort_values([c for c in ("date", "game_id") if c in preds])
+    played: dict[tuple[int, str], int] = {}
+    early = pd.Series(False, index=g.index)
+    for idx, season, home, away, fin in zip(g.index, g["season"], g["home"], g["away"], g["final"]):
+        early[idx] = min(played.get((season, home), 0), played.get((season, away), 0)) < n
+        if fin:
+            for t in (home, away):
+                played[(season, t)] = played.get((season, t), 0) + 1
+    return early.reindex(preds.index).to_numpy(bool)
+
+
+def _short(p_home: np.ndarray, won: np.ndarray) -> dict[str, Any]:
+    m = binary_metrics(p_home, won)
+    return {k: m[k] for k in ("games", "log_loss", "brier", "accuracy")}
+
+
+def split_metrics(df: pd.DataFrame, base: np.ndarray, mask: np.ndarray) -> dict[str, Any] | None:
+    """Métricas del modelo y de la tasa local en los partidos de ``mask`` (None si no hay)."""
+    if not mask.any():
+        return None
+    sub = df[mask]
+    won = (sub.home_score > sub.away_score).to_numpy(float)
+    out = {**_short(sub["p_home"].to_numpy(), won),
+           "home_rate_log_loss": binary_metrics(base[mask], won)["log_loss"]}
+    if "p_home_pure" in sub:
+        out["elo_only_log_loss"] = binary_metrics(sub["p_home_pure"].to_numpy(), won)["log_loss"]
+    return out
+
+
 def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, bins: int = 10,
-                 value_threshold: float = 0.05) -> dict[str, Any]:
+                 value_threshold: float = 0.05, early_games: int = 10) -> dict[str, Any]:
     """Métricas del Elo y de las referencias en los partidos terminados de ``seasons``."""
     base = home_rate_baseline(preds)
     sel = preds["final"].to_numpy() & preds["season"].isin(seasons).to_numpy()
@@ -87,6 +128,17 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
         m = binary_metrics(grp["p_home"].to_numpy(), w, bins)
         res["by_season"].append({"season": int(season), "games": m["games"], "model_log_loss": m["log_loss"],
                                  "model_brier": m["brier"], "accuracy": m["accuracy"]})
+
+    # Fase regular frente a playoffs (y play-in), y arranque de temporada frente al resto.
+    post = (df["postseason"].fillna(False).astype(bool).to_numpy() if "postseason" in df
+            else np.zeros(len(df), bool))
+    b = base[sel]
+    res["by_phase"] = {k: v for k, v in (("regular", split_metrics(df, b, ~post)),
+                                         ("playoffs", split_metrics(df, b, post))) if v is not None}
+    early = early_season_mask(preds, early_games)[sel]
+    res["early_season"] = {"games_threshold": int(early_games),
+                           **{k: v for k, v in (("early", split_metrics(df, b, early)),
+                                                ("rest", split_metrics(df, b, ~early))) if v is not None}}
 
     if "fair_home" in df and df["fair_home"].notna().any():
         with_odds = df[df["fair_home"].notna()]
@@ -203,3 +255,68 @@ def evaluate_points(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...]) -
             "log_loss_pinnacle": binary_metrics(pf, over)["log_loss"] if len(over) else None,
         }
     return res
+
+
+# --------------------------------------------------------------------------- hándicap y CLV
+
+
+def evaluate_spreads(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], bins: int = 10) -> dict[str, Any] | None:
+    """Hándicap: error de la diferencia esperada y cobertura de sus intervalos (todo el backtest)
+    y, en los partidos con línea de la casa guardada, P(cubre) del modelo frente a la casa."""
+    if "spread_sd" not in preds:
+        return None
+    df = preds[preds["final"] & preds["season"].isin(seasons) & preds["spread_pred"].notna()]
+    if df.empty:
+        return None
+    real = (df["home_score"] - df["away_score"]).to_numpy(float)
+    z = (real - df["spread_pred"].to_numpy(float)) / df["spread_sd"].to_numpy(float)
+    out: dict[str, Any] = {
+        "games": int(len(df)),
+        "rmse": float(np.sqrt(np.mean((real - df["spread_pred"]) ** 2))),
+        "sd": float(df["spread_sd"].mean()),
+        "coverage": {"50": float(np.mean(np.abs(z) <= 0.6745)), "80": float(np.mean(np.abs(z) <= 1.2816))},
+    }
+    if "p_cover_home" in df and df["p_cover_home"].notna().any() and "fair_spread_home" in df:
+        w = df[df["p_cover_home"].notna() & df["fair_spread_home"].notna()]
+        margin = (w["home_score"] - w["away_score"] + w["spread_line"]).to_numpy(float)
+        keep = margin != 0  # empate con la línea: se devuelve la apuesta
+        w, covered = w[keep], (margin[keep] > 0).astype(float)
+        if len(w):
+            out["vs_pinnacle"] = {"games": int(len(w)),
+                                  "model": binary_metrics(w["p_cover_home"].to_numpy(), covered, bins),
+                                  "pinnacle": binary_metrics(w["fair_spread_home"].to_numpy(), covered, bins)}
+    return out
+
+
+def evaluate_clv(preds: pd.DataFrame, value_threshold: float = 0.05) -> dict[str, Any] | None:
+    """CLV del ganador: cuánto se movió la cuota entre la primera consulta («apertura») y la última
+    antes del partido («cierre»). Solo partidos con dos consultas distintas.
+
+    - En los marcados como valor con la cuota de apertura: CLV = cuota apertura / cuota cierre − 1
+      (positivo = se cogió mejor precio que el cierre: el mercado se movió hacia el modelo).
+    - En todos: cuánto se movió la probabilidad sin margen hacia el lado que prefería el modelo.
+    """
+    need = {"open_fetched_at", "fetched_at", "open_fair_home", "fair_home", "open_odds_home", "odds_home"}
+    if not need <= set(preds.columns):
+        return None
+    df = preds[preds["open_fair_home"].notna() & preds["fair_home"].notna()
+               & (preds["open_fetched_at"].astype(str) != preds["fetched_at"].astype(str))]
+    if df.empty:
+        return None
+    p = df["p_home"].to_numpy(float)
+    open_fair = df["open_fair_home"].to_numpy(float)
+    move = df["fair_home"].to_numpy(float) - open_fair   # subida de la prob. del local
+    side = np.where(p >= open_fair, 1.0, -1.0)            # lado que prefería el modelo
+    toward = side * move
+    val_home = p - open_fair
+    val_away = (1 - p) - df["open_fair_away"].to_numpy(float)
+    flag_home, flag_away = val_home > value_threshold, val_away > value_threshold
+    clv = np.concatenate([
+        df["open_odds_home"].to_numpy(float)[flag_home] / df["odds_home"].to_numpy(float)[flag_home] - 1,
+        df["open_odds_away"].to_numpy(float)[flag_away] / df["odds_away"].to_numpy(float)[flag_away] - 1])
+    return {"games": int(len(df)),
+            "since": str(pd.to_datetime(df["open_fetched_at"], utc=True).min().date()),
+            "toward_model": float(np.mean(toward)), "toward_share": float(np.mean(toward > 0)),
+            "value_bets": int(len(clv)),
+            "clv": float(np.mean(clv)) if len(clv) else None,
+            "clv_positive": float(np.mean(clv > 0)) if len(clv) else None}

@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import sys
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -26,23 +27,30 @@ from predictor.data import nba as nba_data
 from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
                                           load_fixtures, load_history)
-from predictor.export import iso, league_payload, write_json
+from predictor.export import iso, league_payload, leagues_payload, write_json
+from predictor.schema import SchemaError
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
 from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel
 from predictor.models.nba_win import WinModel
-from predictor.nba_backtest import evaluate_nba, evaluate_points
-from predictor.nba_forecast import nba_payload, odds_since, predict_nba
+from predictor.nba_backtest import evaluate_clv, evaluate_nba, evaluate_points, evaluate_spreads
+from predictor.nba_forecast import SpreadSettings, nba_payload, odds_since, predict_nba
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import live_tracking as live
 from predictor import value_matrix as vm
 from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
+from predictor.timing import PhaseTimer
+from predictor.standings import StandingsSettings, football_standings_payload, nba_standings_payload
+from predictor.calendar import build_calendars
+from predictor.teams import TeamSettings, attach_injuries, football_teams_payload, nba_teams_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 log = logging.getLogger("pipeline")
+TIMER = PhaseTimer()
+POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="descarga")
 
 
 def parse_args() -> argparse.Namespace:
@@ -65,7 +73,15 @@ def main() -> int:
     status = StatusTracker()
     try:
         return run(args, cfg, now, status)
+    except SchemaError as exc:
+        # Un JSON roto no se publica: la Action falla con el fichero y el campo.
+        log.error("%s", exc)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title=Esquema JSON::{exc}", flush=True)
+        return 1
     finally:
+        POOL.shutdown(wait=True, cancel_futures=True)
+        TIMER.report()
         # Siempre, también si el fútbol falla o hay una excepción: la Action lo lee para avisar.
         write_status(cfg, status, now)
 
@@ -90,13 +106,18 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
              "market_favorite_only": bool(fv["market_favorite_only"])}
     margin = cfg["odds"]["margin_method"]
     out_dir = ROOT / cfg["output"]["dir"]
+    # Solo depende de config.yaml: la web saca de aquí las pestañas de las ligas.
+    write_json(out_dir / "leagues.json", leagues_payload(cfg["football"]))
     n_recent = int(cfg["output"]["recent_matches"])
     model_info = settings_info(ms, vrule, margin)
 
+    # La descarga de la NBA (la más lenta) va en paralelo con todo el fútbol.
+    nba_games = None if args.skip_nba else POOL.submit(download_nba_games, cfg, not args.no_refresh)
     try:
-        histories = {lg: load_history(fd, lg, refresh_current=not args.no_refresh) for lg in fd.leagues}
-        all_results = pd.concat(histories.values(), ignore_index=True)
-        fixtures = load_fixtures(fd, all_results, today)
+        with TIMER.phase("fútbol · descarga football-data"):
+            histories = {lg: load_history(fd, lg, refresh_current=not args.no_refresh) for lg in fd.leagues}
+            all_results = pd.concat(histories.values(), ignore_index=True)
+            fixtures = load_fixtures(fd, all_results, today)
     except FootballDataError as exc:
         log.error("Fallo en la fuente de datos: %s", exc)
         status.fail("football_data", exc)
@@ -120,11 +141,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
                               refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
                               xi=lms.xi)
         lg_info = settings_info(lms, vrule, margin)
-        model = fit_current(hist, fx, lms, ref)
+        with TIMER.phase("fútbol · modelo actual"):
+            model = fit_current(hist, fx, lms, ref)
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
         upcoming = predict_fixtures(model, fx, **vrule, margin_method=margin)
-        fpl = load_football_injuries(cfg, league, hist, status)
+        with TIMER.phase("fútbol · bajas"):
+            fpl = load_football_injuries(cfg, league, hist, status)
         impacts, adj_info = None, None
         if fpl.stats is not None:
             upcoming, impacts, adj_info = adjust_football_injuries(cfg, league, model, upcoming, fpl.stats,
@@ -137,7 +160,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
 
         recent = pd.DataFrame()
         if not args.skip_backtest:
-            preds = walk_forward(hist, lms.build, bt)
+            with TIMER.phase("fútbol · backtest"):
+                preds = walk_forward(hist, lms.build, bt)
             all_bt.append(preds)
             summary["leagues"][league] = league_summary(name, preds, vrule, margin, b)
             if lg_info != model_info:
@@ -146,7 +170,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             recent = add_market(current.tail(n_recent), **vrule,
                                 margin_method=margin).iloc[::-1]
 
-        form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
+        with TIMER.phase("fútbol · forma ESPN"):
+            form, form_source, form_df = load_football_form(cfg, league, hist, today, status)
         prov = provisional(league, model, hist, all_fixtures, form_df, vrule, margin, today,
                            lag_limit, status)
         provisional_by_league[league] = prov
@@ -154,10 +179,13 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             recent = pd.concat([prov, recent], ignore_index=True) if len(recent) else prov
             upcoming = drop_finished(upcoming, prov)
             upcoming_by_league[league] = upcoming
-        write_json(out_dir / f"predictions_{league}.json",
-                   league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
-                                  form, form_source, impacts=impacts, injury_adjustment=adj_info))
+        payload = league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
+                                 form, form_source, impacts=impacts, injury_adjustment=adj_info)
+        write_json(out_dir / f"predictions_{league}.json", payload)
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
+        with TIMER.phase("fútbol · fichas y clasificación"):
+            run_football_extras(cfg, league, name, hist, prov, model, fx, lms, payload, form_df, fpl.by_team,
+                                ref, now, out_dir)
 
     summary_path = out_dir / "backtest_summary.json"
     previous = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
@@ -168,10 +196,22 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         # Sin backtest de fútbol se conserva el anterior y solo se actualiza la NBA.
         summary = previous or summary
 
-    nba = None if args.skip_nba else run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh)
+    nba = None
+    if not args.skip_nba:
+        with TIMER.phase("NBA · cuotas, bajas, modelo y backtest"):
+            nba = run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh, games_future=nba_games)
     nba_summary = nba.summary if nba is not None else None
-    run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
-    run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
+    with TIMER.phase("matriz de valor"):
+        run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
+    with TIMER.phase("seguimiento en vivo"):
+        run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
+    with TIMER.phase("calendarios .ics"):
+        teams = {lg: sorted(set(h[h.season == h.season.max()].home)) for lg, h in histories.items()}
+        if nba is not None:
+            cur = nba.games[nba.games.season == nba.games.season.max()]
+            teams["NBA"] = sorted(set(cur.home) | set(cur.away))
+        optional_step("Calendarios", "Calendario", run_calendars, cfg, {**fd.leagues_named, "NBA": "NBA"},
+                      teams, now, out_dir)
 
     if nba_summary is not None:
         summary["nba"] = nba_summary
@@ -184,6 +224,93 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         write_json(summary_path, summary)
         log.info("Resumen de rendimiento exportado")
     return 0
+
+
+def optional_step(what: str, title: str, fn: Any, *args: Any, **kwargs: Any) -> Any:
+    """Ejecuta una parte opcional: si falla, aviso y se conserva su JSON anterior (salvo un JSON que no
+    cumple el esquema, que sí para la Action)."""
+    try:
+        return fn(*args, **kwargs)
+    except SchemaError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - una parte opcional rota no debe tumbar el resto
+        warn(f"{what}: fallo ({exc}); se conserva el JSON anterior", title)
+        return None
+
+
+def read_previous(path: Path) -> dict[str, Any] | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def run_calendars(cfg: dict[str, Any], names: dict[str, str], teams: dict[str, list[str]], now: datetime,
+                  out_dir: Path) -> None:
+    """docs/calendar/*.ics (desde los predictions_*.json ya escritos) y su índice calendars.json."""
+    c = cfg["calendar"]
+    payloads = {code: json.loads((out_dir / f"predictions_{code}.json").read_text(encoding="utf-8"))
+                for code in names if (out_dir / f"predictions_{code}.json").is_file()}
+    files, index = build_calendars(payloads, names, c["site_url"], now, teams)
+    cal_dir = ROOT / c["dir"]
+    for rel, text in files.items():
+        path = cal_dir / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text.encode("utf-8"))   # CRLF tal cual (write_text lo cambiaría en Windows)
+    write_json(out_dir / "calendars.json", index)
+    log.info("Calendarios: %d ficheros .ics (%d eventos en el combinado)", len(files), index["calendars"][0]["events"])
+
+
+def run_football_extras(cfg: dict[str, Any], league: str, name: str, hist: pd.DataFrame, prov: pd.DataFrame,
+                        model: Any, fx: pd.DataFrame, lms: ModelSettings, payload: dict[str, Any],
+                        espn: pd.DataFrame | None, injuries: dict[str, Any] | None, ref: pd.Timestamp,
+                        now: datetime, out_dir: Path) -> None:
+    """Fichas de equipo (teams_<liga>.json) y clasificación proyectada (standings_<liga>.json)."""
+    ts = TeamSettings.from_config(cfg)
+
+    def teams_json() -> None:
+        data = football_teams_payload(league, name, hist, prov, model,
+                                      lambda day: fit_current(hist, fx, lms, day), payload["matches"],
+                                      espn, now, ts, ref)
+        write_json(out_dir / f"teams_{league}.json", attach_injuries(data, injuries))
+        log.info("%s: fichas de %d equipos exportadas", league, len(data["teams"]))
+
+    def standings_json() -> None:
+        ss = StandingsSettings.from_config(cfg, league)
+        season = hist.season.max()
+        current = hist[hist.season == season]
+        played = pd.concat([current, prov], ignore_index=True) if len(prov) else current
+        teams = sorted(set(current.home) | set(current.away))
+        path = out_dir / f"standings_{league}.json"
+        data = football_standings_payload(league, name, played, teams, model.score_matrix, ss, now,
+                                          read_previous(path))
+        write_json(path, data)
+        leader = data["table"][0]
+        log.info("%s: clasificación con %d partidos por jugar (%d simulaciones); líder %s con %d puntos",
+                 league, data["remaining"], ss.simulations, leader["team"], leader["points"])
+
+    optional_step(f"Fichas de equipo {league}", league, teams_json)
+    optional_step(f"Clasificación {league}", league, standings_json)
+
+
+def run_nba_extras(cfg: dict[str, Any], preds: pd.DataFrame, injuries: dict[str, Any] | None,
+                   win: WinModel, model: EloModel, now: datetime, out_dir: Path) -> None:
+    """Fichas de equipo y clasificación proyectada de la NBA."""
+    def teams_json() -> None:
+        data = nba_teams_payload(preds, win.prob, model.home_adv, win.points_per_elo, now,
+                                 TeamSettings.from_config(cfg))
+        write_json(out_dir / "teams_NBA.json", attach_injuries(data, injuries))
+        log.info("NBA: fichas de %d equipos exportadas", len(data["teams"]))
+
+    def standings_json() -> None:
+        conf = {t: c for c, teams in (cfg["nba"].get("conferences") or {}).items() for t in teams}
+        path = out_dir / "standings_NBA.json"
+        data = nba_standings_payload(preds, conf, StandingsSettings.from_config(cfg, "NBA"), now,
+                                     read_previous(path))
+        if data["unknown_conference"]:
+            warn(f"Equipos sin conferencia en nba.conferences: {data['unknown_conference']}")
+        write_json(path, data)
+        log.info("NBA: clasificación con %d partidos por jugar", data["remaining"])
+
+    optional_step("Fichas de equipo NBA", "NBA", teams_json)
+    optional_step("Clasificación NBA", "NBA", standings_json)
 
 
 def settings_info(ms: ModelSettings, vrule: dict[str, Any], margin: str) -> dict[str, Any]:
@@ -208,19 +335,28 @@ class NbaRun(NamedTuple):
     games: pd.DataFrame         # partidos de balldontlie (resultados del seguimiento en vivo)
 
 
+def download_nba_games(cfg: dict[str, Any], refresh: bool) -> pd.DataFrame:
+    """Partidos de balldontlie (lanza MissingApiKeyError o NbaDataError). Corre en segundo plano
+    mientras se calcula el fútbol: es la descarga más lenta (4 peticiones por minuto)."""
+    with TIMER.phase("NBA · descarga balldontlie (en paralelo)"):
+        bdl_key = require_key("BALLDONTLIE_API_KEY")
+        settings = nba_data.NbaSettings.from_config(cfg, root=ROOT)
+        return nba_data.load_history(nba_data.BalldontlieClient(settings, bdl_key), refresh_current=refresh)
+
+
 def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTracker, *,
-            refresh: bool) -> NbaRun | None:
-    """Actualiza la NBA. Devuelve su resumen y predicciones, o None si se ha omitido."""
+            refresh: bool, games_future: Future[pd.DataFrame] | None = None) -> NbaRun | None:
+    """Actualiza la NBA. Devuelve su resumen y predicciones, o None si se ha omitido.
+
+    ``games_future``: la descarga de balldontlie ya lanzada en segundo plano (si no, se hace aquí).
+    """
     n = cfg["nba"]
     try:
-        bdl_key = require_key("BALLDONTLIE_API_KEY")
+        games = games_future.result() if games_future is not None else download_nba_games(cfg, refresh)
     except MissingApiKeyError as exc:
         warn(f"NBA omitida: {exc}")
         status.fail("balldontlie", exc)
         return None
-    settings = nba_data.NbaSettings.from_config(cfg, root=ROOT)
-    try:
-        games = nba_data.load_history(nba_data.BalldontlieClient(settings, bdl_key), refresh_current=refresh)
     except nba_data.NbaDataError as exc:
         warn(f"NBA omitida: fallo en balldontlie: {exc}")
         status.fail("balldontlie", exc)
@@ -254,9 +390,11 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     preds, upcoming, recent = predict_nba(
         games, odds_history, model, pd.Timestamp(now), days_ahead=int(n["upcoming_days"]),
         n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin,
-        points=points, win=win)
+        points=points, win=win, spread=SpreadSettings.from_config(cfg))
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
+                  "travel_per_1000km": model.travel_per_1000km,
+                  "early_season": {"games": model.early_games, "k_mult": model.early_k_mult},
                   "points": {k: n["points"][k] for k in ("time_decay_xi", "ridge", "window_days")},
                   "win": {"elo_weight": win.elo_weight, "prob_scale": win.prob_scale},
                   "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
@@ -271,15 +409,20 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
         upcoming, impacts, adj_info = adjust_for_injuries(cfg, adj, games, upcoming, injuries, win,
                                                           threshold, now, status)
     preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), win, adj.total_factor)
+    run_nba_extras(cfg, preds, injuries, win, model, now, out_dir)
     write_json(out_dir / "predictions_NBA.json",
                nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
                            impacts, adj_info))
     log.info("NBA: %d próximos partidos exportados", len(upcoming))
 
     bt = n["backtest"]
-    res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold)
+    res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold,
+                       early_games=int(bt.get("early_games", 10)))
     res["points"] = evaluate_points(preds, bt["seasons"])
-    res.update(name="NBA", seasons=list(bt["seasons"]), params=model_info,
+    res["spreads"] = evaluate_spreads(preds, bt["seasons"], bins=int(bt["calibration_bins"]))
+    res["clv"] = evaluate_clv(preds, threshold)
+    res.update(name="NBA", seasons=list(bt["seasons"]), tune_seasons=list(bt.get("tune_seasons") or []),
+               params=model_info,
                odds_since=odds_since(odds_history))
     return NbaRun(res, upcoming, preds, games)
 
@@ -446,7 +589,7 @@ def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, tod
     lcfg = (fcfg.get("leagues") or {}).get(league)
     if not lcfg:
         return None, None, None
-    settings = espn_form.FormSettings.from_config(fcfg, lcfg)
+    settings = espn_form.FormSettings.from_config(fcfg, lcfg, root=ROOT)
     try:
         df = espn_form.collect_matches(settings, today)
     except espn_form.FormDataError as exc:
@@ -516,7 +659,9 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
                           "moneyline": vm.nba_rows(nba.upcoming, rules, margin),
                           "history": vm.nba_status_history(nba.preds, rules, margin),
                           "totals": vm.nba_total_rows(nba.upcoming, rules, margin),
-                          "totals_history": vm.nba_total_status_history(nba.preds, rules, margin)}
+                          "totals_history": vm.nba_total_status_history(nba.preds, rules, margin),
+                          "spreads": vm.nba_spread_rows(nba.upcoming, rules, margin),
+                          "spreads_history": vm.nba_spread_status_history(nba.preds, rules, margin)}
         except Exception as exc:  # noqa: BLE001
             warn(f"Matriz de valor NBA: fallo ({exc}); se conserva la anterior", "Matriz")
     write_json(path, out)

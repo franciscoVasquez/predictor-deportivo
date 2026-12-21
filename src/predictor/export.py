@@ -11,6 +11,8 @@ from typing import Any, Mapping
 import numpy as np
 import pandas as pd
 
+from predictor.schema import validate
+
 PROB_DECIMALS = 4
 OUTCOME_NAMES = {"H": "home", "D": "draw", "A": "away"}
 
@@ -136,7 +138,18 @@ def iso(ts: datetime) -> str:
 
 
 def write_json(path: Path, payload: Any) -> Path:
+    """Escribe un JSON de la web. Si es un fichero con esquema (``predictor.schema``), lo valida antes
+    y lanza ``SchemaError`` (sin escribir nada) si le falta un campo o tiene un tipo erróneo."""
+    data = clean(payload)
+    validate(path.name, data)
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(clean(payload), ensure_ascii=False, indent=1, allow_nan=False)
+    text = json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False)
     path.write_text(text + "\n", encoding="utf-8")
     return path
+
+
+def leagues_payload(football_cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Ligas de fútbol activas, en el orden de config.yaml: la web genera con ellas sus pestañas."""
+    short = football_cfg.get("short_names") or {}
+    return {"football": [{"code": code, "name": name, "short": short.get(code, name)}
+                         for code, name in football_cfg["leagues"].items()]}

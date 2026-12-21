@@ -1,6 +1,7 @@
 """Backtest walk-forward del modelo de goles para cada liga configurada.
 
-Uso: python scripts/run_backtest.py [--model dixon-coles] [--ridge 3] [--xi 0.002] [--window 730]
+Uso: python scripts/run_backtest.py [--league I1] [--model dixon-coles]
+     python scripts/run_backtest.py --nba     # rejilla del Elo NBA (elige con tune_seasons, mide en seasons) [--ridge 3] [--xi 0.002] [--window 730]
 
 Sin opciones, cada liga usa sus parámetros de config.yaml (``model`` y ``model.leagues.<liga>``);
 una opción sustituye ese parámetro en todas las ligas.
@@ -18,6 +19,9 @@ import pandas as pd
 
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
+from predictor.data import nba as nba_data
+from predictor.models.elo import EloModel
+from predictor.nba_tuning import keep_if_better, score
 from predictor.data.football_data import FootballDataSettings, load_history
 from predictor.forecast import ModelSettings
 
@@ -32,9 +36,14 @@ def main() -> None:
     ap.add_argument("--ridge", type=float)
     ap.add_argument("--xi", type=float)
     ap.add_argument("--window", type=int, dest="window_days")
+    ap.add_argument("--league", action="append", help="solo esta liga (se puede repetir)")
+    ap.add_argument("--nba", action="store_true", help="rejilla del Elo de la NBA (con la caché local)")
     ap.add_argument("--refresh", action="store_true", help="volver a descargar la temporada actual")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
+    if args.nba:
+        nba_grid(cfg)
+        return
 
     fd = FootballDataSettings.from_config(cfg, root=ROOT)
     overrides = {k: v for k in ("kind", "ridge", "xi", "window_days") if (v := getattr(args, k)) is not None}
@@ -42,7 +51,7 @@ def main() -> None:
     out_dir = ROOT / "data" / "backtest"
     out_dir.mkdir(parents=True, exist_ok=True)
     all_preds = []
-    for league in fd.leagues:
+    for league in args.league or fd.leagues:
         ms = replace(ModelSettings.from_config(cfg, league), **overrides)
         bt = BacktestSettings(seasons=tuple(b["seasons"]), window_days=ms.window_days,
                               refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
@@ -54,6 +63,42 @@ def main() -> None:
         report(league, preds, cfg)
     report("TOTAL", pd.concat(all_preds, ignore_index=True), cfg)
     pd.concat(all_preds).to_csv(out_dir / f"predictions_{args.kind or cfg['model']['type']}.csv", index=False)
+
+
+def nba_grid(cfg: dict) -> None:
+    """Rejilla del Elo por etapas: base (K, ventaja, arrastre, b2b) y después cada ajuste por separado."""
+    bt = cfg["nba"]["backtest"]
+    tune, ev = list(bt["tune_seasons"]), list(bt["seasons"])
+    games = nba_data.read_cached(nba_data.NbaSettings.from_config(cfg, root=ROOT))
+    ev = [s for s in ev if s in set(games["season"])]
+    print(f"NBA: ajuste {tune}, evaluación {ev} (temporadas en la caché: {sorted(set(games.season))})")
+    current = EloModel.from_config(cfg)
+    stages = [
+        ("base", "all", {"k": [15, 20, 25], "home_adv": [30, 40, 50, 60], "carryover": [0.5, 0.6, 0.75],
+                         "b2b_penalty": [0, 25, 50]}),
+        ("3.er partido en 4 noches", "all", {"three_in_four_penalty": [0, 10, 20, 30]}),
+        ("altitud", "all", {"altitude_bonus": [0, 15, 30, 45]}),
+        ("viaje", "all", {"travel_per_1000km": [0, 5, 10, 15, 20, 30]}),
+        ("arranque de temporada", "all", {"early_games": [0, 5, 10, 15, 20, 30], "early_k_mult": [1.0, 1.25, 1.5, 2.0]}),
+        ("playoffs", "playoffs", {"playoff_home_adv": [None, 20, 60, 80], "playoff_k_mult": [0.75, 1.0, 1.5]}),
+    ]
+    model = replace(current, three_in_four_penalty=0.0, altitude_bonus=0.0, travel_per_1000km=0.0,
+                    early_games=0, early_k_mult=1.0, playoff_home_adv=None, playoff_k_mult=1.0,
+                    altitude_teams=("Denver Nuggets", "Utah Jazz"))
+    for name, subset, space in stages:
+        changes, table = keep_if_better(model, games, space, tune, ev, subset)
+        ref = table.attrs["reference"]
+        best = table.iloc[0]
+        print(f"\n== {name} ({subset}): sin cambio ajuste {ref['tune']:.4f} / evaluación {ref['eval']:.4f}; "
+              f"mejor {table.attrs['best']} → {best['tune']:.4f} / {best['eval']:.4f} → "
+              f"{'SE QUEDA' if table.attrs['adopted'] else 'no se queda'}")
+        print(table.head(5).to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+        model = replace(model, **changes)
+    final = score(model, games, {}, tune, ev)
+    print(f"\nFinal: ajuste {final['tune']:.4f} / evaluación {final['eval']:.4f}")
+    for f in ("k", "home_adv", "carryover", "b2b_penalty", "three_in_four_penalty", "altitude_bonus",
+              "travel_per_1000km", "early_games", "early_k_mult", "playoff_home_adv", "playoff_k_mult"):
+        print(f"  {f}: {getattr(model, f)}")
 
 
 def report(name: str, preds: pd.DataFrame, cfg: dict) -> None:

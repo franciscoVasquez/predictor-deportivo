@@ -4,17 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Los textos visibles salen de i18n.js (español e inglés); los de aquí son los del español, por si falla JS. -->
-  <title>Predictor deportivo · LaLiga, Premier League, Bundesliga y NBA</title>
-  <meta name="description" content="Modelos estadísticos para LaLiga, Premier League, Bundesliga (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.">
+  <title>Predictor deportivo · fútbol europeo y NBA</title>
+  <meta name="description" content="Modelos estadísticos para LaLiga, Premier League, Bundesliga, Serie A y Ligue 1 (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.">
   <meta name="theme-color" content="#123b2c">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Predictor">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-  <!-- ?v=: subir el número al cambiar styles.css, i18n.js o app.js, para que el navegador no mezcle versiones. -->
-  <link rel="stylesheet" href="styles.css?v=11">
+  <!-- ?v=: subir el número al cambiar styles.css o cualquier .js (aquí y en todos los import), para que el navegador no mezcle versiones. -->
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <header class="site-header">
@@ -30,6 +35,7 @@
         </div>
       </div>
       <p class="subtitle" data-i18n="head.subtitle">Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)</p>
+      <p class="offline" id="offline" role="status" hidden></p>
       <ul class="resumen" id="resumen" aria-label="Resumen de los próximos días" data-i18n-aria="head.summaryLabel"></ul>
       <p class="aviso" role="note" data-i18n-html="head.notice">
         <strong>Aviso:</strong> proyecto de aprendizaje y curiosidad estadística.
@@ -38,23 +44,21 @@
     </div>
     <nav class="tabs wrap" role="tablist" aria-label="Secciones" data-i18n-aria="tabs.label">
       <button role="tab" id="tab-hoy" aria-controls="view-hoy" aria-selected="true" data-view="hoy" data-i18n="tabs.hoy">Hoy</button>
-      <button role="tab" id="tab-SP1" aria-controls="view-SP1" aria-selected="false" data-view="SP1">LaLiga</button>
-      <button role="tab" id="tab-E0" aria-controls="view-E0" aria-selected="false" data-view="E0">Premier</button>
-      <button role="tab" id="tab-D1" aria-controls="view-D1" aria-selected="false" data-view="D1">Bundesliga</button>
+      <!-- Las pestañas de las ligas de fútbol las añade app.js desde data/leagues.json (config.yaml). -->
       <button role="tab" id="tab-NBA" aria-controls="view-NBA" aria-selected="false" data-view="NBA">NBA</button>
       <button role="tab" id="tab-vm" aria-controls="view-vm" aria-selected="false" data-view="vm" data-i18n="tabs.vm">Matriz de valor</button>
+      <button role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" data-view="compare" data-i18n="tabs.compare">Comparar</button>
       <button role="tab" id="tab-perf" aria-controls="view-perf" aria-selected="false" data-view="perf" data-i18n="tabs.perf">Rendimiento</button>
     </nav>
   </header>
 
   <main class="wrap">
     <section id="view-hoy" class="view" role="tabpanel" aria-labelledby="tab-hoy"></section>
-    <section id="view-SP1" class="view" role="tabpanel" aria-labelledby="tab-SP1" hidden></section>
-    <section id="view-E0" class="view" role="tabpanel" aria-labelledby="tab-E0" hidden></section>
-    <section id="view-D1" class="view" role="tabpanel" aria-labelledby="tab-D1" hidden></section>
     <section id="view-NBA" class="view" role="tabpanel" aria-labelledby="tab-NBA" hidden></section>
     <section id="view-vm" class="view" role="tabpanel" aria-labelledby="tab-vm" hidden></section>
+    <section id="view-compare" class="view" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
     <section id="view-perf" class="view" role="tabpanel" aria-labelledby="tab-perf" hidden></section>
+    <section id="view-team" class="view" hidden></section>
   </main>
 
   <footer class="wrap site-footer">
@@ -68,7 +72,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="i18n.js?v=11" defer></script>
-  <script src="app.js?v=11" defer></script>
+  <!-- Módulos ES (diferidos por defecto): app.js importa i18n.js y js/*.js con el mismo ?v=. -->
+  <script type="module" src="app.js?v=15"></script>
 </body>
 </html>

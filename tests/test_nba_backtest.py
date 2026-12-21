@@ -50,3 +50,20 @@ def test_evaluate_skips_unplayed_and_matches_odds():
     assert res["vs_pinnacle"]["games"] == 1
     assert res["baseline_coin"]["log_loss"] == pytest.approx(np.log(2))
     assert [r["season"] for r in res["by_season"]] == [2025]
+
+
+def test_early_season_mask_and_phase_split():
+    import numpy as np
+    import pandas as pd
+    from predictor.nba_backtest import early_season_mask, evaluate_nba
+    rows = []
+    for i in range(6):
+        rows.append({"game_id": i, "date": pd.Timestamp("2025-10-20") + pd.Timedelta(days=i), "season": 2025,
+                     "home": "A", "away": "B", "home_score": 100 + i % 2 * 20, "away_score": 105,
+                     "final": True, "p_home": 0.55, "postseason": i == 5})
+    df = pd.DataFrame(rows)
+    assert list(early_season_mask(df, 2)) == [True, True, False, False, False, False]
+    r = evaluate_nba(df, [2025], early_games=2)
+    assert r["by_phase"]["regular"]["games"] == 5 and r["by_phase"]["playoffs"]["games"] == 1
+    assert r["early_season"]["early"]["games"] == 2 and r["early_season"]["rest"]["games"] == 4
+    assert np.isfinite(r["early_season"]["early"]["log_loss"])

@@ -378,6 +378,8 @@ td.neg { color: var(--neg); }
   border-radius: 3px; color: #fff; background: var(--cesped); }
 .comp-E0 { background: #3d195b; }
 .comp-D1 { background: #b3001b; }
+.comp-I1 { background: #0a6fb5; }
+.comp-F1 { background: #1d2a5b; }
 .comp-NBA { background: #c4421a; }
 @media (prefers-color-scheme: dark) { .comp-SP1 { background: var(--cesped-2); box-shadow: inset 0 0 0 1px var(--accent); } }
 .live { font-size: .7rem; font-weight: 700; color: var(--neg); text-transform: uppercase; letter-spacing: .03em; }
@@ -397,6 +399,23 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
   text-underline-offset: 2px; cursor: pointer; margin-left: .3rem; }
 
 /* ---------------------------------------------------------------- móvil */
+
+/* ------------------------------------------------------------------ filtros y «Mis equipos» */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 0 0 1rem;
+  padding: .6rem .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.filters input[type="search"] { flex: 1 1 12rem; min-width: 10rem; font: inherit; padding: .4rem .6rem;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.filters select { font: inherit; padding: .3rem .4rem; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg); color: var(--text); }
+.filters .chk, .filters .sort { font-size: .9rem; white-space: nowrap; display: inline-flex; gap: .35rem; align-items: center; }
+.filters .chk input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.fav { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 1.05em; line-height: 1;
+  padding: .15rem .3rem; min-width: 1.9rem; min-height: 1.9rem; vertical-align: middle; touch-action: manipulation; }
+.fav.on { color: var(--tarjeta); }
+.fav:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
+.card.fav-match, .t-row.fav-match { outline: 2px solid var(--tarjeta); outline-offset: -2px; }
+.team-link { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.team-link:hover, .team-link:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
 
 @media (max-width: 560px) {
   body { font-size: 14.5px; }
@@ -430,3 +449,38 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 
 .injuries .impact { color: var(--neg); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .values.raw-model { margin-top: .2rem; }
+
+/* Aviso de datos guardados (PWA sin conexión) */
+.offline { margin: .5rem 0 0; padding: .45rem .75rem; border-radius: var(--radius); background: var(--warn-bg);
+  color: #3a2e05; border-left: 4px solid var(--tarjeta); font-size: .9rem; }
+
+/* ------------------------------------------------------------------ clasificación, ficha y comparador */
+table.standings td, table.standings th { white-space: nowrap; }
+table.standings .team-cell { min-width: 11rem; }
+table.standings .pos-cell { font-weight: 600; box-shadow: inset 4px 0 0 transparent; }
+.z-ucl, .z-playoffs { box-shadow: inset 4px 0 0 var(--home) !important; }
+.z-europe, .z-playin { box-shadow: inset 4px 0 0 var(--value) !important; }
+.z-relegation_playoff { box-shadow: inset 4px 0 0 var(--tarjeta) !important; }
+.z-relegation { box-shadow: inset 4px 0 0 var(--neg) !important; }
+tr.fav-row td { background: color-mix(in srgb, var(--tarjeta) 12%, transparent); }
+.neg { color: var(--neg); }
+.back { display: inline-block; margin: .5rem 0; color: var(--accent); text-decoration: none; font-weight: 600; }
+.team-title { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 1.5rem; }
+.up-row { padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.up-row .t-teams { font-weight: 600; margin: .2rem 0; }
+.h2h { list-style: none; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+.h2h li { padding: .15rem 0; }
+.inj-list { margin: .25rem 0; padding-left: 1.1rem; font-size: .9rem; }
+.form-avg.narrow-t { max-width: 26rem; }
+.compare-pick select { max-width: 13rem; }
+table.compare-t { max-width: 40rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+table.compare-t th { text-align: center; color: var(--muted); font-weight: 600; }
+table.compare-t td.best { color: var(--value); font-weight: 700; }
+@media (max-width: 560px) { .hide-sm { display: none; } table.standings .team-cell { min-width: 8.5rem; } }
+
+/* Calendarios .ics */
+details.cal { margin: 1rem 0; padding: .6rem .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+details.cal summary { cursor: pointer; font-weight: 600; }
+.cal-list { list-style: none; padding: 0; margin: .6rem 0 .3rem; display: grid; gap: .35rem; font-size: .92rem; }
+.cal-list a { color: var(--accent); }

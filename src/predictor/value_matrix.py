@@ -379,7 +379,7 @@ def explain(row: Mapping[str, Any], rules: ValueRules) -> str | None:
     """Texto "El porqué" a partir de los números (solo VALOR y REVISAR).
 
     Se guarda en español en el campo ``why`` del JSON. La web no lo muestra: monta la misma frase en
-    el idioma elegido a partir de los números de la fila (``whyText`` en ``docs/app.js``).
+    el idioma elegido a partir de los números de la fila (``whyText`` en ``docs/js/vm.js``).
     """
     status, side = row.get("status"), row.get("pick")
     if status not in (VALUE, REVIEW) or side is None:
@@ -574,6 +574,69 @@ def nba_total_status_history(preds: pd.DataFrame, rules: ValueRules,
         if pick["status"] not in STATUSES or tot == m.total_line:
             continue
         hit = (tot > m.total_line) == (pick["pick"] == "over")
+        rows.append({"status": pick["status"], "hit": hit,
+                     "profit": pick["odds"][pick["pick"]] - 1 if hit else -1.0})
+    since = done["date"].min() if len(done) else None
+    return {"by_status": _by_status(rows), "matches": int(len(done)),
+            "since": None if since is None else str(pd.Timestamp(since).date())}
+
+
+# --------------------------------------------------------------------------- NBA (hándicap)
+
+
+def _line_text(team: str, line: float) -> str:
+    return f"{team} {'+' if line > 0 else ''}{_num(line, 1)}"
+
+
+def nba_spread_rows(upcoming: pd.DataFrame, rules: ValueRules, margin_method: str = "proportional",
+                    bookmaker: str = "Pinnacle") -> list[dict[str, Any]]:
+    """Filas de hándicap (línea de la casa) para los próximos partidos NBA.
+
+    P(cubre) sale de la diferencia esperada y su desviación típica (``nba_forecast.add_spreads``).
+    ``line`` es el hándicap del local (p. ej. −5,5); el del visitante es el opuesto.
+    """
+    out = []
+    for m in upcoming.to_dict("records"):
+        pick = two_way_pick(m.get("p_cover_home", float("nan")), m.get("odds_spread_home", float("nan")),
+                            m.get("odds_spread_away", float("nan")), ("home", "away"), rules,
+                            margin_method, missing_status=NO_ODDS)
+        tipoff, line = m.get("datetime"), m.get("spread_line")
+        row = {"date": m["date"], "tipoff": None if _missing(tipoff) or pd.isna(tipoff) else str(tipoff),
+               "home": m["home"], "away": m["away"], "market": "spread",
+               "line": None if _missing(line) else float(line),
+               "projection": {"spread": m.get("spread_pred"), "sd": m.get("spread_sd")},
+               **pick}
+        row["why"] = explain_nba_spread(row, rules, bookmaker)
+        out.append(row)
+    return out
+
+
+def explain_nba_spread(row: Mapping[str, Any], rules: ValueRules, bookmaker: str = "Pinnacle") -> str | None:
+    """Texto "El porqué" del hándicap de un partido NBA (solo VALOR y REVISAR)."""
+    status, side = row.get("status"), row.get("pick")
+    if status not in (VALUE, REVIEW) or side is None:
+        return None
+    spread = row["projection"]["spread"]
+    line = row["line"] if side == "home" else -row["line"]
+    fav = row["home"] if spread >= 0 else row["away"]
+    context = f"El modelo espera que gane {fav} por {_num(abs(spread), 1)} puntos."
+    return _why(row, rules, f"que {_line_text(row[side], line)} cubra el hándicap", bookmaker, context)
+
+
+def nba_spread_status_history(preds: pd.DataFrame, rules: ValueRules,
+                              margin_method: str = "proportional") -> dict[str, Any]:
+    """Picks de hándicap por estado en los partidos NBA terminados con línea guardada (empate = devuelta)."""
+    if "p_cover_home" not in preds or "odds_spread_home" not in preds:
+        return {"by_status": _by_status([]), "matches": 0, "since": None}
+    done = preds[preds["final"] & preds["odds_spread_home"].notna() & preds["p_cover_home"].notna()]
+    rows = []
+    for m in done.itertuples(index=False):
+        pick = two_way_pick(m.p_cover_home, m.odds_spread_home, m.odds_spread_away, ("home", "away"),
+                            rules, margin_method)
+        margin = m.home_score - m.away_score + m.spread_line
+        if pick["status"] not in STATUSES or margin == 0:
+            continue
+        hit = (margin > 0) == (pick["pick"] == "home")
         rows.append({"status": pick["status"], "hit": hit,
                      "profit": pick["odds"][pick["pick"]] - 1 if hit else -1.0})
     since = done["date"].min() if len(done) else None

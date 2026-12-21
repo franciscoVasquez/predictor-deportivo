@@ -27,6 +27,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from datetime import date, datetime
+from pathlib import Path
 from typing import Any, Callable, Mapping
 
 import pandas as pd
@@ -57,14 +58,24 @@ class FormSettings:
     timeout: float = 30.0
     source: str = "ESPN"
     team_aliases: Mapping[str, str] | None = None
+    cache_dir: Path | None = None  # partidos de días ya cerrados (no se vuelven a pedir)
+    closed_after_days: int = 2     # un día se da por cerrado a partir de este número de días
 
     @classmethod
-    def from_config(cls, common: Mapping[str, Any], league_cfg: Mapping[str, Any]) -> "FormSettings":
+    def from_config(cls, common: Mapping[str, Any], league_cfg: Mapping[str, Any],
+                    root: Path | None = None) -> "FormSettings":
+        cache = common.get("cache_dir")
+        cache_dir = None
+        if cache:
+            cache_dir = Path(cache)
+            if root is not None and not cache_dir.is_absolute():
+                cache_dir = root / cache_dir
         return cls(url=common["url"], espn_league=league_cfg["espn_league"],
                    matches=int(common.get("matches", 5)), teams=int(league_cfg.get("teams", 20)),
                    max_days=int(common.get("max_days", 25)), timeout=float(common.get("timeout", 30)),
                    source=common.get("source", "ESPN"),
-                   team_aliases=league_cfg.get("team_aliases") or {})
+                   team_aliases=league_cfg.get("team_aliases") or {}, cache_dir=cache_dir,
+                   closed_after_days=int(common.get("closed_after_days", 2)))
 
 
 def fetch_scoreboard(settings: FormSettings, day: date, *,
@@ -136,17 +147,54 @@ def _enough(df: pd.DataFrame, settings: FormSettings) -> bool:
     return len(counts) >= settings.teams and int(counts.min()) >= settings.matches
 
 
+def _cache_path(settings: FormSettings, day: date) -> Path | None:
+    if settings.cache_dir is None:
+        return None
+    return settings.cache_dir / settings.espn_league / f"{day:%Y%m%d}.csv"
+
+
+def _all_finished(data: Mapping[str, Any]) -> bool:
+    """Todos los partidos del día han terminado (o se han aplazado): el día ya no cambia."""
+    try:
+        return all(ev["status"]["type"].get("state") == "post" for ev in data["events"])
+    except (KeyError, TypeError):
+        return False
+
+
+def day_matches(settings: FormSettings, day: date, today: date, *,
+                http_get: HttpGet = requests.get) -> pd.DataFrame:
+    """Partidos terminados de un día, sin alias. Los días cerrados (``closed_after_days`` o más
+    atrás y sin partidos pendientes) se guardan en ``cache_dir`` y no se vuelven a pedir a ESPN."""
+    path = _cache_path(settings, day)
+    if path is not None and path.is_file():
+        return pd.read_csv(path, parse_dates=["date"])
+    data = fetch_scoreboard(settings, day, http_get=http_get)
+    df = parse_scoreboard(data)
+    if path is not None and (today - day).days >= settings.closed_after_days and _all_finished(data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(path, index=False)
+    return df
+
+
+def _alias(df: pd.DataFrame, aliases: Mapping[str, str] | None) -> pd.DataFrame:
+    if not aliases or df.empty:
+        return df
+    out = df.copy()
+    for side in ("home", "away"):
+        out[side] = out[side].replace(dict(aliases))
+    return out
+
+
 def collect_matches(settings: FormSettings, today: date, *,
                     http_get: HttpGet = requests.get) -> pd.DataFrame:
     """Partidos terminados recientes: recorre hacia atrás los días con partidos hasta que todos
     los equipos tienen ``settings.matches`` partidos o se llega a ``settings.max_days`` días."""
     first = fetch_scoreboard(settings, today, http_get=http_get)
-    frames = [parse_scoreboard(first, settings.team_aliases)]
+    frames = [_alias(parse_scoreboard(first), settings.team_aliases)]
     for day in [d for d in match_days(first, today) if d != today][: settings.max_days]:
         if _enough(pd.concat(frames, ignore_index=True), settings):
             break
-        frames.append(parse_scoreboard(fetch_scoreboard(settings, day, http_get=http_get),
-                                       settings.team_aliases))
+        frames.append(_alias(day_matches(settings, day, today, http_get=http_get), settings.team_aliases))
     df = pd.concat(frames, ignore_index=True).drop_duplicates(["date", "home", "away"])
     if not _enough(df, settings):
         log.warning("ESPN %s: algún equipo tiene menos de %d partidos tras %d días",

@@ -35,9 +35,9 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 
 ### Fútbol — football-data.co.uk (gratis, CSV)
 - Resultados por temporada: `https://www.football-data.co.uk/mmz4281/{TEMPORADA}/{LIGA}.csv`
-  - `{LIGA}`: `SP1` (LaLiga), `E0` (Premier League), `D1` (Bundesliga)
+  - `{LIGA}`: `SP1` (LaLiga), `E0` (Premier League), `D1` (Bundesliga), `I1` (Serie A), `F1` (Ligue 1). Activar una liga = añadirla en `config.yaml` (`football.leagues`); la web saca sus pestañas de `docs/data/leagues.json`
   - `{TEMPORADA}`: dos dígitos de cada año, p. ej. `2526` para 2025/26, `2627` para 2026/27
-- Próximos partidos con cuotas: `https://www.football-data.co.uk/fixtures.csv` (filtrar por `Div` = `SP1` / `E0` / `D1`)
+- Próximos partidos con cuotas: `https://www.football-data.co.uk/fixtures.csv` (filtrar por `Div` = `SP1` / `E0` / `D1` / `I1` / `F1`)
 - Columnas clave: `Date`, `HomeTeam`, `AwayTeam`, `FTHG`, `FTAG`, `FTR`, cuotas Bet365 `B365H`, `B365D`, `B365A` (y de cierre `B365CH`, `B365CD`, `B365CA` si existen), más/menos 2.5 `B365>2.5`, `B365<2.5`.
 - ⚠️ **Verificar primero**: descargar los CSV reales y confirmar las URLs, el formato de fecha y los nombres de columna antes de escribir el parser. Las columnas han cambiado entre temporadas.
 - Usar al menos 3–5 temporadas para entrenar y hacer backtest.
@@ -152,16 +152,19 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).
 - Aviso visible: proyecto estadístico, no asesoramiento de apuestas.
-- Caché: `index.html` carga `styles.css`, `i18n.js` y `app.js` con `?v=N`. Al cambiar cualquiera de los tres,
-  subir `N` en los tres a la vez: GitHub Pages deja que el navegador guarde los ficheros unos 10 minutos y, sin
+- Módulos ES nativos, sin build: `app.js` (entrada, navegación) importa `i18n.js` y `js/*.js` (`util.js`
+  formatos y estado, `football.js`, `nba.js`, `vm.js`, `perf.js`, `today.js`, `status.js`...). Test de humo
+  con Playwright en `tests/test_web_smoke.py` (abre cada pestaña con los JSON de `docs/data`).
+- Caché: `index.html` carga `styles.css` y `app.js` con `?v=N`, y cada `import` lleva el mismo `?v=N`. Al cambiar cualquier fichero,
+  subir `N` en todos a la vez: GitHub Pages deja que el navegador guarde los ficheros unos 10 minutos y, sin
   eso, puede juntar el `index.html` nuevo con un `app.js` viejo.
 - Idiomas: español e inglés con un selector ES/EN en la cabecera (se guarda en `localStorage`; la primera vez,
   `navigator.language`, con el español por defecto). Todos los textos de interfaz viven en `docs/i18n.js`
-  (`t("clave", ...)`), nunca fijos en `app.js` / `index.html`; los formatos (decimales, %, fechas con
-  `es-ES` / `en-GB`) salen de los helpers de `app.js` según el idioma. Los datos de las fuentes (equipos,
+  (`t("clave", ...)`), nunca fijos en los `.js` / `index.html`; los formatos (decimales, %, fechas con
+  `es-ES` / `en-GB`) salen de los helpers de `js/util.js` según el idioma. Los datos de las fuentes (equipos,
   jugadores, lesiones) se muestran tal cual. Los estados del JSON (`VALOR`, `REVISAR`...) son claves en español
   y la web los traduce al pintarlos.
-- «El porqué» de la matriz de valor lo monta la web (`whyText` en `app.js`) a partir de los números de
+- «El porqué» de la matriz de valor lo monta la web (`whyText` en `js/vm.js`) a partir de los números de
   `value_matrix.json` y sus reglas, en el idioma activo. El campo `why` que sigue generando
   `value_matrix.py` (en español) queda para leer el JSON y para los tests; si cambia una de las dos frases,
   cambiar también la otra.
