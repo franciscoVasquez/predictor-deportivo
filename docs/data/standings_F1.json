@@ -1,0 +1,1109 @@
+{
+ "league": "F1",
+ "name": "Ligue 1",
+ "kind": "football",
+ "generated_at": "2026-12-21T13:11:19Z",
+ "simulations": 10000,
+ "seed": 2026,
+ "remaining": 180,
+ "tiebreak": "goal_difference",
+ "zones": [
+  {
+   "key": "title",
+   "first": 1,
+   "last": 1
+  },
+  {
+   "key": "ucl",
+   "first": 1,
+   "last": 3
+  },
+  {
+   "key": "europe",
+   "first": 4,
+   "last": 6
+  },
+  {
+   "key": "relegation_playoff",
+   "first": 16,
+   "last": 16
+  },
+  {
+   "key": "relegation",
+   "first": 17,
+   "last": 18
+  }
+ ],
+ "table": [
+  {
+   "position": 1,
+   "team": "Paris SG",
+   "played": 14,
+   "won": 11,
+   "drawn": 2,
+   "lost": 1,
+   "gf": 31,
+   "ga": 12,
+   "gd": 19,
+   "points": 35,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "exp_points": 80.7851,
+   "exp_position": 1.0075,
+   "positions": [
+    0.9935,
+    0.0056,
+    0.0008,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.9935,
+    "ucl": 0.9999,
+    "europe": 0.0001,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 2,
+   "team": "Marseille",
+   "played": 14,
+   "won": 9,
+   "drawn": 0,
+   "lost": 5,
+   "gf": 29,
+   "ga": 18,
+   "gd": 11,
+   "points": 27,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "exp_points": 60.8969,
+   "exp_position": 3.4385,
+   "positions": [
+    0.0046,
+    0.4477,
+    0.2019,
+    0.1246,
+    0.0795,
+    0.0545,
+    0.0378,
+    0.0216,
+    0.0143,
+    0.0069,
+    0.0048,
+    0.0014,
+    0.0004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0046,
+    "ucl": 0.6542,
+    "europe": 0.2586,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 3,
+   "team": "Paris FC",
+   "played": 14,
+   "won": 7,
+   "drawn": 3,
+   "lost": 4,
+   "gf": 21,
+   "ga": 13,
+   "gd": 8,
+   "points": 24,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "W",
+    "W"
+   ],
+   "exp_points": 55.2808,
+   "exp_position": 5.645,
+   "positions": [
+    0.0005,
+    0.1104,
+    0.1512,
+    0.1427,
+    0.1302,
+    0.1125,
+    0.1031,
+    0.0873,
+    0.0613,
+    0.0452,
+    0.0297,
+    0.0171,
+    0.0061,
+    0.0022,
+    0.0005,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0005,
+    "ucl": 0.2621,
+    "europe": 0.3854,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 4,
+   "team": "Lyon",
+   "played": 14,
+   "won": 7,
+   "drawn": 2,
+   "lost": 5,
+   "gf": 20,
+   "ga": 15,
+   "gd": 5,
+   "points": 23,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "W",
+    "L"
+   ],
+   "exp_points": 54.8172,
+   "exp_position": 5.932,
+   "positions": [
+    0.0002,
+    0.0982,
+    0.1298,
+    0.1378,
+    0.1264,
+    0.1178,
+    0.1016,
+    0.0928,
+    0.0729,
+    0.0526,
+    0.0342,
+    0.0237,
+    0.0089,
+    0.0026,
+    0.0004,
+    0.0001,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0002,
+    "ucl": 0.2282,
+    "europe": 0.382,
+    "relegation_playoff": 0.0001,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 5,
+   "team": "Monaco",
+   "played": 14,
+   "won": 6,
+   "drawn": 5,
+   "lost": 3,
+   "gf": 21,
+   "ga": 18,
+   "gd": 3,
+   "points": 23,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "D",
+    "D"
+   ],
+   "exp_points": 55.4743,
+   "exp_position": 5.6439,
+   "positions": [
+    0.0007,
+    0.1148,
+    0.1469,
+    0.136,
+    0.1333,
+    0.1164,
+    0.1076,
+    0.0824,
+    0.0626,
+    0.0429,
+    0.0298,
+    0.0168,
+    0.0077,
+    0.0018,
+    0.0003,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0007,
+    "ucl": 0.2624,
+    "europe": 0.3857,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 6,
+   "team": "Rennes",
+   "played": 14,
+   "won": 7,
+   "drawn": 2,
+   "lost": 5,
+   "gf": 32,
+   "ga": 30,
+   "gd": 2,
+   "points": 23,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "D",
+    "L"
+   ],
+   "exp_points": 53.8148,
+   "exp_position": 6.4442,
+   "positions": [
+    0.0001,
+    0.0692,
+    0.103,
+    0.1184,
+    0.1228,
+    0.1215,
+    0.1154,
+    0.0998,
+    0.0888,
+    0.0667,
+    0.049,
+    0.0272,
+    0.0127,
+    0.0043,
+    0.0006,
+    0.0005,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0001,
+    "ucl": 0.1723,
+    "europe": 0.3627,
+    "relegation_playoff": 0.0005,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 7,
+   "team": "Lille",
+   "played": 14,
+   "won": 6,
+   "drawn": 4,
+   "lost": 4,
+   "gf": 16,
+   "ga": 13,
+   "gd": 3,
+   "points": 22,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "L",
+    "W"
+   ],
+   "exp_points": 53.8023,
+   "exp_position": 6.3539,
+   "positions": [
+    0.0001,
+    0.072,
+    0.1048,
+    0.1224,
+    0.1239,
+    0.1261,
+    0.1161,
+    0.1017,
+    0.0841,
+    0.0609,
+    0.0421,
+    0.0268,
+    0.0141,
+    0.004,
+    0.0009,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0001,
+    "ucl": 0.1769,
+    "europe": 0.3724,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 8,
+   "team": "Lorient",
+   "played": 14,
+   "won": 6,
+   "drawn": 4,
+   "lost": 4,
+   "gf": 14,
+   "ga": 11,
+   "gd": 3,
+   "points": 22,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "D",
+    "W"
+   ],
+   "exp_points": 47.8515,
+   "exp_position": 9.4043,
+   "positions": [
+    0.0,
+    0.0084,
+    0.0193,
+    0.0287,
+    0.0482,
+    0.0615,
+    0.0774,
+    0.0971,
+    0.129,
+    0.1424,
+    0.1432,
+    0.1161,
+    0.0845,
+    0.0312,
+    0.0106,
+    0.0023,
+    0.0001,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0277,
+    "europe": 0.1384,
+    "relegation_playoff": 0.0023,
+    "relegation": 0.0001
+   }
+  },
+  {
+   "position": 9,
+   "team": "Brest",
+   "played": 14,
+   "won": 6,
+   "drawn": 3,
+   "lost": 5,
+   "gf": 23,
+   "ga": 17,
+   "gd": 6,
+   "points": 21,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "exp_points": 46.9514,
+   "exp_position": 9.7143,
+   "positions": [
+    0.0,
+    0.0071,
+    0.0155,
+    0.0256,
+    0.0385,
+    0.0521,
+    0.0747,
+    0.0947,
+    0.1113,
+    0.1409,
+    0.1509,
+    0.1345,
+    0.0978,
+    0.0392,
+    0.0146,
+    0.0024,
+    0.0002,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0226,
+    "europe": 0.1162,
+    "relegation_playoff": 0.0024,
+    "relegation": 0.0002
+   }
+  },
+  {
+   "position": 10,
+   "team": "Lens",
+   "played": 14,
+   "won": 6,
+   "drawn": 2,
+   "lost": 6,
+   "gf": 25,
+   "ga": 20,
+   "gd": 5,
+   "points": 20,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "D",
+    "L"
+   ],
+   "exp_points": 53.1527,
+   "exp_position": 6.5489,
+   "positions": [
+    0.0003,
+    0.0561,
+    0.0986,
+    0.1177,
+    0.1248,
+    0.1277,
+    0.1122,
+    0.1068,
+    0.0891,
+    0.0677,
+    0.0499,
+    0.0319,
+    0.0129,
+    0.0031,
+    0.0011,
+    0.0001,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0003,
+    "ucl": 0.155,
+    "europe": 0.3702,
+    "relegation_playoff": 0.0001,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 11,
+   "team": "Nice",
+   "played": 14,
+   "won": 6,
+   "drawn": 2,
+   "lost": 6,
+   "gf": 22,
+   "ga": 19,
+   "gd": 3,
+   "points": 20,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "W"
+   ],
+   "exp_points": 46.4683,
+   "exp_position": 9.9725,
+   "positions": [
+    0.0,
+    0.006,
+    0.0134,
+    0.02,
+    0.031,
+    0.0489,
+    0.0653,
+    0.0953,
+    0.1114,
+    0.133,
+    0.1455,
+    0.1528,
+    0.1065,
+    0.0477,
+    0.0183,
+    0.0044,
+    0.0005,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0194,
+    "europe": 0.0999,
+    "relegation_playoff": 0.0044,
+    "relegation": 0.0005
+   }
+  },
+  {
+   "position": 12,
+   "team": "Toulouse",
+   "played": 14,
+   "won": 4,
+   "drawn": 6,
+   "lost": 4,
+   "gf": 20,
+   "ga": 20,
+   "gd": 0,
+   "points": 18,
+   "form": [
+    "D",
+    "L",
+    "W",
+    "D",
+    "W"
+   ],
+   "exp_points": 46.463,
+   "exp_position": 9.9808,
+   "positions": [
+    0.0,
+    0.0041,
+    0.0131,
+    0.0222,
+    0.0342,
+    0.0496,
+    0.067,
+    0.0842,
+    0.1128,
+    0.1346,
+    0.1498,
+    0.1478,
+    0.109,
+    0.0474,
+    0.0188,
+    0.0039,
+    0.0013,
+    0.0002
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0172,
+    "europe": 0.106,
+    "relegation_playoff": 0.0039,
+    "relegation": 0.0015
+   }
+  },
+  {
+   "position": 13,
+   "team": "Le Mans",
+   "played": 14,
+   "won": 3,
+   "drawn": 6,
+   "lost": 5,
+   "gf": 17,
+   "ga": 24,
+   "gd": -7,
+   "points": 15,
+   "form": [
+    "L",
+    "D",
+    "W",
+    "W",
+    "D"
+   ],
+   "exp_points": 36.0027,
+   "exp_position": 14.2124,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0003,
+    0.0009,
+    0.0019,
+    0.0046,
+    0.0076,
+    0.0166,
+    0.032,
+    0.0688,
+    0.1492,
+    0.2744,
+    0.2288,
+    0.1397,
+    0.0572,
+    0.0179
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0013,
+    "relegation_playoff": 0.1397,
+    "relegation": 0.0751
+   }
+  },
+  {
+   "position": 14,
+   "team": "Troyes",
+   "played": 14,
+   "won": 4,
+   "drawn": 2,
+   "lost": 8,
+   "gf": 13,
+   "ga": 24,
+   "gd": -11,
+   "points": 14,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "exp_points": 30.6826,
+   "exp_position": 15.8596,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002,
+    0.0002,
+    0.0006,
+    0.0018,
+    0.0035,
+    0.0108,
+    0.0376,
+    0.1048,
+    0.1976,
+    0.3037,
+    0.2197,
+    0.1195
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation_playoff": 0.3037,
+    "relegation": 0.3392
+   }
+  },
+  {
+   "position": 15,
+   "team": "Strasbourg",
+   "played": 14,
+   "won": 4,
+   "drawn": 1,
+   "lost": 9,
+   "gf": 21,
+   "ga": 27,
+   "gd": -6,
+   "points": 13,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 41.3451,
+   "exp_position": 12.2053,
+   "positions": [
+    0.0,
+    0.0004,
+    0.0017,
+    0.0037,
+    0.0066,
+    0.0103,
+    0.0183,
+    0.0294,
+    0.0482,
+    0.076,
+    0.1145,
+    0.1724,
+    0.2332,
+    0.1596,
+    0.085,
+    0.0307,
+    0.0078,
+    0.0022
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0021,
+    "europe": 0.0206,
+    "relegation_playoff": 0.0307,
+    "relegation": 0.01
+   }
+  },
+  {
+   "position": 16,
+   "team": "Auxerre",
+   "played": 14,
+   "won": 3,
+   "drawn": 4,
+   "lost": 7,
+   "gf": 16,
+   "ga": 29,
+   "gd": -13,
+   "points": 13,
+   "form": [
+    "D",
+    "D",
+    "L",
+    "D",
+    "L"
+   ],
+   "exp_points": 34.5271,
+   "exp_position": 14.7089,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0003,
+    0.0002,
+    0.0013,
+    0.0021,
+    0.0058,
+    0.0113,
+    0.0201,
+    0.047,
+    0.1028,
+    0.2235,
+    0.2702,
+    0.1854,
+    0.0948,
+    0.0352
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0005,
+    "relegation_playoff": 0.1854,
+    "relegation": 0.13
+   }
+  },
+  {
+   "position": 17,
+   "team": "Angers",
+   "played": 14,
+   "won": 3,
+   "drawn": 2,
+   "lost": 9,
+   "gf": 13,
+   "ga": 30,
+   "gd": -17,
+   "points": 11,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "exp_points": 25.7837,
+   "exp_position": 17.0905,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0,
+    0.0002,
+    0.0001,
+    0.0003,
+    0.0017,
+    0.0068,
+    0.0213,
+    0.0592,
+    0.1449,
+    0.3069,
+    0.4585
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation_playoff": 0.1449,
+    "relegation": 0.7654
+   }
+  },
+  {
+   "position": 18,
+   "team": "Le Havre",
+   "played": 14,
+   "won": 2,
+   "drawn": 2,
+   "lost": 10,
+   "gf": 14,
+   "ga": 28,
+   "gd": -14,
+   "points": 8,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "L"
+   ],
+   "exp_points": 26.4483,
+   "exp_position": 16.8375,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0004,
+    0.0007,
+    0.0032,
+    0.0098,
+    0.0329,
+    0.0931,
+    0.1819,
+    0.3115,
+    0.3665
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation_playoff": 0.1819,
+    "relegation": 0.678
+   }
+  }
+ ],
+ "previous": null,
+ "history": [
+  {
+   "date": "2026-12-21",
+   "teams": {
+    "Paris SG": {
+     "exp_points": 80.7851,
+     "position": 1,
+     "zones": {
+      "title": 0.9935,
+      "ucl": 0.9999,
+      "europe": 0.0001,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Marseille": {
+     "exp_points": 60.8969,
+     "position": 2,
+     "zones": {
+      "title": 0.0046,
+      "ucl": 0.6542,
+      "europe": 0.2586,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Paris FC": {
+     "exp_points": 55.2808,
+     "position": 3,
+     "zones": {
+      "title": 0.0005,
+      "ucl": 0.2621,
+      "europe": 0.3854,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Lyon": {
+     "exp_points": 54.8172,
+     "position": 4,
+     "zones": {
+      "title": 0.0002,
+      "ucl": 0.2282,
+      "europe": 0.382,
+      "relegation_playoff": 0.0001,
+      "relegation": 0.0
+     }
+    },
+    "Monaco": {
+     "exp_points": 55.4743,
+     "position": 5,
+     "zones": {
+      "title": 0.0007,
+      "ucl": 0.2624,
+      "europe": 0.3857,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Rennes": {
+     "exp_points": 53.8148,
+     "position": 6,
+     "zones": {
+      "title": 0.0001,
+      "ucl": 0.1723,
+      "europe": 0.3627,
+      "relegation_playoff": 0.0005,
+      "relegation": 0.0
+     }
+    },
+    "Lille": {
+     "exp_points": 53.8023,
+     "position": 7,
+     "zones": {
+      "title": 0.0001,
+      "ucl": 0.1769,
+      "europe": 0.3724,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Lorient": {
+     "exp_points": 47.8515,
+     "position": 8,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0277,
+      "europe": 0.1384,
+      "relegation_playoff": 0.0023,
+      "relegation": 0.0001
+     }
+    },
+    "Brest": {
+     "exp_points": 46.9514,
+     "position": 9,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0226,
+      "europe": 0.1162,
+      "relegation_playoff": 0.0024,
+      "relegation": 0.0002
+     }
+    },
+    "Lens": {
+     "exp_points": 53.1527,
+     "position": 10,
+     "zones": {
+      "title": 0.0003,
+      "ucl": 0.155,
+      "europe": 0.3702,
+      "relegation_playoff": 0.0001,
+      "relegation": 0.0
+     }
+    },
+    "Nice": {
+     "exp_points": 46.4683,
+     "position": 11,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0194,
+      "europe": 0.0999,
+      "relegation_playoff": 0.0044,
+      "relegation": 0.0005
+     }
+    },
+    "Toulouse": {
+     "exp_points": 46.463,
+     "position": 12,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0172,
+      "europe": 0.106,
+      "relegation_playoff": 0.0039,
+      "relegation": 0.0015
+     }
+    },
+    "Le Mans": {
+     "exp_points": 36.0027,
+     "position": 13,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0013,
+      "relegation_playoff": 0.1397,
+      "relegation": 0.0751
+     }
+    },
+    "Troyes": {
+     "exp_points": 30.6826,
+     "position": 14,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation_playoff": 0.3037,
+      "relegation": 0.3392
+     }
+    },
+    "Strasbourg": {
+     "exp_points": 41.3451,
+     "position": 15,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0021,
+      "europe": 0.0206,
+      "relegation_playoff": 0.0307,
+      "relegation": 0.01
+     }
+    },
+    "Auxerre": {
+     "exp_points": 34.5271,
+     "position": 16,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0005,
+      "relegation_playoff": 0.1854,
+      "relegation": 0.13
+     }
+    },
+    "Angers": {
+     "exp_points": 25.7837,
+     "position": 17,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation_playoff": 0.1449,
+      "relegation": 0.7654
+     }
+    },
+    "Le Havre": {
+     "exp_points": 26.4483,
+     "position": 18,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation_playoff": 0.1819,
+      "relegation": 0.678
+     }
+    }
+   }
+  }
+ ]
+}

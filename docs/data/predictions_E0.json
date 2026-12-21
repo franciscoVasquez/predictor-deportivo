@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-20T18:47:47Z",
+ "generated_at": "2026-12-21T13:11:19Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -22,9 +22,9 @@
   "max_reduction": 0.3,
   "keep_total": true,
   "market_gap": {
-   "matches": 5,
-   "model": 0.015,
-   "model_injuries": 0.0206
+   "matches": 1,
+   "model": 0.0106,
+   "model_injuries": 0.0202
   }
  },
  "form_source": "ESPN",
@@ -41,7 +41,7 @@
     "away": 0.3051,
     "over25": 0.6471,
     "xg_home": 1.8424,
-    "xg_away": 1.4902,
+    "xg_away": 1.4903,
     "top_score": "1-1"
    },
    "bet365": {
@@ -335,11 +335,11 @@
    "away": "Man United",
    "model": {
     "home": 0.7002,
-    "draw": 0.1924,
+    "draw": 0.1925,
     "away": 0.1074,
     "over25": 0.5887,
-    "xg_home": 2.2648,
-    "xg_away": 0.7889,
+    "xg_home": 2.2646,
+    "xg_away": 0.789,
     "top_score": "2-0"
    },
    "bet365": {
@@ -358,7 +358,7 @@
     }
    },
    "value": {
-    "home": -0.0068,
+    "home": -0.0069,
     "draw": 0.0328,
     "away": -0.026,
     "over25": -0.0816
@@ -423,8 +423,8 @@
     "home": 0.4352,
     "draw": 0.2947,
     "away": 0.2701,
-    "over25": 0.4286,
-    "xg_home": 1.3676,
+    "over25": 0.4287,
+    "xg_home": 1.3677,
     "xg_away": 1.026,
     "top_score": "1-1"
    },
@@ -444,7 +444,7 @@
     }
    },
    "value": {
-    "home": -0.012,
+    "home": -0.0119,
     "draw": 0.0097,
     "away": 0.0023,
     "over25": -0.0428
@@ -467,8 +467,8 @@
     "draw": 0.2904,
     "away": 0.2905,
     "over25": 0.4525,
-    "xg_home": 1.3778,
-    "xg_away": 1.1077,
+    "xg_home": 1.3779,
+    "xg_away": 1.1078,
     "top_score": "1-1"
    },
    "bet365": {
@@ -506,12 +506,12 @@
    "home": "Liverpool",
    "away": "Tottenham",
    "model": {
-    "home": 0.6003,
+    "home": 0.6002,
     "draw": 0.2265,
     "away": 0.1732,
-    "over25": 0.5872,
-    "xg_home": 2.032,
-    "xg_away": 1.0146,
+    "over25": 0.5871,
+    "xg_home": 2.0319,
+    "xg_away": 1.0147,
     "top_score": "1-1"
    },
    "bet365": {
@@ -533,7 +533,7 @@
     "home": 0.0691,
     "draw": -0.014,
     "away": -0.0551,
-    "over25": -0.0064
+    "over25": -0.0065
    },
    "flag": "home",
    "result": {
@@ -549,12 +549,12 @@
    "home": "Bournemouth",
    "away": "Coventry",
    "model": {
-    "home": 0.7483,
+    "home": 0.7482,
     "draw": 0.1602,
     "away": 0.0916,
-    "over25": 0.682,
-    "xg_home": 2.6531,
-    "xg_away": 0.8623,
+    "over25": 0.6819,
+    "xg_home": 2.6528,
+    "xg_away": 0.8622,
     "top_score": "2-0"
    },
    "bet365": {
@@ -576,7 +576,7 @@
     "home": 0.0407,
     "draw": -0.0174,
     "away": -0.0233,
-    "over25": 0.0518
+    "over25": 0.0517
    },
    "flag": "home",
    "result": {
@@ -596,7 +596,7 @@
     "draw": 0.294,
     "away": 0.2542,
     "over25": 0.4222,
-    "xg_home": 1.3885,
+    "xg_home": 1.3886,
     "xg_away": 0.9806,
     "top_score": "1-1"
    },
@@ -617,9 +617,9 @@
    },
    "value": {
     "home": -0.0853,
-    "draw": 0.0434,
+    "draw": 0.0433,
     "away": 0.042,
-    "over25": -0.0493
+    "over25": -0.0492
    },
    "flag": null,
    "result": {
@@ -635,12 +635,12 @@
    "home": "Man City",
    "away": "Hull",
    "model": {
-    "home": 0.6856,
+    "home": 0.6855,
     "draw": 0.2005,
-    "away": 0.1139,
+    "away": 0.114,
     "over25": 0.573,
-    "xg_home": 2.1905,
-    "xg_away": 0.7925,
+    "xg_home": 2.1904,
+    "xg_away": 0.7926,
     "top_score": "2-0"
    },
    "bet365": {
@@ -659,10 +659,10 @@
     }
    },
    "value": {
-    "home": -0.0985,
+    "home": -0.0986,
     "draw": 0.0705,
     "away": 0.028,
-    "over25": -0.0973
+    "over25": -0.0974
    },
    "flag": null,
    "result": {
@@ -682,7 +682,7 @@
     "draw": 0.2534,
     "away": 0.2652,
     "over25": 0.5807,
-    "xg_home": 1.7574,
+    "xg_home": 1.7575,
     "xg_away": 1.2598,
     "top_score": "1-1"
    },
@@ -705,7 +705,7 @@
     "home": -0.0133,
     "draw": 0.0151,
     "away": -0.0019,
-    "over25": -0.013
+    "over25": -0.0129
    },
    "flag": null,
    "result": {

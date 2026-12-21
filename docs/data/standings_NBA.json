@@ -1,0 +1,2294 @@
+{
+ "league": "NBA",
+ "name": "NBA",
+ "kind": "nba",
+ "generated_at": "2026-12-21T13:11:19Z",
+ "season": "2026",
+ "simulations": 10000,
+ "seed": 2026,
+ "remaining": 806,
+ "zones": [
+  {
+   "key": "best",
+   "first": 1,
+   "last": 1
+  },
+  {
+   "key": "playoffs",
+   "first": 1,
+   "last": 6
+  },
+  {
+   "key": "playin",
+   "first": 7,
+   "last": 10
+  }
+ ],
+ "conferences": {
+  "East": [
+   {
+    "team": "Boston Celtics",
+    "won": 21,
+    "lost": 8,
+    "pct": 0.7241,
+    "exp_wins": 60.224,
+    "exp_losses": 21.776,
+    "exp_position": 1.0717,
+    "positions": [
+     0.9398,
+     0.0521,
+     0.0057,
+     0.0017,
+     0.0004,
+     0.0003,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.9398,
+     "playoffs": 1.0,
+     "playin": 0.0
+    },
+    "position": 1,
+    "games_back": 0.0
+   },
+   {
+    "team": "Miami Heat",
+    "won": 19,
+    "lost": 9,
+    "pct": 0.6786,
+    "exp_wins": 52.0131,
+    "exp_losses": 29.9869,
+    "exp_position": 2.8593,
+    "positions": [
+     0.0419,
+     0.4869,
+     0.2206,
+     0.1328,
+     0.0712,
+     0.0335,
+     0.0116,
+     0.0011,
+     0.0004,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0419,
+     "playoffs": 0.9869,
+     "playin": 0.0131
+    },
+    "position": 2,
+    "games_back": 1.5
+   },
+   {
+    "team": "Philadelphia 76ers",
+    "won": 19,
+    "lost": 9,
+    "pct": 0.6786,
+    "exp_wins": 46.6044,
+    "exp_losses": 35.3956,
+    "exp_position": 5.1608,
+    "positions": [
+     0.0022,
+     0.0544,
+     0.1075,
+     0.1646,
+     0.2209,
+     0.26,
+     0.1383,
+     0.0373,
+     0.011,
+     0.003,
+     0.0007,
+     0.0001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0022,
+     "playoffs": 0.8096,
+     "playin": 0.1896
+    },
+    "position": 3,
+    "games_back": 1.5
+   },
+   {
+    "team": "Atlanta Hawks",
+    "won": 17,
+    "lost": 11,
+    "pct": 0.6071,
+    "exp_wins": 48.5084,
+    "exp_losses": 33.4916,
+    "exp_position": 4.2875,
+    "positions": [
+     0.0052,
+     0.1314,
+     0.2199,
+     0.217,
+     0.1868,
+     0.1491,
+     0.0687,
+     0.0167,
+     0.0037,
+     0.0012,
+     0.0002,
+     0.0001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0052,
+     "playoffs": 0.9094,
+     "playin": 0.0903
+    },
+    "position": 4,
+    "games_back": 3.5
+   },
+   {
+    "team": "Detroit Pistons",
+    "won": 16,
+    "lost": 12,
+    "pct": 0.5714,
+    "exp_wins": 49.1179,
+    "exp_losses": 32.8821,
+    "exp_position": 4.0191,
+    "positions": [
+     0.0074,
+     0.1717,
+     0.2379,
+     0.2216,
+     0.1782,
+     0.1215,
+     0.0487,
+     0.0101,
+     0.0025,
+     0.0004,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0074,
+     "playoffs": 0.9383,
+     "playin": 0.0617
+    },
+    "position": 5,
+    "games_back": 4.5
+   },
+   {
+    "team": "New York Knicks",
+    "won": 15,
+    "lost": 13,
+    "pct": 0.5357,
+    "exp_wins": 47.9132,
+    "exp_losses": 34.0868,
+    "exp_position": 4.5442,
+    "positions": [
+     0.0034,
+     0.0949,
+     0.1873,
+     0.2078,
+     0.22,
+     0.1775,
+     0.0861,
+     0.0183,
+     0.0034,
+     0.0011,
+     0.0002,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0034,
+     "playoffs": 0.8909,
+     "playin": 0.1089
+    },
+    "position": 6,
+    "games_back": 5.5
+   },
+   {
+    "team": "Orlando Magic",
+    "won": 14,
+    "lost": 13,
+    "pct": 0.5185,
+    "exp_wins": 42.9978,
+    "exp_losses": 39.0022,
+    "exp_position": 6.815,
+    "positions": [
+     0.0001,
+     0.0083,
+     0.0194,
+     0.0491,
+     0.0988,
+     0.1821,
+     0.3619,
+     0.1602,
+     0.0729,
+     0.0352,
+     0.0102,
+     0.0015,
+     0.0003,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0001,
+     "playoffs": 0.3578,
+     "playin": 0.6302
+    },
+    "position": 7,
+    "games_back": 6.0
+   },
+   {
+    "team": "Chicago Bulls",
+    "won": 12,
+    "lost": 16,
+    "pct": 0.4286,
+    "exp_wins": 35.5586,
+    "exp_losses": 46.4414,
+    "exp_position": 10.0808,
+    "positions": [
+     0.0,
+     0.0,
+     0.0003,
+     0.0,
+     0.0024,
+     0.006,
+     0.0347,
+     0.1106,
+     0.1767,
+     0.2396,
+     0.2853,
+     0.1047,
+     0.0326,
+     0.0071,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0087,
+     "playin": 0.5616
+    },
+    "position": 8,
+    "games_back": 8.5
+   },
+   {
+    "team": "Indiana Pacers",
+    "won": 12,
+    "lost": 16,
+    "pct": 0.4286,
+    "exp_wins": 37.4066,
+    "exp_losses": 44.5934,
+    "exp_position": 9.2764,
+    "positions": [
+     0.0,
+     0.0001,
+     0.0002,
+     0.0015,
+     0.0066,
+     0.0203,
+     0.0827,
+     0.2063,
+     0.233,
+     0.2263,
+     0.1633,
+     0.0485,
+     0.0096,
+     0.0016,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0287,
+     "playin": 0.7483
+    },
+    "position": 9,
+    "games_back": 8.5
+   },
+   {
+    "team": "Toronto Raptors",
+    "won": 12,
+    "lost": 16,
+    "pct": 0.4286,
+    "exp_wins": 38.0707,
+    "exp_losses": 43.9293,
+    "exp_position": 8.9883,
+    "positions": [
+     0.0,
+     0.0002,
+     0.0011,
+     0.003,
+     0.0102,
+     0.0326,
+     0.1035,
+     0.2478,
+     0.2322,
+     0.192,
+     0.1302,
+     0.0379,
+     0.0079,
+     0.0014,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0471,
+     "playin": 0.7755
+    },
+    "position": 10,
+    "games_back": 8.5
+   },
+   {
+    "team": "Cleveland Cavaliers",
+    "won": 12,
+    "lost": 17,
+    "pct": 0.4138,
+    "exp_wins": 36.9788,
+    "exp_losses": 45.0212,
+    "exp_position": 9.4763,
+    "positions": [
+     0.0,
+     0.0,
+     0.0001,
+     0.0009,
+     0.0045,
+     0.0169,
+     0.0621,
+     0.1825,
+     0.239,
+     0.2271,
+     0.1884,
+     0.0632,
+     0.0132,
+     0.0021,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0224,
+     "playin": 0.7107
+    },
+    "position": 11,
+    "games_back": 9.0
+   },
+   {
+    "team": "Brooklyn Nets",
+    "won": 10,
+    "lost": 18,
+    "pct": 0.3571,
+    "exp_wins": 28.066,
+    "exp_losses": 53.934,
+    "exp_position": 12.9213,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0004,
+     0.0015,
+     0.0049,
+     0.0163,
+     0.0583,
+     0.2237,
+     0.3789,
+     0.292,
+     0.024
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0231
+    },
+    "position": 12,
+    "games_back": 10.5
+   },
+   {
+    "team": "Washington Wizards",
+    "won": 10,
+    "lost": 19,
+    "pct": 0.3448,
+    "exp_wins": 26.4341,
+    "exp_losses": 55.5659,
+    "exp_position": 13.414,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0001,
+     0.0013,
+     0.006,
+     0.025,
+     0.1275,
+     0.2803,
+     0.5044,
+     0.0554
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0074
+    },
+    "position": 13,
+    "games_back": 11.0
+   },
+   {
+    "team": "Charlotte Hornets",
+    "won": 9,
+    "lost": 18,
+    "pct": 0.3333,
+    "exp_wins": 30.1827,
+    "exp_losses": 51.8173,
+    "exp_position": 12.1863,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0002,
+     0.0013,
+     0.0075,
+     0.019,
+     0.0518,
+     0.1381,
+     0.3908,
+     0.2659,
+     0.1194,
+     0.006
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0002,
+     "playin": 0.0796
+    },
+    "position": 14,
+    "games_back": 11.0
+   },
+   {
+    "team": "Milwaukee Bucks",
+    "won": 5,
+    "lost": 25,
+    "pct": 0.1667,
+    "exp_wins": 19.2706,
+    "exp_losses": 62.7294,
+    "exp_position": 14.899,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0001,
+     0.002,
+     0.0113,
+     0.072,
+     0.9146
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0
+    },
+    "position": 15,
+    "games_back": 16.5
+   }
+  ],
+  "West": [
+   {
+    "team": "San Antonio Spurs",
+    "won": 24,
+    "lost": 6,
+    "pct": 0.8,
+    "exp_wins": 62.4215,
+    "exp_losses": 19.5785,
+    "exp_position": 1.4353,
+    "positions": [
+     0.6745,
+     0.2315,
+     0.0793,
+     0.0137,
+     0.0009,
+     0.0001,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.6745,
+     "playoffs": 1.0,
+     "playin": 0.0
+    },
+    "position": 1,
+    "games_back": 0.0
+   },
+   {
+    "team": "Los Angeles Lakers",
+    "won": 22,
+    "lost": 6,
+    "pct": 0.7857,
+    "exp_wins": 59.103,
+    "exp_losses": 22.897,
+    "exp_position": 2.3319,
+    "positions": [
+     0.1992,
+     0.3919,
+     0.2998,
+     0.098,
+     0.0093,
+     0.0016,
+     0.0002,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.1992,
+     "playoffs": 0.9998,
+     "playin": 0.0002
+    },
+    "position": 2,
+    "games_back": 1.0
+   },
+   {
+    "team": "Houston Rockets",
+    "won": 21,
+    "lost": 8,
+    "pct": 0.7241,
+    "exp_wins": 57.9759,
+    "exp_losses": 24.0241,
+    "exp_position": 2.656,
+    "positions": [
+     0.1149,
+     0.3108,
+     0.4027,
+     0.1507,
+     0.0176,
+     0.0029,
+     0.0001,
+     0.0002,
+     0.0001,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.1149,
+     "playoffs": 0.9996,
+     "playin": 0.0004
+    },
+    "position": 3,
+    "games_back": 2.5
+   },
+   {
+    "team": "Minnesota Timberwolves",
+    "won": 20,
+    "lost": 9,
+    "pct": 0.6897,
+    "exp_wins": 53.9358,
+    "exp_losses": 28.0642,
+    "exp_position": 3.8937,
+    "positions": [
+     0.0113,
+     0.0641,
+     0.1984,
+     0.5541,
+     0.118,
+     0.0345,
+     0.0132,
+     0.0047,
+     0.0014,
+     0.0003,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0113,
+     "playoffs": 0.9804,
+     "playin": 0.0196
+    },
+    "position": 4,
+    "games_back": 3.5
+   },
+   {
+    "team": "Memphis Grizzlies",
+    "won": 19,
+    "lost": 11,
+    "pct": 0.6333,
+    "exp_wins": 46.2836,
+    "exp_losses": 35.7164,
+    "exp_position": 6.9404,
+    "positions": [
+     0.0,
+     0.0002,
+     0.0034,
+     0.0383,
+     0.1966,
+     0.2191,
+     0.1862,
+     0.1548,
+     0.1036,
+     0.071,
+     0.0268,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.4576,
+     "playin": 0.5156
+    },
+    "position": 5,
+    "games_back": 5.0
+   },
+   {
+    "team": "Portland Trail Blazers",
+    "won": 17,
+    "lost": 11,
+    "pct": 0.6071,
+    "exp_wins": 47.7172,
+    "exp_losses": 34.2828,
+    "exp_position": 6.2358,
+    "positions": [
+     0.0001,
+     0.0007,
+     0.0114,
+     0.0818,
+     0.3087,
+     0.2312,
+     0.1549,
+     0.1013,
+     0.0636,
+     0.0342,
+     0.0121,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0001,
+     "playoffs": 0.6339,
+     "playin": 0.354
+    },
+    "position": 6,
+    "games_back": 6.0
+   },
+   {
+    "team": "Dallas Mavericks",
+    "won": 16,
+    "lost": 11,
+    "pct": 0.5926,
+    "exp_wins": 45.4333,
+    "exp_losses": 36.5667,
+    "exp_position": 7.3827,
+    "positions": [
+     0.0,
+     0.0005,
+     0.0019,
+     0.0273,
+     0.1442,
+     0.1799,
+     0.1898,
+     0.1691,
+     0.1377,
+     0.1,
+     0.0495,
+     0.0001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.3538,
+     "playin": 0.5966
+    },
+    "position": 7,
+    "games_back": 6.5
+   },
+   {
+    "team": "Denver Nuggets",
+    "won": 14,
+    "lost": 12,
+    "pct": 0.5385,
+    "exp_wins": 42.6841,
+    "exp_losses": 39.3159,
+    "exp_position": 8.7622,
+    "positions": [
+     0.0,
+     0.0,
+     0.0001,
+     0.0061,
+     0.0408,
+     0.0769,
+     0.1177,
+     0.1576,
+     0.2012,
+     0.2193,
+     0.18,
+     0.0003,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.1239,
+     "playin": 0.6958
+    },
+    "position": 8,
+    "games_back": 8.0
+   },
+   {
+    "team": "Golden State Warriors",
+    "won": 15,
+    "lost": 13,
+    "pct": 0.5357,
+    "exp_wins": 40.1868,
+    "exp_losses": 41.8132,
+    "exp_position": 9.8668,
+    "positions": [
+     0.0,
+     0.0,
+     0.0001,
+     0.0011,
+     0.009,
+     0.0269,
+     0.0424,
+     0.0802,
+     0.15,
+     0.2271,
+     0.4621,
+     0.0011,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0371,
+     "playin": 0.4997
+    },
+    "position": 9,
+    "games_back": 8.0
+   },
+   {
+    "team": "Oklahoma City Thunder",
+    "won": 15,
+    "lost": 13,
+    "pct": 0.5357,
+    "exp_wins": 45.0988,
+    "exp_losses": 36.9012,
+    "exp_position": 7.5359,
+    "positions": [
+     0.0,
+     0.0003,
+     0.0028,
+     0.0246,
+     0.1242,
+     0.1663,
+     0.1871,
+     0.1804,
+     0.1464,
+     0.1077,
+     0.0602,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.3182,
+     "playin": 0.6216
+    },
+    "position": 10,
+    "games_back": 8.0
+   },
+   {
+    "team": "Phoenix Suns",
+    "won": 14,
+    "lost": 14,
+    "pct": 0.5,
+    "exp_wins": 42.2673,
+    "exp_losses": 39.7327,
+    "exp_position": 8.961,
+    "positions": [
+     0.0,
+     0.0,
+     0.0001,
+     0.0043,
+     0.0307,
+     0.0606,
+     0.1084,
+     0.1517,
+     0.196,
+     0.2403,
+     0.2078,
+     0.0001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0957,
+     "playin": 0.6964
+    },
+    "position": 11,
+    "games_back": 9.0
+   },
+   {
+    "team": "New Orleans Pelicans",
+    "won": 8,
+    "lost": 22,
+    "pct": 0.2667,
+    "exp_wins": 22.6661,
+    "exp_losses": 59.3339,
+    "exp_position": 13.3021,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0001,
+     0.0002,
+     0.2238,
+     0.3276,
+     0.37,
+     0.0783
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0001
+    },
+    "position": 12,
+    "games_back": 16.0
+   },
+   {
+    "team": "Utah Jazz",
+    "won": 7,
+    "lost": 23,
+    "pct": 0.2333,
+    "exp_wins": 24.6934,
+    "exp_losses": 57.3066,
+    "exp_position": 12.7409,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0007,
+     0.5014,
+     0.2875,
+     0.1771,
+     0.0333
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0
+    },
+    "position": 13,
+    "games_back": 17.0
+   },
+   {
+    "team": "LA Clippers",
+    "won": 5,
+    "lost": 22,
+    "pct": 0.1852,
+    "exp_wins": 23.0163,
+    "exp_losses": 58.9837,
+    "exp_position": 13.2163,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0006,
+     0.2629,
+     0.3406,
+     0.3114,
+     0.0845
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0
+    },
+    "position": 14,
+    "games_back": 17.5
+   },
+   {
+    "team": "Sacramento Kings",
+    "won": 4,
+    "lost": 23,
+    "pct": 0.1481,
+    "exp_wins": 17.17,
+    "exp_losses": 64.83,
+    "exp_position": 14.739,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0103,
+     0.0443,
+     0.1415,
+     0.8039
+    ],
+    "zones": {
+     "best": 0.0,
+     "playoffs": 0.0,
+     "playin": 0.0
+    },
+    "position": 15,
+    "games_back": 18.5
+   }
+  ]
+ },
+ "unknown_conference": [],
+ "table": [
+  {
+   "team": "Boston Celtics",
+   "won": 21,
+   "lost": 8,
+   "pct": 0.7241,
+   "exp_wins": 60.224,
+   "exp_losses": 21.776,
+   "exp_position": 1.0717,
+   "positions": [
+    0.9398,
+    0.0521,
+    0.0057,
+    0.0017,
+    0.0004,
+    0.0003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.9398,
+    "playoffs": 1.0,
+    "playin": 0.0
+   },
+   "position": 1,
+   "games_back": 0.0
+  },
+  {
+   "team": "Miami Heat",
+   "won": 19,
+   "lost": 9,
+   "pct": 0.6786,
+   "exp_wins": 52.0131,
+   "exp_losses": 29.9869,
+   "exp_position": 2.8593,
+   "positions": [
+    0.0419,
+    0.4869,
+    0.2206,
+    0.1328,
+    0.0712,
+    0.0335,
+    0.0116,
+    0.0011,
+    0.0004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0419,
+    "playoffs": 0.9869,
+    "playin": 0.0131
+   },
+   "position": 2,
+   "games_back": 1.5
+  },
+  {
+   "team": "Philadelphia 76ers",
+   "won": 19,
+   "lost": 9,
+   "pct": 0.6786,
+   "exp_wins": 46.6044,
+   "exp_losses": 35.3956,
+   "exp_position": 5.1608,
+   "positions": [
+    0.0022,
+    0.0544,
+    0.1075,
+    0.1646,
+    0.2209,
+    0.26,
+    0.1383,
+    0.0373,
+    0.011,
+    0.003,
+    0.0007,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0022,
+    "playoffs": 0.8096,
+    "playin": 0.1896
+   },
+   "position": 3,
+   "games_back": 1.5
+  },
+  {
+   "team": "Atlanta Hawks",
+   "won": 17,
+   "lost": 11,
+   "pct": 0.6071,
+   "exp_wins": 48.5084,
+   "exp_losses": 33.4916,
+   "exp_position": 4.2875,
+   "positions": [
+    0.0052,
+    0.1314,
+    0.2199,
+    0.217,
+    0.1868,
+    0.1491,
+    0.0687,
+    0.0167,
+    0.0037,
+    0.0012,
+    0.0002,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0052,
+    "playoffs": 0.9094,
+    "playin": 0.0903
+   },
+   "position": 4,
+   "games_back": 3.5
+  },
+  {
+   "team": "Detroit Pistons",
+   "won": 16,
+   "lost": 12,
+   "pct": 0.5714,
+   "exp_wins": 49.1179,
+   "exp_losses": 32.8821,
+   "exp_position": 4.0191,
+   "positions": [
+    0.0074,
+    0.1717,
+    0.2379,
+    0.2216,
+    0.1782,
+    0.1215,
+    0.0487,
+    0.0101,
+    0.0025,
+    0.0004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0074,
+    "playoffs": 0.9383,
+    "playin": 0.0617
+   },
+   "position": 5,
+   "games_back": 4.5
+  },
+  {
+   "team": "New York Knicks",
+   "won": 15,
+   "lost": 13,
+   "pct": 0.5357,
+   "exp_wins": 47.9132,
+   "exp_losses": 34.0868,
+   "exp_position": 4.5442,
+   "positions": [
+    0.0034,
+    0.0949,
+    0.1873,
+    0.2078,
+    0.22,
+    0.1775,
+    0.0861,
+    0.0183,
+    0.0034,
+    0.0011,
+    0.0002,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0034,
+    "playoffs": 0.8909,
+    "playin": 0.1089
+   },
+   "position": 6,
+   "games_back": 5.5
+  },
+  {
+   "team": "Orlando Magic",
+   "won": 14,
+   "lost": 13,
+   "pct": 0.5185,
+   "exp_wins": 42.9978,
+   "exp_losses": 39.0022,
+   "exp_position": 6.815,
+   "positions": [
+    0.0001,
+    0.0083,
+    0.0194,
+    0.0491,
+    0.0988,
+    0.1821,
+    0.3619,
+    0.1602,
+    0.0729,
+    0.0352,
+    0.0102,
+    0.0015,
+    0.0003,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0001,
+    "playoffs": 0.3578,
+    "playin": 0.6302
+   },
+   "position": 7,
+   "games_back": 6.0
+  },
+  {
+   "team": "Chicago Bulls",
+   "won": 12,
+   "lost": 16,
+   "pct": 0.4286,
+   "exp_wins": 35.5586,
+   "exp_losses": 46.4414,
+   "exp_position": 10.0808,
+   "positions": [
+    0.0,
+    0.0,
+    0.0003,
+    0.0,
+    0.0024,
+    0.006,
+    0.0347,
+    0.1106,
+    0.1767,
+    0.2396,
+    0.2853,
+    0.1047,
+    0.0326,
+    0.0071,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0087,
+    "playin": 0.5616
+   },
+   "position": 8,
+   "games_back": 8.5
+  },
+  {
+   "team": "Indiana Pacers",
+   "won": 12,
+   "lost": 16,
+   "pct": 0.4286,
+   "exp_wins": 37.4066,
+   "exp_losses": 44.5934,
+   "exp_position": 9.2764,
+   "positions": [
+    0.0,
+    0.0001,
+    0.0002,
+    0.0015,
+    0.0066,
+    0.0203,
+    0.0827,
+    0.2063,
+    0.233,
+    0.2263,
+    0.1633,
+    0.0485,
+    0.0096,
+    0.0016,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0287,
+    "playin": 0.7483
+   },
+   "position": 9,
+   "games_back": 8.5
+  },
+  {
+   "team": "Toronto Raptors",
+   "won": 12,
+   "lost": 16,
+   "pct": 0.4286,
+   "exp_wins": 38.0707,
+   "exp_losses": 43.9293,
+   "exp_position": 8.9883,
+   "positions": [
+    0.0,
+    0.0002,
+    0.0011,
+    0.003,
+    0.0102,
+    0.0326,
+    0.1035,
+    0.2478,
+    0.2322,
+    0.192,
+    0.1302,
+    0.0379,
+    0.0079,
+    0.0014,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0471,
+    "playin": 0.7755
+   },
+   "position": 10,
+   "games_back": 8.5
+  },
+  {
+   "team": "Cleveland Cavaliers",
+   "won": 12,
+   "lost": 17,
+   "pct": 0.4138,
+   "exp_wins": 36.9788,
+   "exp_losses": 45.0212,
+   "exp_position": 9.4763,
+   "positions": [
+    0.0,
+    0.0,
+    0.0001,
+    0.0009,
+    0.0045,
+    0.0169,
+    0.0621,
+    0.1825,
+    0.239,
+    0.2271,
+    0.1884,
+    0.0632,
+    0.0132,
+    0.0021,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0224,
+    "playin": 0.7107
+   },
+   "position": 11,
+   "games_back": 9.0
+  },
+  {
+   "team": "Brooklyn Nets",
+   "won": 10,
+   "lost": 18,
+   "pct": 0.3571,
+   "exp_wins": 28.066,
+   "exp_losses": 53.934,
+   "exp_position": 12.9213,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0004,
+    0.0015,
+    0.0049,
+    0.0163,
+    0.0583,
+    0.2237,
+    0.3789,
+    0.292,
+    0.024
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0231
+   },
+   "position": 12,
+   "games_back": 10.5
+  },
+  {
+   "team": "Washington Wizards",
+   "won": 10,
+   "lost": 19,
+   "pct": 0.3448,
+   "exp_wins": 26.4341,
+   "exp_losses": 55.5659,
+   "exp_position": 13.414,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0013,
+    0.006,
+    0.025,
+    0.1275,
+    0.2803,
+    0.5044,
+    0.0554
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0074
+   },
+   "position": 13,
+   "games_back": 11.0
+  },
+  {
+   "team": "Charlotte Hornets",
+   "won": 9,
+   "lost": 18,
+   "pct": 0.3333,
+   "exp_wins": 30.1827,
+   "exp_losses": 51.8173,
+   "exp_position": 12.1863,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002,
+    0.0013,
+    0.0075,
+    0.019,
+    0.0518,
+    0.1381,
+    0.3908,
+    0.2659,
+    0.1194,
+    0.006
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0002,
+    "playin": 0.0796
+   },
+   "position": 14,
+   "games_back": 11.0
+  },
+  {
+   "team": "Milwaukee Bucks",
+   "won": 5,
+   "lost": 25,
+   "pct": 0.1667,
+   "exp_wins": 19.2706,
+   "exp_losses": 62.7294,
+   "exp_position": 14.899,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.002,
+    0.0113,
+    0.072,
+    0.9146
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0
+   },
+   "position": 15,
+   "games_back": 16.5
+  },
+  {
+   "team": "San Antonio Spurs",
+   "won": 24,
+   "lost": 6,
+   "pct": 0.8,
+   "exp_wins": 62.4215,
+   "exp_losses": 19.5785,
+   "exp_position": 1.4353,
+   "positions": [
+    0.6745,
+    0.2315,
+    0.0793,
+    0.0137,
+    0.0009,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.6745,
+    "playoffs": 1.0,
+    "playin": 0.0
+   },
+   "position": 1,
+   "games_back": 0.0
+  },
+  {
+   "team": "Los Angeles Lakers",
+   "won": 22,
+   "lost": 6,
+   "pct": 0.7857,
+   "exp_wins": 59.103,
+   "exp_losses": 22.897,
+   "exp_position": 2.3319,
+   "positions": [
+    0.1992,
+    0.3919,
+    0.2998,
+    0.098,
+    0.0093,
+    0.0016,
+    0.0002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.1992,
+    "playoffs": 0.9998,
+    "playin": 0.0002
+   },
+   "position": 2,
+   "games_back": 1.0
+  },
+  {
+   "team": "Houston Rockets",
+   "won": 21,
+   "lost": 8,
+   "pct": 0.7241,
+   "exp_wins": 57.9759,
+   "exp_losses": 24.0241,
+   "exp_position": 2.656,
+   "positions": [
+    0.1149,
+    0.3108,
+    0.4027,
+    0.1507,
+    0.0176,
+    0.0029,
+    0.0001,
+    0.0002,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.1149,
+    "playoffs": 0.9996,
+    "playin": 0.0004
+   },
+   "position": 3,
+   "games_back": 2.5
+  },
+  {
+   "team": "Minnesota Timberwolves",
+   "won": 20,
+   "lost": 9,
+   "pct": 0.6897,
+   "exp_wins": 53.9358,
+   "exp_losses": 28.0642,
+   "exp_position": 3.8937,
+   "positions": [
+    0.0113,
+    0.0641,
+    0.1984,
+    0.5541,
+    0.118,
+    0.0345,
+    0.0132,
+    0.0047,
+    0.0014,
+    0.0003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0113,
+    "playoffs": 0.9804,
+    "playin": 0.0196
+   },
+   "position": 4,
+   "games_back": 3.5
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "won": 19,
+   "lost": 11,
+   "pct": 0.6333,
+   "exp_wins": 46.2836,
+   "exp_losses": 35.7164,
+   "exp_position": 6.9404,
+   "positions": [
+    0.0,
+    0.0002,
+    0.0034,
+    0.0383,
+    0.1966,
+    0.2191,
+    0.1862,
+    0.1548,
+    0.1036,
+    0.071,
+    0.0268,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.4576,
+    "playin": 0.5156
+   },
+   "position": 5,
+   "games_back": 5.0
+  },
+  {
+   "team": "Portland Trail Blazers",
+   "won": 17,
+   "lost": 11,
+   "pct": 0.6071,
+   "exp_wins": 47.7172,
+   "exp_losses": 34.2828,
+   "exp_position": 6.2358,
+   "positions": [
+    0.0001,
+    0.0007,
+    0.0114,
+    0.0818,
+    0.3087,
+    0.2312,
+    0.1549,
+    0.1013,
+    0.0636,
+    0.0342,
+    0.0121,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0001,
+    "playoffs": 0.6339,
+    "playin": 0.354
+   },
+   "position": 6,
+   "games_back": 6.0
+  },
+  {
+   "team": "Dallas Mavericks",
+   "won": 16,
+   "lost": 11,
+   "pct": 0.5926,
+   "exp_wins": 45.4333,
+   "exp_losses": 36.5667,
+   "exp_position": 7.3827,
+   "positions": [
+    0.0,
+    0.0005,
+    0.0019,
+    0.0273,
+    0.1442,
+    0.1799,
+    0.1898,
+    0.1691,
+    0.1377,
+    0.1,
+    0.0495,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.3538,
+    "playin": 0.5966
+   },
+   "position": 7,
+   "games_back": 6.5
+  },
+  {
+   "team": "Denver Nuggets",
+   "won": 14,
+   "lost": 12,
+   "pct": 0.5385,
+   "exp_wins": 42.6841,
+   "exp_losses": 39.3159,
+   "exp_position": 8.7622,
+   "positions": [
+    0.0,
+    0.0,
+    0.0001,
+    0.0061,
+    0.0408,
+    0.0769,
+    0.1177,
+    0.1576,
+    0.2012,
+    0.2193,
+    0.18,
+    0.0003,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.1239,
+    "playin": 0.6958
+   },
+   "position": 8,
+   "games_back": 8.0
+  },
+  {
+   "team": "Golden State Warriors",
+   "won": 15,
+   "lost": 13,
+   "pct": 0.5357,
+   "exp_wins": 40.1868,
+   "exp_losses": 41.8132,
+   "exp_position": 9.8668,
+   "positions": [
+    0.0,
+    0.0,
+    0.0001,
+    0.0011,
+    0.009,
+    0.0269,
+    0.0424,
+    0.0802,
+    0.15,
+    0.2271,
+    0.4621,
+    0.0011,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0371,
+    "playin": 0.4997
+   },
+   "position": 9,
+   "games_back": 8.0
+  },
+  {
+   "team": "Oklahoma City Thunder",
+   "won": 15,
+   "lost": 13,
+   "pct": 0.5357,
+   "exp_wins": 45.0988,
+   "exp_losses": 36.9012,
+   "exp_position": 7.5359,
+   "positions": [
+    0.0,
+    0.0003,
+    0.0028,
+    0.0246,
+    0.1242,
+    0.1663,
+    0.1871,
+    0.1804,
+    0.1464,
+    0.1077,
+    0.0602,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.3182,
+    "playin": 0.6216
+   },
+   "position": 10,
+   "games_back": 8.0
+  },
+  {
+   "team": "Phoenix Suns",
+   "won": 14,
+   "lost": 14,
+   "pct": 0.5,
+   "exp_wins": 42.2673,
+   "exp_losses": 39.7327,
+   "exp_position": 8.961,
+   "positions": [
+    0.0,
+    0.0,
+    0.0001,
+    0.0043,
+    0.0307,
+    0.0606,
+    0.1084,
+    0.1517,
+    0.196,
+    0.2403,
+    0.2078,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0957,
+    "playin": 0.6964
+   },
+   "position": 11,
+   "games_back": 9.0
+  },
+  {
+   "team": "New Orleans Pelicans",
+   "won": 8,
+   "lost": 22,
+   "pct": 0.2667,
+   "exp_wins": 22.6661,
+   "exp_losses": 59.3339,
+   "exp_position": 13.3021,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0002,
+    0.2238,
+    0.3276,
+    0.37,
+    0.0783
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0001
+   },
+   "position": 12,
+   "games_back": 16.0
+  },
+  {
+   "team": "Utah Jazz",
+   "won": 7,
+   "lost": 23,
+   "pct": 0.2333,
+   "exp_wins": 24.6934,
+   "exp_losses": 57.3066,
+   "exp_position": 12.7409,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0007,
+    0.5014,
+    0.2875,
+    0.1771,
+    0.0333
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0
+   },
+   "position": 13,
+   "games_back": 17.0
+  },
+  {
+   "team": "LA Clippers",
+   "won": 5,
+   "lost": 22,
+   "pct": 0.1852,
+   "exp_wins": 23.0163,
+   "exp_losses": 58.9837,
+   "exp_position": 13.2163,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0006,
+    0.2629,
+    0.3406,
+    0.3114,
+    0.0845
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0
+   },
+   "position": 14,
+   "games_back": 17.5
+  },
+  {
+   "team": "Sacramento Kings",
+   "won": 4,
+   "lost": 23,
+   "pct": 0.1481,
+   "exp_wins": 17.17,
+   "exp_losses": 64.83,
+   "exp_position": 14.739,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0103,
+    0.0443,
+    0.1415,
+    0.8039
+   ],
+   "zones": {
+    "best": 0.0,
+    "playoffs": 0.0,
+    "playin": 0.0
+   },
+   "position": 15,
+   "games_back": 18.5
+  }
+ ],
+ "previous": null,
+ "history": [
+  {
+   "date": "2026-12-21",
+   "teams": {
+    "Boston Celtics": {
+     "exp_points": 60.224,
+     "position": 1,
+     "zones": {
+      "best": 0.9398,
+      "playoffs": 1.0,
+      "playin": 0.0
+     }
+    },
+    "Miami Heat": {
+     "exp_points": 52.0131,
+     "position": 2,
+     "zones": {
+      "best": 0.0419,
+      "playoffs": 0.9869,
+      "playin": 0.0131
+     }
+    },
+    "Philadelphia 76ers": {
+     "exp_points": 46.6044,
+     "position": 3,
+     "zones": {
+      "best": 0.0022,
+      "playoffs": 0.8096,
+      "playin": 0.1896
+     }
+    },
+    "Atlanta Hawks": {
+     "exp_points": 48.5084,
+     "position": 4,
+     "zones": {
+      "best": 0.0052,
+      "playoffs": 0.9094,
+      "playin": 0.0903
+     }
+    },
+    "Detroit Pistons": {
+     "exp_points": 49.1179,
+     "position": 5,
+     "zones": {
+      "best": 0.0074,
+      "playoffs": 0.9383,
+      "playin": 0.0617
+     }
+    },
+    "New York Knicks": {
+     "exp_points": 47.9132,
+     "position": 6,
+     "zones": {
+      "best": 0.0034,
+      "playoffs": 0.8909,
+      "playin": 0.1089
+     }
+    },
+    "Orlando Magic": {
+     "exp_points": 42.9978,
+     "position": 7,
+     "zones": {
+      "best": 0.0001,
+      "playoffs": 0.3578,
+      "playin": 0.6302
+     }
+    },
+    "Chicago Bulls": {
+     "exp_points": 35.5586,
+     "position": 8,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0087,
+      "playin": 0.5616
+     }
+    },
+    "Indiana Pacers": {
+     "exp_points": 37.4066,
+     "position": 9,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0287,
+      "playin": 0.7483
+     }
+    },
+    "Toronto Raptors": {
+     "exp_points": 38.0707,
+     "position": 10,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0471,
+      "playin": 0.7755
+     }
+    },
+    "Cleveland Cavaliers": {
+     "exp_points": 36.9788,
+     "position": 11,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0224,
+      "playin": 0.7107
+     }
+    },
+    "Brooklyn Nets": {
+     "exp_points": 28.066,
+     "position": 12,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0231
+     }
+    },
+    "Washington Wizards": {
+     "exp_points": 26.4341,
+     "position": 13,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0074
+     }
+    },
+    "Charlotte Hornets": {
+     "exp_points": 30.1827,
+     "position": 14,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0002,
+      "playin": 0.0796
+     }
+    },
+    "Milwaukee Bucks": {
+     "exp_points": 19.2706,
+     "position": 15,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    },
+    "San Antonio Spurs": {
+     "exp_points": 62.4215,
+     "position": 1,
+     "zones": {
+      "best": 0.6745,
+      "playoffs": 1.0,
+      "playin": 0.0
+     }
+    },
+    "Los Angeles Lakers": {
+     "exp_points": 59.103,
+     "position": 2,
+     "zones": {
+      "best": 0.1992,
+      "playoffs": 0.9998,
+      "playin": 0.0002
+     }
+    },
+    "Houston Rockets": {
+     "exp_points": 57.9759,
+     "position": 3,
+     "zones": {
+      "best": 0.1149,
+      "playoffs": 0.9996,
+      "playin": 0.0004
+     }
+    },
+    "Minnesota Timberwolves": {
+     "exp_points": 53.9358,
+     "position": 4,
+     "zones": {
+      "best": 0.0113,
+      "playoffs": 0.9804,
+      "playin": 0.0196
+     }
+    },
+    "Memphis Grizzlies": {
+     "exp_points": 46.2836,
+     "position": 5,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.4576,
+      "playin": 0.5156
+     }
+    },
+    "Portland Trail Blazers": {
+     "exp_points": 47.7172,
+     "position": 6,
+     "zones": {
+      "best": 0.0001,
+      "playoffs": 0.6339,
+      "playin": 0.354
+     }
+    },
+    "Dallas Mavericks": {
+     "exp_points": 45.4333,
+     "position": 7,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.3538,
+      "playin": 0.5966
+     }
+    },
+    "Denver Nuggets": {
+     "exp_points": 42.6841,
+     "position": 8,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.1239,
+      "playin": 0.6958
+     }
+    },
+    "Golden State Warriors": {
+     "exp_points": 40.1868,
+     "position": 9,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0371,
+      "playin": 0.4997
+     }
+    },
+    "Oklahoma City Thunder": {
+     "exp_points": 45.0988,
+     "position": 10,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.3182,
+      "playin": 0.6216
+     }
+    },
+    "Phoenix Suns": {
+     "exp_points": 42.2673,
+     "position": 11,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0957,
+      "playin": 0.6964
+     }
+    },
+    "New Orleans Pelicans": {
+     "exp_points": 22.6661,
+     "position": 12,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0001
+     }
+    },
+    "Utah Jazz": {
+     "exp_points": 24.6934,
+     "position": 13,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    },
+    "LA Clippers": {
+     "exp_points": 23.0163,
+     "position": 14,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    },
+    "Sacramento Kings": {
+     "exp_points": 17.17,
+     "position": 15,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

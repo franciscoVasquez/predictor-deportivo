@@ -1,0 +1,1222 @@
+{
+ "league": "I1",
+ "name": "Serie A",
+ "kind": "football",
+ "generated_at": "2026-12-21T13:11:19Z",
+ "simulations": 10000,
+ "seed": 2026,
+ "remaining": 220,
+ "tiebreak": "head_to_head",
+ "zones": [
+  {
+   "key": "title",
+   "first": 1,
+   "last": 1
+  },
+  {
+   "key": "ucl",
+   "first": 1,
+   "last": 4
+  },
+  {
+   "key": "europe",
+   "first": 5,
+   "last": 6
+  },
+  {
+   "key": "relegation",
+   "first": 18,
+   "last": 20
+  }
+ ],
+ "table": [
+  {
+   "position": 1,
+   "team": "Lazio",
+   "played": 16,
+   "won": 13,
+   "drawn": 3,
+   "lost": 0,
+   "gf": 40,
+   "ga": 15,
+   "gd": 25,
+   "points": 42,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "W",
+    "W"
+   ],
+   "exp_points": 76.778,
+   "exp_position": 3.1976,
+   "positions": [
+    0.1289,
+    0.2491,
+    0.2296,
+    0.189,
+    0.1267,
+    0.0544,
+    0.0149,
+    0.0054,
+    0.0017,
+    0.0003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.1289,
+    "ucl": 0.7966,
+    "europe": 0.1811,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 2,
+   "team": "Inter",
+   "played": 16,
+   "won": 11,
+   "drawn": 4,
+   "lost": 1,
+   "gf": 48,
+   "ga": 25,
+   "gd": 23,
+   "points": 37,
+   "form": [
+    "W",
+    "D",
+    "D",
+    "W",
+    "D"
+   ],
+   "exp_points": 83.8699,
+   "exp_position": 1.57,
+   "positions": [
+    0.6596,
+    0.1963,
+    0.0848,
+    0.0386,
+    0.0159,
+    0.0041,
+    0.0007,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.6596,
+    "ucl": 0.9793,
+    "europe": 0.02,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 3,
+   "team": "Milan",
+   "played": 16,
+   "won": 10,
+   "drawn": 5,
+   "lost": 1,
+   "gf": 32,
+   "ga": 16,
+   "gd": 16,
+   "points": 35,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "W",
+    "W"
+   ],
+   "exp_points": 73.0986,
+   "exp_position": 4.1808,
+   "positions": [
+    0.043,
+    0.1258,
+    0.1848,
+    0.221,
+    0.2211,
+    0.1276,
+    0.0479,
+    0.0198,
+    0.0071,
+    0.0018,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.043,
+    "ucl": 0.5746,
+    "europe": 0.3487,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 4,
+   "team": "Roma",
+   "played": 16,
+   "won": 10,
+   "drawn": 3,
+   "lost": 3,
+   "gf": 41,
+   "ga": 17,
+   "gd": 24,
+   "points": 33,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "exp_points": 75.9057,
+   "exp_position": 3.2873,
+   "positions": [
+    0.1071,
+    0.2459,
+    0.2363,
+    0.1944,
+    0.1341,
+    0.0553,
+    0.0183,
+    0.0062,
+    0.0021,
+    0.0003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.1071,
+    "ucl": 0.7837,
+    "europe": 0.1894,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 5,
+   "team": "Como",
+   "played": 16,
+   "won": 10,
+   "drawn": 3,
+   "lost": 3,
+   "gf": 26,
+   "ga": 14,
+   "gd": 12,
+   "points": 33,
+   "form": [
+    "D",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "exp_points": 74.2666,
+   "exp_position": 3.878,
+   "positions": [
+    0.0575,
+    0.1625,
+    0.2111,
+    0.2232,
+    0.1901,
+    0.0983,
+    0.0376,
+    0.0126,
+    0.0059,
+    0.0012,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0575,
+    "ucl": 0.6543,
+    "europe": 0.2884,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 6,
+   "team": "Juventus",
+   "played": 16,
+   "won": 8,
+   "drawn": 3,
+   "lost": 5,
+   "gf": 27,
+   "ga": 17,
+   "gd": 10,
+   "points": 27,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "L",
+    "W"
+   ],
+   "exp_points": 66.0994,
+   "exp_position": 6.1694,
+   "positions": [
+    0.0033,
+    0.017,
+    0.0397,
+    0.0886,
+    0.1731,
+    0.2908,
+    0.183,
+    0.1083,
+    0.0652,
+    0.0276,
+    0.0029,
+    0.0004,
+    0.0,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0033,
+    "ucl": 0.1486,
+    "europe": 0.4639,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 7,
+   "team": "Frosinone",
+   "played": 16,
+   "won": 8,
+   "drawn": 3,
+   "lost": 5,
+   "gf": 37,
+   "ga": 32,
+   "gd": 5,
+   "points": 27,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "W",
+    "L"
+   ],
+   "exp_points": 57.8806,
+   "exp_position": 8.6357,
+   "positions": [
+    0.0002,
+    0.0004,
+    0.002,
+    0.0076,
+    0.0224,
+    0.0654,
+    0.1427,
+    0.1917,
+    0.2339,
+    0.251,
+    0.059,
+    0.0153,
+    0.0059,
+    0.0016,
+    0.0004,
+    0.0001,
+    0.0003,
+    0.0,
+    0.0001,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0002,
+    "ucl": 0.0102,
+    "europe": 0.0878,
+    "relegation": 0.0001
+   }
+  },
+  {
+   "position": 8,
+   "team": "Bologna",
+   "played": 16,
+   "won": 7,
+   "drawn": 4,
+   "lost": 5,
+   "gf": 22,
+   "ga": 18,
+   "gd": 4,
+   "points": 25,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "D",
+    "D"
+   ],
+   "exp_points": 58.082,
+   "exp_position": 8.5481,
+   "positions": [
+    0.0002,
+    0.0002,
+    0.0024,
+    0.0085,
+    0.0229,
+    0.0722,
+    0.1475,
+    0.2053,
+    0.2379,
+    0.2252,
+    0.0532,
+    0.0165,
+    0.0053,
+    0.002,
+    0.0007,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0002,
+    "ucl": 0.0113,
+    "europe": 0.0951,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 9,
+   "team": "Atalanta",
+   "played": 16,
+   "won": 6,
+   "drawn": 5,
+   "lost": 5,
+   "gf": 30,
+   "ga": 29,
+   "gd": 1,
+   "points": 23,
+   "form": [
+    "D",
+    "W",
+    "D",
+    "W",
+    "D"
+   ],
+   "exp_points": 58.9377,
+   "exp_position": 8.3057,
+   "positions": [
+    0.0001,
+    0.0007,
+    0.0021,
+    0.0099,
+    0.0336,
+    0.0903,
+    0.1697,
+    0.2184,
+    0.22,
+    0.1978,
+    0.0427,
+    0.0085,
+    0.0041,
+    0.0015,
+    0.0003,
+    0.0002,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0001,
+    "ucl": 0.0128,
+    "europe": 0.1239,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 10,
+   "team": "Napoli",
+   "played": 16,
+   "won": 5,
+   "drawn": 6,
+   "lost": 5,
+   "gf": 22,
+   "ga": 18,
+   "gd": 4,
+   "points": 21,
+   "form": [
+    "D",
+    "D",
+    "L",
+    "D",
+    "W"
+   ],
+   "exp_points": 60.8379,
+   "exp_position": 7.6849,
+   "positions": [
+    0.0001,
+    0.0021,
+    0.0072,
+    0.0191,
+    0.0598,
+    0.1409,
+    0.2329,
+    0.2187,
+    0.1764,
+    0.1121,
+    0.0232,
+    0.0047,
+    0.0015,
+    0.0009,
+    0.0004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0001,
+    "ucl": 0.0285,
+    "europe": 0.2007,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 11,
+   "team": "Torino",
+   "played": 16,
+   "won": 5,
+   "drawn": 4,
+   "lost": 7,
+   "gf": 22,
+   "ga": 25,
+   "gd": -3,
+   "points": 19,
+   "form": [
+    "W",
+    "D",
+    "D",
+    "L",
+    "L"
+   ],
+   "exp_points": 44.3701,
+   "exp_position": 12.5487,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0002,
+    0.0004,
+    0.0027,
+    0.0073,
+    0.0218,
+    0.0712,
+    0.2633,
+    0.2047,
+    0.1455,
+    0.1093,
+    0.0728,
+    0.0498,
+    0.0289,
+    0.0148,
+    0.0055,
+    0.0017
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0001,
+    "europe": 0.0006,
+    "relegation": 0.022
+   }
+  },
+  {
+   "position": 12,
+   "team": "Monza",
+   "played": 16,
+   "won": 6,
+   "drawn": 1,
+   "lost": 9,
+   "gf": 26,
+   "ga": 31,
+   "gd": -5,
+   "points": 19,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "exp_points": 40.4519,
+   "exp_position": 14.1606,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0004,
+    0.0013,
+    0.0042,
+    0.0223,
+    0.1109,
+    0.144,
+    0.1476,
+    0.1393,
+    0.1325,
+    0.1151,
+    0.0885,
+    0.057,
+    0.0279,
+    0.009
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.0939
+   }
+  },
+  {
+   "position": 13,
+   "team": "Cagliari",
+   "played": 16,
+   "won": 5,
+   "drawn": 2,
+   "lost": 9,
+   "gf": 11,
+   "ga": 22,
+   "gd": -11,
+   "points": 17,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "L",
+    "L"
+   ],
+   "exp_points": 40.0477,
+   "exp_position": 14.3581,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0003,
+    0.0014,
+    0.0053,
+    0.0165,
+    0.0942,
+    0.1317,
+    0.1524,
+    0.1389,
+    0.1367,
+    0.1215,
+    0.0873,
+    0.0645,
+    0.0359,
+    0.0134
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.1138
+   }
+  },
+  {
+   "position": 14,
+   "team": "Genoa",
+   "played": 16,
+   "won": 5,
+   "drawn": 2,
+   "lost": 9,
+   "gf": 15,
+   "ga": 27,
+   "gd": -12,
+   "points": 17,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "L",
+    "W"
+   ],
+   "exp_points": 42.0324,
+   "exp_position": 13.554,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0012,
+    0.0022,
+    0.0108,
+    0.0381,
+    0.1552,
+    0.1763,
+    0.1564,
+    0.1361,
+    0.1095,
+    0.088,
+    0.0625,
+    0.0393,
+    0.0186,
+    0.0057
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0001,
+    "relegation": 0.0636
+   }
+  },
+  {
+   "position": 15,
+   "team": "Sassuolo",
+   "played": 16,
+   "won": 4,
+   "drawn": 3,
+   "lost": 9,
+   "gf": 22,
+   "ga": 34,
+   "gd": -12,
+   "points": 15,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "D",
+    "L"
+   ],
+   "exp_points": 37.3349,
+   "exp_position": 15.5167,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0,
+    0.0002,
+    0.0019,
+    0.0072,
+    0.0443,
+    0.0786,
+    0.097,
+    0.1263,
+    0.1338,
+    0.1324,
+    0.1374,
+    0.1125,
+    0.0865,
+    0.0418
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0001,
+    "relegation": 0.2408
+   }
+  },
+  {
+   "position": 16,
+   "team": "Lecce",
+   "played": 16,
+   "won": 4,
+   "drawn": 1,
+   "lost": 11,
+   "gf": 15,
+   "ga": 33,
+   "gd": -18,
+   "points": 13,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 32.7856,
+   "exp_position": 17.4482,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.0079,
+    0.0179,
+    0.034,
+    0.0504,
+    0.0712,
+    0.1015,
+    0.1453,
+    0.1871,
+    0.215,
+    0.1687
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.5708
+   }
+  },
+  {
+   "position": 17,
+   "team": "Udinese",
+   "played": 16,
+   "won": 3,
+   "drawn": 3,
+   "lost": 10,
+   "gf": 18,
+   "ga": 33,
+   "gd": -15,
+   "points": 12,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "D"
+   ],
+   "exp_points": 35.2942,
+   "exp_position": 16.3313,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0009,
+    0.0029,
+    0.0252,
+    0.043,
+    0.0723,
+    0.0895,
+    0.1133,
+    0.1349,
+    0.1545,
+    0.1572,
+    0.1307,
+    0.0755
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.3634
+   }
+  },
+  {
+   "position": 18,
+   "team": "Fiorentina",
+   "played": 16,
+   "won": 3,
+   "drawn": 3,
+   "lost": 10,
+   "gf": 21,
+   "ga": 34,
+   "gd": -13,
+   "points": 12,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 40.111,
+   "exp_position": 14.2337,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0001,
+    0.0002,
+    0.0011,
+    0.0049,
+    0.0231,
+    0.1095,
+    0.139,
+    0.1436,
+    0.1419,
+    0.1281,
+    0.1158,
+    0.0835,
+    0.0599,
+    0.0346,
+    0.0146
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0002,
+    "relegation": 0.1091
+   }
+  },
+  {
+   "position": 19,
+   "team": "Venezia",
+   "played": 16,
+   "won": 3,
+   "drawn": 2,
+   "lost": 11,
+   "gf": 11,
+   "ga": 28,
+   "gd": -17,
+   "points": 11,
+   "form": [
+    "L",
+    "D",
+    "W",
+    "D",
+    "L"
+   ],
+   "exp_points": 28.5034,
+   "exp_position": 18.8342,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0014,
+    0.0034,
+    0.0066,
+    0.0134,
+    0.0246,
+    0.0417,
+    0.0756,
+    0.1253,
+    0.2322,
+    0.4758
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.8333
+   }
+  },
+  {
+   "position": 20,
+   "team": "Parma",
+   "played": 16,
+   "won": 3,
+   "drawn": 2,
+   "lost": 11,
+   "gf": 12,
+   "ga": 30,
+   "gd": -18,
+   "points": 11,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "L",
+    "L"
+   ],
+   "exp_points": 32.2637,
+   "exp_position": 17.557,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0004,
+    0.007,
+    0.016,
+    0.0278,
+    0.0488,
+    0.0757,
+    0.099,
+    0.1361,
+    0.1824,
+    0.213,
+    0.1938
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.5892
+   }
+  }
+ ],
+ "previous": null,
+ "history": [
+  {
+   "date": "2026-12-21",
+   "teams": {
+    "Lazio": {
+     "exp_points": 76.778,
+     "position": 1,
+     "zones": {
+      "title": 0.1289,
+      "ucl": 0.7966,
+      "europe": 0.1811,
+      "relegation": 0.0
+     }
+    },
+    "Inter": {
+     "exp_points": 83.8699,
+     "position": 2,
+     "zones": {
+      "title": 0.6596,
+      "ucl": 0.9793,
+      "europe": 0.02,
+      "relegation": 0.0
+     }
+    },
+    "Milan": {
+     "exp_points": 73.0986,
+     "position": 3,
+     "zones": {
+      "title": 0.043,
+      "ucl": 0.5746,
+      "europe": 0.3487,
+      "relegation": 0.0
+     }
+    },
+    "Roma": {
+     "exp_points": 75.9057,
+     "position": 4,
+     "zones": {
+      "title": 0.1071,
+      "ucl": 0.7837,
+      "europe": 0.1894,
+      "relegation": 0.0
+     }
+    },
+    "Como": {
+     "exp_points": 74.2666,
+     "position": 5,
+     "zones": {
+      "title": 0.0575,
+      "ucl": 0.6543,
+      "europe": 0.2884,
+      "relegation": 0.0
+     }
+    },
+    "Juventus": {
+     "exp_points": 66.0994,
+     "position": 6,
+     "zones": {
+      "title": 0.0033,
+      "ucl": 0.1486,
+      "europe": 0.4639,
+      "relegation": 0.0
+     }
+    },
+    "Frosinone": {
+     "exp_points": 57.8806,
+     "position": 7,
+     "zones": {
+      "title": 0.0002,
+      "ucl": 0.0102,
+      "europe": 0.0878,
+      "relegation": 0.0001
+     }
+    },
+    "Bologna": {
+     "exp_points": 58.082,
+     "position": 8,
+     "zones": {
+      "title": 0.0002,
+      "ucl": 0.0113,
+      "europe": 0.0951,
+      "relegation": 0.0
+     }
+    },
+    "Atalanta": {
+     "exp_points": 58.9377,
+     "position": 9,
+     "zones": {
+      "title": 0.0001,
+      "ucl": 0.0128,
+      "europe": 0.1239,
+      "relegation": 0.0
+     }
+    },
+    "Napoli": {
+     "exp_points": 60.8379,
+     "position": 10,
+     "zones": {
+      "title": 0.0001,
+      "ucl": 0.0285,
+      "europe": 0.2007,
+      "relegation": 0.0
+     }
+    },
+    "Torino": {
+     "exp_points": 44.3701,
+     "position": 11,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0001,
+      "europe": 0.0006,
+      "relegation": 0.022
+     }
+    },
+    "Monza": {
+     "exp_points": 40.4519,
+     "position": 12,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.0939
+     }
+    },
+    "Cagliari": {
+     "exp_points": 40.0477,
+     "position": 13,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.1138
+     }
+    },
+    "Genoa": {
+     "exp_points": 42.0324,
+     "position": 14,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0001,
+      "relegation": 0.0636
+     }
+    },
+    "Sassuolo": {
+     "exp_points": 37.3349,
+     "position": 15,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0001,
+      "relegation": 0.2408
+     }
+    },
+    "Lecce": {
+     "exp_points": 32.7856,
+     "position": 16,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.5708
+     }
+    },
+    "Udinese": {
+     "exp_points": 35.2942,
+     "position": 17,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.3634
+     }
+    },
+    "Fiorentina": {
+     "exp_points": 40.111,
+     "position": 18,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0002,
+      "relegation": 0.1091
+     }
+    },
+    "Venezia": {
+     "exp_points": 28.5034,
+     "position": 19,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.8333
+     }
+    },
+    "Parma": {
+     "exp_points": 32.2637,
+     "position": 20,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.5892
+     }
+    }
+   }
+  }
+ ]
+}

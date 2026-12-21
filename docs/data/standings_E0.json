@@ -1,0 +1,1222 @@
+{
+ "league": "E0",
+ "name": "Premier League",
+ "kind": "football",
+ "generated_at": "2026-12-21T13:11:19Z",
+ "simulations": 10000,
+ "seed": 2026,
+ "remaining": 221,
+ "tiebreak": "goal_difference",
+ "zones": [
+  {
+   "key": "title",
+   "first": 1,
+   "last": 1
+  },
+  {
+   "key": "ucl",
+   "first": 1,
+   "last": 4
+  },
+  {
+   "key": "europe",
+   "first": 5,
+   "last": 7
+  },
+  {
+   "key": "relegation",
+   "first": 18,
+   "last": 20
+  }
+ ],
+ "table": [
+  {
+   "position": 1,
+   "team": "Arsenal",
+   "played": 16,
+   "won": 11,
+   "drawn": 4,
+   "lost": 1,
+   "gf": 28,
+   "ga": 14,
+   "gd": 14,
+   "points": 37,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "D"
+   ],
+   "exp_points": 83.9933,
+   "exp_position": 1.1733,
+   "positions": [
+    0.8524,
+    0.1264,
+    0.0175,
+    0.0029,
+    0.0008,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.8524,
+    "ucl": 0.9992,
+    "europe": 0.0008,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 2,
+   "team": "Man City",
+   "played": 16,
+   "won": 9,
+   "drawn": 4,
+   "lost": 3,
+   "gf": 32,
+   "ga": 21,
+   "gd": 11,
+   "points": 31,
+   "form": [
+    "W",
+    "D",
+    "D",
+    "W",
+    "D"
+   ],
+   "exp_points": 74.7382,
+   "exp_position": 2.371,
+   "positions": [
+    0.1207,
+    0.5683,
+    0.1938,
+    0.0763,
+    0.0267,
+    0.0091,
+    0.003,
+    0.0012,
+    0.0006,
+    0.0003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.1207,
+    "ucl": 0.9591,
+    "europe": 0.0388,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 3,
+   "team": "Brighton",
+   "played": 16,
+   "won": 9,
+   "drawn": 3,
+   "lost": 4,
+   "gf": 32,
+   "ga": 11,
+   "gd": 21,
+   "points": 30,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "L"
+   ],
+   "exp_points": 66.7565,
+   "exp_position": 4.1209,
+   "positions": [
+    0.0135,
+    0.1244,
+    0.2826,
+    0.256,
+    0.1487,
+    0.0792,
+    0.0429,
+    0.0276,
+    0.0134,
+    0.0059,
+    0.0033,
+    0.0017,
+    0.0006,
+    0.0001,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0135,
+    "ucl": 0.6765,
+    "europe": 0.2708,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 4,
+   "team": "Liverpool",
+   "played": 16,
+   "won": 8,
+   "drawn": 5,
+   "lost": 3,
+   "gf": 23,
+   "ga": 16,
+   "gd": 7,
+   "points": 29,
+   "form": [
+    "W",
+    "D",
+    "L",
+    "W",
+    "D"
+   ],
+   "exp_points": 67.8788,
+   "exp_position": 3.9441,
+   "positions": [
+    0.0121,
+    0.1435,
+    0.3211,
+    0.2457,
+    0.1265,
+    0.0682,
+    0.0415,
+    0.0219,
+    0.0098,
+    0.0059,
+    0.002,
+    0.0012,
+    0.0005,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0121,
+    "ucl": 0.7224,
+    "europe": 0.2362,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 5,
+   "team": "Leeds",
+   "played": 16,
+   "won": 7,
+   "drawn": 6,
+   "lost": 3,
+   "gf": 22,
+   "ga": 12,
+   "gd": 10,
+   "points": 27,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "L",
+    "W"
+   ],
+   "exp_points": 57.2053,
+   "exp_position": 7.8069,
+   "positions": [
+    0.0,
+    0.0048,
+    0.0262,
+    0.0654,
+    0.1117,
+    0.1386,
+    0.1384,
+    0.1321,
+    0.121,
+    0.1,
+    0.0702,
+    0.0443,
+    0.0254,
+    0.014,
+    0.0049,
+    0.0022,
+    0.0007,
+    0.0001,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0964,
+    "europe": 0.3887,
+    "relegation": 0.0001
+   }
+  },
+  {
+   "position": 6,
+   "team": "Brentford",
+   "played": 16,
+   "won": 6,
+   "drawn": 7,
+   "lost": 3,
+   "gf": 29,
+   "ga": 17,
+   "gd": 12,
+   "points": 25,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "D",
+    "W"
+   ],
+   "exp_points": 59.945,
+   "exp_position": 6.5094,
+   "positions": [
+    0.0006,
+    0.015,
+    0.0645,
+    0.1232,
+    0.1829,
+    0.1671,
+    0.1423,
+    0.1043,
+    0.0795,
+    0.0537,
+    0.0342,
+    0.0178,
+    0.0089,
+    0.0039,
+    0.0014,
+    0.0006,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0006,
+    "ucl": 0.2033,
+    "europe": 0.4923,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 7,
+   "team": "Newcastle",
+   "played": 16,
+   "won": 7,
+   "drawn": 4,
+   "lost": 5,
+   "gf": 25,
+   "ga": 21,
+   "gd": 4,
+   "points": 25,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "W",
+    "W"
+   ],
+   "exp_points": 55.6816,
+   "exp_position": 8.5624,
+   "positions": [
+    0.0,
+    0.0023,
+    0.0169,
+    0.0403,
+    0.0739,
+    0.1043,
+    0.1302,
+    0.138,
+    0.1332,
+    0.1232,
+    0.0918,
+    0.0661,
+    0.0407,
+    0.0224,
+    0.0111,
+    0.0035,
+    0.0017,
+    0.0003,
+    0.0001,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0595,
+    "europe": 0.3084,
+    "relegation": 0.0004
+   }
+  },
+  {
+   "position": 8,
+   "team": "Hull",
+   "played": 16,
+   "won": 6,
+   "drawn": 6,
+   "lost": 4,
+   "gf": 22,
+   "ga": 16,
+   "gd": 6,
+   "points": 24,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "D",
+    "W"
+   ],
+   "exp_points": 51.1366,
+   "exp_position": 10.6234,
+   "positions": [
+    0.0,
+    0.0002,
+    0.0019,
+    0.0109,
+    0.0216,
+    0.0412,
+    0.0618,
+    0.0869,
+    0.1073,
+    0.1364,
+    0.1501,
+    0.129,
+    0.1041,
+    0.0711,
+    0.0422,
+    0.023,
+    0.0094,
+    0.0027,
+    0.0002,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.013,
+    "europe": 0.1246,
+    "relegation": 0.0029
+   }
+  },
+  {
+   "position": 9,
+   "team": "Chelsea",
+   "played": 15,
+   "won": 7,
+   "drawn": 2,
+   "lost": 6,
+   "gf": 30,
+   "ga": 27,
+   "gd": 3,
+   "points": 23,
+   "form": [
+    "D",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 59.0876,
+   "exp_position": 7.0223,
+   "positions": [
+    0.0007,
+    0.011,
+    0.0463,
+    0.1011,
+    0.1507,
+    0.1643,
+    0.1403,
+    0.1167,
+    0.0947,
+    0.0678,
+    0.0503,
+    0.029,
+    0.0157,
+    0.0068,
+    0.0034,
+    0.001,
+    0.0002,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0007,
+    "ucl": 0.1591,
+    "europe": 0.4553,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 10,
+   "team": "Bournemouth",
+   "played": 16,
+   "won": 6,
+   "drawn": 5,
+   "lost": 5,
+   "gf": 22,
+   "ga": 22,
+   "gd": 0,
+   "points": 23,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "D",
+    "W"
+   ],
+   "exp_points": 54.9082,
+   "exp_position": 8.9364,
+   "positions": [
+    0.0,
+    0.0016,
+    0.0121,
+    0.0352,
+    0.061,
+    0.0913,
+    0.1191,
+    0.1298,
+    0.1425,
+    0.1196,
+    0.1043,
+    0.0792,
+    0.0474,
+    0.0311,
+    0.0137,
+    0.0084,
+    0.0031,
+    0.0006,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0489,
+    "europe": 0.2714,
+    "relegation": 0.0006
+   }
+  },
+  {
+   "position": 11,
+   "team": "Aston Villa",
+   "played": 15,
+   "won": 5,
+   "drawn": 7,
+   "lost": 3,
+   "gf": 27,
+   "ga": 23,
+   "gd": 4,
+   "points": 22,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "D",
+    "D"
+   ],
+   "exp_points": 55.3074,
+   "exp_position": 8.6688,
+   "positions": [
+    0.0,
+    0.0023,
+    0.0158,
+    0.0388,
+    0.0795,
+    0.1025,
+    0.1213,
+    0.1306,
+    0.1291,
+    0.1239,
+    0.0935,
+    0.0686,
+    0.0452,
+    0.0285,
+    0.0125,
+    0.0064,
+    0.001,
+    0.0004,
+    0.0001,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0569,
+    "europe": 0.3033,
+    "relegation": 0.0005
+   }
+  },
+  {
+   "position": 12,
+   "team": "Tottenham",
+   "played": 16,
+   "won": 5,
+   "drawn": 5,
+   "lost": 6,
+   "gf": 17,
+   "ga": 17,
+   "gd": 0,
+   "points": 20,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "D",
+    "W"
+   ],
+   "exp_points": 47.6806,
+   "exp_position": 12.2656,
+   "positions": [
+    0.0,
+    0.0002,
+    0.0011,
+    0.002,
+    0.0071,
+    0.0143,
+    0.026,
+    0.0397,
+    0.0631,
+    0.0892,
+    0.1221,
+    0.1455,
+    0.1528,
+    0.1338,
+    0.0917,
+    0.0628,
+    0.0333,
+    0.0129,
+    0.0022,
+    0.0002
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0033,
+    "europe": 0.0474,
+    "relegation": 0.0153
+   }
+  },
+  {
+   "position": 13,
+   "team": "Nott'm Forest",
+   "played": 16,
+   "won": 4,
+   "drawn": 6,
+   "lost": 6,
+   "gf": 17,
+   "ga": 21,
+   "gd": -4,
+   "points": 18,
+   "form": [
+    "W",
+    "D",
+    "D",
+    "D",
+    "W"
+   ],
+   "exp_points": 46.6416,
+   "exp_position": 12.7681,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0014,
+    0.0043,
+    0.0104,
+    0.018,
+    0.0357,
+    0.0455,
+    0.0724,
+    0.103,
+    0.1438,
+    0.1509,
+    0.1489,
+    0.118,
+    0.0782,
+    0.0474,
+    0.0186,
+    0.0032,
+    0.0003
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0014,
+    "europe": 0.0327,
+    "relegation": 0.0221
+   }
+  },
+  {
+   "position": 14,
+   "team": "Everton",
+   "played": 16,
+   "won": 4,
+   "drawn": 6,
+   "lost": 6,
+   "gf": 18,
+   "ga": 23,
+   "gd": -5,
+   "points": 18,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "L",
+    "D"
+   ],
+   "exp_points": 45.2533,
+   "exp_position": 13.4238,
+   "positions": [
+    0.0,
+    0.0,
+    0.0002,
+    0.0006,
+    0.0035,
+    0.0071,
+    0.0102,
+    0.0224,
+    0.0327,
+    0.0522,
+    0.0836,
+    0.1206,
+    0.148,
+    0.1557,
+    0.1434,
+    0.1121,
+    0.0681,
+    0.0323,
+    0.0065,
+    0.0008
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0008,
+    "europe": 0.0208,
+    "relegation": 0.0396
+   }
+  },
+  {
+   "position": 15,
+   "team": "Coventry",
+   "played": 16,
+   "won": 5,
+   "drawn": 1,
+   "lost": 10,
+   "gf": 17,
+   "ga": 34,
+   "gd": -17,
+   "points": 16,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "exp_points": 29.7455,
+   "exp_position": 18.8381,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0007,
+    0.001,
+    0.0037,
+    0.0099,
+    0.026,
+    0.0653,
+    0.1706,
+    0.4356,
+    0.2871
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.8933
+   }
+  },
+  {
+   "position": 16,
+   "team": "Sunderland",
+   "played": 16,
+   "won": 3,
+   "drawn": 5,
+   "lost": 8,
+   "gf": 14,
+   "ga": 25,
+   "gd": -11,
+   "points": 14,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 38.2928,
+   "exp_position": 16.2109,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0003,
+    0.0002,
+    0.0012,
+    0.0035,
+    0.0061,
+    0.0149,
+    0.0264,
+    0.0466,
+    0.0822,
+    0.1285,
+    0.1768,
+    0.2298,
+    0.1957,
+    0.0732,
+    0.0146
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0005,
+    "relegation": 0.2835
+   }
+  },
+  {
+   "position": 17,
+   "team": "Fulham",
+   "played": 16,
+   "won": 2,
+   "drawn": 7,
+   "lost": 7,
+   "gf": 15,
+   "ga": 23,
+   "gd": -8,
+   "points": 13,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "D",
+    "L"
+   ],
+   "exp_points": 40.3185,
+   "exp_position": 15.393,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0008,
+    0.0011,
+    0.0041,
+    0.0079,
+    0.0158,
+    0.0259,
+    0.0445,
+    0.0829,
+    0.1179,
+    0.1623,
+    0.2017,
+    0.1732,
+    0.1164,
+    0.0384,
+    0.007
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.002,
+    "relegation": 0.1618
+   }
+  },
+  {
+   "position": 18,
+   "team": "Crystal Palace",
+   "played": 16,
+   "won": 3,
+   "drawn": 3,
+   "lost": 10,
+   "gf": 22,
+   "ga": 38,
+   "gd": -16,
+   "points": 12,
+   "form": [
+    "D",
+    "W",
+    "D",
+    "L",
+    "L"
+   ],
+   "exp_points": 35.5642,
+   "exp_position": 17.1483,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002,
+    0.0004,
+    0.0006,
+    0.0014,
+    0.0056,
+    0.0092,
+    0.0236,
+    0.0417,
+    0.0797,
+    0.1279,
+    0.2088,
+    0.296,
+    0.1558,
+    0.0491
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0002,
+    "relegation": 0.5009
+   }
+  },
+  {
+   "position": 19,
+   "team": "Ipswich",
+   "played": 16,
+   "won": 3,
+   "drawn": 3,
+   "lost": 10,
+   "gf": 18,
+   "ga": 35,
+   "gd": -17,
+   "points": 12,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "D"
+   ],
+   "exp_points": 26.1414,
+   "exp_position": 19.4802,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0003,
+    0.0008,
+    0.0022,
+    0.0081,
+    0.0217,
+    0.0737,
+    0.257,
+    0.6362
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation": 0.9669
+   }
+  },
+  {
+   "position": 20,
+   "team": "Man United",
+   "played": 16,
+   "won": 2,
+   "drawn": 5,
+   "lost": 9,
+   "gf": 21,
+   "ga": 35,
+   "gd": -14,
+   "points": 11,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 42.0363,
+   "exp_position": 14.7331,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0002,
+    0.001,
+    0.0013,
+    0.0035,
+    0.0074,
+    0.0156,
+    0.0262,
+    0.0451,
+    0.0724,
+    0.1054,
+    0.1373,
+    0.175,
+    0.1613,
+    0.1362,
+    0.0797,
+    0.0277,
+    0.0047
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0002,
+    "europe": 0.0058,
+    "relegation": 0.1121
+   }
+  }
+ ],
+ "previous": null,
+ "history": [
+  {
+   "date": "2026-12-21",
+   "teams": {
+    "Arsenal": {
+     "exp_points": 83.9933,
+     "position": 1,
+     "zones": {
+      "title": 0.8524,
+      "ucl": 0.9992,
+      "europe": 0.0008,
+      "relegation": 0.0
+     }
+    },
+    "Man City": {
+     "exp_points": 74.7382,
+     "position": 2,
+     "zones": {
+      "title": 0.1207,
+      "ucl": 0.9591,
+      "europe": 0.0388,
+      "relegation": 0.0
+     }
+    },
+    "Brighton": {
+     "exp_points": 66.7565,
+     "position": 3,
+     "zones": {
+      "title": 0.0135,
+      "ucl": 0.6765,
+      "europe": 0.2708,
+      "relegation": 0.0
+     }
+    },
+    "Liverpool": {
+     "exp_points": 67.8788,
+     "position": 4,
+     "zones": {
+      "title": 0.0121,
+      "ucl": 0.7224,
+      "europe": 0.2362,
+      "relegation": 0.0
+     }
+    },
+    "Leeds": {
+     "exp_points": 57.2053,
+     "position": 5,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0964,
+      "europe": 0.3887,
+      "relegation": 0.0001
+     }
+    },
+    "Brentford": {
+     "exp_points": 59.945,
+     "position": 6,
+     "zones": {
+      "title": 0.0006,
+      "ucl": 0.2033,
+      "europe": 0.4923,
+      "relegation": 0.0
+     }
+    },
+    "Newcastle": {
+     "exp_points": 55.6816,
+     "position": 7,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0595,
+      "europe": 0.3084,
+      "relegation": 0.0004
+     }
+    },
+    "Hull": {
+     "exp_points": 51.1366,
+     "position": 8,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.013,
+      "europe": 0.1246,
+      "relegation": 0.0029
+     }
+    },
+    "Chelsea": {
+     "exp_points": 59.0876,
+     "position": 9,
+     "zones": {
+      "title": 0.0007,
+      "ucl": 0.1591,
+      "europe": 0.4553,
+      "relegation": 0.0
+     }
+    },
+    "Bournemouth": {
+     "exp_points": 54.9082,
+     "position": 10,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0489,
+      "europe": 0.2714,
+      "relegation": 0.0006
+     }
+    },
+    "Aston Villa": {
+     "exp_points": 55.3074,
+     "position": 11,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0569,
+      "europe": 0.3033,
+      "relegation": 0.0005
+     }
+    },
+    "Tottenham": {
+     "exp_points": 47.6806,
+     "position": 12,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0033,
+      "europe": 0.0474,
+      "relegation": 0.0153
+     }
+    },
+    "Nott'm Forest": {
+     "exp_points": 46.6416,
+     "position": 13,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0014,
+      "europe": 0.0327,
+      "relegation": 0.0221
+     }
+    },
+    "Everton": {
+     "exp_points": 45.2533,
+     "position": 14,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0008,
+      "europe": 0.0208,
+      "relegation": 0.0396
+     }
+    },
+    "Coventry": {
+     "exp_points": 29.7455,
+     "position": 15,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.8933
+     }
+    },
+    "Sunderland": {
+     "exp_points": 38.2928,
+     "position": 16,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0005,
+      "relegation": 0.2835
+     }
+    },
+    "Fulham": {
+     "exp_points": 40.3185,
+     "position": 17,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.002,
+      "relegation": 0.1618
+     }
+    },
+    "Crystal Palace": {
+     "exp_points": 35.5642,
+     "position": 18,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0002,
+      "relegation": 0.5009
+     }
+    },
+    "Ipswich": {
+     "exp_points": 26.1414,
+     "position": 19,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation": 0.9669
+     }
+    },
+    "Man United": {
+     "exp_points": 42.0363,
+     "position": 20,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0002,
+      "europe": 0.0058,
+      "relegation": 0.1121
+     }
+    }
+   }
+  }
+ ]
+}

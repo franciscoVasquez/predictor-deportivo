@@ -1,0 +1,445 @@
+{
+ "league": "F1",
+ "name": "Ligue 1",
+ "generated_at": "2026-12-21T13:11:19Z",
+ "model": "dixon-coles",
+ "model_params": {
+  "type": "dixon-coles",
+  "ridge": 3.0,
+  "time_decay_xi": 0.002,
+  "train_window_days": 1460,
+  "shots_weight": 0.3,
+  "sharpen": 1.25,
+  "value_threshold": 0.03,
+  "market_favorite_only": true,
+  "margin_method": "power"
+ },
+ "injuries_source": null,
+ "injuries_ok": false,
+ "injury_adjustment": null,
+ "form_source": "ESPN",
+ "form_ok": true,
+ "matches": [],
+ "recent": [
+  {
+   "date": "2026-12-13",
+   "time": "19:45",
+   "home": "Lyon",
+   "away": "Marseille",
+   "model": {
+    "home": 0.4234,
+    "draw": 0.2412,
+    "away": 0.3354,
+    "over25": 0.609,
+    "xg_home": 1.6761,
+    "xg_away": 1.4713,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.15,
+     "draw": 3.75,
+     "away": 3.1,
+     "over25": 1.73,
+     "under25": 2.1
+    },
+    "fair_prob": {
+     "home": 0.4469,
+     "draw": 0.2489,
+     "away": 0.3041,
+     "over25": 0.5523
+    }
+   },
+   "value": {
+    "home": -0.0236,
+    "draw": -0.0077,
+    "away": 0.0313,
+    "over25": 0.0567
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 1,
+    "away_goals": 2,
+    "outcome": "away"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "home": "Lorient",
+   "away": "Lille",
+   "model": {
+    "home": 0.2912,
+    "draw": 0.2964,
+    "away": 0.4125,
+    "over25": 0.3764,
+    "xg_home": 0.9777,
+    "xg_away": 1.2191,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 3.0,
+     "draw": 3.1,
+     "away": 2.5,
+     "over25": 2.3,
+     "under25": 1.62
+    },
+    "fair_prob": {
+     "home": 0.3147,
+     "draw": 0.304,
+     "away": 0.3813,
+     "over25": 0.4064
+    }
+   },
+   "value": {
+    "home": -0.0235,
+    "draw": -0.0077,
+    "away": 0.0312,
+    "over25": -0.03
+   },
+   "flag": "away",
+   "result": {
+    "home_goals": 2,
+    "away_goals": 0,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:15",
+   "home": "Rennes",
+   "away": "Monaco",
+   "model": {
+    "home": 0.4293,
+    "draw": 0.2276,
+    "away": 0.3431,
+    "over25": 0.6757,
+    "xg_home": 1.8455,
+    "xg_away": 1.6358,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.35,
+     "draw": 3.5,
+     "away": 2.9,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.4067,
+     "draw": 0.2674,
+     "away": 0.3259,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": 0.0226,
+    "draw": -0.0398,
+    "away": 0.0172,
+    "over25": 0.0821
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 4,
+    "away_goals": 2,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "time": "19:45",
+   "home": "Nice",
+   "away": "Lens",
+   "model": {
+    "home": 0.3288,
+    "draw": 0.2535,
+    "away": 0.4177,
+    "over25": 0.5516,
+    "xg_home": 1.3452,
+    "xg_away": 1.5442,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.3,
+     "draw": 3.75,
+     "away": 2.88,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.4184,
+     "draw": 0.2509,
+     "away": 0.3307,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": -0.0896,
+    "draw": 0.0026,
+    "away": 0.087,
+    "over25": -0.042
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 1,
+    "away_goals": 2,
+    "outcome": "away"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "time": "19:45",
+   "home": "Brest",
+   "away": "Troyes",
+   "model": {
+    "home": 0.6505,
+    "draw": 0.205,
+    "away": 0.1444,
+    "over25": 0.5656,
+    "xg_home": 2.0798,
+    "xg_away": 0.8705,
+    "top_score": "2-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.75,
+     "draw": 3.75,
+     "away": 4.5,
+     "over25": 1.8,
+     "under25": 2.0
+    },
+    "fair_prob": {
+     "home": 0.5519,
+     "draw": 0.2457,
+     "away": 0.2024,
+     "over25": 0.5285
+    }
+   },
+   "value": {
+    "home": 0.0986,
+    "draw": -0.0406,
+    "away": -0.058,
+    "over25": 0.037
+   },
+   "flag": "home",
+   "result": {
+    "home_goals": 0,
+    "away_goals": 1,
+    "outcome": "away"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "time": "19:45",
+   "home": "Angers",
+   "away": "Strasbourg",
+   "model": {
+    "home": 0.2188,
+    "draw": 0.2359,
+    "away": 0.5453,
+    "over25": 0.5512,
+    "xg_home": 1.0709,
+    "xg_away": 1.817,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 3.9,
+     "draw": 3.7,
+     "away": 1.91,
+     "over25": 1.67,
+     "under25": 2.2
+    },
+    "fair_prob": {
+     "home": 0.2397,
+     "draw": 0.2533,
+     "away": 0.507,
+     "over25": 0.574
+    }
+   },
+   "value": {
+    "home": -0.0208,
+    "draw": -0.0174,
+    "away": 0.0383,
+    "over25": -0.0228
+   },
+   "flag": "away",
+   "result": {
+    "home_goals": 1,
+    "away_goals": 0,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "time": "16:15",
+   "home": "Paris SG",
+   "away": "Paris FC",
+   "model": {
+    "home": 0.6739,
+    "draw": 0.1921,
+    "away": 0.134,
+    "over25": 0.5998,
+    "xg_home": 2.2186,
+    "xg_away": 0.8858,
+    "top_score": "2-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.42,
+     "draw": 4.75,
+     "away": 7.0,
+     "over25": 1.44,
+     "under25": 2.75
+    },
+    "fair_prob": {
+     "home": 0.687,
+     "draw": 0.1886,
+     "away": 0.1245,
+     "over25": 0.6703
+    }
+   },
+   "value": {
+    "home": -0.013,
+    "draw": 0.0035,
+    "away": 0.0095,
+    "over25": -0.0705
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 2,
+    "away_goals": 0,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "time": "19:45",
+   "home": "Le Havre",
+   "away": "Le Mans",
+   "model": {
+    "home": 0.384,
+    "draw": 0.2662,
+    "away": 0.3498,
+    "over25": 0.5011,
+    "xg_home": 1.3762,
+    "xg_away": 1.3023,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.8,
+     "draw": 3.4,
+     "away": 2.55,
+     "over25": 1.91,
+     "under25": 1.91
+    },
+    "fair_prob": {
+     "home": 0.3425,
+     "draw": 0.2799,
+     "away": 0.3776,
+     "over25": 0.5
+    }
+   },
+   "value": {
+    "home": 0.0414,
+    "draw": -0.0137,
+    "away": -0.0278,
+    "over25": 0.0011
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 2,
+    "away_goals": 0,
+    "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "time": "19:45",
+   "home": "Auxerre",
+   "away": "Toulouse",
+   "model": {
+    "home": 0.3313,
+    "draw": 0.273,
+    "away": 0.3957,
+    "over25": 0.4706,
+    "xg_home": 1.21,
+    "xg_away": 1.3466,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 4.2,
+     "draw": 3.6,
+     "away": 1.85,
+     "over25": 1.73,
+     "under25": 2.1
+    },
+    "fair_prob": {
+     "home": 0.2195,
+     "draw": 0.2584,
+     "away": 0.5221,
+     "over25": 0.5523
+    }
+   },
+   "value": {
+    "home": 0.1118,
+    "draw": 0.0146,
+    "away": -0.1264,
+    "over25": -0.0817
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 1,
+    "away_goals": 1,
+    "outcome": "draw"
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "time": "19:45",
+   "home": "Marseille",
+   "away": "Nice",
+   "model": {
+    "home": 0.5878,
+    "draw": 0.2098,
+    "away": 0.2024,
+    "over25": 0.6491,
+    "xg_home": 2.1467,
+    "xg_away": 1.1962,
+    "top_score": "2-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.95,
+     "draw": 3.8,
+     "away": 3.6,
+     "over25": 1.5,
+     "under25": 2.63
+    },
+    "fair_prob": {
+     "home": 0.4951,
+     "draw": 0.2453,
+     "away": 0.2596,
+     "over25": 0.6466
+    }
+   },
+   "value": {
+    "home": 0.0927,
+    "draw": -0.0354,
+    "away": -0.0573,
+    "over25": 0.0026
+   },
+   "flag": "home",
+   "result": {
+    "home_goals": 1,
+    "away_goals": 0,
+    "outcome": "home"
+   }
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "generated_at": "2026-12-21T13:11:19Z",
+ "calendars": [
+  {
+   "key": "all",
+   "file": "all.ics",
+   "events": 127
+  },
+  {
+   "key": "SP1",
+   "file": "SP1.ics",
+   "events": 20
+  },
+  {
+   "key": "E0",
+   "file": "E0.ics",
+   "events": 20
+  },
+  {
+   "key": "D1",
+   "file": "D1.ics",
+   "events": 19
+  },
+  {
+   "key": "I1",
+   "file": "I1.ics",
+   "events": 20
+  },
+  {
+   "key": "F1",
+   "file": "F1.ics",
+   "events": 10
+  },
+  {
+   "key": "NBA",
+   "file": "NBA.ics",
+   "events": 38
+  }
+ ],
+ "teams": {
+  "SP1": [
+   {
+    "team": "Alaves",
+    "file": "teams/SP1-alaves.ics",
+    "events": 2
+   },
+   {
+    "team": "Ath Bilbao",
+    "file": "teams/SP1-ath-bilbao.ics",
+    "events": 2
+   },
+   {
+    "team": "Ath Madrid",
+    "file": "teams/SP1-ath-madrid.ics",
+    "events": 2
+   },
+   {
+    "team": "Barcelona",
+    "file": "teams/SP1-barcelona.ics",
+    "events": 2
+   },
+   {
+    "team": "Betis",
+    "file": "teams/SP1-betis.ics",
+    "events": 2
+   },
+   {
+    "team": "Celta",
+    "file": "teams/SP1-celta.ics",
+    "events": 2
+   },
+   {
+    "team": "Elche",
+    "file": "teams/SP1-elche.ics",
+    "events": 2
+   },
+   {
+    "team": "Espanol",
+    "file": "teams/SP1-espanol.ics",
+    "events": 2
+   },
+   {
+    "team": "Getafe",
+    "file": "teams/SP1-getafe.ics",
+    "events": 2
+   },
+   {
+    "team": "La Coruna",
+    "file": "teams/SP1-la-coruna.ics",
+    "events": 2
+   },
+   {
+    "team": "Levante",
+    "file": "teams/SP1-levante.ics",
+    "events": 2
+   },
+   {
+    "team": "Malaga",
+    "file": "teams/SP1-malaga.ics",
+    "events": 2
+   },
+   {
+    "team": "Osasuna",
+    "file": "teams/SP1-osasuna.ics",
+    "events": 2
+   },
+   {
+    "team": "Real Madrid",
+    "file": "teams/SP1-real-madrid.ics",
+    "events": 2
+   },
+   {
+    "team": "Santander",
+    "file": "teams/SP1-santander.ics",
+    "events": 2
+   },
+   {
+    "team": "Sevilla",
+    "file": "teams/SP1-sevilla.ics",
+    "events": 2
+   },
+   {
+    "team": "Sociedad",
+    "file": "teams/SP1-sociedad.ics",
+    "events": 2
+   },
+   {
+    "team": "Valencia",
+    "file": "teams/SP1-valencia.ics",
+    "events": 2
+   },
+   {
+    "team": "Vallecano",
+    "file": "teams/SP1-vallecano.ics",
+    "events": 2
+   },
+   {
+    "team": "Villarreal",
+    "file": "teams/SP1-villarreal.ics",
+    "events": 2
+   }
+  ],
+  "E0": [
+   {
+    "team": "Arsenal",
+    "file": "teams/E0-arsenal.ics",
+    "events": 2
+   },
+   {
+    "team": "Aston Villa",
+    "file": "teams/E0-aston-villa.ics",
+    "events": 2
+   },
+   {
+    "team": "Bournemouth",
+    "file": "teams/E0-bournemouth.ics",
+    "events": 2
+   },
+   {
+    "team": "Brentford",
+    "file": "teams/E0-brentford.ics",
+    "events": 2
+   },
+   {
+    "team": "Brighton",
+    "file": "teams/E0-brighton.ics",
+    "events": 2
+   },
+   {
+    "team": "Chelsea",
+    "file": "teams/E0-chelsea.ics",
+    "events": 2
+   },
+   {
+    "team": "Coventry",
+    "file": "teams/E0-coventry.ics",
+    "events": 2
+   },
+   {
+    "team": "Crystal Palace",
+    "file": "teams/E0-crystal-palace.ics",
+    "events": 2
+   },
+   {
+    "team": "Everton",
+    "file": "teams/E0-everton.ics",
+    "events": 2
+   },
+   {
+    "team": "Fulham",
+    "file": "teams/E0-fulham.ics",
+    "events": 2
+   },
+   {
+    "team": "Hull",
+    "file": "teams/E0-hull.ics",
+    "events": 2
+   },
+   {
+    "team": "Ipswich",
+    "file": "teams/E0-ipswich.ics",
+    "events": 2
+   },
+   {
+    "team": "Leeds",
+    "file": "teams/E0-leeds.ics",
+    "events": 2
+   },
+   {
+    "team": "Liverpool",
+    "file": "teams/E0-liverpool.ics",
+    "events": 2
+   },
+   {
+    "team": "Man City",
+    "file": "teams/E0-man-city.ics",
+    "events": 2
+   },
+   {
+    "team": "Man United",
+    "file": "teams/E0-man-united.ics",
+    "events": 2
+   },
+   {
+    "team": "Newcastle",
+    "file": "teams/E0-newcastle.ics",
+    "events": 2
+   },
+   {
+    "team": "Nott'm Forest",
+    "file": "teams/E0-nott-m-forest.ics",
+    "events": 2
+   },
+   {
+    "team": "Sunderland",
+    "file": "teams/E0-sunderland.ics",
+    "events": 2
+   },
+   {
+    "team": "Tottenham",
+    "file": "teams/E0-tottenham.ics",
+    "events": 2
+   }
+  ],
+  "D1": [
+   {
+    "team": "Augsburg",
+    "file": "teams/D1-augsburg.ics",
+    "events": 2
+   },
+   {
+    "team": "Bayern Munich",
+    "file": "teams/D1-bayern-munich.ics",
+    "events": 2
+   },
+   {
+    "team": "Dortmund",
+    "file": "teams/D1-dortmund.ics",
+    "events": 2
+   },
+   {
+    "team": "Ein Frankfurt",
+    "file": "teams/D1-ein-frankfurt.ics",
+    "events": 2
+   },
+   {
+    "team": "Elversberg",
+    "file": "teams/D1-elversberg.ics",
+    "events": 3
+   },
+   {
+    "team": "FC Koln",
+    "file": "teams/D1-fc-koln.ics",
+    "events": 2
+   },
+   {
+    "team": "Freiburg",
+    "file": "teams/D1-freiburg.ics",
+    "events": 2
+   },
+   {
+    "team": "Hamburg",
+    "file": "teams/D1-hamburg.ics",
+    "events": 2
+   },
+   {
+    "team": "Hoffenheim",
+    "file": "teams/D1-hoffenheim.ics",
+    "events": 2
+   },
+   {
+    "team": "Leverkusen",
+    "file": "teams/D1-leverkusen.ics",
+    "events": 2
+   },
+   {
+    "team": "M'gladbach",
+    "file": "teams/D1-m-gladbach.ics",
+    "events": 2
+   },
+   {
+    "team": "Mainz",
+    "file": "teams/D1-mainz.ics",
+    "events": 2
+   },
+   {
+    "team": "Paderborn",
+    "file": "teams/D1-paderborn.ics",
+    "events": 2
+   },
+   {
+    "team": "RB Leipzig",
+    "file": "teams/D1-rb-leipzig.ics",
+    "events": 2
+   },
+   {
+    "team": "Schalke 04",
+    "file": "teams/D1-schalke-04.ics",
+    "events": 2
+   },
+   {
+    "team": "Stuttgart",
+    "file": "teams/D1-stuttgart.ics",
+    "events": 3
+   },
+   {
+    "team": "Union Berlin",
+    "file": "teams/D1-union-berlin.ics",
+    "events": 2
+   },
+   {
+    "team": "Werder Bremen",
+    "file": "teams/D1-werder-bremen.ics",
+    "events": 2
+   }
+  ],
+  "I1": [
+   {
+    "team": "Atalanta",
+    "file": "teams/I1-atalanta.ics",
+    "events": 2
+   },
+   {
+    "team": "Bologna",
+    "file": "teams/I1-bologna.ics",
+    "events": 2
+   },
+   {
+    "team": "Cagliari",
+    "file": "teams/I1-cagliari.ics",
+    "events": 2
+   },
+   {
+    "team": "Como",
+    "file": "teams/I1-como.ics",
+    "events": 2
+   },
+   {
+    "team": "Fiorentina",
+    "file": "teams/I1-fiorentina.ics",
+    "events": 2
+   },
+   {
+    "team": "Frosinone",
+    "file": "teams/I1-frosinone.ics",
+    "events": 2
+   },
+   {
+    "team": "Genoa",
+    "file": "teams/I1-genoa.ics",
+    "events": 2
+   },
+   {
+    "team": "Inter",
+    "file": "teams/I1-inter.ics",
+    "events": 2
+   },
+   {
+    "team": "Juventus",
+    "file": "teams/I1-juventus.ics",
+    "events": 2
+   },
+   {
+    "team": "Lazio",
+    "file": "teams/I1-lazio.ics",
+    "events": 2
+   },
+   {
+    "team": "Lecce",
+    "file": "teams/I1-lecce.ics",
+    "events": 2
+   },
+   {
+    "team": "Milan",
+    "file": "teams/I1-milan.ics",
+    "events": 2
+   },
+   {
+    "team": "Monza",
+    "file": "teams/I1-monza.ics",
+    "events": 2
+   },
+   {
+    "team": "Napoli",
+    "file": "teams/I1-napoli.ics",
+    "events": 2
+   },
+   {
+    "team": "Parma",
+    "file": "teams/I1-parma.ics",
+    "events": 2
+   },
+   {
+    "team": "Roma",
+    "file": "teams/I1-roma.ics",
+    "events": 2
+   },
+   {
+    "team": "Sassuolo",
+    "file": "teams/I1-sassuolo.ics",
+    "events": 2
+   },
+   {
+    "team": "Torino",
+    "file": "teams/I1-torino.ics",
+    "events": 2
+   },
+   {
+    "team": "Udinese",
+    "file": "teams/I1-udinese.ics",
+    "events": 2
+   },
+   {
+    "team": "Venezia",
+    "file": "teams/I1-venezia.ics",
+    "events": 2
+   }
+  ],
+  "F1": [
+   {
+    "team": "Angers",
+    "file": "teams/F1-angers.ics",
+    "events": 1
+   },
+   {
+    "team": "Auxerre",
+    "file": "teams/F1-auxerre.ics",
+    "events": 1
+   },
+   {
+    "team": "Brest",
+    "file": "teams/F1-brest.ics",
+    "events": 1
+   },
+   {
+    "team": "Le Havre",
+    "file": "teams/F1-le-havre.ics",
+    "events": 1
+   },
+   {
+    "team": "Le Mans",
+    "file": "teams/F1-le-mans.ics",
+    "events": 1
+   },
+   {
+    "team": "Lens",
+    "file": "teams/F1-lens.ics",
+    "events": 1
+   },
+   {
+    "team": "Lille",
+    "file": "teams/F1-lille.ics",
+    "events": 1
+   },
+   {
+    "team": "Lorient",
+    "file": "teams/F1-lorient.ics",
+    "events": 1
+   },
+   {
+    "team": "Lyon",
+    "file": "teams/F1-lyon.ics",
+    "events": 1
+   },
+   {
+    "team": "Marseille",
+    "file": "teams/F1-marseille.ics",
+    "events": 2
+   },
+   {
+    "team": "Monaco",
+    "file": "teams/F1-monaco.ics",
+    "events": 1
+   },
+   {
+    "team": "Nice",
+    "file": "teams/F1-nice.ics",
+    "events": 2
+   },
+   {
+    "team": "Paris FC",
+    "file": "teams/F1-paris-fc.ics",
+    "events": 1
+   },
+   {
+    "team": "Paris SG",
+    "file": "teams/F1-paris-sg.ics",
+    "events": 1
+   },
+   {
+    "team": "Rennes",
+    "file": "teams/F1-rennes.ics",
+    "events": 1
+   },
+   {
+    "team": "Strasbourg",
+    "file": "teams/F1-strasbourg.ics",
+    "events": 1
+   },
+   {
+    "team": "Toulouse",
+    "file": "teams/F1-toulouse.ics",
+    "events": 1
+   },
+   {
+    "team": "Troyes",
+    "file": "teams/F1-troyes.ics",
+    "events": 1
+   }
+  ],
+  "NBA": [
+   {
+    "team": "Atlanta Hawks",
+    "file": "teams/NBA-atlanta-hawks.ics",
+    "events": 2
+   },
+   {
+    "team": "Boston Celtics",
+    "file": "teams/NBA-boston-celtics.ics",
+    "events": 2
+   },
+   {
+    "team": "Brooklyn Nets",
+    "file": "teams/NBA-brooklyn-nets.ics",
+    "events": 3
+   },
+   {
+    "team": "Charlotte Hornets",
+    "file": "teams/NBA-charlotte-hornets.ics",
+    "events": 2
+   },
+   {
+    "team": "Chicago Bulls",
+    "file": "teams/NBA-chicago-bulls.ics",
+    "events": 2
+   },
+   {
+    "team": "Cleveland Cavaliers",
+    "file": "teams/NBA-cleveland-cavaliers.ics",
+    "events": 3
+   },
+   {
+    "team": "Dallas Mavericks",
+    "file": "teams/NBA-dallas-mavericks.ics",
+    "events": 2
+   },
+   {
+    "team": "Denver Nuggets",
+    "file": "teams/NBA-denver-nuggets.ics",
+    "events": 2
+   },
+   {
+    "team": "Detroit Pistons",
+    "file": "teams/NBA-detroit-pistons.ics",
+    "events": 3
+   },
+   {
+    "team": "Golden State Warriors",
+    "file": "teams/NBA-golden-state-warriors.ics",
+    "events": 3
+   },
+   {
+    "team": "Houston Rockets",
+    "file": "teams/NBA-houston-rockets.ics",
+    "events": 2
+   },
+   {
+    "team": "Indiana Pacers",
+    "file": "teams/NBA-indiana-pacers.ics",
+    "events": 3
+   },
+   {
+    "team": "LA Clippers",
+    "file": "teams/NBA-la-clippers.ics",
+    "events": 3
+   },
+   {
+    "team": "Los Angeles Lakers",
+    "file": "teams/NBA-los-angeles-lakers.ics",
+    "events": 2
+   },
+   {
+    "team": "Memphis Grizzlies",
+    "file": "teams/NBA-memphis-grizzlies.ics",
+    "events": 3
+   },
+   {
+    "team": "Miami Heat",
+    "file": "teams/NBA-miami-heat.ics",
+    "events": 3
+   },
+   {
+    "team": "Milwaukee Bucks",
+    "file": "teams/NBA-milwaukee-bucks.ics",
+    "events": 3
+   },
+   {
+    "team": "Minnesota Timberwolves",
+    "file": "teams/NBA-minnesota-timberwolves.ics",
+    "events": 2
+   },
+   {
+    "team": "New Orleans Pelicans",
+    "file": "teams/NBA-new-orleans-pelicans.ics",
+    "events": 3
+   },
+   {
+    "team": "New York Knicks",
+    "file": "teams/NBA-new-york-knicks.ics",
+    "events": 2
+   },
+   {
+    "team": "Oklahoma City Thunder",
+    "file": "teams/NBA-oklahoma-city-thunder.ics",
+    "events": 3
+   },
+   {
+    "team": "Orlando Magic",
+    "file": "teams/NBA-orlando-magic.ics",
+    "events": 2
+   },
+   {
+    "team": "Philadelphia 76ers",
+    "file": "teams/NBA-philadelphia-76ers.ics",
+    "events": 2
+   },
+   {
+    "team": "Phoenix Suns",
+    "file": "teams/NBA-phoenix-suns.ics",
+    "events": 3
+   },
+   {
+    "team": "Portland Trail Blazers",
+    "file": "teams/NBA-portland-trail-blazers.ics",
+    "events": 2
+   },
+   {
+    "team": "Sacramento Kings",
+    "file": "teams/NBA-sacramento-kings.ics",
+    "events": 3
+   },
+   {
+    "team": "San Antonio Spurs",
+    "file": "teams/NBA-san-antonio-spurs.ics",
+    "events": 3
+   },
+   {
+    "team": "Toronto Raptors",
+    "file": "teams/NBA-toronto-raptors.ics",
+    "events": 3
+   },
+   {
+    "team": "Utah Jazz",
+    "file": "teams/NBA-utah-jazz.ics",
+    "events": 2
+   },
+   {
+    "team": "Washington Wizards",
+    "file": "teams/NBA-washington-wizards.ics",
+    "events": 3
+   }
+  ]
+ }
+}

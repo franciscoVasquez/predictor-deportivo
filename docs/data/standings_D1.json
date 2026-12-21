@@ -1,0 +1,1109 @@
+{
+ "league": "D1",
+ "name": "Bundesliga",
+ "kind": "football",
+ "generated_at": "2026-12-21T13:11:19Z",
+ "simulations": 10000,
+ "seed": 2026,
+ "remaining": 180,
+ "tiebreak": "goal_difference",
+ "zones": [
+  {
+   "key": "title",
+   "first": 1,
+   "last": 1
+  },
+  {
+   "key": "ucl",
+   "first": 1,
+   "last": 4
+  },
+  {
+   "key": "europe",
+   "first": 5,
+   "last": 7
+  },
+  {
+   "key": "relegation_playoff",
+   "first": 16,
+   "last": 16
+  },
+  {
+   "key": "relegation",
+   "first": 17,
+   "last": 18
+  }
+ ],
+ "table": [
+  {
+   "position": 1,
+   "team": "Leverkusen",
+   "played": 14,
+   "won": 10,
+   "drawn": 1,
+   "lost": 3,
+   "gf": 36,
+   "ga": 20,
+   "gd": 16,
+   "points": 31,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "exp_points": 66.9599,
+   "exp_position": 2.6393,
+   "positions": [
+    0.1436,
+    0.3653,
+    0.2912,
+    0.134,
+    0.0479,
+    0.0126,
+    0.0033,
+    0.0016,
+    0.0005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.1436,
+    "ucl": 0.9341,
+    "europe": 0.0638,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 2,
+   "team": "Freiburg",
+   "played": 14,
+   "won": 9,
+   "drawn": 3,
+   "lost": 2,
+   "gf": 30,
+   "ga": 15,
+   "gd": 15,
+   "points": 30,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "W"
+   ],
+   "exp_points": 58.4224,
+   "exp_position": 4.7674,
+   "positions": [
+    0.0067,
+    0.0573,
+    0.1381,
+    0.2685,
+    0.2725,
+    0.1311,
+    0.0607,
+    0.0323,
+    0.0156,
+    0.0087,
+    0.0052,
+    0.0023,
+    0.0008,
+    0.0002,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0067,
+    "ucl": 0.4706,
+    "europe": 0.4643,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 3,
+   "team": "Dortmund",
+   "played": 14,
+   "won": 9,
+   "drawn": 3,
+   "lost": 2,
+   "gf": 23,
+   "ga": 13,
+   "gd": 10,
+   "points": 30,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "exp_points": 66.2285,
+   "exp_position": 2.8525,
+   "positions": [
+    0.1032,
+    0.3192,
+    0.3305,
+    0.1549,
+    0.0674,
+    0.0157,
+    0.0059,
+    0.0022,
+    0.0007,
+    0.0001,
+    0.0001,
+    0.0,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.1032,
+    "ucl": 0.9078,
+    "europe": 0.089,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 4,
+   "team": "Bayern Munich",
+   "played": 14,
+   "won": 8,
+   "drawn": 5,
+   "lost": 1,
+   "gf": 34,
+   "ga": 13,
+   "gd": 21,
+   "points": 29,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "D",
+    "D"
+   ],
+   "exp_points": 73.9539,
+   "exp_position": 1.3611,
+   "positions": [
+    0.737,
+    0.1873,
+    0.0574,
+    0.0147,
+    0.0033,
+    0.0002,
+    0.0,
+    0.0001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.737,
+    "ucl": 0.9964,
+    "europe": 0.0035,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 5,
+   "team": "RB Leipzig",
+   "played": 14,
+   "won": 8,
+   "drawn": 1,
+   "lost": 5,
+   "gf": 38,
+   "ga": 23,
+   "gd": 15,
+   "points": 25,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "D",
+    "W"
+   ],
+   "exp_points": 58.791,
+   "exp_position": 4.5774,
+   "positions": [
+    0.0089,
+    0.0666,
+    0.1567,
+    0.3007,
+    0.2526,
+    0.1069,
+    0.0556,
+    0.0249,
+    0.0137,
+    0.0061,
+    0.0041,
+    0.0018,
+    0.0011,
+    0.0002,
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0089,
+    "ucl": 0.5329,
+    "europe": 0.4151,
+    "relegation_playoff": 0.0,
+    "relegation": 0.0
+   }
+  },
+  {
+   "position": 6,
+   "team": "Augsburg",
+   "played": 14,
+   "won": 6,
+   "drawn": 3,
+   "lost": 5,
+   "gf": 34,
+   "ga": 27,
+   "gd": 7,
+   "points": 21,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "exp_points": 47.2304,
+   "exp_position": 8.9113,
+   "positions": [
+    0.0004,
+    0.0007,
+    0.0034,
+    0.0224,
+    0.0586,
+    0.1166,
+    0.137,
+    0.1417,
+    0.1271,
+    0.1147,
+    0.0907,
+    0.0751,
+    0.0552,
+    0.0348,
+    0.0166,
+    0.0041,
+    0.0009,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0004,
+    "ucl": 0.0269,
+    "europe": 0.3122,
+    "relegation_playoff": 0.0041,
+    "relegation": 0.0009
+   }
+  },
+  {
+   "position": 7,
+   "team": "Elversberg",
+   "played": 14,
+   "won": 6,
+   "drawn": 2,
+   "lost": 6,
+   "gf": 27,
+   "ga": 28,
+   "gd": -1,
+   "points": 20,
+   "form": [
+    "D",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "exp_points": 46.8298,
+   "exp_position": 9.2555,
+   "positions": [
+    0.0,
+    0.0003,
+    0.0038,
+    0.017,
+    0.0516,
+    0.1017,
+    0.1248,
+    0.1226,
+    0.1292,
+    0.1151,
+    0.1088,
+    0.0885,
+    0.0679,
+    0.0421,
+    0.0191,
+    0.006,
+    0.0013,
+    0.0002
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0211,
+    "europe": 0.2781,
+    "relegation_playoff": 0.006,
+    "relegation": 0.0015
+   }
+  },
+  {
+   "position": 8,
+   "team": "Ein Frankfurt",
+   "played": 14,
+   "won": 5,
+   "drawn": 5,
+   "lost": 4,
+   "gf": 23,
+   "ga": 29,
+   "gd": -6,
+   "points": 20,
+   "form": [
+    "L",
+    "D",
+    "W",
+    "D",
+    "W"
+   ],
+   "exp_points": 47.9577,
+   "exp_position": 8.807,
+   "positions": [
+    0.0001,
+    0.0012,
+    0.0042,
+    0.0218,
+    0.0643,
+    0.1243,
+    0.1348,
+    0.14,
+    0.1283,
+    0.113,
+    0.095,
+    0.0734,
+    0.0535,
+    0.0285,
+    0.0137,
+    0.0032,
+    0.0005,
+    0.0002
+   ],
+   "zones": {
+    "title": 0.0001,
+    "ucl": 0.0273,
+    "europe": 0.3234,
+    "relegation_playoff": 0.0032,
+    "relegation": 0.0007
+   }
+  },
+  {
+   "position": 9,
+   "team": "Hoffenheim",
+   "played": 14,
+   "won": 6,
+   "drawn": 1,
+   "lost": 7,
+   "gf": 25,
+   "ga": 25,
+   "gd": 0,
+   "points": 19,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "L",
+    "L"
+   ],
+   "exp_points": 46.1329,
+   "exp_position": 9.536,
+   "positions": [
+    0.0,
+    0.0001,
+    0.0021,
+    0.0132,
+    0.0395,
+    0.0882,
+    0.1129,
+    0.1269,
+    0.126,
+    0.1287,
+    0.1131,
+    0.088,
+    0.0772,
+    0.0525,
+    0.0226,
+    0.0076,
+    0.001,
+    0.0004
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0154,
+    "europe": 0.2406,
+    "relegation_playoff": 0.0076,
+    "relegation": 0.0014
+   }
+  },
+  {
+   "position": 10,
+   "team": "Werder Bremen",
+   "played": 14,
+   "won": 5,
+   "drawn": 4,
+   "lost": 5,
+   "gf": 25,
+   "ga": 25,
+   "gd": 0,
+   "points": 19,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "D",
+    "W"
+   ],
+   "exp_points": 44.7708,
+   "exp_position": 10.181,
+   "positions": [
+    0.0,
+    0.0,
+    0.0015,
+    0.0088,
+    0.0237,
+    0.0625,
+    0.0912,
+    0.1055,
+    0.1151,
+    0.1273,
+    0.1262,
+    0.1207,
+    0.0959,
+    0.0722,
+    0.0324,
+    0.0129,
+    0.0038,
+    0.0003
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0103,
+    "europe": 0.1774,
+    "relegation_playoff": 0.0129,
+    "relegation": 0.0041
+   }
+  },
+  {
+   "position": 11,
+   "team": "FC Koln",
+   "played": 14,
+   "won": 4,
+   "drawn": 5,
+   "lost": 5,
+   "gf": 22,
+   "ga": 20,
+   "gd": 2,
+   "points": 17,
+   "form": [
+    "D",
+    "W",
+    "L",
+    "W",
+    "D"
+   ],
+   "exp_points": 42.0812,
+   "exp_position": 11.3624,
+   "positions": [
+    0.0,
+    0.0,
+    0.0004,
+    0.003,
+    0.0102,
+    0.0289,
+    0.0501,
+    0.0678,
+    0.0917,
+    0.1075,
+    0.1257,
+    0.1483,
+    0.1355,
+    0.1148,
+    0.0728,
+    0.031,
+    0.009,
+    0.0033
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0034,
+    "europe": 0.0892,
+    "relegation_playoff": 0.031,
+    "relegation": 0.0123
+   }
+  },
+  {
+   "position": 12,
+   "team": "Mainz",
+   "played": 14,
+   "won": 5,
+   "drawn": 2,
+   "lost": 7,
+   "gf": 27,
+   "ga": 30,
+   "gd": -3,
+   "points": 17,
+   "form": [
+    "D",
+    "L",
+    "W",
+    "W",
+    "L"
+   ],
+   "exp_points": 42.0836,
+   "exp_position": 11.4448,
+   "positions": [
+    0.0,
+    0.0001,
+    0.0002,
+    0.003,
+    0.0099,
+    0.0304,
+    0.0462,
+    0.0657,
+    0.0859,
+    0.1016,
+    0.1214,
+    0.1428,
+    0.1559,
+    0.1203,
+    0.0761,
+    0.0293,
+    0.0098,
+    0.0014
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0033,
+    "europe": 0.0865,
+    "relegation_playoff": 0.0293,
+    "relegation": 0.0112
+   }
+  },
+  {
+   "position": 13,
+   "team": "Stuttgart",
+   "played": 14,
+   "won": 5,
+   "drawn": 2,
+   "lost": 7,
+   "gf": 22,
+   "ga": 25,
+   "gd": -3,
+   "points": 17,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "D",
+    "D"
+   ],
+   "exp_points": 49.2293,
+   "exp_position": 8.0786,
+   "positions": [
+    0.0001,
+    0.0018,
+    0.0105,
+    0.0373,
+    0.0958,
+    0.1701,
+    0.1595,
+    0.1347,
+    0.1116,
+    0.0887,
+    0.0743,
+    0.0537,
+    0.0336,
+    0.0177,
+    0.0072,
+    0.003,
+    0.0004,
+    0.0
+   ],
+   "zones": {
+    "title": 0.0001,
+    "ucl": 0.0497,
+    "europe": 0.4254,
+    "relegation_playoff": 0.003,
+    "relegation": 0.0004
+   }
+  },
+  {
+   "position": 14,
+   "team": "Hamburg",
+   "played": 14,
+   "won": 5,
+   "drawn": 2,
+   "lost": 7,
+   "gf": 14,
+   "ga": 29,
+   "gd": -15,
+   "points": 17,
+   "form": [
+    "D",
+    "L",
+    "W",
+    "D",
+    "L"
+   ],
+   "exp_points": 38.713,
+   "exp_position": 13.1739,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0005,
+    0.0021,
+    0.0084,
+    0.0129,
+    0.0242,
+    0.0376,
+    0.0569,
+    0.0821,
+    0.1099,
+    0.1535,
+    0.1949,
+    0.1689,
+    0.0901,
+    0.0454,
+    0.0126
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0005,
+    "europe": 0.0234,
+    "relegation_playoff": 0.0901,
+    "relegation": 0.058
+   }
+  },
+  {
+   "position": 15,
+   "team": "Paderborn",
+   "played": 14,
+   "won": 3,
+   "drawn": 4,
+   "lost": 7,
+   "gf": 19,
+   "ga": 24,
+   "gd": -5,
+   "points": 13,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "exp_points": 35.1516,
+   "exp_position": 14.3714,
+   "positions": [
+    0.0,
+    0.0001,
+    0.0,
+    0.0002,
+    0.0006,
+    0.0023,
+    0.0048,
+    0.0083,
+    0.0142,
+    0.0261,
+    0.0398,
+    0.0691,
+    0.1092,
+    0.1755,
+    0.2486,
+    0.1682,
+    0.093,
+    0.04
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0003,
+    "europe": 0.0077,
+    "relegation_playoff": 0.1682,
+    "relegation": 0.133
+   }
+  },
+  {
+   "position": 16,
+   "team": "Schalke 04",
+   "played": 14,
+   "won": 3,
+   "drawn": 4,
+   "lost": 7,
+   "gf": 11,
+   "ga": 22,
+   "gd": -11,
+   "points": 13,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "D"
+   ],
+   "exp_points": 29.7297,
+   "exp_position": 16.3026,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0001,
+    0.0001,
+    0.0005,
+    0.0005,
+    0.0027,
+    0.0058,
+    0.01,
+    0.0247,
+    0.0592,
+    0.1362,
+    0.2517,
+    0.2911,
+    0.2174
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0002,
+    "relegation_playoff": 0.2517,
+    "relegation": 0.5085
+   }
+  },
+  {
+   "position": 17,
+   "team": "Union Berlin",
+   "played": 14,
+   "won": 1,
+   "drawn": 4,
+   "lost": 9,
+   "gf": 12,
+   "ga": 37,
+   "gd": -25,
+   "points": 7,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "exp_points": 27.5957,
+   "exp_position": 16.8209,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002,
+    0.0004,
+    0.001,
+    0.0011,
+    0.0035,
+    0.0067,
+    0.0161,
+    0.0364,
+    0.0839,
+    0.1739,
+    0.2648,
+    0.412
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0002,
+    "relegation_playoff": 0.1739,
+    "relegation": 0.6768
+   }
+  },
+  {
+   "position": 18,
+   "team": "M'gladbach",
+   "played": 14,
+   "won": 1,
+   "drawn": 3,
+   "lost": 10,
+   "gf": 19,
+   "ga": 36,
+   "gd": -17,
+   "points": 6,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "D",
+    "L"
+   ],
+   "exp_points": 28.3775,
+   "exp_position": 16.5569,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0006,
+    0.0013,
+    0.0017,
+    0.0042,
+    0.0097,
+    0.0198,
+    0.0507,
+    0.1018,
+    0.219,
+    0.279,
+    0.3122
+   ],
+   "zones": {
+    "title": 0.0,
+    "ucl": 0.0,
+    "europe": 0.0,
+    "relegation_playoff": 0.219,
+    "relegation": 0.5912
+   }
+  }
+ ],
+ "previous": null,
+ "history": [
+  {
+   "date": "2026-12-21",
+   "teams": {
+    "Leverkusen": {
+     "exp_points": 66.9599,
+     "position": 1,
+     "zones": {
+      "title": 0.1436,
+      "ucl": 0.9341,
+      "europe": 0.0638,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Freiburg": {
+     "exp_points": 58.4224,
+     "position": 2,
+     "zones": {
+      "title": 0.0067,
+      "ucl": 0.4706,
+      "europe": 0.4643,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Dortmund": {
+     "exp_points": 66.2285,
+     "position": 3,
+     "zones": {
+      "title": 0.1032,
+      "ucl": 0.9078,
+      "europe": 0.089,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Bayern Munich": {
+     "exp_points": 73.9539,
+     "position": 4,
+     "zones": {
+      "title": 0.737,
+      "ucl": 0.9964,
+      "europe": 0.0035,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "RB Leipzig": {
+     "exp_points": 58.791,
+     "position": 5,
+     "zones": {
+      "title": 0.0089,
+      "ucl": 0.5329,
+      "europe": 0.4151,
+      "relegation_playoff": 0.0,
+      "relegation": 0.0
+     }
+    },
+    "Augsburg": {
+     "exp_points": 47.2304,
+     "position": 6,
+     "zones": {
+      "title": 0.0004,
+      "ucl": 0.0269,
+      "europe": 0.3122,
+      "relegation_playoff": 0.0041,
+      "relegation": 0.0009
+     }
+    },
+    "Elversberg": {
+     "exp_points": 46.8298,
+     "position": 7,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0211,
+      "europe": 0.2781,
+      "relegation_playoff": 0.006,
+      "relegation": 0.0015
+     }
+    },
+    "Ein Frankfurt": {
+     "exp_points": 47.9577,
+     "position": 8,
+     "zones": {
+      "title": 0.0001,
+      "ucl": 0.0273,
+      "europe": 0.3234,
+      "relegation_playoff": 0.0032,
+      "relegation": 0.0007
+     }
+    },
+    "Hoffenheim": {
+     "exp_points": 46.1329,
+     "position": 9,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0154,
+      "europe": 0.2406,
+      "relegation_playoff": 0.0076,
+      "relegation": 0.0014
+     }
+    },
+    "Werder Bremen": {
+     "exp_points": 44.7708,
+     "position": 10,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0103,
+      "europe": 0.1774,
+      "relegation_playoff": 0.0129,
+      "relegation": 0.0041
+     }
+    },
+    "FC Koln": {
+     "exp_points": 42.0812,
+     "position": 11,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0034,
+      "europe": 0.0892,
+      "relegation_playoff": 0.031,
+      "relegation": 0.0123
+     }
+    },
+    "Mainz": {
+     "exp_points": 42.0836,
+     "position": 12,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0033,
+      "europe": 0.0865,
+      "relegation_playoff": 0.0293,
+      "relegation": 0.0112
+     }
+    },
+    "Stuttgart": {
+     "exp_points": 49.2293,
+     "position": 13,
+     "zones": {
+      "title": 0.0001,
+      "ucl": 0.0497,
+      "europe": 0.4254,
+      "relegation_playoff": 0.003,
+      "relegation": 0.0004
+     }
+    },
+    "Hamburg": {
+     "exp_points": 38.713,
+     "position": 14,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0005,
+      "europe": 0.0234,
+      "relegation_playoff": 0.0901,
+      "relegation": 0.058
+     }
+    },
+    "Paderborn": {
+     "exp_points": 35.1516,
+     "position": 15,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0003,
+      "europe": 0.0077,
+      "relegation_playoff": 0.1682,
+      "relegation": 0.133
+     }
+    },
+    "Schalke 04": {
+     "exp_points": 29.7297,
+     "position": 16,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0002,
+      "relegation_playoff": 0.2517,
+      "relegation": 0.5085
+     }
+    },
+    "Union Berlin": {
+     "exp_points": 27.5957,
+     "position": 17,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0002,
+      "relegation_playoff": 0.1739,
+      "relegation": 0.6768
+     }
+    },
+    "M'gladbach": {
+     "exp_points": 28.3775,
+     "position": 18,
+     "zones": {
+      "title": 0.0,
+      "ucl": 0.0,
+      "europe": 0.0,
+      "relegation_playoff": 0.219,
+      "relegation": 0.5912
+     }
+    }
+   }
+  }
+ ]
+}
