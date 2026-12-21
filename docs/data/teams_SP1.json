@@ -2,7 +2,7 @@
  "league": "SP1",
  "name": "LaLiga",
  "kind": "football",
- "generated_at": "2026-12-21T13:11:19Z",
+ "generated_at": "2026-12-21T22:13:29Z",
  "season": "2627",
  "teams": {
   "Alaves": {
@@ -194,8 +194,8 @@
    "rank_attack": 8,
    "rank_defense": 4,
    "stats": {
-    "played": 16,
-    "goals_for": 1.62,
+    "played": 17,
+    "goals_for": 1.65,
     "goals_against": 1.06,
     "shots": 15.5,
     "shots_against": 10.94,
@@ -203,17 +203,33 @@
     "shots_on_target_against": 3.81,
     "corners": 6.25,
     "corners_against": 4.5,
-    "possession": 59.27,
-    "points_per_game": 1.5
+    "possession": 57.1,
+    "points_per_game": 1.59
    },
    "form": [
+    "W",
     "D",
     "D",
     "W",
-    "L",
-    "D"
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-21",
+     "opponent": "Betis",
+     "venue": "H",
+     "goals_for": 2,
+     "goals_against": 1,
+     "result": "W",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 48.4,
+     "provisional": true
+    },
     {
      "date": "2026-12-13",
      "opponent": "La Coruna",
@@ -348,42 +364,9 @@
      "corners": 6.0,
      "corners_against": 2.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-10",
-     "opponent": "Vallecano",
-     "venue": "A",
-     "goals_for": 5,
-     "goals_against": 0,
-     "result": "W",
-     "shots": 9.0,
-     "shots_against": 15.0,
-     "shots_on_target": 6.0,
-     "shots_on_target_against": 6.0,
-     "corners": 7.0,
-     "corners_against": 3.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-21",
-     "time": "20:00",
-     "home": "Ath Bilbao",
-     "away": "Betis",
-     "model": {
-      "home": 0.461,
-      "draw": 0.2607,
-      "away": 0.2783
-     },
-     "bet365": {
-      "home": 0.5048,
-      "draw": 0.2441,
-      "away": 0.2511,
-      "over25": 0.574
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": null
   },
   "Ath Madrid": {
@@ -402,7 +385,7 @@
     "shots_on_target_against": 3.88,
     "corners": 5.47,
     "corners_against": 3.12,
-    "possession": 54.16,
+    "possession": 57.02,
     "points_per_game": 2.11
    },
    "form": [
@@ -517,7 +500,7 @@
      "shots_on_target_against": 4.0,
      "corners": 4.0,
      "corners_against": 2.0,
-     "possession": 37.0
+     "possession": null
     },
     {
      "date": "2026-10-31",
@@ -584,7 +567,7 @@
     "shots_on_target_against": 3.47,
     "corners": 6.29,
     "corners_against": 3.0,
-    "possession": 67.03,
+    "possession": 67.7,
     "points_per_game": 2.83
    },
    "form": [
@@ -699,7 +682,7 @@
      "shots_on_target_against": 4.0,
      "corners": 2.0,
      "corners_against": 4.0,
-     "possession": 63.0
+     "possession": null
     },
     {
      "date": "2026-10-31",
@@ -757,26 +740,42 @@
    "rank_attack": 5,
    "rank_defense": 11,
    "stats": {
-    "played": 16,
-    "goals_for": 1.75,
-    "goals_against": 1.44,
+    "played": 17,
+    "goals_for": 1.71,
+    "goals_against": 1.47,
     "shots": 16.31,
     "shots_against": 14.69,
     "shots_on_target": 6.06,
     "shots_on_target_against": 5.44,
     "corners": 5.38,
     "corners_against": 5.75,
-    "possession": 51.14,
-    "points_per_game": 1.94
+    "possession": 51.04,
+    "points_per_game": 1.82
    },
    "form": [
+    "L",
     "D",
     "W",
     "L",
-    "D",
-    "W"
+    "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-21",
+     "opponent": "Ath Bilbao",
+     "venue": "A",
+     "goals_for": 1,
+     "goals_against": 2,
+     "result": "L",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 51.6,
+     "provisional": true
+    },
     {
      "date": "2026-12-12",
      "opponent": "Santander",
@@ -850,7 +849,7 @@
      "shots_on_target_against": 1.0,
      "corners": 8.0,
      "corners_against": 9.0,
-     "possession": 52.1
+     "possession": null
     },
     {
      "date": "2026-10-31",
@@ -911,42 +910,9 @@
      "corners": 8.0,
      "corners_against": 4.0,
      "possession": null
-    },
-    {
-     "date": "2026-09-20",
-     "opponent": "La Coruna",
-     "venue": "A",
-     "goals_for": 1,
-     "goals_against": 1,
-     "result": "D",
-     "shots": 11.0,
-     "shots_against": 24.0,
-     "shots_on_target": 4.0,
-     "shots_on_target_against": 7.0,
-     "corners": 5.0,
-     "corners_against": 11.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-21",
-     "time": "20:00",
-     "home": "Ath Bilbao",
-     "away": "Betis",
-     "model": {
-      "home": 0.461,
-      "draw": 0.2607,
-      "away": 0.2783
-     },
-     "bet365": {
-      "home": 0.5048,
-      "draw": 0.2441,
-      "away": 0.2511,
-      "over25": 0.574
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": null
   },
   "Celta": {
@@ -965,7 +931,7 @@
     "shots_on_target_against": 4.38,
     "corners": 3.31,
     "corners_against": 4.62,
-    "possession": 46.48,
+    "possession": 44.04,
     "points_per_game": 0.82
    },
    "form": [
@@ -1065,7 +1031,7 @@
      "shots_on_target_against": 0.0,
      "corners": 6.0,
      "corners_against": 1.0,
-     "possession": 58.7
+     "possession": null
     },
     {
      "date": "2026-10-31",
@@ -1147,7 +1113,7 @@
     "shots_on_target_against": 4.38,
     "corners": 5.12,
     "corners_against": 3.94,
-    "possession": 56.72,
+    "possession": 58.48,
     "points_per_game": 0.71
    },
    "form": [
@@ -1247,7 +1213,7 @@
      "shots_on_target_against": 9.0,
      "corners": 9.0,
      "corners_against": 8.0,
-     "possession": 47.9
+     "possession": null
     },
     {
      "date": "2026-11-01",
@@ -1511,7 +1477,7 @@
     "shots_on_target_against": 5.0,
     "corners": 3.88,
     "corners_against": 5.56,
-    "possession": 37.43,
+    "possession": 39.4,
     "points_per_game": 0.94
    },
    "form": [
@@ -1611,7 +1577,7 @@
      "shots_on_target_against": 7.0,
      "corners": 4.0,
      "corners_against": 9.0,
-     "possession": 27.6
+     "possession": null
     },
     {
      "date": "2026-11-01",
@@ -1875,7 +1841,7 @@
     "shots_on_target_against": 5.38,
     "corners": 3.88,
     "corners_against": 4.88,
-    "possession": 49.78,
+    "possession": 51.48,
     "points_per_game": 0.76
    },
    "form": [
@@ -1975,7 +1941,7 @@
      "shots_on_target_against": 8.0,
      "corners": 1.0,
      "corners_against": 6.0,
-     "possession": 41.3
+     "possession": null
     },
     {
      "date": "2026-10-31",
@@ -2967,7 +2933,7 @@
     "shots_on_target_against": 5.76,
     "corners": 6.82,
     "corners_against": 5.35,
-    "possession": 55.1,
+    "possession": 55.82,
     "points_per_game": 1.39
    },
    "form": [
@@ -3082,7 +3048,7 @@
      "shots_on_target_against": 3.0,
      "corners": 7.0,
      "corners_against": 6.0,
-     "possession": 50.8
+     "possession": null
     },
     {
      "date": "2026-11-01",
@@ -3331,7 +3297,7 @@
     "shots_on_target_against": 4.94,
     "corners": 5.38,
     "corners_against": 6.25,
-    "possession": 47.63,
+    "possession": 47.32,
     "points_per_game": 1.24
    },
    "form": [
@@ -3431,7 +3397,7 @@
      "shots_on_target_against": 3.0,
      "corners": 6.0,
      "corners_against": 7.0,
-     "possession": 49.2
+     "possession": null
     },
     {
      "date": "2026-10-31",
@@ -3513,7 +3479,7 @@
     "shots_on_target_against": 3.5,
     "corners": 6.75,
     "corners_against": 4.81,
-    "possession": 54.2,
+    "possession": 50.56,
     "points_per_game": 1.59
    },
    "form": [
@@ -3613,7 +3579,7 @@
      "shots_on_target_against": 1.0,
      "corners": 9.0,
      "corners_against": 4.0,
-     "possession": 72.4
+     "possession": null
     },
     {
      "date": "2026-10-30",

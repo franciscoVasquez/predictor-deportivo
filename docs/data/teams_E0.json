@@ -2,7 +2,7 @@
  "league": "E0",
  "name": "Premier League",
  "kind": "football",
- "generated_at": "2026-12-21T13:11:19Z",
+ "generated_at": "2026-12-21T22:13:29Z",
  "season": "2627",
  "teams": {
   "Arsenal": {
@@ -21,7 +21,7 @@
     "shots_on_target_against": 3.0,
     "corners": 5.07,
     "corners_against": 4.2,
-    "possession": 56.05,
+    "possession": 53.98,
     "points_per_game": 2.31
    },
    "form": [
@@ -121,7 +121,7 @@
      "shots_on_target_against": 3.0,
      "corners": 3.0,
      "corners_against": 6.0,
-     "possession": 66.4
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -203,26 +203,42 @@
    "rank_attack": 5,
    "rank_defense": 14,
    "stats": {
-    "played": 15,
-    "goals_for": 1.8,
-    "goals_against": 1.53,
+    "played": 16,
+    "goals_for": 1.81,
+    "goals_against": 1.44,
     "shots": 14.13,
     "shots_against": 14.67,
     "shots_on_target": 4.47,
     "shots_on_target_against": 4.33,
     "corners": 5.0,
     "corners_against": 4.53,
-    "possession": 61.78,
-    "points_per_game": 1.47
+    "possession": 53.66,
+    "points_per_game": 1.56
    },
    "form": [
     "W",
-    "D",
     "W",
     "D",
+    "W",
     "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-21",
+     "opponent": "Chelsea",
+     "venue": "A",
+     "goals_for": 2,
+     "goals_against": 0,
+     "result": "W",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 31.9,
+     "provisional": true
+    },
     {
      "date": "2026-12-13",
      "opponent": "Coventry",
@@ -296,7 +312,7 @@
      "shots_on_target_against": 1.0,
      "corners": 7.0,
      "corners_against": 2.0,
-     "possession": 72.5
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -357,43 +373,18 @@
      "corners": 5.0,
      "corners_against": 4.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-10",
-     "opponent": "Brentford",
-     "venue": "H",
-     "goals_for": 2,
-     "goals_against": 2,
-     "result": "D",
-     "shots": 20.0,
-     "shots_against": 14.0,
-     "shots_on_target": 7.0,
-     "shots_on_target_against": 4.0,
-     "corners": 2.0,
-     "corners_against": 2.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-21",
-     "time": "20:00",
-     "home": "Chelsea",
-     "away": "Aston Villa",
-     "model": {
-      "home": 0.4521,
-      "draw": 0.2428,
-      "away": 0.3051
-     },
-     "bet365": {
-      "home": 0.481,
-      "draw": 0.2443,
-      "away": 0.2747,
-      "over25": 0.6115
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
+    {
+     "player": "Gomes",
+     "position": "MED",
+     "status": "Suspended",
+     "injury": null,
+     "comment": "Suspended until 2 Jan",
+     "chance": null
+    },
     {
      "player": "Goretzka",
      "position": "MED",
@@ -436,7 +427,7 @@
     "shots_on_target_against": 3.53,
     "corners": 5.07,
     "corners_against": 3.93,
-    "possession": 55.82,
+    "possession": 56.76,
     "points_per_game": 1.44
    },
    "form": [
@@ -536,7 +527,7 @@
      "shots_on_target_against": 1.0,
      "corners": 6.0,
      "corners_against": 4.0,
-     "possession": 51.1
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -651,7 +642,7 @@
     "shots_on_target_against": 4.93,
     "corners": 4.13,
     "corners_against": 5.0,
-    "possession": 51.23,
+    "possession": 47.06,
     "points_per_game": 1.56
    },
    "form": [
@@ -751,7 +742,7 @@
      "shots_on_target_against": 2.0,
      "corners": 6.0,
      "corners_against": 3.0,
-     "possession": 72.1
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -890,7 +881,7 @@
     "shots_on_target_against": 3.27,
     "corners": 4.67,
     "corners_against": 4.67,
-    "possession": 60.7,
+    "possession": 58.8,
     "points_per_game": 1.88
    },
    "form": [
@@ -990,7 +981,7 @@
      "shots_on_target_against": 5.0,
      "corners": 4.0,
      "corners_against": 3.0,
-     "possession": 70.2
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -1112,26 +1103,42 @@
    "rank_attack": 4,
    "rank_defense": 16,
    "stats": {
-    "played": 15,
-    "goals_for": 2.0,
-    "goals_against": 1.8,
+    "played": 16,
+    "goals_for": 1.88,
+    "goals_against": 1.81,
     "shots": 14.2,
     "shots_against": 12.47,
     "shots_on_target": 5.73,
     "shots_on_target_against": 5.13,
     "corners": 5.6,
     "corners_against": 4.87,
-    "possession": 56.22,
-    "points_per_game": 1.53
+    "possession": 58.42,
+    "points_per_game": 1.44
    },
    "form": [
+    "L",
     "D",
     "W",
     "W",
-    "L",
     "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-21",
+     "opponent": "Aston Villa",
+     "venue": "H",
+     "goals_for": 0,
+     "goals_against": 2,
+     "result": "L",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 68.1,
+     "provisional": true
+    },
     {
      "date": "2026-12-12",
      "opponent": "Man City",
@@ -1205,7 +1212,7 @@
      "shots_on_target_against": 8.0,
      "corners": 3.0,
      "corners_against": 2.0,
-     "possession": 57.1
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -1266,42 +1273,9 @@
      "corners": 7.0,
      "corners_against": 5.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-10",
-     "opponent": "Bournemouth",
-     "venue": "H",
-     "goals_for": 5,
-     "goals_against": 1,
-     "result": "W",
-     "shots": 10.0,
-     "shots_against": 9.0,
-     "shots_on_target": 6.0,
-     "shots_on_target_against": 4.0,
-     "corners": 1.0,
-     "corners_against": 7.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-21",
-     "time": "20:00",
-     "home": "Chelsea",
-     "away": "Aston Villa",
-     "model": {
-      "home": 0.4521,
-      "draw": 0.2428,
-      "away": 0.3051
-     },
-     "bet365": {
-      "home": 0.481,
-      "draw": 0.2443,
-      "away": 0.2747,
-      "over25": 0.6115
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Anselmino",
@@ -1309,6 +1283,14 @@
      "status": "Out",
      "injury": "Thigh injury",
      "comment": "Thigh injury - Unknown return date",
+     "chance": null
+    },
+    {
+     "player": "Colwill",
+     "position": "DEF",
+     "status": "Suspended",
+     "injury": null,
+     "comment": "Suspended until 30 Dec",
      "chance": null
     },
     {
@@ -1336,11 +1318,11 @@
      "chance": null
     },
     {
-     "player": "João Pedro",
-     "position": "DEL",
+     "player": "Gittens",
+     "position": "MED",
      "status": "Doubtful",
-     "injury": "Thigh injury",
-     "comment": "Thigh injury - 75% chance of playing",
+     "injury": "Unspecified injury",
+     "comment": "Unspecified injury - 75% chance of playing",
      "chance": 75.0
     }
    ]
@@ -1361,7 +1343,7 @@
     "shots_on_target_against": 5.07,
     "corners": 3.73,
     "corners_against": 5.13,
-    "possession": 43.38,
+    "possession": 43.72,
     "points_per_game": 1.0
    },
    "form": [
@@ -1461,7 +1443,7 @@
      "shots_on_target_against": 5.0,
      "corners": 4.0,
      "corners_against": 6.0,
-     "possession": 41.7
+     "possession": null
     },
     {
      "date": "2026-11-06",
@@ -1576,7 +1558,7 @@
     "shots_on_target_against": 6.6,
     "corners": 3.0,
     "corners_against": 7.53,
-    "possession": 44.58,
+    "possession": 41.84,
     "points_per_game": 0.75
    },
    "form": [
@@ -1676,7 +1658,7 @@
      "shots_on_target_against": 7.0,
      "corners": 6.0,
      "corners_against": 4.0,
-     "possession": 58.3
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -1831,7 +1813,7 @@
     "shots_on_target_against": 4.4,
     "corners": 5.13,
     "corners_against": 5.6,
-    "possession": 43.95,
+    "possession": 47.16,
     "points_per_game": 1.12
    },
    "form": [
@@ -1931,7 +1913,7 @@
      "shots_on_target_against": 7.0,
      "corners": 3.0,
      "corners_against": 6.0,
-     "possession": 27.9
+     "possession": null
     },
     {
      "date": "2026-11-06",
@@ -2030,7 +2012,7 @@
     "shots_on_target_against": 3.93,
     "corners": 5.47,
     "corners_against": 4.8,
-    "possession": 47.8,
+    "possession": 49.06,
     "points_per_game": 0.81
    },
    "form": [
@@ -2130,7 +2112,7 @@
      "shots_on_target_against": 3.0,
      "corners": 6.0,
      "corners_against": 8.0,
-     "possession": 41.5
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -2277,7 +2259,7 @@
     "shots_on_target_against": 5.53,
     "corners": 4.27,
     "corners_against": 6.53,
-    "possession": 28.22,
+    "possession": 27.9,
     "points_per_game": 1.5
    },
    "form": [
@@ -2377,7 +2359,7 @@
      "shots_on_target_against": 8.0,
      "corners": 3.0,
      "corners_against": 4.0,
-     "possession": 29.8
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -2524,7 +2506,7 @@
     "shots_on_target_against": 5.47,
     "corners": 3.47,
     "corners_against": 5.13,
-    "possession": 41.67,
+    "possession": 42.54,
     "points_per_game": 0.75
    },
    "form": [
@@ -2624,7 +2606,7 @@
      "shots_on_target_against": 9.0,
      "corners": 6.0,
      "corners_against": 8.0,
-     "possession": 37.3
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -2739,7 +2721,7 @@
     "shots_on_target_against": 4.0,
     "corners": 4.33,
     "corners_against": 4.2,
-    "possession": 50.98,
+    "possession": 52.6,
     "points_per_game": 1.69
    },
    "form": [
@@ -2839,7 +2821,7 @@
      "shots_on_target_against": 3.0,
      "corners": 2.0,
      "corners_against": 3.0,
-     "possession": 42.9
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -2954,7 +2936,7 @@
     "shots_on_target_against": 3.67,
     "corners": 6.53,
     "corners_against": 4.2,
-    "possession": 56.92,
+    "possession": 55.54,
     "points_per_game": 1.81
    },
    "form": [
@@ -3054,7 +3036,7 @@
      "shots_on_target_against": 3.0,
      "corners": 15.0,
      "corners_against": 5.0,
-     "possession": 63.8
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -3201,7 +3183,7 @@
     "shots_on_target_against": 3.73,
     "corners": 6.27,
     "corners_against": 4.47,
-    "possession": 57.68,
+    "possession": 57.52,
     "points_per_game": 1.94
    },
    "form": [
@@ -3301,7 +3283,7 @@
      "shots_on_target_against": 4.0,
      "corners": 8.0,
      "corners_against": 6.0,
-     "possession": 58.5
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -3392,7 +3374,7 @@
     "shots_on_target_against": 5.4,
     "corners": 6.0,
     "corners_against": 4.47,
-    "possession": 54.45,
+    "possession": 58.1,
     "points_per_game": 0.69
    },
    "form": [
@@ -3492,7 +3474,7 @@
      "shots_on_target_against": 11.0,
      "corners": 5.0,
      "corners_against": 15.0,
-     "possession": 36.2
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -3623,7 +3605,7 @@
     "shots_on_target_against": 4.73,
     "corners": 5.2,
     "corners_against": 4.4,
-    "possession": 47.72,
+    "possession": 50.54,
     "points_per_game": 1.56
    },
    "form": [
@@ -3723,7 +3705,7 @@
      "shots_on_target_against": 4.0,
      "corners": 6.0,
      "corners_against": 3.0,
-     "possession": 33.6
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -3854,7 +3836,7 @@
     "shots_on_target_against": 3.4,
     "corners": 3.93,
     "corners_against": 4.47,
-    "possession": 47.82,
+    "possession": 47.6,
     "points_per_game": 1.12
    },
    "form": [
@@ -3954,7 +3936,7 @@
      "shots_on_target_against": 7.0,
      "corners": 4.0,
      "corners_against": 6.0,
-     "possession": 48.9
+     "possession": null
     },
     {
      "date": "2026-11-07",
@@ -4069,7 +4051,7 @@
     "shots_on_target_against": 4.33,
     "corners": 3.2,
     "corners_against": 5.33,
-    "possession": 34.85,
+    "possession": 36.32,
     "points_per_game": 0.88
    },
    "form": [
@@ -4169,7 +4151,7 @@
      "shots_on_target_against": 7.0,
      "corners": 2.0,
      "corners_against": 7.0,
-     "possession": 27.5
+     "possession": null
     },
     {
      "date": "2026-11-08",
@@ -4332,7 +4314,7 @@
     "shots_on_target_against": 3.33,
     "corners": 7.2,
     "corners_against": 3.8,
-    "possession": 61.18,
+    "possession": 60.88,
     "points_per_game": 1.25
    },
    "form": [
@@ -4432,7 +4414,7 @@
      "shots_on_target_against": 3.0,
      "corners": 8.0,
      "corners_against": 6.0,
-     "possession": 62.7
+     "possession": null
     },
     {
      "date": "2026-11-07",

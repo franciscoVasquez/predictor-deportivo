@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2026-12-21T13:11:19Z",
+ "generated_at": "2026-12-21T22:13:29Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -19,7 +19,8 @@
  "injury_adjustment": null,
  "form_source": "ESPN",
  "form_ok": true,
- "matches": [
+ "matches": [],
+ "recent": [
   {
    "date": "2026-12-21",
    "time": "20:00",
@@ -56,179 +57,13 @@
     "over25": -0.0532
    },
    "flag": null,
-   "form": {
-    "home": {
-     "matches": [
-      {
-       "date": "2026-12-13",
-       "opponent": "La Coruna",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 70.6,
-       "shots": 25.0,
-       "shots_on_target": 4.0,
-       "corners": 8.0,
-       "shots_against": 4.0,
-       "shots_on_target_against": 1.0
-      },
-      {
-       "date": "2026-12-09",
-       "opponent": "Vallecano",
-       "venue": "A",
-       "goals_for": 5,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 50.1,
-       "shots": 9.0,
-       "shots_on_target": 6.0,
-       "corners": 7.0,
-       "shots_against": 15.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-12-06",
-       "opponent": "Real Madrid",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 59.3,
-       "shots": 18.0,
-       "shots_on_target": 5.0,
-       "corners": 8.0,
-       "shots_against": 9.0,
-       "shots_on_target_against": 3.0
-      },
-      {
-       "date": "2026-11-28",
-       "opponent": "Malaga",
-       "venue": "A",
-       "goals_for": 4,
-       "goals_against": 3,
-       "result": "W",
-       "possession": 49.4,
-       "shots": 15.0,
-       "shots_on_target": 8.0,
-       "corners": 5.0,
-       "shots_against": 18.0,
-       "shots_on_target_against": 5.0
-      },
-      {
-       "date": "2026-11-20",
-       "opponent": "Espanol",
-       "venue": "H",
-       "goals_for": 0,
-       "goals_against": 1,
-       "result": "L",
-       "possession": 57.8,
-       "shots": 17.0,
-       "shots_on_target": 6.0,
-       "corners": 9.0,
-       "shots_against": 6.0,
-       "shots_on_target_against": 3.0
-      }
-     ],
-     "avg": {
-      "possession": 57.4,
-      "shots": 16.8,
-      "shots_on_target": 5.8,
-      "corners": 7.4,
-      "shots_against": 10.4,
-      "shots_on_target_against": 3.6,
-      "goals_for": 2.2,
-      "goals_against": 1.2
-     }
-    },
-    "away": {
-     "matches": [
-      {
-       "date": "2026-12-12",
-       "opponent": "Santander",
-       "venue": "H",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 59.5,
-       "shots": 23.0,
-       "shots_on_target": 6.0,
-       "corners": 7.0,
-       "shots_against": 8.0,
-       "shots_on_target_against": 4.0
-      },
-      {
-       "date": "2026-12-06",
-       "opponent": "Ath Madrid",
-       "venue": "A",
-       "goals_for": 6,
-       "goals_against": 5,
-       "result": "W",
-       "possession": 39.4,
-       "shots": 13.0,
-       "shots_on_target": 9.0,
-       "corners": 3.0,
-       "shots_against": 15.0,
-       "shots_on_target_against": 7.0
-      },
-      {
-       "date": "2026-11-28",
-       "opponent": "Vallecano",
-       "venue": "H",
-       "goals_for": 0,
-       "goals_against": 1,
-       "result": "L",
-       "possession": 54.7,
-       "shots": 14.0,
-       "shots_on_target": 5.0,
-       "corners": 9.0,
-       "shots_against": 13.0,
-       "shots_on_target_against": 4.0
-      },
-      {
-       "date": "2026-11-21",
-       "opponent": "Sevilla",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 50.0,
-       "shots": 6.0,
-       "shots_on_target": 3.0,
-       "corners": 2.0,
-       "shots_against": 25.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-11-08",
-       "opponent": "Elche",
-       "venue": "A",
-       "goals_for": 2,
-       "goals_against": 0,
-       "result": "W",
-       "possession": 52.1,
-       "shots": 18.0,
-       "shots_on_target": 9.0,
-       "corners": 8.0,
-       "shots_against": 13.0,
-       "shots_on_target_against": 1.0
-      }
-     ],
-     "avg": {
-      "possession": 51.1,
-      "shots": 14.8,
-      "shots_on_target": 6.4,
-      "corners": 5.8,
-      "shots_against": 14.8,
-      "shots_on_target_against": 4.4,
-      "goals_for": 2.0,
-      "goals_against": 1.6
-     }
-    }
-   }
-  }
- ],
- "recent": [
+   "result": {
+    "home_goals": 2,
+    "away_goals": 1,
+    "outcome": "home"
+   },
+   "provisional": true
+  },
   {
    "date": "2026-12-20",
    "time": "20:00",
