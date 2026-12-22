@@ -1,12 +1,12 @@
-import { t } from "../i18n.js?v=15";
-import { hasFav, star } from "./favorites.js?v=15";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=15";
-import { teamLink } from "./team.js?v=15";
-import { standingsBlock } from "./standings.js?v=15";
-import { calendarBlock } from "./calendar.js?v=15";
-import { kickoff } from "./today.js?v=15";
-import { injuriesBlock } from "./nba.js?v=15";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=15";
+import { t } from "../i18n.js?v=16";
+import { hasFav, star } from "./favorites.js?v=16";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=16";
+import { teamLink } from "./team.js?v=16";
+import { standingsBlock } from "./standings.js?v=16";
+import { calendarBlock } from "./calendar.js?v=16";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=16";
+import { injuriesBlock } from "./nba.js?v=16";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=16";
 
 // ------------------------------------------------------------------ partidos
 
@@ -21,6 +21,7 @@ export function bar(p) {
 
 export function matchCard(m, code) {
   const flag = m.flag;
+  const vm = vmHot(code, m);
   const fair = m.bet365?.fair_prob;
   const badge = flag
     ? `<span class="badge" title="${esc(t("card.badgeTitle", pp(m.value[flag])))}">${t("card.badge", OUTCOME_LABEL[flag], pp(m.value[flag]))}</span>`
@@ -32,8 +33,9 @@ export function matchCard(m, code) {
       `</div>`
     : `<div class="values">${t("card.noOdds")}</div>`;
   return `
-    <article class="card${flag ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}">
+    <article class="card${flag || vm ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}" data-match="${esc(matchKey(m))}">
       <div class="card-top"><span class="muted small">${esc(formatDate(m.date, m.time))}</span>${badge}</div>
+      ${vm ? `<div class="card-vm">${vmTag(code, m, vm)}</div>` : ""}
       <div class="teams">${star(code, m.home)}${teamLink(code, m.home)}<span class="vs">vs</span>${teamLink(code, m.away)}${star(code, m.away)}</div>
       <div class="prob-row"><span class="label">${t("model")}</span>${bar(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Bet365*</span>${bar(fair)}</div>` : ""}
@@ -180,7 +182,7 @@ const injured = (m) => Boolean(m.injuries && (m.injuries.home?.length || m.injur
 // Cómo leer un partido de fútbol para los filtros (js/filters.js).
 export const footballAcc = (code) => ({
   code: () => code, match: (m) => m, at: (m) => kickoff(code, m).at,
-  value: (m) => maxValue(m.value), over: (m) => m.model.over25, flagged: (m) => Boolean(m.flag), injured,
+  value: (m) => maxValue(m.value), over: (m) => m.model.over25, flagged: (m) => Boolean(m.flag || vmHot(code, m)), injured,
 });
 
 export function footballAdjText(d) {

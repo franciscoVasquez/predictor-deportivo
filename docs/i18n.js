@@ -210,6 +210,7 @@ export const I18N = {
     "nba.flagged": (thr, b2b) => `Se marcan los partidos en los que el modelo da a un equipo más de
       ${thr} puntos por encima de Pinnacle. Pinnacle es de las casas más afinadas: lo
       normal es que la diferencia sea un error del modelo (lesiones, descansos, rotaciones), no una oportunidad.
+      También se resaltan los que la <a href="#vm">matriz de valor</a> marca como VALOR o REVISAR.
       <b>Dif. esperada</b>: puntos por los que se espera que gane el favorito. <b>Back-to-back</b>: equipo que jugó
       el día anterior (el Elo le resta ${b2b} puntos).`,
     "nba.injuries": (src, updated) => `<b>Bajas</b>: lesionados y descansos según ${src}${updated
@@ -862,6 +863,7 @@ export const I18N = {
     "nba.flagged": (thr, b2b) => `Games are flagged when the model gives a team more than
       ${thr} points above Pinnacle. Pinnacle is one of the sharpest bookmakers: the gap is
       usually a model error (injuries, rest, rotation), not an opportunity.
+      Games that the <a href="#vm">value matrix</a> marks as VALUE or REVIEW are highlighted too.
       <b>Exp. margin</b>: points by which the favourite is expected to win. <b>Back-to-back</b>: a team that played
       the day before (Elo takes ${b2b} points off it).`,
     "nba.injuries": (src, updated) => `<b>Absences</b>: injuries and rest according to ${src}${updated

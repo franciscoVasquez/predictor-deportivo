@@ -1,4 +1,4 @@
-import { t, LANG, LOCALE } from "../i18n.js?v=15";
+import { t, LANG, LOCALE } from "../i18n.js?v=16";
 
 // Constantes, estado compartido de la web y formatos según el idioma (los textos están en i18n.js).
 

@@ -145,3 +145,42 @@ def test_offline_shows_last_data_with_notice(browser, server):
     page.click("[role=tab][data-view='NBA']")
     assert "card" in page.inner_html("#view-NBA")
     ctx.close()
+
+
+@pytest.mark.parametrize("width", [1280, 390])
+def test_details_link_highlights_the_match(browser, server, width):
+    """«Detalle» en Hoy lleva a la tarjeta del partido, resaltada si la matriz de valor lo marca."""
+    nba = json.loads((DOCS / "data" / "predictions_NBA.json").read_text(encoding="utf-8"))
+    vm = json.loads((DOCS / "data" / "value_matrix.json").read_text(encoding="utf-8"))
+    if len(nba["matches"]) < 2:
+        pytest.skip("sin partidos NBA en docs/data")
+    # El último partido, marcado como VALOR solo en la matriz (sin flag propio), y un filtro guardado que lo esconde
+    m = nba["matches"][-1]
+    m["flag"] = None
+    vm["nba"]["moneyline"] = [{
+        "date": m["date"], "tipoff": m.get("tipoff"), "home": m["home"], "away": m["away"], "market": "moneyline",
+        "projection": {"spread": 1.5, "b2b_home": False, "b2b_away": False, "injury_home": 0, "injury_away": 0},
+        "pick": "away", "status": "VALOR", "odds": {"home": 1.68, "away": 2.31}, "margin": 0.028,
+        "p_model": {"home": 0.55, "away": 0.45}, "p_fair": {"home": 0.58, "away": 0.42},
+        "ev": {"home": -0.08, "away": 0.04}, "edge": 0.03, "stake": 0.008, "why": ""}]
+    page, problems = open_page(browser, server, width=width)
+    page.route("**/data/predictions_NBA.json", lambda r: r.fulfill(json=nba))
+    page.route("**/data/value_matrix.json", lambda r: r.fulfill(json=vm))
+    # Reloj del navegador justo antes del partido: el test no depende del día en que se ejecuta
+    page.clock.set_fixed_time(f"{m['date']}T12:00:00Z")
+    page.evaluate("localStorage.setItem('filter.NBA', JSON.stringify({ q: 'zzz' }))")
+    page.reload()
+    page.wait_for_selector("#view-hoy .t-controls")
+    page.click("#view-hoy [data-only='1']")
+    page.locator("#view-hoy .t-row", has=page.locator(".comp-NBA")).locator(".t-more").click()
+    card = page.locator("#view-NBA .card.target")
+    card.wait_for()
+    assert card.get_attribute("data-match") == f"{m['date']}/{m['home']}"
+    assert "flagged" in card.get_attribute("class")
+    assert card.locator(".status").count() == 1
+    assert 0 <= card.bounding_box()["y"] < 900
+    # Al volver a la pestaña sin partido, deja de estar señalado
+    page.click("[role=tab][data-view='NBA']")
+    card.wait_for(state="detached")
+    assert problems == []
+    page.context.close()

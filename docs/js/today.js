@@ -1,11 +1,11 @@
-import { t, LOCALE } from "../i18n.js?v=15";
-import { favFirst, hasFav, star } from "./favorites.js?v=15";
-import { teamLink } from "./team.js?v=15";
-import { calendarBlock } from "./calendar.js?v=15";
-import { bar, formPill } from "./football.js?v=15";
-import { bar2 } from "./nba.js?v=15";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=15";
-import { statusBadge } from "./vm.js?v=15";
+import { t, LOCALE } from "../i18n.js?v=16";
+import { favFirst, hasFav, star } from "./favorites.js?v=16";
+import { teamLink } from "./team.js?v=16";
+import { calendarBlock } from "./calendar.js?v=16";
+import { bar, formPill } from "./football.js?v=16";
+import { bar2 } from "./nba.js?v=16";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=16";
+import { statusBadge } from "./vm.js?v=16";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -52,6 +52,23 @@ export function vmEntry(code, m) {
   return (rows || []).find((r) => r.date === m.date && r.home === m.home && r.away === m.away) ?? null;
 }
 
+// La misma fila solo si la matriz marca el partido (VALOR o REVISAR): es lo que lo hace «destacado» en Hoy
+// y lo que resalta su tarjeta en la pestaña de la liga o de la NBA.
+export function vmHot(code, m) {
+  const vm = vmEntry(code, m);
+  return vm && (vm.status === "VALOR" || vm.status === "REVISAR") ? vm : null;
+}
+
+export function vmTag(code, m, vm) {
+  const what = vm.market === "moneyline" || code === "NBA"
+    ? t("today.wins", nick(code, m[vm.pick])) : t("today.over", t("vm.side")[vm.pick].toLowerCase(), LINE25());
+  return `${statusBadge(vm.status)} <span class="small">${esc(what)}</span>`;
+}
+
+// Enlace «Detalle»: #<competición>/<fecha>/<local> abre la pestaña en la tarjeta de ese partido (app.js).
+export const matchHref = (code, m) => `#${code}/${m.date}/${encodeURIComponent(m.home)}`;
+export const matchKey = (m) => `${m.date}/${m.home}`;
+
 export const nick = (code, team) => (code === "NBA" ? team.split(" ").slice(-1)[0] : team);
 
 export function injuryCount(list) {
@@ -61,17 +78,14 @@ export function injuryCount(list) {
 
 // Etiquetas de lo que merece la pena mirar en un partido. Si devuelve alguna "hot", el partido es destacado.
 export function todayTags(it) {
-  const { code, m, vm } = it;
+  const { code, m } = it;
+  const vm = vmHot(code, m);
   const tags = [];
   if (m.flag) {
     const side = code === "NBA" ? nick(code, m[m.flag]) : OUTCOME_LABEL[m.flag];
     tags.push({ hot: false, html: `<span class="badge" title="${esc(t("today.badgeTitle"))}">${esc(t("today.badge", pp(m.value[m.flag]), side))}</span>` });
   }
-  if (vm && (vm.status === "VALOR" || vm.status === "REVISAR")) {
-    const what = vm.market === "moneyline" || code === "NBA"
-      ? t("today.wins", nick(code, m[vm.pick])) : t("today.over", t("vm.side")[vm.pick].toLowerCase(), LINE25());
-    tags.push({ hot: true, html: `${statusBadge(vm.status)} <span class="small">${esc(what)}</span>` });
-  }
+  if (vm) tags.push({ hot: true, html: vmTag(code, m, vm) });
   if (m.injuries) {
     const h = injuryCount(m.injuries.home), a = injuryCount(m.injuries.away);
     const out = h.out + a.out;
@@ -117,7 +131,7 @@ export function todayRow(it) {
         ${formLine}
         ${tags.length ? `<div class="t-tags">${tags.map((tg) => tg.html).join("")}</div>` : ""}
       </div>
-      <a class="t-more" href="#${code}" aria-label="${esc(t("today.moreLabel", `${m.home} – ${m.away}`, COMP_SHORT[code]))}">${t("today.more")}</a>
+      <a class="t-more" href="${esc(matchHref(code, m))}" aria-label="${esc(t("today.moreLabel", `${m.home} – ${m.away}`, COMP_SHORT[code]))}">${t("today.more")}</a>
     </article>`;
 }
 
@@ -136,7 +150,7 @@ export function renderToday() {
   const missing = SOURCES.filter((c) => !state.data[c]);
   const all = SOURCES.flatMap((code) => (state.data[code]?.matches ?? []).map((m) => {
     const { at, hasTime } = kickoff(code, m);
-    const it = { code, m, at, hasTime, vm: vmEntry(code, m), started: at <= now };
+    const it = { code, m, at, hasTime, started: at <= now };
     it.tags = todayTags(it);
     return it;
   })).filter((it) => it.at.getTime() > now.getTime() - IN_PLAY_MS[it.code]).sort((a, b) => a.at - b.at);

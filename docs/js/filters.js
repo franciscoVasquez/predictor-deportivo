@@ -1,9 +1,9 @@
 // Búsqueda, orden y filtros de las listas de partidos (cada liga, NBA y Matriz de valor).
 // Cada vista guarda su último filtro en localStorage. Al escribir en la búsqueda solo se repinta la lista,
 // no la barra, para no perder el foco.
-import { t } from "../i18n.js?v=15";
-import { esc, readPref, savePref } from "./util.js?v=15";
-import { hasFav } from "./favorites.js?v=15";
+import { t } from "../i18n.js?v=16";
+import { esc, readPref, savePref } from "./util.js?v=16";
+import { hasFav } from "./favorites.js?v=16";
 
 const DEFAULT = { q: "", sort: "date", value: false, injuries: false, today: false, fav: false };
 const cache = {};
@@ -50,6 +50,13 @@ export function applyFilter(view, items, acc, now = new Date()) {
   out = out.map((it, i) => ({ it, i, k: key(it), fav: hasFav(acc.code(it), acc.match(it)) ? 0 : 1 }))
     .sort((a, b) => a.fav - b.fav || a.k - b.k || a.i - b.i).map((x) => x.it);
   return out;
+}
+
+/** Quita los filtros de una vista (deja el orden); devuelve false si no había ninguno. */
+export function clearFilter(view) {
+  if (!isFiltered(view)) return false;
+  setFilter(view, { ...DEFAULT, sort: getFilter(view).sort });
+  return true;
 }
 
 /** Barra de búsqueda y filtros. ``opts``: {sorts: [[clave, texto]...], injuries: bool, valueLabel}. */

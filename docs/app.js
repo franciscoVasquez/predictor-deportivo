@@ -1,18 +1,19 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=15";
-import { toggleFav } from "./js/favorites.js?v=15";
-import { renderCompare } from "./js/compare.js?v=15";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=15";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=15";
-import { renderLeague } from "./js/football.js?v=15";
-import { renderNBA } from "./js/nba.js?v=15";
-import { renderPerf } from "./js/perf.js?v=15";
-import { renderStatus } from "./js/status.js?v=15";
-import { renderSummary, renderToday } from "./js/today.js?v=15";
-import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=15";
-import { renderVM } from "./js/vm.js?v=15";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=16";
+import { clearFilter } from "./js/filters.js?v=16";
+import { toggleFav } from "./js/favorites.js?v=16";
+import { renderCompare } from "./js/compare.js?v=16";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=16";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=16";
+import { renderLeague } from "./js/football.js?v=16";
+import { renderNBA } from "./js/nba.js?v=16";
+import { renderPerf } from "./js/perf.js?v=16";
+import { renderStatus } from "./js/status.js?v=16";
+import { renderSummary, renderToday } from "./js/today.js?v=16";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=16";
+import { renderVM } from "./js/vm.js?v=16";
 
 // ------------------------------------------------------------------ navegación e idioma
 
@@ -36,7 +37,29 @@ function buildLeagueTabs() {
   }
 }
 
-function show(view) {
+// Ruta a un partido: #NBA/2026-12-22/Golden%20State%20Warriors → ["NBA", "2026-12-22/Golden State Warriors"]
+function parseMatchRoute(hash) {
+  const m = /^([A-Za-z0-9]+)\/(\d{4}-\d{2}-\d{2})\/(.+)$/.exec(hash);
+  return m && SOURCES.includes(m[1]) ? [m[1], `${m[2]}/${decodeURIComponent(m[3])}`] : null;
+}
+
+// Marca la tarjeta del partido y, si ``scroll``, baja hasta ella. Si un filtro guardado la esconde, se quita.
+function markMatch(code, key, scroll) {
+  const find = () => [...document.querySelectorAll(`#view-${code} [data-match]`)].find((c) => c.dataset.match === key);
+  document.querySelectorAll(".card.target").forEach((c) => c.classList.remove("target"));
+  let card = find();
+  if (!card && scroll && clearFilter(code)) {
+    if (code === "NBA") renderNBA(); else renderLeague(code);
+    card = find();
+  }
+  if (!card) return;
+  card.classList.add("target");
+  if (scroll) card.scrollIntoView({ block: "start" });
+}
+
+function show(view, scroll) {
+  const match = parseMatchRoute(view);
+  if (match) view = match[0];
   // Ficha de equipo: #team/<competición>/<equipo> (sin pestaña propia; queda marcada la de su liga)
   const team = parseTeamRoute(view);
   const tab = team ? team[0] : view;
@@ -48,12 +71,14 @@ function show(view) {
   if (view === "perf") renderPerf();
   if (view === "hoy") renderToday();
   if (view === "compare") renderCompare();
+  if (match) markMatch(...match, scroll);
+  else document.querySelectorAll(".card.target").forEach((c) => c.classList.remove("target"));
 }
 
-function route() { show(location.hash.slice(1) || DEFAULT_VIEW); }
+function route(scroll = true) { show(location.hash.slice(1) || DEFAULT_VIEW, scroll); }
 
 // Pinta todo lo que depende del idioma: textos fijos, pestañas de datos y la vista activa.
-function renderAll() {
+function renderAll(scroll = false) {
   applyStaticTexts();
   Object.keys(LEAGUES).forEach(renderLeague);
   renderNBA();
@@ -66,7 +91,7 @@ function renderAll() {
     document.getElementById("updated").textContent =
       t("foot.updated", new Date(gen).toLocaleString(LOCALE(), { dateStyle: "long", timeStyle: "short" }));
   }
-  route();
+  route(scroll);
 }
 
 function setLang(lang) {
@@ -83,7 +108,7 @@ async function init() {
   document.querySelectorAll("[role=tab][data-view]").forEach((b) =>
     b.addEventListener("click", () => { location.hash = b.dataset.view; }));
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => route());
   // Estrellas de «Mis equipos» (en tarjetas, «Hoy» y fichas): un solo listener para toda la página.
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-fav]");
@@ -116,7 +141,7 @@ async function init() {
   if (sum.status === "fulfilled") state.summary = sum.value; else console.error(sum.reason);
   if (vmRes.status === "fulfilled") state.vm = vmRes.value; else console.error(vmRes.reason);
 
-  renderAll();
+  renderAll(true);
   // La ventana "próximas N horas" se mueve con el reloj: se recalcula cada 5 minutos si la pestaña está a la vista.
   setInterval(() => {
     if (!document.getElementById("view-hoy").hidden) renderToday();

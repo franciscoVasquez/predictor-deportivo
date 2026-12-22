@@ -1,7 +1,7 @@
 // PWA: registro del service worker (sw.js) y aviso cuando los datos vienen de la caché (sin conexión).
-import { t } from "../i18n.js?v=15";
-import { esc, state } from "./util.js?v=15";
-import { timeAgo } from "./status.js?v=15";
+import { t } from "../i18n.js?v=16";
+import { esc, state } from "./util.js?v=16";
+import { timeAgo } from "./status.js?v=16";
 
 export function registerServiceWorker() {
   if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
