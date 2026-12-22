@@ -20,12 +20,15 @@ def test_every_published_json_has_a_schema():
 
 
 def football_payload():
-    return json.loads((DOCS_DATA / "predictions_SP1.json").read_text(encoding="utf-8"))
+    """JSON de LaLiga con al menos un partido: en los parones no hay próximos y se usa uno de los últimos jugados."""
+    data = json.loads((DOCS_DATA / "predictions_SP1.json").read_text(encoding="utf-8"))
+    data["matches"] = data["matches"] or data["recent"][:1]
+    assert data["matches"], "hace falta algún partido en el JSON publicado"
+    return data
 
 
 def test_missing_field_names_file_and_path():
     data = football_payload()
-    assert data["matches"], "hace falta algún partido en el JSON publicado"
     del data["matches"][0]["model"]["home"]
     with pytest.raises(schema.SchemaError, match=r"predictions_SP1\.json.*matches\[0\]\.model\.home: falta"):
         schema.validate("predictions_SP1.json", data)

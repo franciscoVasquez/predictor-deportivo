@@ -187,6 +187,10 @@ p.muted.small { max-width: 80ch; }
   position: relative;
 }
 .card.flagged { border-color: var(--warn-border); box-shadow: inset 5px 0 0 var(--tarjeta); padding-left: 1.25rem; }
+/* Partido al que se llega con «Detalle» desde Hoy */
+.card { scroll-margin-top: 1rem; }
+.card.target { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card-vm { margin: .2rem 0 .35rem; }
 
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 1.5rem; }
 .card-top > .muted { font-variant-numeric: tabular-nums; }

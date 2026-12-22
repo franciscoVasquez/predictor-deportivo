@@ -1,11 +1,11 @@
 // Ficha de equipo (#team/<competición>/<equipo>): se abre desde cualquier nombre de equipo.
 // Todo sale de teams_<liga>.json (y standings_<liga>.json): sin peticiones externas.
-import { t, LOCALE } from "../i18n.js?v=15";
-import { COMP_NAMES, esc, dec, dec1, formatDate, formatTipoff, loadTeams, pct, state } from "./util.js?v=15";
-import { star } from "./favorites.js?v=15";
-import { bar } from "./football.js?v=15";
-import { bar2, injuryItem } from "./nba.js?v=15";
-import { prob } from "./standings.js?v=15";
+import { t, LOCALE } from "../i18n.js?v=16";
+import { COMP_NAMES, esc, dec, dec1, formatDate, formatTipoff, loadTeams, pct, state } from "./util.js?v=16";
+import { star } from "./favorites.js?v=16";
+import { bar } from "./football.js?v=16";
+import { bar2, injuryItem } from "./nba.js?v=16";
+import { prob } from "./standings.js?v=16";
 
 export const teamHref = (code, team) => `#team/${code}/${encodeURIComponent(team)}`;
 export const teamLink = (code, team, label = team) =>
