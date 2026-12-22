@@ -1,7 +1,7 @@
 {
  "league": "D1",
  "name": "Bundesliga",
- "generated_at": "2026-12-21T22:13:29Z",
+ "generated_at": "2026-12-22T03:33:00Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -30,9 +30,9 @@
     "home": 0.3364,
     "draw": 0.2711,
     "away": 0.3925,
-    "over25": 0.5212,
-    "xg_home": 1.3189,
-    "xg_away": 1.442,
+    "over25": 0.5211,
+    "xg_home": 1.3186,
+    "xg_away": 1.4418,
     "top_score": "1-1"
    },
    "bet365": {
@@ -51,61 +51,17 @@
     }
    },
    "value": {
-    "home": -0.1105,
-    "draw": 0.0221,
+    "home": -0.1106,
+    "draw": 0.0222,
     "away": 0.0884,
-    "over25": -0.0724
+    "over25": -0.0726
    },
    "flag": null,
    "result": {
     "home_goals": 2,
     "away_goals": 1,
     "outcome": "home"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-20",
-   "time": "16:30",
-   "home": "Union Berlin",
-   "away": "Hoffenheim",
-   "model": {
-    "home": 0.3359,
-    "draw": 0.2588,
-    "away": 0.4053,
-    "over25": 0.5724,
-    "xg_home": 1.4114,
-    "xg_away": 1.5689,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 4.0,
-     "draw": 4.33,
-     "away": 1.75,
-     "over25": 1.44,
-     "under25": 2.75
-    },
-    "fair_prob": {
-     "home": 0.232,
-     "draw": 0.2135,
-     "away": 0.5545,
-     "over25": 0.6703
-    }
-   },
-   "value": {
-    "home": 0.1039,
-    "draw": 0.0453,
-    "away": -0.1492,
-    "over25": -0.098
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 1,
-    "away_goals": 5,
-    "outcome": "away"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-20",
@@ -115,10 +71,10 @@
    "model": {
     "home": 0.4129,
     "draw": 0.2469,
-    "away": 0.3401,
+    "away": 0.3402,
     "over25": 0.6245,
     "xg_home": 1.6961,
-    "xg_away": 1.525,
+    "xg_away": 1.5251,
     "top_score": "1-1"
    },
    "bet365": {
@@ -147,8 +103,49 @@
     "home_goals": 2,
     "away_goals": 1,
     "outcome": "home"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:30",
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "model": {
+    "home": 0.3358,
+    "draw": 0.2588,
+    "away": 0.4054,
+    "over25": 0.5723,
+    "xg_home": 1.4112,
+    "xg_away": 1.569,
+    "top_score": "1-1"
    },
-   "provisional": true
+   "bet365": {
+    "odds": {
+     "home": 4.0,
+     "draw": 4.33,
+     "away": 1.75,
+     "over25": 1.44,
+     "under25": 2.75
+    },
+    "fair_prob": {
+     "home": 0.232,
+     "draw": 0.2135,
+     "away": 0.5545,
+     "over25": 0.6703
+    }
+   },
+   "value": {
+    "home": 0.1038,
+    "draw": 0.0453,
+    "away": -0.1491,
+    "over25": -0.098
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 1,
+    "away_goals": 5,
+    "outcome": "away"
+   }
   },
   {
    "date": "2026-12-19",
@@ -156,12 +153,12 @@
    "home": "RB Leipzig",
    "away": "Dortmund",
    "model": {
-    "home": 0.4039,
+    "home": 0.4038,
     "draw": 0.2468,
-    "away": 0.3493,
-    "over25": 0.6268,
-    "xg_home": 1.6803,
-    "xg_away": 1.5519,
+    "away": 0.3494,
+    "over25": 0.6267,
+    "xg_home": 1.6801,
+    "xg_away": 1.552,
     "top_score": "1-1"
    },
    "bet365": {
@@ -190,51 +187,7 @@
     "home_goals": 2,
     "away_goals": 0,
     "outcome": "home"
-   },
-   "provisional": true
-  },
-  {
-   "date": "2026-12-19",
-   "time": "14:30",
-   "home": "Augsburg",
-   "away": "Paderborn",
-   "model": {
-    "home": 0.5269,
-    "draw": 0.2378,
-    "away": 0.2353,
-    "over25": 0.6019,
-    "xg_home": 1.9003,
-    "xg_away": 1.2138,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.62,
-     "draw": 4.5,
-     "away": 4.75,
-     "over25": 1.36,
-     "under25": 3.2
-    },
-    "fair_prob": {
-     "home": 0.6015,
-     "draw": 0.2049,
-     "away": 0.1936,
-     "over25": 0.7166
-    }
-   },
-   "value": {
-    "home": -0.0745,
-    "draw": 0.0328,
-    "away": 0.0417,
-    "over25": -0.1147
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 3,
-    "away_goals": 2,
-    "outcome": "home"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-19",
@@ -242,12 +195,12 @@
    "home": "Elversberg",
    "away": "Hamburg",
    "model": {
-    "home": 0.5605,
-    "draw": 0.2168,
-    "away": 0.2226,
-    "over25": 0.6772,
-    "xg_home": 2.1665,
-    "xg_away": 1.3231,
+    "home": 0.5609,
+    "draw": 0.2167,
+    "away": 0.2224,
+    "over25": 0.6774,
+    "xg_home": 2.168,
+    "xg_away": 1.3229,
     "top_score": "2-1"
    },
    "bet365": {
@@ -266,61 +219,59 @@
     }
    },
    "value": {
-    "home": 0.0018,
-    "draw": -0.0066,
-    "away": 0.0048,
-    "over25": 0.047
+    "home": 0.0022,
+    "draw": -0.0067,
+    "away": 0.0046,
+    "over25": 0.0472
    },
    "flag": null,
    "result": {
     "home_goals": 1,
     "away_goals": 1,
     "outcome": "draw"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-19",
    "time": "14:30",
-   "home": "Leverkusen",
-   "away": "Ein Frankfurt",
+   "home": "Augsburg",
+   "away": "Paderborn",
    "model": {
-    "home": 0.6197,
-    "draw": 0.1961,
-    "away": 0.1842,
-    "over25": 0.7157,
-    "xg_home": 2.4226,
-    "xg_away": 1.2841,
-    "top_score": "2-1"
+    "home": 0.5268,
+    "draw": 0.2378,
+    "away": 0.2354,
+    "over25": 0.6019,
+    "xg_home": 1.9,
+    "xg_away": 1.2141,
+    "top_score": "1-1"
    },
    "bet365": {
     "odds": {
-     "home": 1.48,
-     "draw": 5.5,
-     "away": 5.0,
-     "over25": 1.22,
-     "under25": 4.33
+     "home": 1.62,
+     "draw": 4.5,
+     "away": 4.75,
+     "over25": 1.36,
+     "under25": 3.2
     },
     "fair_prob": {
-     "home": 0.6582,
-     "draw": 0.1622,
-     "away": 0.1796,
-     "over25": 0.8025
+     "home": 0.6015,
+     "draw": 0.2049,
+     "away": 0.1936,
+     "over25": 0.7166
     }
    },
    "value": {
-    "home": -0.0385,
-    "draw": 0.0339,
-    "away": 0.0046,
-    "over25": -0.0868
+    "home": -0.0747,
+    "draw": 0.0329,
+    "away": 0.0418,
+    "over25": -0.1147
    },
    "flag": null,
    "result": {
-    "home_goals": 4,
-    "away_goals": 1,
+    "home_goals": 3,
+    "away_goals": 2,
     "outcome": "home"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-19",
@@ -332,8 +283,8 @@
     "draw": 0.2498,
     "away": 0.284,
     "over25": 0.5896,
-    "xg_home": 1.7392,
-    "xg_away": 1.3185,
+    "xg_home": 1.7391,
+    "xg_away": 1.3184,
     "top_score": "1-1"
    },
    "bet365": {
@@ -362,8 +313,49 @@
     "home_goals": 2,
     "away_goals": 2,
     "outcome": "draw"
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "time": "14:30",
+   "home": "Leverkusen",
+   "away": "Ein Frankfurt",
+   "model": {
+    "home": 0.6198,
+    "draw": 0.1961,
+    "away": 0.1841,
+    "over25": 0.7157,
+    "xg_home": 2.4229,
+    "xg_away": 1.2841,
+    "top_score": "2-1"
    },
-   "provisional": true
+   "bet365": {
+    "odds": {
+     "home": 1.48,
+     "draw": 5.5,
+     "away": 5.0,
+     "over25": 1.22,
+     "under25": 4.33
+    },
+    "fair_prob": {
+     "home": 0.6582,
+     "draw": 0.1622,
+     "away": 0.1796,
+     "over25": 0.8025
+    }
+   },
+   "value": {
+    "home": -0.0384,
+    "draw": 0.0338,
+    "away": 0.0046,
+    "over25": -0.0867
+   },
+   "flag": null,
+   "result": {
+    "home_goals": 4,
+    "away_goals": 1,
+    "outcome": "home"
+   }
   },
   {
    "date": "2026-12-18",
@@ -371,12 +363,12 @@
    "home": "Bayern Munich",
    "away": "Werder Bremen",
    "model": {
-    "home": 0.8046,
+    "home": 0.8047,
     "draw": 0.1221,
-    "away": 0.0733,
-    "over25": 0.7833,
-    "xg_home": 3.1989,
-    "xg_away": 0.9538,
+    "away": 0.0732,
+    "over25": 0.7834,
+    "xg_home": 3.1995,
+    "xg_away": 0.9535,
     "top_score": "3-0"
    },
    "bet365": {
@@ -395,9 +387,9 @@
     }
    },
    "value": {
-    "home": 0.0675,
+    "home": 0.0676,
     "draw": -0.025,
-    "away": -0.0425,
+    "away": -0.0426,
     "over25": 0.001
    },
    "flag": "home",
@@ -405,8 +397,7 @@
     "home_goals": 2,
     "away_goals": 0,
     "outcome": "home"
-   },
-   "provisional": true
+   }
   },
   {
    "date": "2026-12-13",
@@ -448,384 +439,6 @@
     "home_goals": 0,
     "away_goals": 3,
     "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "time": "14:30",
-   "home": "Mainz",
-   "away": "Freiburg",
-   "model": {
-    "home": 0.4257,
-    "draw": 0.2597,
-    "away": 0.3146,
-    "over25": 0.5618,
-    "xg_home": 1.5923,
-    "xg_away": 1.3416,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.35,
-     "draw": 3.5,
-     "away": 2.9,
-     "over25": 1.73,
-     "under25": 2.1
-    },
-    "fair_prob": {
-     "home": 0.4067,
-     "draw": 0.2674,
-     "away": 0.3259,
-     "over25": 0.5523
-    }
-   },
-   "value": {
-    "home": 0.019,
-    "draw": -0.0077,
-    "away": -0.0113,
-    "over25": 0.0095
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 1,
-    "away_goals": 4,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "time": "16:30",
-   "home": "Hoffenheim",
-   "away": "Bayern Munich",
-   "model": {
-    "home": 0.1652,
-    "draw": 0.1791,
-    "away": 0.6557,
-    "over25": 0.7579,
-    "xg_home": 1.3152,
-    "xg_away": 2.6577,
-    "top_score": "1-2"
-   },
-   "bet365": {
-    "odds": {
-     "home": 4.0,
-     "draw": 4.1,
-     "away": 1.75,
-     "over25": 1.3,
-     "under25": 3.5
-    },
-    "fair_prob": {
-     "home": 0.2278,
-     "draw": 0.2219,
-     "away": 0.5504,
-     "over25": 0.7488
-    }
-   },
-   "value": {
-    "home": -0.0626,
-    "draw": -0.0427,
-    "away": 0.1053,
-    "over25": 0.0091
-   },
-   "flag": "away",
-   "result": {
-    "home_goals": 3,
-    "away_goals": 1,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-12",
-   "time": "17:30",
-   "home": "M'gladbach",
-   "away": "Ein Frankfurt",
-   "model": {
-    "home": 0.3759,
-    "draw": 0.2368,
-    "away": 0.3874,
-    "over25": 0.6736,
-    "xg_home": 1.7212,
-    "xg_away": 1.7492,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.0,
-     "draw": 4.0,
-     "away": 2.15,
-     "over25": 1.4,
-     "under25": 3.0
-    },
-    "fair_prob": {
-     "home": 0.3167,
-     "draw": 0.2344,
-     "away": 0.4489,
-     "over25": 0.6951
-    }
-   },
-   "value": {
-    "home": 0.0591,
-    "draw": 0.0024,
-    "away": -0.0615,
-    "over25": -0.0214
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 2,
-    "away_goals": 2,
-    "outcome": "draw"
-   }
-  },
-  {
-   "date": "2026-12-12",
-   "time": "14:30",
-   "home": "FC Koln",
-   "away": "RB Leipzig",
-   "model": {
-    "home": 0.3038,
-    "draw": 0.2412,
-    "away": 0.455,
-    "over25": 0.6359,
-    "xg_home": 1.4588,
-    "xg_away": 1.818,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.75,
-     "draw": 4.1,
-     "away": 1.85,
-     "over25": 1.4,
-     "under25": 3.0
-    },
-    "fair_prob": {
-     "home": 0.2493,
-     "draw": 0.2269,
-     "away": 0.5238,
-     "over25": 0.6951
-    }
-   },
-   "value": {
-    "home": 0.0546,
-    "draw": 0.0143,
-    "away": -0.0689,
-    "over25": -0.0592
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 4,
-    "away_goals": 1,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-12",
-   "time": "14:30",
-   "home": "Dortmund",
-   "away": "Augsburg",
-   "model": {
-    "home": 0.6286,
-    "draw": 0.2113,
-    "away": 0.1601,
-    "over25": 0.6089,
-    "xg_home": 2.145,
-    "xg_away": 1.002,
-    "top_score": "2-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.53,
-     "draw": 4.75,
-     "away": 5.25,
-     "over25": 1.4,
-     "under25": 3.0
-    },
-    "fair_prob": {
-     "home": 0.6367,
-     "draw": 0.1913,
-     "away": 0.172,
-     "over25": 0.6951
-    }
-   },
-   "value": {
-    "home": -0.0081,
-    "draw": 0.0201,
-    "away": -0.0119,
-    "over25": -0.0862
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 4,
-    "away_goals": 2,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-12",
-   "time": "14:30",
-   "home": "Stuttgart",
-   "away": "Union Berlin",
-   "model": {
-    "home": 0.6559,
-    "draw": 0.197,
-    "away": 0.1471,
-    "over25": 0.6451,
-    "xg_home": 2.304,
-    "xg_away": 1.0185,
-    "top_score": "2-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 1.4,
-     "draw": 5.25,
-     "away": 7.0,
-     "over25": 1.36,
-     "under25": 3.2
-    },
-    "fair_prob": {
-     "home": 0.7001,
-     "draw": 0.1726,
-     "away": 0.1273,
-     "over25": 0.7166
-    }
-   },
-   "value": {
-    "home": -0.0443,
-    "draw": 0.0244,
-    "away": 0.0199,
-    "over25": -0.0715
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 2,
-    "away_goals": 1,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-12",
-   "time": "14:30",
-   "home": "Paderborn",
-   "away": "Elversberg",
-   "model": {
-    "home": 0.4601,
-    "draw": 0.2431,
-    "away": 0.2968,
-    "over25": 0.6242,
-    "xg_home": 1.8025,
-    "xg_away": 1.4171,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.3,
-     "draw": 3.7,
-     "away": 2.88,
-     "over25": 1.5,
-     "under25": 2.63
-    },
-    "fair_prob": {
-     "home": 0.4172,
-     "draw": 0.2533,
-     "away": 0.3295,
-     "over25": 0.6466
-    }
-   },
-   "value": {
-    "home": 0.0429,
-    "draw": -0.0102,
-    "away": -0.0327,
-    "over25": -0.0224
-   },
-   "flag": "home",
-   "result": {
-    "home_goals": 1,
-    "away_goals": 4,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-11",
-   "time": "19:30",
-   "home": "Hamburg",
-   "away": "Schalke 04",
-   "model": {
-    "home": 0.5557,
-    "draw": 0.2597,
-    "away": 0.1846,
-    "over25": 0.4586,
-    "xg_home": 1.6555,
-    "xg_away": 0.8538,
-    "top_score": "1-0"
-   },
-   "bet365": {
-    "odds": {
-     "home": 2.2,
-     "draw": 3.5,
-     "away": 3.2,
-     "over25": 1.73,
-     "under25": 2.1
-    },
-    "fair_prob": {
-     "home": 0.4369,
-     "draw": 0.2683,
-     "away": 0.2948,
-     "over25": 0.5523
-    }
-   },
-   "value": {
-    "home": 0.1188,
-    "draw": -0.0086,
-    "away": -0.1102,
-    "over25": -0.0937
-   },
-   "flag": "home",
-   "result": {
-    "home_goals": 1,
-    "away_goals": 3,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:30",
-   "home": "Elversberg",
-   "away": "Stuttgart",
-   "model": {
-    "home": 0.2792,
-    "draw": 0.2287,
-    "away": 0.4921,
-    "over25": 0.6821,
-    "xg_home": 1.4955,
-    "xg_away": 2.0207,
-    "top_score": "1-1"
-   },
-   "bet365": {
-    "odds": {
-     "home": 3.6,
-     "draw": 4.33,
-     "away": 1.83,
-     "over25": 1.36,
-     "under25": 3.2
-    },
-    "fair_prob": {
-     "home": 0.2587,
-     "draw": 0.2129,
-     "away": 0.5284,
-     "over25": 0.7166
-    }
-   },
-   "value": {
-    "home": 0.0205,
-    "draw": 0.0158,
-    "away": -0.0363,
-    "over25": -0.0344
-   },
-   "flag": null,
-   "result": {
-    "home_goals": 5,
-    "away_goals": 2,
-    "outcome": "home"
    }
   }
  ]
