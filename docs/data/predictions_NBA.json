@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-22T03:33:00Z",
+ "generated_at": "2026-12-22T12:48:39Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -31,7 +31,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-22T03:35:11Z",
+ "injuries_updated": "2026-12-22T12:50:47Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -46,421 +46,11 @@
   "offense_share": 0.75,
   "market_gap": {
    "games": 3,
-   "elo": 0.0451,
-   "elo_injuries": 0.0342
+   "elo": 0.0952,
+   "elo_injuries": 0.0143
   }
  },
  "matches": [
-  {
-   "date": "2026-12-21",
-   "tipoff": "2026-12-22T01:00:00.000Z",
-   "home": "Minnesota Timberwolves",
-   "away": "Phoenix Suns",
-   "postseason": false,
-   "model": {
-    "home": 0.7607,
-    "away": 0.2393,
-    "spread": 8.6977,
-    "elo_home": 1626.0196,
-    "elo_away": 1534.2163,
-    "b2b_home": false,
-    "b2b_away": true,
-    "cover": {
-     "home": 0.5054,
-     "away": 0.4946,
-     "sd": 14.6857
-    },
-    "elo_only": {
-     "home": 0.7575,
-     "away": 0.2425
-    }
-   },
-   "points": {
-    "home": 115.9,
-    "away": 107.2,
-    "total": 223.0,
-    "sd": 18.9,
-    "line": 220.5,
-    "over": 0.5534,
-    "total_no_injuries": 225.2
-   },
-   "injury_points": {
-    "home": 2.05,
-    "away": 2.18
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 1.32,
-     "away": 3.79
-    },
-    "fair_prob": {
-     "home": 0.7495,
-     "away": 0.2505
-    }
-   },
-   "value": {
-    "home": 0.0113,
-    "away": -0.0113
-   },
-   "flag": null,
-   "pinnacle_total": {
-    "line": 220.5,
-    "odds": {
-     "over": 1.94,
-     "under": 1.94
-    },
-    "fair_prob": {
-     "over": 0.5,
-     "under": 0.5
-    }
-   },
-   "pinnacle_spread": {
-    "line": -8.5,
-    "odds": {
-     "home": 1.91,
-     "away": 2.0
-    },
-    "fair_prob": {
-     "home": 0.5119,
-     "away": 0.4881
-    }
-   },
-   "injuries": {
-    "home": [
-     {
-      "player": "Anthony Edwards",
-      "position": "G",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-28",
-      "comment": "Edwards (knee) has been ruled out for Monday's game against the Suns.",
-      "impact": 0.83
-     },
-     {
-      "player": "Bones Hyland",
-      "position": "G",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-23",
-      "comment": "Hyland (ankle) has been ruled out for Monday's game against the Suns.",
-      "impact": 1.22
-     },
-     {
-      "player": "Donte DiVincenzo",
-      "position": "G",
-      "status": "Out",
-      "injury": "Achilles",
-      "return_date": "2027-01-03",
-      "comment": "Head coach Chris Finch said DiVincenzo (Achilles) was a full participant in Sunday's practice, Jack Azoulay-Haron of ClutchPoints.com reports."
-     },
-     {
-      "player": "Joan Beringer",
-      "position": "F",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-25",
-      "comment": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.",
-      "impact": 0.0
-     }
-    ],
-    "away": [
-     {
-      "player": "Collin Gillespie",
-      "position": "G",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-23",
-      "comment": "Gillespie (ankle) has been ruled out for Monday's game against the Timberwolves.",
-      "impact": 0.68
-     },
-     {
-      "player": "Dillon Brooks",
-      "position": "F",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-23",
-      "comment": "Brooks (knee) has been ruled out for Monday's game at Minnesota.",
-      "impact": 1.5
-     },
-     {
-      "player": "Koa Peat",
-      "position": "F",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2026-12-23",
-      "comment": "Peat (ankle) has been ruled out for Monday's game against Minnesota due to left ankle bone edema.",
-      "impact": 0.0
-     },
-     {
-      "player": "Mark Williams",
-      "position": "C",
-      "status": "Out",
-      "injury": "Shoulder",
-      "return_date": "2027-02-03",
-      "comment": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
-     }
-    ]
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "tipoff": "2026-12-22T03:00:00.000Z",
-   "home": "Los Angeles Lakers",
-   "away": "Indiana Pacers",
-   "postseason": false,
-   "model": {
-    "home": 0.8482,
-    "away": 0.1518,
-    "spread": 12.9398,
-    "elo_home": 1665.2374,
-    "elo_away": 1476.4837,
-    "b2b_home": false,
-    "b2b_away": true,
-    "cover": {
-     "home": 0.5926,
-     "away": 0.4074,
-     "sd": 14.6857
-    },
-    "elo_only": {
-     "home": 0.8148,
-     "away": 0.1852
-    }
-   },
-   "points": {
-    "home": 120.8,
-    "away": 107.9,
-    "total": 228.7,
-    "sd": 18.9,
-    "line": 229.5,
-    "over": 0.4825,
-    "total_no_injuries": 229.6
-   },
-   "injury_points": {
-    "home": 0.0,
-    "away": 1.8
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 1.27,
-     "away": 4.15
-    },
-    "fair_prob": {
-     "home": 0.7771,
-     "away": 0.2229
-    }
-   },
-   "value": {
-    "home": 0.0711,
-    "away": -0.0711
-   },
-   "flag": "home",
-   "pinnacle_total": {
-    "line": 229.5,
-    "odds": {
-     "over": 1.92,
-     "under": 1.97
-    },
-    "fair_prob": {
-     "over": 0.5067,
-     "under": 0.4933
-    }
-   },
-   "pinnacle_spread": {
-    "line": -9.5,
-    "odds": {
-     "home": 1.92,
-     "away": 1.98
-    },
-    "fair_prob": {
-     "home": 0.508,
-     "away": 0.492
-    }
-   },
-   "injuries": {
-    "home": [
-     {
-      "player": "Adou Thiero",
-      "position": "F",
-      "status": "Out",
-      "injury": "Face",
-      "return_date": "2026-12-23",
-      "comment": "Thiero (face) has been ruled out for Monday's game against the Pacers.",
-      "impact": 0.0
-     }
-    ],
-    "away": [
-     {
-      "player": "Ben Sheppard",
-      "position": "G",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2027-01-02",
-      "comment": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",
-      "impact": 0.0
-     },
-     {
-      "player": "Braden Smith",
-      "position": "G",
-      "status": "Out",
-      "injury": "Illness",
-      "return_date": "2026-12-23",
-      "comment": "Smith (illness) has been ruled out for Monday's game against the Lakers.",
-      "impact": 0.0
-     },
-     {
-      "player": "Quenton Jackson",
-      "position": "G",
-      "status": "Out",
-      "injury": "Foot",
-      "return_date": "2027-03-02",
-      "comment": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
-      "impact": 0.32
-     },
-     {
-      "player": "T.J. McConnell",
-      "position": "G",
-      "status": "Out",
-      "injury": "Hamstring",
-      "return_date": "2026-12-23",
-      "comment": "McConnell (hamstring) is out for Monday's meeting with the Lakers.",
-      "impact": 0.16
-     },
-     {
-      "player": "Tyrese Haliburton",
-      "position": "G",
-      "status": "Out",
-      "injury": "Hamstring",
-      "return_date": "2027-01-09",
-      "comment": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",
-      "impact": 1.32
-     }
-    ]
-   }
-  },
-  {
-   "date": "2026-12-21",
-   "tipoff": "2026-12-22T03:30:00.000Z",
-   "home": "LA Clippers",
-   "away": "Denver Nuggets",
-   "postseason": false,
-   "model": {
-    "home": 0.2373,
-    "away": 0.7627,
-    "spread": -8.7822,
-    "elo_home": 1363.1228,
-    "elo_away": 1517.5622,
-    "b2b_home": true,
-    "b2b_away": false,
-    "cover": {
-     "home": 0.5339,
-     "away": 0.4661,
-     "sd": 14.6857
-    },
-    "elo_only": {
-     "home": 0.3065,
-     "away": 0.6935
-    }
-   },
-   "points": {
-    "home": 109.9,
-    "away": 118.7,
-    "total": 228.6,
-    "sd": 18.9,
-    "line": 231.0,
-    "over": 0.4482,
-    "total_no_injuries": 229.9
-   },
-   "injury_points": {
-    "home": 2.64,
-    "away": 0.0
-   },
-   "pinnacle": {
-    "odds": {
-     "home": 4.24,
-     "away": 1.26
-    },
-    "fair_prob": {
-     "home": 0.2169,
-     "away": 0.7831
-    }
-   },
-   "value": {
-    "home": 0.0203,
-    "away": -0.0203
-   },
-   "flag": null,
-   "pinnacle_total": {
-    "line": 231.0,
-    "odds": {
-     "over": 1.89,
-     "under": 1.99
-    },
-    "fair_prob": {
-     "over": 0.5135,
-     "under": 0.4865
-    }
-   },
-   "pinnacle_spread": {
-    "line": 10.0,
-    "odds": {
-     "home": 1.95,
-     "away": 1.95
-    },
-    "fair_prob": {
-     "home": 0.5,
-     "away": 0.5
-    }
-   },
-   "injuries": {
-    "home": [
-     {
-      "player": "Bradley Beal",
-      "position": "G",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2026-12-31",
-      "comment": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
-     },
-     {
-      "player": "Darius Garland",
-      "position": "G",
-      "status": "Out",
-      "injury": "Rest",
-      "return_date": "2026-12-23",
-      "comment": "Garland (rest) has been ruled out for Monday's game against the Nuggets.",
-      "impact": 2.64
-     },
-     {
-      "player": "Isaiah Jackson",
-      "position": "F",
-      "status": "Out",
-      "injury": "Illness",
-      "return_date": "2026-12-23",
-      "comment": "Jackson (illness) has been ruled out for Monday's game against Denver.",
-      "impact": 0.0
-     },
-     {
-      "player": "Jordan Miller",
-      "position": "G",
-      "status": "Out",
-      "injury": "Shoulder",
-      "return_date": "2027-03-02",
-      "comment": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-     }
-    ],
-    "away": [
-     {
-      "player": "Trevon Brazile",
-      "position": "F",
-      "status": "Out",
-      "injury": "Thumb",
-      "return_date": "2026-12-23",
-      "comment": "Brazile (thumb) is out for Monday's game against the Clippers.",
-      "impact": 0.0
-     }
-    ]
-   }
-  },
   {
    "date": "2026-12-22",
    "tipoff": "2026-12-23T00:00:00.000Z",
@@ -468,34 +58,73 @@
    "away": "Toronto Raptors",
    "postseason": false,
    "model": {
-    "home": 0.5083,
-    "away": 0.4917,
-    "spread": 0.2499,
+    "home": 0.507,
+    "away": 0.493,
+    "spread": 0.2105,
     "elo_home": 1350.526,
     "elo_away": 1479.5929,
     "b2b_home": false,
     "b2b_away": false,
+    "cover": {
+     "home": 0.478,
+     "away": 0.522,
+     "sd": 14.723
+    },
     "elo_only": {
-     "home": 0.3627,
-     "away": 0.6373
+     "home": 0.3615,
+     "away": 0.6385
     }
    },
    "points": {
     "home": 112.4,
     "away": 112.2,
-    "total": 224.6,
+    "total": 224.7,
     "sd": 18.9,
-    "line": null,
-    "over": null,
-    "total_no_injuries": 226.9
+    "line": 220.5,
+    "over": 0.587,
+    "total_no_injuries": 227.0
    },
    "injury_points": {
     "home": 0.11,
     "away": 4.6
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.92,
+     "away": 1.97
+    },
+    "fair_prob": {
+     "home": 0.5067,
+     "away": 0.4933
+    }
+   },
+   "value": {
+    "home": 0.0003,
+    "away": -0.0003
+   },
    "flag": null,
+   "pinnacle_total": {
+    "line": 220.5,
+    "odds": {
+     "over": 1.87,
+     "under": 2.0
+    },
+    "fair_prob": {
+     "over": 0.5177,
+     "under": 0.4823
+    }
+   },
+   "pinnacle_spread": {
+    "line": -1.0,
+    "odds": {
+     "home": 1.98,
+     "away": 1.91
+    },
+    "fair_prob": {
+     "home": 0.4906,
+     "away": 0.5094
+    }
+   },
    "injuries": {
     "home": [
      {
@@ -589,34 +218,73 @@
    "away": "Detroit Pistons",
    "postseason": false,
    "model": {
-    "home": 0.5486,
-    "away": 0.4514,
-    "spread": 1.4653,
+    "home": 0.5467,
+    "away": 0.4533,
+    "spread": 1.4081,
     "elo_home": 1551.0401,
     "elo_away": 1573.9794,
     "b2b_home": false,
     "b2b_away": false,
+    "cover": {
+     "home": 0.4835,
+     "away": 0.5165,
+     "sd": 14.723
+    },
     "elo_only": {
-     "home": 0.5446,
-     "away": 0.4554
+     "home": 0.5427,
+     "away": 0.4573
     }
    },
    "points": {
     "home": 109.0,
     "away": 107.6,
-    "total": 216.6,
+    "total": 216.7,
     "sd": 18.9,
-    "line": null,
-    "over": null,
-    "total_no_injuries": 219.5
+    "line": 218.5,
+    "over": 0.4618,
+    "total_no_injuries": 219.6
    },
    "injury_points": {
     "home": 2.87,
     "away": 2.99
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.81,
+     "away": 2.09
+    },
+    "fair_prob": {
+     "home": 0.5375,
+     "away": 0.4625
+    }
+   },
+   "value": {
+    "home": 0.0091,
+    "away": -0.0091
+   },
    "flag": null,
+   "pinnacle_total": {
+    "line": 218.5,
+    "odds": {
+     "over": 1.88,
+     "under": 2.0
+    },
+    "fair_prob": {
+     "over": 0.5162,
+     "under": 0.4838
+    }
+   },
+   "pinnacle_spread": {
+    "line": -2.0,
+    "odds": {
+     "home": 1.95,
+     "away": 1.93
+    },
+    "fair_prob": {
+     "home": 0.4973,
+     "away": 0.5027
+    }
+   },
    "injuries": {
     "home": [
      {
@@ -720,34 +388,73 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.5501,
-    "away": 0.4499,
-    "spread": 1.5133,
+    "home": 0.5487,
+    "away": 0.4513,
+    "spread": 1.4699,
     "elo_home": 1481.8892,
     "elo_away": 1534.5867,
     "b2b_home": false,
     "b2b_away": false,
+    "cover": {
+     "home": 0.4452,
+     "away": 0.5548,
+     "sd": 14.723
+    },
     "elo_only": {
-     "home": 0.4484,
-     "away": 0.5516
+     "home": 0.447,
+     "away": 0.553
     }
    },
    "points": {
-    "home": 113.4,
-    "away": 111.9,
-    "total": 225.4,
+    "home": 113.5,
+    "away": 112.0,
+    "total": 225.5,
     "sd": 18.9,
-    "line": null,
-    "over": null,
-    "total_no_injuries": 227.3
+    "line": 227.5,
+    "over": 0.4583,
+    "total_no_injuries": 227.5
    },
    "injury_points": {
     "home": 0.43,
     "away": 3.5
    },
-   "pinnacle": null,
-   "value": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.68,
+     "away": 2.31
+    },
+    "fair_prob": {
+     "home": 0.5822,
+     "away": 0.4178
+    }
+   },
+   "value": {
+    "home": -0.0335,
+    "away": 0.0335
+   },
    "flag": null,
+   "pinnacle_total": {
+    "line": 227.5,
+    "odds": {
+     "over": 1.9,
+     "under": 1.97
+    },
+    "fair_prob": {
+     "over": 0.5095,
+     "under": 0.4905
+    }
+   },
+   "pinnacle_spread": {
+    "line": -3.5,
+    "odds": {
+     "home": 1.97,
+     "away": 1.91
+    },
+    "fair_prob": {
+     "home": 0.4919,
+     "away": 0.5081
+    }
+   },
    "injuries": {
     "home": [
      {
@@ -885,7 +592,7 @@
    "model": {
     "home": 0.5651,
     "away": 0.4349,
-    "spread": 1.9697,
+    "spread": 1.9701,
     "elo_home": 1555.288,
     "elo_away": 1573.9794,
     "b2b_home": false,
@@ -1004,22 +711,22 @@
    "away": "Charlotte Hornets",
    "postseason": false,
    "model": {
-    "home": 0.5543,
-    "away": 0.4457,
-    "spread": 1.6411,
+    "home": 0.5535,
+    "away": 0.4465,
+    "spread": 1.6149,
     "elo_home": 1533.98,
     "elo_away": 1442.7706,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.693,
-     "away": 0.307
+     "home": 0.6922,
+     "away": 0.3078
     }
    },
    "points": {
     "home": 104.8,
-    "away": 103.1,
-    "total": 207.9,
+    "away": 103.2,
+    "total": 208.0,
     "sd": 18.9,
     "line": null,
     "over": null,
@@ -1106,22 +813,22 @@
    "away": "Cleveland Cavaliers",
    "postseason": false,
    "model": {
-    "home": 0.3067,
-    "away": 0.6933,
-    "spread": -6.1324,
+    "home": 0.3047,
+    "away": 0.6953,
+    "spread": -6.2027,
     "elo_home": 1350.526,
     "elo_away": 1498.9596,
     "b2b_home": true,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.3008,
-     "away": 0.6992
+     "home": 0.2989,
+     "away": 0.7011
     }
    },
    "points": {
-    "home": 113.1,
+    "home": 113.0,
     "away": 119.2,
-    "total": 232.3,
+    "total": 232.2,
     "sd": 18.9,
     "line": null,
     "over": null,
@@ -1208,30 +915,30 @@
    "away": "Portland Trail Blazers",
    "postseason": false,
    "model": {
-    "home": 0.8289,
-    "away": 0.1711,
-    "spread": 11.8678,
+    "home": 0.8287,
+    "away": 0.1713,
+    "spread": 11.8541,
     "elo_home": 1690.8121,
     "elo_away": 1535.6576,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.7696,
-     "away": 0.2304
+     "home": 0.769,
+     "away": 0.231
     }
    },
    "points": {
     "home": 113.8,
-    "away": 101.9,
-    "total": 215.7,
+    "away": 102.0,
+    "total": 215.8,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 217.4
+    "total_no_injuries": 217.5
    },
    "injury_points": {
     "home": 0.29,
-    "away": 3.09
+    "away": 3.1
    },
    "pinnacle": null,
    "value": null,
@@ -1265,7 +972,7 @@
       "injury": "Nose",
       "return_date": "2026-12-23",
       "comment": "Morant (nose) won't return to Monday's game versus the Nets.",
-      "impact": 1.11
+      "impact": 1.13
      },
      {
       "player": "Shaedon Sharpe",
@@ -1291,7 +998,7 @@
       "injury": "Knee",
       "return_date": "2026-12-21",
       "comment": "Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn.",
-      "impact": 0.01
+      "impact": 0.0
      }
     ]
    }
@@ -1303,16 +1010,16 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.3294,
-    "away": 0.6706,
-    "spread": -5.3455,
+    "home": 0.3288,
+    "away": 0.6712,
+    "spread": -5.3666,
     "elo_home": 1406.4373,
     "elo_away": 1704.1465,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.1924,
-     "away": 0.8076
+     "home": 0.1922,
+     "away": 0.8078
     }
    },
    "points": {
@@ -1325,7 +1032,7 @@
     "total_no_injuries": 221.0
    },
    "injury_points": {
-    "home": 4.7,
+    "home": 4.71,
     "away": 10.14
    },
    "pinnacle": null,
@@ -1349,7 +1056,7 @@
       "injury": "Rest",
       "return_date": "2026-12-23",
       "comment": "Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers.",
-      "impact": 0.91
+      "impact": 0.92
      },
      {
       "player": "Nolan Traore",
@@ -1425,26 +1132,26 @@
    "away": "Chicago Bulls",
    "postseason": false,
    "model": {
-    "home": 0.7974,
-    "away": 0.2026,
-    "spread": 10.3031,
+    "home": 0.7962,
+    "away": 0.2038,
+    "spread": 10.2459,
     "elo_home": 1594.0426,
     "elo_away": 1451.7466,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.7473,
-     "away": 0.2527
+     "home": 0.7458,
+     "away": 0.2542
     }
    },
    "points": {
     "home": 125.3,
-    "away": 115.0,
-    "total": 240.3,
+    "away": 115.1,
+    "total": 240.4,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 241.4
+    "total_no_injuries": 241.5
    },
    "injury_points": {
     "home": 0.0,
@@ -1484,26 +1191,26 @@
    "away": "Utah Jazz",
    "postseason": false,
    "model": {
-    "home": 0.7415,
-    "away": 0.2585,
-    "spread": 7.9254,
+    "home": 0.7405,
+    "away": 0.2595,
+    "spread": 7.887,
     "elo_home": 1572.6111,
     "elo_away": 1363.6553,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.8114,
-     "away": 0.1886
+     "home": 0.8107,
+     "away": 0.1893
     }
    },
    "points": {
     "home": 112.8,
     "away": 104.9,
-    "total": 217.7,
+    "total": 217.8,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 220.7
+    "total_no_injuries": 220.8
    },
    "injury_points": {
     "home": 4.57,
@@ -1589,26 +1296,26 @@
    "away": "Houston Rockets",
    "postseason": false,
    "model": {
-    "home": 0.2666,
-    "away": 0.7334,
-    "spread": -7.6113,
+    "home": 0.2661,
+    "away": 0.7339,
+    "spread": -7.6304,
     "elo_home": 1515.5957,
     "elo_away": 1654.7234,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.3246,
-     "away": 0.6754
+     "home": 0.324,
+     "away": 0.676
     }
    },
    "points": {
-    "home": 107.8,
-    "away": 115.4,
-    "total": 223.3,
+    "home": 107.9,
+    "away": 115.5,
+    "total": 223.4,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 224.9
+    "total_no_injuries": 225.1
    },
    "injury_points": {
     "home": 2.74,
@@ -1675,16 +1382,16 @@
    "away": "Toronto Raptors",
    "postseason": false,
    "model": {
-    "home": 0.7782,
-    "away": 0.2218,
-    "spread": 9.4389,
+    "home": 0.7784,
+    "away": 0.2216,
+    "spread": 9.4487,
     "elo_home": 1549.7991,
     "elo_away": 1479.5929,
     "b2b_home": false,
     "b2b_away": true,
     "elo_only": {
-     "home": 0.7167,
-     "away": 0.2833
+     "home": 0.7164,
+     "away": 0.2836
     }
    },
    "points": {
@@ -1694,10 +1401,10 @@
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 222.2
+    "total_no_injuries": 222.1
    },
    "injury_points": {
-    "home": 2.14,
+    "home": 2.12,
     "away": 4.6
    },
    "pinnacle": null,
@@ -1754,9 +1461,9 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Neck",
-      "return_date": "2026-12-21",
-      "comment": "Wells is doubtful to return to Monday's game in New Orleans due to a neck injury.",
-      "impact": 0.06
+      "return_date": "2026-12-23",
+      "comment": "Wells (neck) did not return to Monday's 102-90 win over the Pelicans, finishing with seven points (3-4 FG, 1-2 3Pt), two rebounds and one turnover in 11 minutes.",
+      "impact": 0.04
      },
      {
       "player": "Lawson Lovering",
@@ -1815,30 +1522,30 @@
    "away": "Minnesota Timberwolves",
    "postseason": false,
    "model": {
-    "home": 0.1118,
-    "away": 0.8882,
-    "spread": -15.5872,
+    "home": 0.1189,
+    "away": 0.8811,
+    "spread": -15.059,
     "elo_home": 1305.793,
-    "elo_away": 1626.0196,
+    "elo_away": 1612.2575,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.1479,
-     "away": 0.8521
+     "home": 0.1581,
+     "away": 0.8419
     }
    },
    "points": {
-    "home": 105.7,
-    "away": 121.3,
-    "total": 227.0,
+    "home": 106.1,
+    "away": 121.2,
+    "total": 227.3,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 230.2
+    "total_no_injuries": 230.5
    },
    "injury_points": {
     "home": 4.47,
-    "away": 2.05
+    "away": 1.99
    },
    "pinnacle": null,
    "value": null,
@@ -1899,7 +1606,7 @@
       "injury": "Knee",
       "return_date": "2026-12-28",
       "comment": "Edwards (knee) has been ruled out for Monday's game against the Suns.",
-      "impact": 0.83
+      "impact": 0.81
      },
      {
       "player": "Bones Hyland",
@@ -1908,7 +1615,7 @@
       "injury": "Ankle",
       "return_date": "2026-12-23",
       "comment": "Hyland (ankle) has been ruled out for Monday's game against the Suns.",
-      "impact": 1.22
+      "impact": 1.18
      },
      {
       "player": "Donte DiVincenzo",
@@ -1937,16 +1644,16 @@
    "away": "Oklahoma City Thunder",
    "postseason": false,
    "model": {
-    "home": 0.4226,
-    "away": 0.5774,
-    "spread": -2.3466,
+    "home": 0.4232,
+    "away": 0.5768,
+    "spread": -2.3302,
     "elo_home": 1350.367,
     "elo_away": 1551.0401,
     "b2b_home": false,
     "b2b_away": true,
     "elo_only": {
-     "home": 0.3332,
-     "away": 0.6668
+     "home": 0.3337,
+     "away": 0.6663
     }
    },
    "points": {
@@ -2059,30 +1766,30 @@
    "away": "Indiana Pacers",
    "postseason": false,
    "model": {
-    "home": 0.6,
-    "away": 0.4,
-    "spread": 3.0503,
-    "elo_home": 1534.2163,
-    "elo_away": 1476.4837,
+    "home": 0.6182,
+    "away": 0.3818,
+    "spread": 3.6244,
+    "elo_home": 1547.9784,
+    "elo_away": 1475.2954,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.6121,
-     "away": 0.3879
+     "home": 0.6294,
+     "away": 0.3706
     }
    },
    "points": {
-    "home": 114.8,
-    "away": 111.8,
-    "total": 226.6,
+    "home": 115.1,
+    "away": 111.5,
+    "total": 226.5,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 228.6
+    "total_no_injuries": 228.5
    },
    "injury_points": {
-    "home": 2.18,
-    "away": 1.8
+    "home": 2.11,
+    "away": 1.75
    },
    "pinnacle": null,
    "value": null,
@@ -2096,7 +1803,7 @@
       "injury": "Ankle",
       "return_date": "2026-12-23",
       "comment": "Gillespie (ankle) has been ruled out for Monday's game against the Timberwolves.",
-      "impact": 0.68
+      "impact": 0.66
      },
      {
       "player": "Dillon Brooks",
@@ -2105,7 +1812,7 @@
       "injury": "Knee",
       "return_date": "2026-12-23",
       "comment": "Brooks (knee) has been ruled out for Monday's game at Minnesota.",
-      "impact": 1.5
+      "impact": 1.45
      },
      {
       "player": "Koa Peat",
@@ -2151,7 +1858,7 @@
       "injury": "Foot",
       "return_date": "2027-03-02",
       "comment": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
-      "impact": 0.32
+      "impact": 0.31
      },
      {
       "player": "T.J. McConnell",
@@ -2169,7 +1876,7 @@
       "injury": "Hamstring",
       "return_date": "2027-01-09",
       "comment": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",
-      "impact": 1.32
+      "impact": 1.28
      }
     ]
    }
@@ -2181,26 +1888,26 @@
    "away": "Denver Nuggets",
    "postseason": false,
    "model": {
-    "home": 0.7475,
-    "away": 0.2525,
-    "spread": 8.1617,
-    "elo_home": 1665.2374,
-    "elo_away": 1517.5622,
+    "home": 0.7256,
+    "away": 0.2744,
+    "spread": 7.3134,
+    "elo_home": 1666.4257,
+    "elo_away": 1531.2773,
     "b2b_home": false,
     "b2b_away": false,
     "elo_only": {
-     "home": 0.7475,
-     "away": 0.2525
+     "home": 0.7256,
+     "away": 0.2744
     }
    },
    "points": {
-    "home": 120.8,
+    "home": 119.9,
     "away": 112.6,
-    "total": 233.4,
+    "total": 232.4,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 233.4
+    "total_no_injuries": 232.4
    },
    "injury_points": {
     "home": 0.0,
@@ -2241,16 +1948,16 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.3241,
-    "away": 0.6759,
-    "spread": -5.5289,
+    "home": 0.3238,
+    "away": 0.6762,
+    "spread": -5.5361,
     "elo_home": 1289.5936,
     "elo_away": 1534.5867,
     "b2b_home": false,
     "b2b_away": true,
     "elo_only": {
-     "home": 0.2333,
-     "away": 0.7667
+     "home": 0.2331,
+     "away": 0.7669
     }
    },
    "points": {
@@ -2361,29 +2068,29 @@
    "away": "Golden State Warriors",
    "postseason": false,
    "model": {
-    "home": 0.3913,
-    "away": 0.6087,
-    "spread": -3.3239,
-    "elo_home": 1363.1228,
+    "home": 0.3692,
+    "away": 0.6308,
+    "spread": -4.0286,
+    "elo_home": 1349.4077,
     "elo_away": 1481.8892,
     "b2b_home": false,
     "b2b_away": true,
     "elo_only": {
-     "home": 0.463,
-     "away": 0.537
+     "home": 0.4366,
+     "away": 0.5634
     }
    },
    "points": {
-    "home": 109.8,
-    "away": 113.1,
-    "total": 222.9,
+    "home": 109.2,
+    "away": 113.2,
+    "total": 222.3,
     "sd": 18.9,
     "line": null,
     "over": null,
-    "total_no_injuries": 224.4
+    "total_no_injuries": 223.8
    },
    "injury_points": {
-    "home": 2.64,
+    "home": 2.54,
     "away": 0.43
    },
    "pinnacle": null,
@@ -2406,7 +2113,7 @@
       "injury": "Rest",
       "return_date": "2026-12-23",
       "comment": "Garland (rest) has been ruled out for Monday's game against the Nuggets.",
-      "impact": 2.64
+      "impact": 2.54
      },
      {
       "player": "Isaiah Jackson",
@@ -2492,6 +2199,150 @@
   }
  ],
  "recent": [
+  {
+   "date": "2026-12-21",
+   "tipoff": "2026-12-22T03:30:00.000Z",
+   "home": "LA Clippers",
+   "away": "Denver Nuggets",
+   "postseason": false,
+   "model": {
+    "home": 0.3065,
+    "away": 0.6935,
+    "spread": -6.1422,
+    "elo_home": 1363.1228,
+    "elo_away": 1517.5622,
+    "b2b_home": true,
+    "b2b_away": false,
+    "cover": {
+     "home": 0.6063,
+     "away": 0.3937,
+     "sd": 14.6857
+    }
+   },
+   "points": {
+    "home": 111.9,
+    "away": 118.0,
+    "total": 229.9,
+    "sd": 18.9,
+    "line": 231.0,
+    "over": 0.4765
+   },
+   "injury_points": null,
+   "pinnacle": {
+    "odds": {
+     "home": 4.24,
+     "away": 1.26
+    },
+    "fair_prob": {
+     "home": 0.2169,
+     "away": 0.7831
+    }
+   },
+   "value": {
+    "home": 0.0895,
+    "away": -0.0895
+   },
+   "flag": "home",
+   "pinnacle_total": {
+    "line": 231.0,
+    "odds": {
+     "over": 1.89,
+     "under": 1.99
+    },
+    "fair_prob": {
+     "over": 0.5135,
+     "under": 0.4865
+    }
+   },
+   "pinnacle_spread": {
+    "line": 10.0,
+    "odds": {
+     "home": 1.95,
+     "away": 1.95
+    },
+    "fair_prob": {
+     "home": 0.5,
+     "away": 0.5
+    }
+   },
+   "result": {
+    "home_score": 88,
+    "away_score": 126,
+    "outcome": "away"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "tipoff": "2026-12-22T03:00:00.000Z",
+   "home": "Los Angeles Lakers",
+   "away": "Indiana Pacers",
+   "postseason": false,
+   "model": {
+    "home": 0.8148,
+    "away": 0.1852,
+    "spread": 11.1398,
+    "elo_home": 1665.2374,
+    "elo_away": 1476.4837,
+    "b2b_home": false,
+    "b2b_away": true,
+    "cover": {
+     "home": 0.5445,
+     "away": 0.4555,
+     "sd": 14.6857
+    }
+   },
+   "points": {
+    "home": 120.4,
+    "away": 109.2,
+    "total": 229.6,
+    "sd": 18.9,
+    "line": 229.5,
+    "over": 0.5014
+   },
+   "injury_points": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.27,
+     "away": 4.15
+    },
+    "fair_prob": {
+     "home": 0.7771,
+     "away": 0.2229
+    }
+   },
+   "value": {
+    "home": 0.0376,
+    "away": -0.0376
+   },
+   "flag": null,
+   "pinnacle_total": {
+    "line": 229.5,
+    "odds": {
+     "over": 1.92,
+     "under": 1.97
+    },
+    "fair_prob": {
+     "over": 0.5067,
+     "under": 0.4933
+    }
+   },
+   "pinnacle_spread": {
+    "line": -9.5,
+    "odds": {
+     "home": 1.92,
+     "away": 1.98
+    },
+    "fair_prob": {
+     "home": 0.508,
+     "away": 0.492
+    }
+   },
+   "result": {
+    "home_score": 109,
+    "away_score": 108,
+    "outcome": "home"
+   }
+  },
   {
    "date": "2026-12-21",
    "tipoff": "2026-12-22T01:00:00.000Z",
@@ -2633,6 +2484,78 @@
    "result": {
     "home_score": 90,
     "away_score": 102,
+    "outcome": "away"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "tipoff": "2026-12-22T01:00:00.000Z",
+   "home": "Minnesota Timberwolves",
+   "away": "Phoenix Suns",
+   "postseason": false,
+   "model": {
+    "home": 0.7575,
+    "away": 0.2425,
+    "spread": 8.5677,
+    "elo_home": 1626.0196,
+    "elo_away": 1534.2163,
+    "b2b_home": false,
+    "b2b_away": true,
+    "cover": {
+     "home": 0.5018,
+     "away": 0.4982,
+     "sd": 14.6857
+    }
+   },
+   "points": {
+    "home": 116.9,
+    "away": 108.3,
+    "total": 225.2,
+    "sd": 18.9,
+    "line": 220.5,
+    "over": 0.5971
+   },
+   "injury_points": null,
+   "pinnacle": {
+    "odds": {
+     "home": 1.32,
+     "away": 3.79
+    },
+    "fair_prob": {
+     "home": 0.7495,
+     "away": 0.2505
+    }
+   },
+   "value": {
+    "home": 0.0081,
+    "away": -0.0081
+   },
+   "flag": null,
+   "pinnacle_total": {
+    "line": 220.5,
+    "odds": {
+     "over": 1.94,
+     "under": 1.94
+    },
+    "fair_prob": {
+     "over": 0.5,
+     "under": 0.5
+    }
+   },
+   "pinnacle_spread": {
+    "line": -8.5,
+    "odds": {
+     "home": 1.91,
+     "away": 2.0
+    },
+    "fair_prob": {
+     "home": 0.5119,
+     "away": 0.4881
+    }
+   },
+   "result": {
+    "home_score": 113,
+    "away_score": 119,
     "outcome": "away"
    }
   },
@@ -2993,174 +2916,6 @@
    "result": {
     "home_score": 107,
     "away_score": 96,
-    "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-20",
-   "tipoff": "2026-12-21T03:00:00.000Z",
-   "home": "LA Clippers",
-   "away": "Indiana Pacers",
-   "postseason": false,
-   "model": {
-    "home": 0.3731,
-    "away": 0.6269,
-    "spread": -3.9028,
-    "elo_home": 1369.2051,
-    "elo_away": 1470.4014,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "points": {
-    "home": 110.4,
-    "away": 114.3,
-    "total": 224.7,
-    "sd": 18.9,
-    "line": 224.0,
-    "over": 0.5141
-   },
-   "injury_points": null,
-   "pinnacle": {
-    "odds": {
-     "home": 2.72,
-     "away": 1.51
-    },
-    "fair_prob": {
-     "home": 0.3506,
-     "away": 0.6494
-    }
-   },
-   "value": {
-    "home": 0.0225,
-    "away": -0.0225
-   },
-   "flag": null,
-   "pinnacle_total": {
-    "line": 224.0,
-    "odds": {
-     "over": 1.98,
-     "under": 1.89
-    },
-    "fair_prob": {
-     "over": 0.4878,
-     "under": 0.5122
-    }
-   },
-   "result": {
-    "home_score": 124,
-    "away_score": 132,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-20",
-   "tipoff": "2026-12-21T01:00:00.000Z",
-   "home": "Milwaukee Bucks",
-   "away": "Golden State Warriors",
-   "postseason": false,
-   "model": {
-    "home": 0.3303,
-    "away": 0.6697,
-    "spread": -5.3152,
-    "elo_home": 1315.7723,
-    "elo_away": 1473.3307,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "points": {
-    "home": 113.0,
-    "away": 118.4,
-    "total": 231.4,
-    "sd": 18.9,
-    "line": 231.5,
-    "over": 0.498
-   },
-   "injury_points": null,
-   "pinnacle": {
-    "odds": {
-     "home": 2.35,
-     "away": 1.65
-    },
-    "fair_prob": {
-     "home": 0.4084,
-     "away": 0.5916
-    }
-   },
-   "value": {
-    "home": -0.0781,
-    "away": 0.0781
-   },
-   "flag": "away",
-   "pinnacle_total": {
-    "line": 231.5,
-    "odds": {
-     "over": 1.88,
-     "under": 1.99
-    },
-    "fair_prob": {
-     "over": 0.5149,
-     "under": 0.4851
-    }
-   },
-   "result": {
-    "home_score": 101,
-    "away_score": 116,
-    "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-20",
-   "tipoff": "2026-12-21T01:00:00.000Z",
-   "home": "Boston Celtics",
-   "away": "Detroit Pistons",
-   "postseason": false,
-   "model": {
-    "home": 0.725,
-    "away": 0.275,
-    "spread": 7.2898,
-    "elo_home": 1688.004,
-    "elo_away": 1576.7874,
-    "b2b_home": false,
-    "b2b_away": false
-   },
-   "points": {
-    "home": 109.7,
-    "away": 102.4,
-    "total": 212.1,
-    "sd": 18.9,
-    "line": 213.5,
-    "over": 0.4702
-   },
-   "injury_points": null,
-   "pinnacle": {
-    "odds": {
-     "home": 1.29,
-     "away": 3.84
-    },
-    "fair_prob": {
-     "home": 0.7621,
-     "away": 0.2379
-    }
-   },
-   "value": {
-    "home": -0.0371,
-    "away": 0.0371
-   },
-   "flag": null,
-   "pinnacle_total": {
-    "line": 213.5,
-    "odds": {
-     "over": 1.88,
-     "under": 1.99
-    },
-    "fair_prob": {
-     "over": 0.5149,
-     "under": 0.4851
-    }
-   },
-   "result": {
-    "home_score": 118,
-    "away_score": 115,
     "outcome": "home"
    }
   }
