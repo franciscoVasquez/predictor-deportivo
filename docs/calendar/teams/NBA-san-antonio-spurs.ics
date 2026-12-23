@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:NBA-2026-12-21-san-antonio-spurs-milwaukee-bucks@predictor-deportivo
-DTSTAMP:20261223T025733Z
+DTSTAMP:20261223T122759Z
 DTSTART:20261222T010000Z
 DTEND:20261222T033000Z
 SUMMARY:San Antonio Spurs – Milwaukee Bucks (NBA)
@@ -24,15 +24,27 @@ URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
 END:VEVENT
 BEGIN:VEVENT
 UID:NBA-2026-12-23-brooklyn-nets-san-antonio-spurs@predictor-deportivo
-DTSTAMP:20261223T025733Z
+DTSTAMP:20261223T122759Z
 DTSTART:20261224T003000Z
 DTEND:20261224T030000Z
 SUMMARY:Brooklyn Nets – San Antonio Spurs (NBA)
 DESCRIPTION:Modelo: Brooklyn Nets 20 % · San Antonio Spurs 80 %\nPinnacle 
- sin margen: 17 % · 83 %\nDiferencia esperada: 10.5 puntos a favor de San 
- Antonio Spurs\nPuntos esperados: 105-115 (total 220.0)\nProyecto estadíst
+ sin margen: 19 % · 81 %\nDiferencia esperada: 10.5 puntos a favor de San 
+ Antonio Spurs\nPuntos esperados: 105-115 (total 219.8)\nProyecto estadíst
  ico\, no es asesoramiento de apuestas.\nhttps://franciscovasquez.github.io
  /predictor-deportivo/#NBA
+URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
+END:VEVENT
+BEGIN:VEVENT
+UID:NBA-2026-12-25-new-york-knicks-san-antonio-spurs@predictor-deportivo
+DTSTAMP:20261223T122759Z
+DTSTART:20261225T170000Z
+DTEND:20261225T193000Z
+SUMMARY:New York Knicks – San Antonio Spurs (NBA)
+DESCRIPTION:Modelo: New York Knicks 35 % · San Antonio Spurs 65 %\nDiferen
+ cia esperada: 4.7 puntos a favor de San Antonio Spurs\nPuntos esperados: 1
+ 03-108 (total 210.7)\nProyecto estadístico\, no es asesoramiento de apues
+ tas.\nhttps://franciscovasquez.github.io/predictor-deportivo/#NBA
 URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
 END:VEVENT
 END:VCALENDAR
