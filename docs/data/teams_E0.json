@@ -2,7 +2,7 @@
  "league": "E0",
  "name": "Premier League",
  "kind": "football",
- "generated_at": "2026-12-23T12:27:59Z",
+ "generated_at": "2026-12-23T20:09:51Z",
  "season": "2627",
  "teams": {
   "Arsenal": {
@@ -190,7 +190,7 @@
      "position": "MED",
      "status": "Out",
      "injury": "Thigh injury",
-     "comment": "Thigh injury - Expected back 27 Dec",
+     "comment": "Thigh injury - Expected back 30 Dec",
      "chance": null
     }
    ]
@@ -590,14 +590,6 @@
    "upcoming": [],
    "injuries": [
     {
-     "player": "J.Araujo",
-     "position": "DEF",
-     "status": "Out",
-     "injury": "Thigh injury",
-     "comment": "Thigh injury - Unknown return date",
-     "chance": null
-    },
-    {
      "player": "Sanchez",
      "position": "DEF",
      "status": "Out",
@@ -612,14 +604,6 @@
      "injury": "Hamstring injury",
      "comment": "Hamstring injury - Unknown return date",
      "chance": null
-    },
-    {
-     "player": "Scott",
-     "position": "MED",
-     "status": "Doubtful",
-     "injury": "Head injury",
-     "comment": "Head injury - 75% chance of playing",
-     "chance": 75.0
     }
    ]
   },
@@ -808,15 +792,7 @@
      "position": "DEF",
      "status": "Out",
      "injury": "Knee injury",
-     "comment": "Knee injury - Expected back 26 Dec",
-     "chance": null
-    },
-    {
-     "player": "Furo",
-     "position": "DEL",
-     "status": "Out",
-     "injury": "Foot injury",
-     "comment": "Foot injury - Expected back 26 Dec",
+     "comment": "Knee injury - Unknown return date",
      "chance": null
     },
     {
@@ -858,6 +834,14 @@
      "injury": "Hamstring injury",
      "comment": "Hamstring injury - Unknown return date",
      "chance": null
+    },
+    {
+     "player": "Furo",
+     "position": "DEL",
+     "status": "Doubtful",
+     "injury": "Foot injury",
+     "comment": "Foot injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -1532,6 +1516,14 @@
      "injury": "Lack of match fitness",
      "comment": "Lack of match fitness - Unknown return date",
      "chance": null
+    },
+    {
+     "player": "Rudoni",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Shoulder injury",
+     "comment": "Shoulder injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -1732,6 +1724,22 @@
      "chance": null
     },
     {
+     "player": "Chilwell",
+     "position": "DEF",
+     "status": "Out",
+     "injury": "Calf injury",
+     "comment": "Calf injury - Unknown return date",
+     "chance": null
+    },
+    {
+     "player": "Mateta",
+     "position": "DEL",
+     "status": "Out",
+     "injury": "Hamstring injury",
+     "comment": "Hamstring injury - Unknown return date",
+     "chance": null
+    },
+    {
      "player": "Sarr",
      "position": "MED",
      "status": "Out",
@@ -1748,22 +1756,6 @@
      "chance": null
     },
     {
-     "player": "Canvot",
-     "position": "DEF",
-     "status": "Doubtful",
-     "injury": "Illness",
-     "comment": "Illness - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
-     "player": "Chilwell",
-     "position": "DEF",
-     "status": "Doubtful",
-     "injury": "Leg injury",
-     "comment": "Leg injury - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
      "player": "Doucouré",
      "position": "MED",
      "status": "Doubtful",
@@ -1772,20 +1764,20 @@
      "chance": 75.0
     },
     {
-     "player": "Mateta",
-     "position": "DEL",
-     "status": "Doubtful",
-     "injury": "Thigh injury",
-     "comment": "Thigh injury - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
      "player": "Mitchell",
      "position": "DEF",
      "status": "Doubtful",
      "injury": "Knee injury",
-     "comment": "Knee injury - 25% chance of playing",
-     "chance": 25.0
+     "comment": "Knee injury - 50% chance of playing",
+     "chance": 50.0
+    },
+    {
+     "player": "Strand Larsen",
+     "position": "DEL",
+     "status": "Doubtful",
+     "injury": "Ankle injury",
+     "comment": "Ankle injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -2906,12 +2898,36 @@
      "chance": null
     },
     {
+     "player": "Bahoya",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Groin injury",
+     "comment": "Groin injury - 75% chance of playing",
+     "chance": 75.0
+    },
+    {
+     "player": "Gudmundsson",
+     "position": "DEF",
+     "status": "Doubtful",
+     "injury": "Groin injury",
+     "comment": "Groin injury - 50% chance of playing",
+     "chance": 50.0
+    },
+    {
      "player": "Okafor",
      "position": "MED",
-     "status": "Out",
+     "status": "Doubtful",
      "injury": "Thigh injury",
-     "comment": "Thigh injury - Expected back 1 Jan",
-     "chance": null
+     "comment": "Thigh injury - 50% chance of playing",
+     "chance": 50.0
+    },
+    {
+     "player": "Stach",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Knock",
+     "comment": "Knock - 50% chance of playing",
+     "chance": 50.0
     }
    ]
   },
@@ -3146,10 +3162,10 @@
     {
      "player": "Leoni",
      "position": "DEF",
-     "status": "Out",
+     "status": "Doubtful",
      "injury": "Knee injury",
-     "comment": "Knee injury - Expected back 30 Dec",
-     "chance": null
+     "comment": "Knee injury - 50% chance of playing",
+     "chance": 50.0
     },
     {
      "player": "Virgil",
@@ -3786,20 +3802,12 @@
      "chance": null
     },
     {
-     "player": "Botman",
-     "position": "DEF",
-     "status": "Doubtful",
-     "injury": "Back injury",
-     "comment": "Back injury - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
      "player": "Burn",
      "position": "DEF",
      "status": "Doubtful",
      "injury": "Ankle injury",
-     "comment": "Ankle injury - 75% chance of playing",
-     "chance": 75.0
+     "comment": "Ankle injury - 50% chance of playing",
+     "chance": 50.0
     },
     {
      "player": "Dedić",
@@ -3992,22 +4000,6 @@
    "upcoming": [],
    "injuries": [
     {
-     "player": "Dominguez",
-     "position": "MED",
-     "status": "Out",
-     "injury": "Muscular injury",
-     "comment": "Muscular injury - Expected back 30 Dec",
-     "chance": null
-    },
-    {
-     "player": "McAtee",
-     "position": "MED",
-     "status": "Out",
-     "injury": "Hamstring injury",
-     "comment": "Hamstring injury - Expected back 2 Jan",
-     "chance": null
-    },
-    {
      "player": "Savona",
      "position": "DEF",
      "status": "Out",
@@ -4022,6 +4014,22 @@
      "injury": "Hamstring injury",
      "comment": "Hamstring injury - Expected back 5 Jan",
      "chance": null
+    },
+    {
+     "player": "Dominguez",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Muscular injury",
+     "comment": "Muscular injury - 75% chance of playing",
+     "chance": 75.0
+    },
+    {
+     "player": "McAtee",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Hamstring injury",
+     "comment": "Hamstring injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -4214,6 +4222,14 @@
      "chance": null
     },
     {
+     "player": "Brobbey",
+     "position": "DEL",
+     "status": "Out",
+     "injury": "Unspecified injury",
+     "comment": "Unspecified injury - Unknown return date",
+     "chance": null
+    },
+    {
      "player": "Browne",
      "position": "MED",
      "status": "Out",
@@ -4251,14 +4267,6 @@
      "status": "Doubtful",
      "injury": "Illness",
      "comment": "Illness - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
-     "player": "Brobbey",
-     "position": "DEL",
-     "status": "Doubtful",
-     "injury": "Hamstring injury",
-     "comment": "Hamstring injury - 75% chance of playing",
      "chance": 75.0
     },
     {

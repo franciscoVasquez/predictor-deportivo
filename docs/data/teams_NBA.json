@@ -2,7 +2,7 @@
  "league": "NBA",
  "name": "NBA",
  "kind": "nba",
- "generated_at": "2026-12-23T12:27:59Z",
+ "generated_at": "2026-12-23T20:09:51Z",
  "season": "2026",
  "teams": {
   "Atlanta Hawks": {
@@ -206,7 +206,7 @@
      "position": "G",
      "status": "Out",
      "injury": "Calf",
-     "return_date": "2026-12-26",
+     "return_date": "2026-12-29",
      "comment": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days."
     },
     {
@@ -222,7 +222,7 @@
      "position": "F",
      "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-26",
+     "return_date": "2026-12-29",
      "comment": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
     },
     {
@@ -415,6 +415,14 @@
     }
    ],
    "injuries": [
+    {
+     "player": "Amari Williams",
+     "position": "F",
+     "status": "Out",
+     "injury": "Teeth",
+     "return_date": "2026-12-25",
+     "comment": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports."
+    },
     {
      "player": "Neemias Queta",
      "position": "C",
@@ -612,14 +620,6 @@
      "injury": "Hamstring",
      "return_date": "2027-01-27",
      "comment": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
-    },
-    {
-     "player": "Day'Ron Sharpe",
-     "position": "C",
-     "status": "Day-To-Day",
-     "injury": "Hip",
-     "return_date": "2026-12-23",
-     "comment": "Sharpe (hip) is listed as questionable for Wednesday's game against the Spurs."
     }
    ]
   },
@@ -1006,8 +1006,8 @@
      "position": "F",
      "status": "Out",
      "injury": "Hand",
-     "return_date": "2026-12-23",
-     "comment": "Wilson (right metacarpal fracture) is doubtful for Wednesday's game against the Heat."
+     "return_date": "2026-12-26",
+     "comment": "Wilson (hand) has been ruled out for Wednesday's game against Miami."
     },
     {
      "player": "Jalen Smith",
@@ -1023,7 +1023,15 @@
      "status": "Day-To-Day",
      "injury": "Hip",
      "return_date": "2026-12-23",
-     "comment": "Essengue (hip) is questionable for Wednesday's game against Miami."
+     "comment": "Essengue (hip) has been downgraded to doubtful for Wednesday's game against the Heat."
+    },
+    {
+     "player": "Patrick Williams",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Hamstring",
+     "return_date": "2026-12-23",
+     "comment": "Williams (hamstring) has been downgraded to questionable for Wednesday's game at Miami."
     }
    ]
   },
@@ -1208,20 +1216,20 @@
    ],
    "injuries": [
     {
+     "player": "Jaylon Tyson",
+     "position": "G",
+     "status": "Out",
+     "injury": "Ankle",
+     "return_date": "2026-12-31",
+     "comment": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
+    },
+    {
      "player": "Nae'Qwan Tomlin",
      "position": "F",
      "status": "Out",
      "injury": "Back",
      "return_date": "2027-01-06",
      "comment": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
-    },
-    {
-     "player": "Jaylon Tyson",
-     "position": "G",
-     "status": "Day-To-Day",
-     "injury": "Ankle",
-     "return_date": "2026-12-23",
-     "comment": "Tyson (ankle management) is questionable for Wednesday's game against the Wizards."
     },
     {
      "player": "Peyton Watson",
@@ -1838,8 +1846,8 @@
      "position": "C",
      "status": "Out",
      "injury": "Hamstring",
-     "return_date": "2026-12-23",
-     "comment": "Duren (hamstring) has been ruled out for Tuesday's game against the Thunder."
+     "return_date": "2026-12-26",
+     "comment": "Duren (right hamstring injury management) is out for Wednesday's game against the Hawks."
     },
     {
      "player": "Taurean Prince",
@@ -2032,14 +2040,6 @@
    ],
    "injuries": [
     {
-     "player": "Al Horford",
-     "position": "C",
-     "status": "Out",
-     "injury": "Back",
-     "return_date": "2026-12-23",
-     "comment": "Horford (back) is out for Tuesday's game against the Mavericks."
-    },
-    {
      "player": "De'Anthony Melton",
      "position": "G",
      "status": "Out",
@@ -2080,9 +2080,17 @@
      "comment": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks."
     },
     {
+     "player": "Al Horford",
+     "position": "C",
+     "status": "Day-To-Day",
+     "injury": "Back",
+     "return_date": "2026-12-23",
+     "comment": "Horford (back) is out for Tuesday's game against the Mavericks."
+    },
+    {
      "player": "Stephen Curry",
      "position": "G",
-     "status": "Out",
+     "status": "Day-To-Day",
      "injury": "Elbow",
      "return_date": "2026-12-23",
      "comment": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com."
@@ -2522,6 +2530,14 @@
      "injury": "Knee",
      "return_date": "2026-12-23",
      "comment": "Furphy (knee) is listed as questionable for Wednesday's game against the Suns."
+    },
+    {
+     "player": "Kelly Oubre Jr.",
+     "position": "G",
+     "status": "Day-To-Day",
+     "injury": "Illness",
+     "return_date": "2026-12-23",
+     "comment": "Oubre (illness) is questionable for Wednesday's game against the Suns."
     },
     {
      "player": "T.J. McConnell",
@@ -3171,7 +3187,7 @@
      "status": "Day-To-Day",
      "injury": "Neck",
      "return_date": "2026-12-23",
-     "comment": "Wells (neck) is doubtful for Wednesday's game against the Raptors."
+     "comment": "Wells (neck) is now questionable for Wednesday's game against Toronto."
     },
     {
      "player": "Lawson Lovering",
@@ -3573,8 +3589,8 @@
      "position": "G",
      "status": "Out",
      "injury": "Back",
-     "return_date": "2026-12-23",
-     "comment": "Herro (back) is listed as questionable for Wednesday's game against the Timberwolves."
+     "return_date": "2026-12-27",
+     "comment": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
     },
     {
      "player": "Nate Ament",
@@ -3787,8 +3803,16 @@
      "position": "F",
      "status": "Out",
      "injury": "Knee",
-     "return_date": "2026-12-25",
+     "return_date": "2026-12-27",
      "comment": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days."
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "position": "G",
+     "status": "Out",
+     "injury": "Wrist",
+     "return_date": "2026-12-25",
+     "comment": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report."
     },
     {
      "player": "Bones Hyland",
@@ -3797,14 +3821,6 @@
      "injury": "Ankle",
      "return_date": "2026-12-23",
      "comment": "Hyland (ankle) is questionable for Wednesday's game in Milwaukee."
-    },
-    {
-     "player": "Terrence Shannon Jr.",
-     "position": "G",
-     "status": "Day-To-Day",
-     "injury": "Wrist",
-     "return_date": "2026-12-23",
-     "comment": "Shannon (wrist) is listed as questionable for Wednesday's game against the Bucks."
     }
    ]
   },
@@ -3993,7 +4009,7 @@
      "position": "G",
      "status": "Out",
      "injury": "Foot",
-     "return_date": "2026-12-26",
+     "return_date": "2026-12-28",
      "comment": "Mathurin (foot) won't play in Sunday's game versus San Antonio."
     },
     {
@@ -4001,8 +4017,16 @@
      "position": "F",
      "status": "Out",
      "injury": "Achilles",
-     "return_date": "2026-12-23",
-     "comment": "Matkovic (Achilles) is listed as questionable for Wednesday's game against the Thunder."
+     "return_date": "2026-12-26",
+     "comment": "Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder."
+    },
+    {
+     "player": "Zion Williamson",
+     "position": "F",
+     "status": "Out",
+     "injury": "Personal",
+     "return_date": "2026-12-26",
+     "comment": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
     }
    ]
   },
@@ -4215,7 +4239,7 @@
      "position": "F",
      "status": "Out",
      "injury": "Calf",
-     "return_date": "2026-12-25",
+     "return_date": "2026-12-27",
      "comment": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
     },
     {
@@ -4421,8 +4445,8 @@
      "position": "G",
      "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-23",
-     "comment": "Caruso (ankle) has been ruled out for Tuesday's game against Detroit."
+     "return_date": "2026-12-25",
+     "comment": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
     },
     {
      "player": "Cason Wallace",
@@ -4452,9 +4476,9 @@
      "player": "Jaylin Williams",
      "position": "F",
      "status": "Out",
-     "injury": "Back",
-     "return_date": "2026-12-23",
-     "comment": "Williams (back) is out for Tuesday's game against the Pistons."
+     "injury": "Illness",
+     "return_date": "2026-12-25",
+     "comment": "Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com."
     },
     {
      "player": "Thomas Sorber",
@@ -4652,7 +4676,7 @@
      "status": "Out",
      "injury": "Ankle",
      "return_date": "2026-12-29",
-     "comment": "Wagner (ankle) has been ruled out for Monday's game against Sacramento."
+     "comment": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of OrlandoMagicDaily.com reports."
     },
     {
      "player": "Goga Bitadze",
@@ -4669,6 +4693,14 @@
      "injury": "Ankle",
      "return_date": "2027-01-01",
      "comment": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
+    },
+    {
+     "player": "Jase Richardson",
+     "position": "G",
+     "status": "Out",
+     "injury": "Concussion",
+     "return_date": "2026-12-26",
+     "comment": "Richardson (concussion) has been ruled out for Wednesday's game against Charlotte."
     },
     {
      "player": "Jonathan Isaac",
@@ -4906,7 +4938,7 @@
      "status": "Day-To-Day",
      "injury": "Personal",
      "return_date": "2026-12-23",
-     "comment": "Rupert (personal) is doubtful to play Wednesday against the Rockets."
+     "comment": "Rupert (personal) has been upgraded to probable for Wednesday's game against Houston."
     }
    ]
   },
@@ -5121,6 +5153,14 @@
      "injury": "Shoulder",
      "return_date": "2027-02-03",
      "comment": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+    },
+    {
+     "player": "Miles Bridges",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Foot",
+     "return_date": "2026-12-23",
+     "comment": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana."
     }
    ]
   },
@@ -5313,6 +5353,14 @@
      "comment": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
     },
     {
+     "player": "Ja Morant",
+     "position": "G",
+     "status": "Out",
+     "injury": "Nose",
+     "return_date": "2026-12-26",
+     "comment": "Morant (nose) is out for Wednesday's game against the Celtics."
+    },
+    {
      "player": "Shaedon Sharpe",
      "position": "G",
      "status": "Out",
@@ -5327,14 +5375,6 @@
      "injury": "Ankle",
      "return_date": "2027-01-12",
      "comment": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
-    },
-    {
-     "player": "Ja Morant",
-     "position": "G",
-     "status": "Day-To-Day",
-     "injury": "Nose",
-     "return_date": "2026-12-23",
-     "comment": "Morant (nose) is doubtful for Wednesday's game against the Celtics."
     },
     {
      "player": "Robert Williams III",
@@ -5963,14 +6003,6 @@
    ],
    "injuries": [
     {
-     "player": "Jakob Poeltl",
-     "position": "C",
-     "status": "Out",
-     "injury": "Oblique",
-     "return_date": "2026-12-23",
-     "comment": "Poeltl (oblique) has been ruled out for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports."
-    },
-    {
      "player": "Kawhi Leonard",
      "position": "F",
      "status": "Out",
@@ -5993,6 +6025,22 @@
      "injury": "Ankle",
      "return_date": "2026-12-28",
      "comment": "Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
+    },
+    {
+     "player": "Jakob Poeltl",
+     "position": "C",
+     "status": "Day-To-Day",
+     "injury": "Oblique",
+     "return_date": "2026-12-23",
+     "comment": "Poeltl (oblique) is questionable for Wednesday's game versus the Grizzlies, per Vivek Jacob of the Raptors' official site."
+    },
+    {
+     "player": "Jamison Battle",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Ankle",
+     "return_date": "2026-12-23",
+     "comment": "Battle (ankle) is questionable to play Wednesday against the Grizzlies, Vivek Jacob of the Raptors' official site reports."
     }
    ]
   },
@@ -6189,7 +6237,7 @@
      "position": "G",
      "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-26",
+     "return_date": "2026-12-30",
      "comment": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune."
     }
    ]
@@ -6397,6 +6445,14 @@
      "injury": "Hip",
      "return_date": "2026-12-26",
      "comment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
+    },
+    {
+     "player": "Anthony Davis",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Back",
+     "return_date": "2026-12-23",
+     "comment": "Davis (back) is listed as questionable for Wednesday's game against Cleveland."
     }
    ]
   }
