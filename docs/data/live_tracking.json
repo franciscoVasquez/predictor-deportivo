@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T20:31:04Z",
+ "generated_at": "2026-12-23T02:57:33Z",
  "logged": 197,
- "played": 179,
+ "played": 180,
  "log_since": "2026-12-04T19:27:45Z",
- "pending": 18,
+ "pending": 17,
  "leagues": {
   "SP1": {
    "name": "LaLiga",
@@ -459,6 +459,23 @@
     {
      "date": "2026-12-20",
      "kickoff": "2026-12-20T14:00:00Z",
+     "home": "Sunderland",
+     "away": "Crystal Palace",
+     "pick": "home",
+     "p": 0.388,
+     "p_outcome": 0.2928,
+     "book_pick": "home",
+     "book_p": 0.4179,
+     "book_p_outcome": 0.2863,
+     "outcome": "draw",
+     "score": "2-2",
+     "hit": false,
+     "book_hit": false,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-20",
+     "kickoff": "2026-12-20T14:00:00Z",
      "home": "Nott'm Forest",
      "away": "Everton",
      "pick": "home",
@@ -488,23 +505,6 @@
      "score": "4-0",
      "hit": true,
      "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-20",
-     "kickoff": "2026-12-20T14:00:00Z",
-     "home": "Sunderland",
-     "away": "Crystal Palace",
-     "pick": "home",
-     "p": 0.388,
-     "p_outcome": 0.2928,
-     "book_pick": "home",
-     "book_p": 0.4179,
-     "book_p_outcome": 0.2863,
-     "outcome": "draw",
-     "score": "2-2",
-     "hit": false,
-     "book_hit": false,
      "provisional": false
     },
     {
@@ -797,23 +797,6 @@
     {
      "date": "2026-12-19",
      "kickoff": "2026-12-19T14:30:00Z",
-     "home": "Mainz",
-     "away": "FC Koln",
-     "pick": "home",
-     "p": 0.4905,
-     "p_outcome": 0.2457,
-     "book_pick": "home",
-     "book_p": 0.4973,
-     "book_p_outcome": 0.2408,
-     "outcome": "draw",
-     "score": "2-2",
-     "hit": false,
-     "book_hit": false,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-19",
-     "kickoff": "2026-12-19T14:30:00Z",
      "home": "Elversberg",
      "away": "Hamburg",
      "pick": "home",
@@ -843,6 +826,23 @@
      "score": "3-2",
      "hit": true,
      "book_hit": true,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-19",
+     "kickoff": "2026-12-19T14:30:00Z",
+     "home": "Mainz",
+     "away": "FC Koln",
+     "pick": "home",
+     "p": 0.4905,
+     "p_outcome": 0.2457,
+     "book_pick": "home",
+     "book_p": 0.4973,
+     "book_p_outcome": 0.2408,
+     "outcome": "draw",
+     "score": "2-2",
+     "hit": false,
+     "book_hit": false,
      "provisional": false
     },
     {
@@ -884,33 +884,33 @@
   "NBA": {
    "name": "NBA",
    "since": "2026-12-04",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "book": "Pinnacle",
    "model": {
-    "matches": 110,
-    "log_loss": 0.6519,
-    "brier": 0.2288,
-    "accuracy": 0.6364
+    "matches": 111,
+    "log_loss": 0.6521,
+    "brier": 0.2289,
+    "accuracy": 0.6396
    },
    "with_book": {
     "model": {
-     "matches": 109,
-     "log_loss": 0.6559,
-     "brier": 0.2305,
-     "accuracy": 0.633
+     "matches": 110,
+     "log_loss": 0.6561,
+     "brier": 0.2306,
+     "accuracy": 0.6364
     },
     "book": {
-     "matches": 109,
-     "log_loss": 0.6426,
-     "brier": 0.2257,
-     "accuracy": 0.6055
+     "matches": 110,
+     "log_loss": 0.643,
+     "brier": 0.2259,
+     "accuracy": 0.6091
     },
     "diff": {
-     "matches": 109,
-     "log_loss": 0.0133,
-     "se": 0.0155,
-     "low": -0.0175,
-     "high": 0.0441,
+     "matches": 110,
+     "log_loss": 0.0132,
+     "se": 0.0154,
+     "low": -0.0173,
+     "high": 0.0437,
      "significant": false
     }
    },
@@ -950,17 +950,34 @@
     },
     {
      "week": "2026-12-21",
-     "matches": 10,
-     "model": 0.5866,
-     "book_matches": 10,
-     "model_with_book": 0.5866,
-     "book": 0.5895,
-     "cum_model": 0.6519,
-     "cum_model_with_book": 0.6559,
-     "cum_book": 0.6426
+     "matches": 11,
+     "model": 0.595,
+     "book_matches": 11,
+     "model_with_book": 0.595,
+     "book": 0.5975,
+     "cum_model": 0.6521,
+     "cum_model_with_book": 0.6561,
+     "cum_book": 0.643
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-22",
+     "kickoff": "2026-12-23T00:00:00Z",
+     "home": "Washington Wizards",
+     "away": "Toronto Raptors",
+     "pick": "home",
+     "p": 0.507,
+     "p_outcome": 0.507,
+     "book_pick": "home",
+     "book_p": 0.5079,
+     "book_p_outcome": 0.5079,
+     "outcome": "home",
+     "score": "109-102",
+     "hit": true,
+     "book_hit": true,
+     "provisional": false
+    },
     {
      "date": "2026-12-21",
      "kickoff": "2026-12-22T03:30:00Z",
@@ -1195,23 +1212,6 @@
      "book_p_outcome": 0.7903,
      "outcome": "away",
      "score": "96-109",
-     "hit": true,
-     "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-20",
-     "kickoff": "2026-12-21T00:00:00Z",
-     "home": "Atlanta Hawks",
-     "away": "Oklahoma City Thunder",
-     "pick": "away",
-     "p": 0.5347,
-     "p_outcome": 0.5347,
-     "book_pick": "away",
-     "book_p": 0.5091,
-     "book_p_outcome": 0.5091,
-     "outcome": "away",
-     "score": "110-120",
      "hit": true,
      "book_hit": true,
      "provisional": false
@@ -1471,6 +1471,23 @@
     {
      "date": "2026-12-20",
      "kickoff": "2026-12-20T14:00:00Z",
+     "home": "Sunderland",
+     "away": "Crystal Palace",
+     "pick": "home",
+     "p": 0.388,
+     "p_outcome": 0.2928,
+     "book_pick": "home",
+     "book_p": 0.4179,
+     "book_p_outcome": 0.2863,
+     "outcome": "draw",
+     "score": "2-2",
+     "hit": false,
+     "book_hit": false,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-20",
+     "kickoff": "2026-12-20T14:00:00Z",
      "home": "Nott'm Forest",
      "away": "Everton",
      "pick": "home",
@@ -1500,23 +1517,6 @@
      "score": "4-0",
      "hit": true,
      "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-20",
-     "kickoff": "2026-12-20T14:00:00Z",
-     "home": "Sunderland",
-     "away": "Crystal Palace",
-     "pick": "home",
-     "p": 0.388,
-     "p_outcome": 0.2928,
-     "book_pick": "home",
-     "book_p": 0.4179,
-     "book_p_outcome": 0.2863,
-     "outcome": "draw",
-     "score": "2-2",
-     "hit": false,
-     "book_hit": false,
      "provisional": false
     },
     {
