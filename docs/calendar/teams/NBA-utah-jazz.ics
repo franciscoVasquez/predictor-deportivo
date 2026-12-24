@@ -9,16 +9,28 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:NBA-2026-12-23-new-york-knicks-utah-jazz@predictor-deportivo
-DTSTAMP:20261224T025620Z
+DTSTAMP:20261224T123601Z
 DTSTART:20261224T003000Z
 DTEND:20261224T030000Z
 SUMMARY:New York Knicks – Utah Jazz (NBA)
-DESCRIPTION:Modelo: New York Knicks 83 % · Utah Jazz 17 %\nPinnacle sin ma
- rgen: 69 % · 31 %\nDiferencia esperada: 11.8 puntos a favor de New York K
- nicks\nPuntos esperados: 116-104 (total 219.8)\nMarcado como «valor» (di
- ferencia del modelo con la casa por encima del umbral).\nProyecto estadís
- tico\, no es asesoramiento de apuestas.\nhttps://franciscovasquez.github.i
- o/predictor-deportivo/#NBA
+DESCRIPTION:Resultado: New York Knicks 114-127 Utah Jazz\nModelo: New York 
+ Knicks 81 % · Utah Jazz 19 %\nPinnacle sin margen: 69 % · 31 %\nDiferenc
+ ia esperada: 10.9 puntos a favor de New York Knicks\nPuntos esperados: 116
+ -105 (total 220.9)\nMarcado como «valor» (diferencia del modelo con la c
+ asa por encima del umbral).\nProyecto estadístico\, no es asesoramiento d
+ e apuestas.\nhttps://franciscovasquez.github.io/predictor-deportivo/#NBA
+URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
+END:VEVENT
+BEGIN:VEVENT
+UID:NBA-2026-12-26-utah-jazz-indiana-pacers@predictor-deportivo
+DTSTAMP:20261224T123601Z
+DTSTART:20261226T220000Z
+DTEND:20261227T003000Z
+SUMMARY:Utah Jazz – Indiana Pacers (NBA)
+DESCRIPTION:Modelo: Utah Jazz 38 % · Indiana Pacers 62 %\nDiferencia esper
+ ada: 3.6 puntos a favor de Indiana Pacers\nPuntos esperados: 113-117 (tota
+ l 230.5)\nProyecto estadístico\, no es asesoramiento de apuestas.\nhttps:
+ //franciscovasquez.github.io/predictor-deportivo/#NBA
 URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
 END:VEVENT
 END:VCALENDAR
