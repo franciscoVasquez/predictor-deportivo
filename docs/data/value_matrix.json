@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:36:01Z",
+ "generated_at": "2026-12-24T20:13:21Z",
  "rules": {
   "ev_min": 0.03,
   "edge_min": 0.03,
@@ -109,8 +109,680 @@
   },
   "E0": {
    "name": "Premier League",
-   "goals": [],
-   "corners": [],
+   "goals": [
+    {
+     "date": "2026-12-26",
+     "time": "12:30",
+     "home": "Aston Villa",
+     "away": "Leeds",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.5686,
+      "model_away": 1.1382,
+      "model_total": 2.7069,
+      "xg_home": 1.5853,
+      "xg_away": 1.332,
+      "xg_total": 2.9173
+     },
+     "pick": "over",
+     "status": "SIN VALOR",
+     "odds": {
+      "over": 1.91,
+      "under": 1.91
+     },
+     "margin": 0.0471,
+     "p_model": {
+      "over": 0.5081,
+      "under": 0.4919
+     },
+     "p_fair": {
+      "over": 0.5,
+      "under": 0.5
+     },
+     "ev": {
+      "over": -0.0296,
+      "under": -0.0604
+     },
+     "edge": 0.0081,
+     "stake": 0.0,
+     "why": null
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Everton",
+     "away": "Sunderland",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.4215,
+      "model_away": 0.831,
+      "model_total": 2.2524,
+      "xg_home": 1.684,
+      "xg_away": 1.3415,
+      "xg_total": 3.0255
+     },
+     "pick": "under",
+     "status": "VALOR",
+     "odds": {
+      "over": 2.1,
+      "under": 1.73
+     },
+     "margin": 0.0542,
+     "p_model": {
+      "over": 0.3913,
+      "under": 0.6087
+     },
+     "p_fair": {
+      "over": 0.4477,
+      "under": 0.5523
+     },
+     "ev": {
+      "over": -0.1782,
+      "under": 0.053
+     },
+     "edge": 0.0564,
+     "stake": 0.018,
+     "why": "El modelo da un 61 % a Menos de 2,5 goles y Bet365 sin margen un 55 % (+5,6 puntos). La proyección del modelo es de 2,25 goles y la de xG de esta temporada, 3,03. Con cuota 1,73, el valor esperado es +5,3 % por unidad; 1/4 de Kelly sugiere un 1,8 % del bankroll (tope 2 %)."
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Fulham",
+     "away": "Brighton",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.0119,
+      "model_away": 1.5505,
+      "model_total": 2.5624,
+      "xg_home": 1.6729,
+      "xg_away": 1.4112,
+      "xg_total": 3.0841
+     },
+     "pick": "under",
+     "status": "VALOR",
+     "odds": {
+      "over": 1.8,
+      "under": 2.0
+     },
+     "margin": 0.0556,
+     "p_model": {
+      "over": 0.4721,
+      "under": 0.5279
+     },
+     "p_fair": {
+      "over": 0.5285,
+      "under": 0.4715
+     },
+     "ev": {
+      "over": -0.1502,
+      "under": 0.0558
+     },
+     "edge": 0.0564,
+     "stake": 0.014,
+     "why": "El modelo da un 53 % a Menos de 2,5 goles y Bet365 sin margen un 47 % (+5,6 puntos). La proyección del modelo es de 2,56 goles y la de xG de esta temporada, 3,08. Con cuota 2,00, el valor esperado es +5,6 % por unidad; 1/4 de Kelly sugiere un 1,4 % del bankroll (tope 2 %)."
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.0518,
+      "model_away": 2.1795,
+      "model_total": 3.2313,
+      "xg_home": 1.6211,
+      "xg_away": 1.3888,
+      "xg_total": 3.0099
+     },
+     "pick": "over",
+     "status": "SIN VALOR",
+     "odds": {
+      "over": 1.62,
+      "under": 2.3
+     },
+     "margin": 0.0521,
+     "p_model": {
+      "over": 0.6266,
+      "under": 0.3734
+     },
+     "p_fair": {
+      "over": 0.5936,
+      "under": 0.4064
+     },
+     "ev": {
+      "over": 0.0151,
+      "under": -0.1411
+     },
+     "edge": 0.033,
+     "stake": 0.0,
+     "why": null
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Tottenham",
+     "away": "Bournemouth",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.435,
+      "model_away": 1.3619,
+      "model_total": 2.7969,
+      "xg_home": 1.6646,
+      "xg_away": 1.2923,
+      "xg_total": 2.9569
+     },
+     "pick": "under",
+     "status": "SIN VALOR",
+     "odds": {
+      "over": 1.73,
+      "under": 2.1
+     },
+     "margin": 0.0542,
+     "p_model": {
+      "over": 0.5298,
+      "under": 0.4702
+     },
+     "p_fair": {
+      "over": 0.5523,
+      "under": 0.4477
+     },
+     "ev": {
+      "over": -0.0834,
+      "under": -0.0126
+     },
+     "edge": 0.0225,
+     "stake": 0.0,
+     "why": null
+    },
+    {
+     "date": "2026-12-26",
+     "time": "17:30",
+     "home": "Hull",
+     "away": "Liverpool",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.0634,
+      "model_away": 1.6419,
+      "model_total": 2.7053,
+      "xg_home": 1.5873,
+      "xg_away": 1.455,
+      "xg_total": 3.0423
+     },
+     "pick": "under",
+     "status": "VALOR",
+     "odds": {
+      "over": 1.57,
+      "under": 2.38
+     },
+     "margin": 0.0571,
+     "p_model": {
+      "over": 0.5077,
+      "under": 0.4923
+     },
+     "p_fair": {
+      "over": 0.6115,
+      "under": 0.3885
+     },
+     "ev": {
+      "over": -0.2029,
+      "under": 0.1717
+     },
+     "edge": 0.1038,
+     "stake": 0.02,
+     "why": "El modelo da un 49 % a Menos de 2,5 goles y Bet365 sin margen un 39 % (+10,4 puntos). La proyección del modelo es de 2,71 goles y la de xG de esta temporada, 3,04. Con cuota 2,38, el valor esperado es +17,2 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    },
+    {
+     "date": "2026-12-26",
+     "time": "20:00",
+     "home": "Newcastle",
+     "away": "Man City",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.2346,
+      "model_away": 1.8209,
+      "model_total": 3.0555,
+      "xg_home": 1.5685,
+      "xg_away": 1.4513,
+      "xg_total": 3.0198
+     },
+     "pick": "under",
+     "status": "SIN VALOR",
+     "odds": {
+      "over": 1.53,
+      "under": 2.5
+     },
+     "margin": 0.0536,
+     "p_model": {
+      "over": 0.5891,
+      "under": 0.4109
+     },
+     "p_fair": {
+      "over": 0.6302,
+      "under": 0.3698
+     },
+     "ev": {
+      "over": -0.0986,
+      "under": 0.0272
+     },
+     "edge": 0.0411,
+     "stake": 0.0,
+     "why": null
+    },
+    {
+     "date": "2026-12-27",
+     "time": "14:00",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.146,
+      "model_away": 2.2562,
+      "model_total": 3.4022,
+      "xg_home": 1.6525,
+      "xg_away": 1.3769,
+      "xg_total": 3.0294
+     },
+     "pick": "over",
+     "status": "SIN VALOR",
+     "odds": {
+      "over": 1.53,
+      "under": 2.5
+     },
+     "margin": 0.0536,
+     "p_model": {
+      "over": 0.6607,
+      "under": 0.3393
+     },
+     "p_fair": {
+      "over": 0.6302,
+      "under": 0.3698
+     },
+     "ev": {
+      "over": 0.0108,
+      "under": -0.1517
+     },
+     "edge": 0.0305,
+     "stake": 0.0,
+     "why": null
+    },
+    {
+     "date": "2026-12-27",
+     "time": "16:30",
+     "home": "Man United",
+     "away": "Nott'm Forest",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 1.6802,
+      "model_away": 1.2253,
+      "model_total": 2.9055,
+      "xg_home": 1.7597,
+      "xg_away": 1.5545,
+      "xg_total": 3.3142
+     },
+     "pick": "under",
+     "status": "SIN VALOR",
+     "odds": {
+      "over": 1.62,
+      "under": 2.3
+     },
+     "margin": 0.0521,
+     "p_model": {
+      "over": 0.5553,
+      "under": 0.4447
+     },
+     "p_fair": {
+      "over": 0.5936,
+      "under": 0.4064
+     },
+     "ev": {
+      "over": -0.1004,
+      "under": 0.0228
+     },
+     "edge": 0.0383,
+     "stake": 0.0,
+     "why": null
+    },
+    {
+     "date": "2026-12-27",
+     "time": "19:00",
+     "home": "Crystal Palace",
+     "away": "Arsenal",
+     "market": "over_under",
+     "line": 2.5,
+     "projection": {
+      "model_home": 0.7772,
+      "model_away": 2.0678,
+      "model_total": 2.845,
+      "xg_home": 1.596,
+      "xg_away": 1.4928,
+      "xg_total": 3.0888
+     },
+     "pick": "under",
+     "status": "VALOR",
+     "odds": {
+      "over": 1.57,
+      "under": 2.38
+     },
+     "margin": 0.0571,
+     "p_model": {
+      "over": 0.5412,
+      "under": 0.4588
+     },
+     "p_fair": {
+      "over": 0.6115,
+      "under": 0.3885
+     },
+     "ev": {
+      "over": -0.1503,
+      "under": 0.092
+     },
+     "edge": 0.0703,
+     "stake": 0.017,
+     "why": "El modelo da un 46 % a Menos de 2,5 goles y Bet365 sin margen un 39 % (+7,0 puntos). La proyección del modelo es de 2,84 goles y la de xG de esta temporada, 3,09. Con cuota 2,38, el valor esperado es +9,2 % por unidad; 1/4 de Kelly sugiere un 1,7 % del bankroll (tope 2 %)."
+    }
+   ],
+   "corners": [
+    {
+     "date": "2026-12-26",
+     "time": "12:30",
+     "home": "Aston Villa",
+     "away": "Leeds",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.5632,
+      "away": 4.1914,
+      "total": 9.7546
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6274,
+       "p_under": 0.3726
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.5056,
+       "p_under": 0.4944
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3878,
+       "p_under": 0.6122
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Everton",
+     "away": "Sunderland",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.4152,
+      "away": 4.1062,
+      "total": 9.5214
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6007,
+       "p_under": 0.3993
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.4772,
+       "p_under": 0.5228
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3603,
+       "p_under": 0.6397
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Fulham",
+     "away": "Brighton",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.3597,
+      "away": 4.4286,
+      "total": 9.7883
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6312,
+       "p_under": 0.3688
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.5097,
+       "p_under": 0.4903
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3918,
+       "p_under": 0.6082
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.2507,
+      "away": 4.3142,
+      "total": 9.5649
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6058,
+       "p_under": 0.3942
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.4826,
+       "p_under": 0.5174
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3654,
+       "p_under": 0.6346
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "home": "Tottenham",
+     "away": "Bournemouth",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.8664,
+      "away": 4.0346,
+      "total": 9.901
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6436,
+       "p_under": 0.3564
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.5232,
+       "p_under": 0.4768
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.4051,
+       "p_under": 0.5949
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "time": "17:30",
+     "home": "Hull",
+     "away": "Liverpool",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 4.9632,
+      "away": 4.7823,
+      "total": 9.7455
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6264,
+       "p_under": 0.3736
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.5045,
+       "p_under": 0.4955
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3867,
+       "p_under": 0.6133
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "time": "20:00",
+     "home": "Newcastle",
+     "away": "Man City",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.3222,
+      "away": 4.7709,
+      "total": 10.0931
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6643,
+       "p_under": 0.3357
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.5459,
+       "p_under": 0.4541
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.4278,
+       "p_under": 0.5722
+      }
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "time": "14:00",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.2116,
+      "away": 4.5516,
+      "total": 9.7631
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6284,
+       "p_under": 0.3716
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.5067,
+       "p_under": 0.4933
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3888,
+       "p_under": 0.6112
+      }
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "time": "16:30",
+     "home": "Man United",
+     "away": "Nott'm Forest",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 5.4218,
+      "away": 4.2699,
+      "total": 9.6917
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6203,
+       "p_under": 0.3797
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.498,
+       "p_under": 0.502
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3804,
+       "p_under": 0.6196
+      }
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "time": "19:00",
+     "home": "Crystal Palace",
+     "away": "Arsenal",
+     "status": "SIN CUOTA",
+     "projection": {
+      "home": 4.9917,
+      "away": 4.6017,
+      "total": 9.5935
+     },
+     "lines": [
+      {
+       "line": 8.5,
+       "p_over": 0.6091,
+       "p_under": 0.3909
+      },
+      {
+       "line": 9.5,
+       "p_over": 0.4861,
+       "p_under": 0.5139
+      },
+      {
+       "line": 10.5,
+       "p_over": 0.3688,
+       "p_under": 0.6312
+      }
+     ]
+    }
+   ],
    "corners_backtest": {
     "line": 9.5,
     "matches": 1300,
@@ -478,23 +1150,23 @@
     "pick": "away",
     "status": "SIN VALOR",
     "odds": {
-     "home": 2.67,
+     "home": 2.69,
      "away": 1.52
     },
-    "margin": 0.0324,
+    "margin": 0.0296,
     "p_model": {
      "home": 0.3485,
      "away": 0.6515
     },
     "p_fair": {
-     "home": 0.3561,
-     "away": 0.6439
+     "home": 0.3549,
+     "away": 0.6451
     },
     "ev": {
-     "home": -0.0695,
+     "home": -0.0625,
      "away": -0.0097
     },
-    "edge": 0.0076,
+    "edge": 0.0064,
     "stake": 0.0,
     "why": null
    },
@@ -514,25 +1186,25 @@
     "pick": "home",
     "status": "VALOR",
     "odds": {
-     "home": 1.46,
-     "away": 2.87
+     "home": 1.44,
+     "away": 2.94
     },
-    "margin": 0.0334,
+    "margin": 0.0346,
     "p_model": {
      "home": 0.7701,
      "away": 0.2299
     },
     "p_fair": {
-     "home": 0.671,
-     "away": 0.329
+     "home": 0.6802,
+     "away": 0.3198
     },
     "ev": {
-     "home": 0.1243,
-     "away": -0.3401
+     "home": 0.1089,
+     "away": -0.324
     },
-    "edge": 0.0991,
+    "edge": 0.0899,
     "stake": 0.02,
-    "why": "El modelo da un 77 % a la victoria de Boston Celtics y Pinnacle sin margen un 67 % (+9,9 puntos). El modelo espera que gane Boston Celtics por 9,1 puntos. Con cuota 1,46, el valor esperado es +12,4 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 77 % a la victoria de Boston Celtics y Pinnacle sin margen un 68 % (+9,0 puntos). El modelo espera que gane Boston Celtics por 9,1 puntos. Con cuota 1,44, el valor esperado es +10,9 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-25",
@@ -541,34 +1213,34 @@
     "away": "Philadelphia 76ers",
     "market": "moneyline",
     "projection": {
-     "spread": 12.7585,
+     "spread": 10.7485,
      "b2b_home": false,
      "b2b_away": false,
      "injury_home": 1.94,
-     "injury_away": 5.51
+     "injury_away": 3.5
     },
     "pick": "home",
     "status": "REVISAR",
     "odds": {
-     "home": 1.61,
-     "away": 2.43
+     "home": 1.65,
+     "away": 2.37
     },
-    "margin": 0.0326,
+    "margin": 0.028,
     "p_model": {
-     "home": 0.8451,
-     "away": 0.1549
+     "home": 0.8068,
+     "away": 0.1932
     },
     "p_fair": {
-     "home": 0.6064,
-     "away": 0.3936
+     "home": 0.5933,
+     "away": 0.4067
     },
     "ev": {
-     "home": 0.3606,
-     "away": -0.6236
+     "home": 0.3312,
+     "away": -0.5421
     },
-    "edge": 0.2387,
+    "edge": 0.2135,
     "stake": 0.0,
-    "why": "El modelo da un 85 % a la victoria de Los Angeles Lakers y Pinnacle sin margen un 61 % (+23,9 puntos). El modelo espera que gane Los Angeles Lakers por 12,8 puntos. Por sus bajas se restan 1,9 puntos a Los Angeles Lakers y 5,5 puntos a Philadelphia 76ers. Se marca para revisar porque la diferencia supera los 12 puntos y el modelo pasa del 75 % donde el mercado no llega al 65 %: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
+    "why": "El modelo da un 81 % a la victoria de Los Angeles Lakers y Pinnacle sin margen un 59 % (+21,4 puntos). El modelo espera que gane Los Angeles Lakers por 10,7 puntos. Por sus bajas se restan 1,9 puntos a Los Angeles Lakers y 3,5 puntos a Philadelphia 76ers. Se marca para revisar porque la diferencia supera los 12 puntos y el modelo pasa del 75 % donde el mercado no llega al 65 %: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
    },
    {
     "date": "2026-12-25",
@@ -577,34 +1249,34 @@
     "away": "Oklahoma City Thunder",
     "market": "moneyline",
     "projection": {
-     "spread": 5.9141,
+     "spread": 6.5241,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 1.66,
+     "injury_home": 1.05,
      "injury_away": 2.68
     },
     "pick": "home",
     "status": "VALOR",
     "odds": {
-     "home": 1.5,
-     "away": 2.73
+     "home": 1.47,
+     "away": 2.85
     },
-    "margin": 0.033,
+    "margin": 0.0311,
     "p_model": {
-     "home": 0.6871,
-     "away": 0.3129
+     "home": 0.7042,
+     "away": 0.2958
     },
     "p_fair": {
-     "home": 0.6526,
-     "away": 0.3474
+     "home": 0.6672,
+     "away": 0.3328
     },
     "ev": {
-     "home": 0.0306,
-     "away": -0.1457
+     "home": 0.0352,
+     "away": -0.1571
     },
-    "edge": 0.0345,
-    "stake": 0.015,
-    "why": "El modelo da un 69 % a la victoria de Minnesota Timberwolves y Pinnacle sin margen un 65 % (+3,4 puntos). El modelo espera que gane Minnesota Timberwolves por 5,9 puntos. Por sus bajas se restan 1,7 puntos a Minnesota Timberwolves y 2,7 puntos a Oklahoma City Thunder. Con cuota 1,50, el valor esperado es +3,1 % por unidad; 1/4 de Kelly sugiere un 1,5 % del bankroll (tope 2 %)."
+    "edge": 0.0371,
+    "stake": 0.019,
+    "why": "El modelo da un 70 % a la victoria de Minnesota Timberwolves y Pinnacle sin margen un 67 % (+3,7 puntos). El modelo espera que gane Minnesota Timberwolves por 6,5 puntos. Por sus bajas se restan 1,1 puntos a Minnesota Timberwolves y 2,7 puntos a Oklahoma City Thunder. Con cuota 1,47, el valor esperado es +3,5 % por unidad; 1/4 de Kelly sugiere un 1,9 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-25",
@@ -859,10 +1531,10 @@
     "away": "Memphis Grizzlies",
     "market": "moneyline",
     "projection": {
-     "spread": -5.7581,
+     "spread": -6.4881,
      "b2b_home": false,
      "b2b_away": false,
-     "injury_home": 0.11,
+     "injury_home": 0.84,
      "injury_away": 2.01
     },
     "pick": null,
@@ -873,8 +1545,8 @@
     },
     "margin": null,
     "p_model": {
-     "home": 0.3174,
-     "away": 0.6826
+     "home": 0.2968,
+     "away": 0.7032
     },
     "p_fair": null,
     "ev": null,
@@ -928,25 +1600,25 @@
     "pick": "under",
     "status": "VALOR",
     "odds": {
-     "over": 1.94,
-     "under": 1.93
+     "over": 1.99,
+     "under": 1.88
     },
-    "margin": 0.0336,
+    "margin": 0.0344,
     "p_model": {
      "over": 0.4272,
      "under": 0.5728
     },
     "p_fair": {
-     "over": 0.4986,
-     "under": 0.5014
+     "over": 0.4851,
+     "under": 0.5149
     },
     "ev": {
-     "over": -0.1712,
-     "under": 0.1055
+     "over": -0.1499,
+     "under": 0.0769
     },
-    "edge": 0.0714,
+    "edge": 0.0579,
     "stake": 0.02,
-    "why": "El modelo da un 57 % a Menos de 214,5 puntos y Pinnacle sin margen un 50 % (+7,1 puntos). El modelo espera 211,0 puntos (New York Knicks 103,2, San Antonio Spurs 107,9). Las bajas le restan 0,9 puntos al total. Con cuota 1,93, el valor esperado es +10,6 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 57 % a Menos de 214,5 puntos y Pinnacle sin margen un 51 % (+5,8 puntos). El modelo espera 211,0 puntos (New York Knicks 103,2, San Antonio Spurs 107,9). Las bajas le restan 0,9 puntos al total. Con cuota 1,88, el valor esperado es +7,7 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-25",
@@ -954,7 +1626,7 @@
     "home": "Boston Celtics",
     "away": "Miami Heat",
     "market": "total_points",
-    "line": 227.5,
+    "line": 226.5,
     "projection": {
      "total": 227.4598,
      "sd": 18.9288,
@@ -965,23 +1637,23 @@
     "pick": "over",
     "status": "SIN VALOR",
     "odds": {
-     "over": 1.97,
-     "under": 1.9
+     "over": 1.91,
+     "under": 1.95
     },
-    "margin": 0.0339,
+    "margin": 0.0364,
     "p_model": {
-     "over": 0.4992,
-     "under": 0.5008
+     "over": 0.5202,
+     "under": 0.4798
     },
     "p_fair": {
-     "over": 0.4905,
-     "under": 0.5095
+     "over": 0.5055,
+     "under": 0.4945
     },
     "ev": {
-     "over": -0.0167,
-     "under": -0.0484
+     "over": -0.0064,
+     "under": -0.0644
     },
-    "edge": 0.0087,
+    "edge": 0.0148,
     "stake": 0.0,
     "why": null
    },
@@ -991,34 +1663,34 @@
     "home": "Los Angeles Lakers",
     "away": "Philadelphia 76ers",
     "market": "total_points",
-    "line": 223.0,
+    "line": 224.0,
     "projection": {
-     "total": 222.5086,
+     "total": 223.5136,
      "sd": 18.9288,
      "total_no_injuries": 226.2336,
-     "home": 117.6336,
-     "away": 104.8751
+     "home": 117.1311,
+     "away": 106.3826
     },
-    "pick": "under",
+    "pick": "over",
     "status": "SIN VALOR",
     "odds": {
-     "over": 1.93,
-     "under": 1.94
+     "over": 1.97,
+     "under": 1.89
     },
-    "margin": 0.0336,
+    "margin": 0.0367,
     "p_model": {
-     "over": 0.4894,
-     "under": 0.5106
+     "over": 0.4895,
+     "under": 0.5105
     },
     "p_fair": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.4891,
+     "under": 0.5109
     },
     "ev": {
-     "over": -0.0554,
-     "under": -0.0095
+     "over": -0.0356,
+     "under": -0.0352
     },
-    "edge": 0.0119,
+    "edge": 0.0005,
     "stake": 0.0,
     "why": null
    },
@@ -1030,34 +1702,34 @@
     "market": "total_points",
     "line": 225.5,
     "projection": {
-     "total": 222.2794,
+     "total": 222.5844,
      "sd": 18.9288,
      "total_no_injuries": 224.4494,
-     "home": 114.0968,
-     "away": 108.1826
+     "home": 114.5543,
+     "away": 108.0301
     },
     "pick": "under",
     "status": "VALOR",
     "odds": {
-     "over": 1.95,
-     "under": 1.92
+     "over": 1.94,
+     "under": 1.93
     },
-    "margin": 0.0337,
+    "margin": 0.0336,
     "p_model": {
-     "over": 0.4324,
-     "under": 0.5676
+     "over": 0.4388,
+     "under": 0.5612
     },
     "p_fair": {
-     "over": 0.4959,
-     "under": 0.5041
+     "over": 0.4986,
+     "under": 0.5014
     },
     "ev": {
-     "over": -0.1567,
-     "under": 0.0897
+     "over": -0.1487,
+     "under": 0.0831
     },
-    "edge": 0.0635,
+    "edge": 0.0598,
     "stake": 0.02,
-    "why": "El modelo da un 57 % a Menos de 225,5 puntos y Pinnacle sin margen un 50 % (+6,3 puntos). El modelo espera 222,3 puntos (Minnesota Timberwolves 114,1, Oklahoma City Thunder 108,2). Las bajas le restan 2,2 puntos al total. Con cuota 1,92, el valor esperado es +9,0 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 56 % a Menos de 225,5 puntos y Pinnacle sin margen un 50 % (+6,0 puntos). El modelo espera 222,6 puntos (Minnesota Timberwolves 114,6, Oklahoma City Thunder 108,0). Las bajas le restan 1,9 puntos al total. Con cuota 1,93, el valor esperado es +8,3 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-25",
@@ -1065,7 +1737,7 @@
     "home": "Golden State Warriors",
     "away": "Denver Nuggets",
     "market": "total_points",
-    "line": 236.5,
+    "line": 237.5,
     "projection": {
      "total": 232.298,
      "sd": 18.9288,
@@ -1081,20 +1753,20 @@
     },
     "margin": 0.0336,
     "p_model": {
-     "over": 0.4122,
-     "under": 0.5878
+     "over": 0.3917,
+     "under": 0.6083
     },
     "p_fair": {
      "over": 0.4986,
      "under": 0.5014
     },
     "ev": {
-     "over": -0.2004,
-     "under": 0.1345
+     "over": -0.24,
+     "under": 0.174
     },
-    "edge": 0.0865,
+    "edge": 0.1069,
     "stake": 0.02,
-    "why": "El modelo da un 59 % a Menos de 236,5 puntos y Pinnacle sin margen un 50 % (+8,6 puntos). El modelo espera 232,3 puntos (Golden State Warriors 114,7, Denver Nuggets 117,6). Las bajas le restan 0,2 puntos al total. Con cuota 1,93, el valor esperado es +13,5 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 61 % a Menos de 237,5 puntos y Pinnacle sin margen un 50 % (+10,7 puntos). El modelo espera 232,3 puntos (Golden State Warriors 114,7, Denver Nuggets 117,6). Las bajas le restan 0,2 puntos al total. Con cuota 1,93, el valor esperado es +17,4 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-26",
@@ -1321,11 +1993,11 @@
     "market": "total_points",
     "line": null,
     "projection": {
-     "total": 222.3261,
+     "total": 221.9611,
      "sd": 18.9288,
      "total_no_injuries": 223.3861,
-     "home": 108.284,
-     "away": 114.0421
+     "home": 107.7365,
+     "away": 114.2246
     },
     "pick": null,
     "status": "SIN CUOTA",
@@ -1387,23 +2059,23 @@
     "pick": "home",
     "status": "SIN VALOR",
     "odds": {
-     "home": 1.98,
-     "away": 1.91
+     "home": 1.99,
+     "away": 1.89
     },
-    "margin": 0.0286,
+    "margin": 0.0316,
     "p_model": {
      "home": 0.4945,
      "away": 0.5055
     },
     "p_fair": {
-     "home": 0.4906,
-     "away": 0.5094
+     "home": 0.4865,
+     "away": 0.5135
     },
     "ev": {
-     "home": -0.0209,
-     "away": -0.0345
+     "home": -0.016,
+     "away": -0.0446
     },
-    "edge": 0.0039,
+    "edge": 0.008,
     "stake": 0.0,
     "why": null
    },
@@ -1413,7 +2085,7 @@
     "home": "Boston Celtics",
     "away": "Miami Heat",
     "market": "spread",
-    "line": -6.5,
+    "line": -6.0,
     "projection": {
      "spread": 9.0901,
      "sd": 14.7913
@@ -1421,25 +2093,25 @@
     "pick": "home",
     "status": "VALOR",
     "odds": {
-     "home": 1.99,
-     "away": 1.9
+     "home": 1.88,
+     "away": 2.02
     },
-    "margin": 0.0288,
+    "margin": 0.027,
     "p_model": {
-     "home": 0.5695,
-     "away": 0.4305
+     "home": 0.5849,
+     "away": 0.4151
     },
     "p_fair": {
-     "home": 0.4879,
-     "away": 0.5121
+     "home": 0.5187,
+     "away": 0.4813
     },
     "ev": {
-     "home": 0.1333,
-     "away": -0.1821
+     "home": 0.0997,
+     "away": -0.1616
     },
-    "edge": 0.0816,
+    "edge": 0.0663,
     "stake": 0.02,
-    "why": "El modelo da un 57 % a que Boston Celtics -6,5 cubra el hándicap y Pinnacle sin margen un 49 % (+8,2 puntos). El modelo espera que gane Boston Celtics por 9,1 puntos. Con cuota 1,99, el valor esperado es +13,3 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
+    "why": "El modelo da un 58 % a que Boston Celtics -6,0 cubra el hándicap y Pinnacle sin margen un 52 % (+6,6 puntos). El modelo espera que gane Boston Celtics por 9,1 puntos. Con cuota 1,88, el valor esperado es +10,0 % por unidad; 1/4 de Kelly sugiere un 2,0 % del bankroll (tope 2 %)."
    },
    {
     "date": "2026-12-25",
@@ -1449,31 +2121,31 @@
     "market": "spread",
     "line": -3.5,
     "projection": {
-     "spread": 12.7585,
+     "spread": 10.7485,
      "sd": 14.7913
     },
     "pick": "home",
     "status": "REVISAR",
     "odds": {
-     "home": 1.89,
-     "away": 2.0
+     "home": 1.93,
+     "away": 1.96
     },
-    "margin": 0.0291,
+    "margin": 0.0283,
     "p_model": {
-     "home": 0.7343,
-     "away": 0.2657
+     "home": 0.688,
+     "away": 0.312
     },
     "p_fair": {
-     "home": 0.5147,
-     "away": 0.4853
+     "home": 0.504,
+     "away": 0.496
     },
     "ev": {
-     "home": 0.3879,
-     "away": -0.4686
+     "home": 0.3277,
+     "away": -0.3884
     },
-    "edge": 0.2196,
+    "edge": 0.1839,
     "stake": 0.0,
-    "why": "El modelo da un 73 % a que Los Angeles Lakers -3,5 cubra el hándicap y Pinnacle sin margen un 51 % (+22,0 puntos). El modelo espera que gane Los Angeles Lakers por 12,8 puntos. Se marca para revisar porque la diferencia supera los 12 puntos: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
+    "why": "El modelo da un 69 % a que Los Angeles Lakers -3,5 cubra el hándicap y Pinnacle sin margen un 50 % (+18,4 puntos). El modelo espera que gane Los Angeles Lakers por 10,7 puntos. Se marca para revisar porque la diferencia supera los 12 puntos: lo más probable es que al modelo le falte información, no que el mercado se equivoque."
    },
    {
     "date": "2026-12-25",
@@ -1483,29 +2155,29 @@
     "market": "spread",
     "line": -5.5,
     "projection": {
-     "spread": 5.9141,
+     "spread": 6.5241,
      "sd": 14.7913
     },
     "pick": "home",
     "status": "SIN VALOR",
     "odds": {
-     "home": 1.98,
-     "away": 1.91
+     "home": 1.9,
+     "away": 1.99
     },
-    "margin": 0.0286,
+    "margin": 0.0288,
     "p_model": {
-     "home": 0.5112,
-     "away": 0.4888
+     "home": 0.5276,
+     "away": 0.4724
     },
     "p_fair": {
-     "home": 0.4906,
-     "away": 0.5094
+     "home": 0.5121,
+     "away": 0.4879
     },
     "ev": {
-     "home": 0.0121,
-     "away": -0.0663
+     "home": 0.0024,
+     "away": -0.0599
     },
-    "edge": 0.0205,
+    "edge": 0.0155,
     "stake": 0.0,
     "why": null
    },
@@ -1747,7 +2419,7 @@
     "market": "spread",
     "line": null,
     "projection": {
-     "spread": -5.7581,
+     "spread": -6.4881,
      "sd": 14.7913
     },
     "pick": null,

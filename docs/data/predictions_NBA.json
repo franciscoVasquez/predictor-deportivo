@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-24T12:36:01Z",
+ "generated_at": "2026-12-24T20:13:21Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -31,7 +31,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-24T12:38:12Z",
+ "injuries_updated": "2026-12-24T20:15:27Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -46,8 +46,8 @@
   "offense_share": 0.75,
   "market_gap": {
    "games": 5,
-   "elo": 0.0617,
-   "elo_injuries": 0.0766
+   "elo": 0.0633,
+   "elo_injuries": 0.07
   }
  },
  "matches": [
@@ -90,39 +90,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.67,
+     "home": 2.69,
      "away": 1.52
     },
     "fair_prob": {
-     "home": 0.3561,
-     "away": 0.6439
+     "home": 0.3549,
+     "away": 0.6451
     }
    },
    "value": {
-    "home": -0.0076,
-    "away": 0.0076
+    "home": -0.0064,
+    "away": 0.0064
    },
    "flag": null,
    "pinnacle_total": {
     "line": 214.5,
     "odds": {
-     "over": 1.94,
-     "under": 1.93
+     "over": 1.99,
+     "under": 1.88
     },
     "fair_prob": {
-     "over": 0.4986,
-     "under": 0.5014
+     "over": 0.4851,
+     "under": 0.5149
     }
    },
    "pinnacle_spread": {
     "line": 4.5,
     "odds": {
-     "home": 1.98,
-     "away": 1.91
+     "home": 1.99,
+     "away": 1.89
     },
     "fair_prob": {
-     "home": 0.4906,
-     "away": 0.5094
+     "home": 0.4865,
+     "away": 0.5135
     }
    },
    "injuries": {
@@ -132,7 +132,7 @@
       "position": "G",
       "status": "Out",
       "injury": "Foot",
-      "return_date": "2026-12-25",
+      "return_date": "2026-12-27",
       "comment": "Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports.",
       "impact": 0.0
      },
@@ -218,8 +218,8 @@
     "b2b_home": false,
     "b2b_away": false,
     "cover": {
-     "home": 0.5695,
-     "away": 0.4305,
+     "home": 0.5849,
+     "away": 0.4151,
      "sd": 14.7913
     },
     "elo_only": {
@@ -232,8 +232,8 @@
     "away": 109.2,
     "total": 227.5,
     "sd": 18.9,
-    "line": 227.5,
-    "over": 0.4992,
+    "line": 226.5,
+    "over": 0.5202,
     "total_no_injuries": 227.5
    },
    "injury_points": {
@@ -242,39 +242,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.46,
-     "away": 2.87
+     "home": 1.44,
+     "away": 2.94
     },
     "fair_prob": {
-     "home": 0.671,
-     "away": 0.329
+     "home": 0.6802,
+     "away": 0.3198
     }
    },
    "value": {
-    "home": 0.0991,
-    "away": -0.0991
+    "home": 0.0899,
+    "away": -0.0899
    },
    "flag": "home",
    "pinnacle_total": {
-    "line": 227.5,
+    "line": 226.5,
     "odds": {
-     "over": 1.97,
-     "under": 1.9
+     "over": 1.91,
+     "under": 1.95
     },
     "fair_prob": {
-     "over": 0.4905,
-     "under": 0.5095
+     "over": 0.5055,
+     "under": 0.4945
     }
    },
    "pinnacle_spread": {
-    "line": -6.5,
+    "line": -6.0,
     "odds": {
-     "home": 1.99,
-     "away": 1.9
+     "home": 1.88,
+     "away": 2.02
     },
     "fair_prob": {
-     "home": 0.4879,
-     "away": 0.5121
+     "home": 0.5187,
+     "away": 0.4813
     }
    },
    "injuries": {
@@ -299,16 +299,16 @@
    "away": "Philadelphia 76ers",
    "postseason": false,
    "model": {
-    "home": 0.8451,
-    "away": 0.1549,
-    "spread": 12.7585,
+    "home": 0.8068,
+    "away": 0.1932,
+    "spread": 10.7485,
     "elo_home": 1636.5765,
     "elo_away": 1502.4667,
     "b2b_home": false,
     "b2b_away": false,
     "cover": {
-     "home": 0.7343,
-     "away": 0.2657,
+     "home": 0.688,
+     "away": 0.312,
      "sd": 14.7913
     },
     "elo_only": {
@@ -317,53 +317,53 @@
     }
    },
    "points": {
-    "home": 117.6,
-    "away": 104.9,
-    "total": 222.5,
+    "home": 117.1,
+    "away": 106.4,
+    "total": 223.5,
     "sd": 18.9,
-    "line": 223.0,
-    "over": 0.4894,
+    "line": 224.0,
+    "over": 0.4895,
     "total_no_injuries": 226.2
    },
    "injury_points": {
     "home": 1.94,
-    "away": 5.51
+    "away": 3.5
    },
    "pinnacle": {
     "odds": {
-     "home": 1.61,
-     "away": 2.43
+     "home": 1.65,
+     "away": 2.37
     },
     "fair_prob": {
-     "home": 0.6064,
-     "away": 0.3936
+     "home": 0.5933,
+     "away": 0.4067
     }
    },
    "value": {
-    "home": 0.2387,
-    "away": -0.2387
+    "home": 0.2135,
+    "away": -0.2135
    },
    "flag": "home",
    "pinnacle_total": {
-    "line": 223.0,
+    "line": 224.0,
     "odds": {
-     "over": 1.93,
-     "under": 1.94
+     "over": 1.97,
+     "under": 1.89
     },
     "fair_prob": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.4891,
+     "under": 0.5109
     }
    },
    "pinnacle_spread": {
     "line": -3.5,
     "odds": {
-     "home": 1.89,
-     "away": 2.0
+     "home": 1.93,
+     "away": 1.96
     },
     "fair_prob": {
-     "home": 0.5147,
-     "away": 0.4853
+     "home": 0.504,
+     "away": 0.496
     }
    },
    "injuries": {
@@ -399,11 +399,11 @@
      {
       "player": "LeBron James",
       "position": "F",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Back",
       "return_date": "2026-12-25",
       "comment": "James (back) won't play in Wednesday's game against the Rockets.",
-      "impact": 2.87
+      "impact": 0.86
      }
     ]
    }
@@ -415,16 +415,16 @@
    "away": "Oklahoma City Thunder",
    "postseason": false,
    "model": {
-    "home": 0.6871,
-    "away": 0.3129,
-    "spread": 5.9141,
+    "home": 0.7042,
+    "away": 0.2958,
+    "spread": 6.5241,
     "elo_home": 1614.7322,
     "elo_away": 1546.7645,
     "b2b_home": false,
     "b2b_away": false,
     "cover": {
-     "home": 0.5112,
-     "away": 0.4888,
+     "home": 0.5276,
+     "away": 0.4724,
      "sd": 14.7913
     },
     "elo_only": {
@@ -433,53 +433,53 @@
     }
    },
    "points": {
-    "home": 114.1,
-    "away": 108.2,
-    "total": 222.3,
+    "home": 114.6,
+    "away": 108.0,
+    "total": 222.6,
     "sd": 18.9,
     "line": 225.5,
-    "over": 0.4324,
+    "over": 0.4388,
     "total_no_injuries": 224.4
    },
    "injury_points": {
-    "home": 1.66,
+    "home": 1.05,
     "away": 2.68
    },
    "pinnacle": {
     "odds": {
-     "home": 1.5,
-     "away": 2.73
+     "home": 1.47,
+     "away": 2.85
     },
     "fair_prob": {
-     "home": 0.6526,
-     "away": 0.3474
+     "home": 0.6672,
+     "away": 0.3328
     }
    },
    "value": {
-    "home": 0.0345,
-    "away": -0.0345
+    "home": 0.0371,
+    "away": -0.0371
    },
    "flag": null,
    "pinnacle_total": {
     "line": 225.5,
     "odds": {
-     "over": 1.95,
-     "under": 1.92
+     "over": 1.94,
+     "under": 1.93
     },
     "fair_prob": {
-     "over": 0.4959,
-     "under": 0.5041
+     "over": 0.4986,
+     "under": 0.5014
     }
    },
    "pinnacle_spread": {
     "line": -5.5,
     "odds": {
-     "home": 1.98,
-     "away": 1.91
+     "home": 1.9,
+     "away": 1.99
     },
     "fair_prob": {
-     "home": 0.4906,
-     "away": 0.5094
+     "home": 0.5121,
+     "away": 0.4879
     }
    },
    "injuries": {
@@ -489,17 +489,9 @@
       "position": "G",
       "status": "Out",
       "injury": "Knee",
-      "return_date": "2026-12-28",
-      "comment": "Edwards (knee) has been ruled out for Monday's game against the Suns.",
+      "return_date": "2027-01-18",
+      "comment": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",
       "impact": 0.78
-     },
-     {
-      "player": "Donte DiVincenzo",
-      "position": "G",
-      "status": "Out",
-      "injury": "Achilles",
-      "return_date": "2027-01-03",
-      "comment": "Head coach Chris Finch said DiVincenzo (Achilles) was a full participant in Sunday's practice, Jack Azoulay-Haron of ClutchPoints.com reports."
      },
      {
       "player": "Joan Beringer",
@@ -513,11 +505,11 @@
      {
       "player": "Terrence Shannon Jr.",
       "position": "G",
-      "status": "Out",
+      "status": "Day-To-Day",
       "injury": "Wrist",
       "return_date": "2026-12-25",
       "comment": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report.",
-      "impact": 0.88
+      "impact": 0.27
      }
     ],
     "away": [
@@ -535,7 +527,7 @@
       "position": "G",
       "status": "Out",
       "injury": "Ankle",
-      "return_date": "2026-12-25",
+      "return_date": "2026-12-27",
       "comment": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today.",
       "impact": 0.45
      },
@@ -615,8 +607,8 @@
     "away": 117.6,
     "total": 232.3,
     "sd": 18.9,
-    "line": 236.5,
-    "over": 0.4122,
+    "line": 237.5,
+    "over": 0.3917,
     "total_no_injuries": 232.5
    },
    "injury_points": {
@@ -639,7 +631,7 @@
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 236.5,
+    "line": 237.5,
     "odds": {
      "over": 1.94,
      "under": 1.93
@@ -1521,9 +1513,9 @@
    "away": "Memphis Grizzlies",
    "postseason": false,
    "model": {
-    "home": 0.3174,
-    "away": 0.6826,
-    "spread": -5.7581,
+    "home": 0.2968,
+    "away": 0.7032,
+    "spread": -6.4881,
     "elo_home": 1357.1868,
     "elo_away": 1561.5931,
     "b2b_home": false,
@@ -1534,16 +1526,16 @@
     }
    },
    "points": {
-    "home": 108.3,
-    "away": 114.0,
-    "total": 222.3,
+    "home": 107.7,
+    "away": 114.2,
+    "total": 222.0,
     "sd": 18.9,
     "line": null,
     "over": null,
     "total_no_injuries": 223.4
    },
    "injury_points": {
-    "home": 0.11,
+    "home": 0.84,
     "away": 2.01
    },
    "pinnacle": null,
@@ -1584,6 +1576,15 @@
       "return_date": "2026-12-26",
       "comment": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports.",
       "impact": 0.11
+     },
+     {
+      "player": "Darius Garland",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Ankle",
+      "return_date": "2026-12-26",
+      "comment": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports.",
+      "impact": 0.73
      }
     ],
     "away": [
