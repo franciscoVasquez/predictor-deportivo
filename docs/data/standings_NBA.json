@@ -2,7 +2,7 @@
  "league": "NBA",
  "name": "NBA",
  "kind": "nba",
- "generated_at": "2026-12-24T20:13:21Z",
+ "generated_at": "2026-12-25T02:47:13Z",
  "season": "2026",
  "simulations": 10000,
  "seed": 2026,
@@ -2842,6 +2842,281 @@
   },
   {
    "date": "2026-12-24",
+   "teams": {
+    "Boston Celtics": {
+     "exp_points": 60.8662,
+     "position": 1,
+     "zones": {
+      "best": 0.981,
+      "playoffs": 1.0,
+      "playin": 0.0
+     }
+    },
+    "Miami Heat": {
+     "exp_points": 49.1499,
+     "position": 2,
+     "zones": {
+      "best": 0.0056,
+      "playoffs": 0.9668,
+      "playin": 0.0329
+     }
+    },
+    "Philadelphia 76ers": {
+     "exp_points": 44.0568,
+     "position": 3,
+     "zones": {
+      "best": 0.0002,
+      "playoffs": 0.6632,
+      "playin": 0.3232
+     }
+    },
+    "Atlanta Hawks": {
+     "exp_points": 50.0989,
+     "position": 4,
+     "zones": {
+      "best": 0.0098,
+      "playoffs": 0.9791,
+      "playin": 0.0208
+     }
+    },
+    "Detroit Pistons": {
+     "exp_points": 48.7602,
+     "position": 5,
+     "zones": {
+      "best": 0.0033,
+      "playoffs": 0.9598,
+      "playin": 0.0401
+     }
+    },
+    "Orlando Magic": {
+     "exp_points": 41.4051,
+     "position": 6,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.3357,
+      "playin": 0.5982
+     }
+    },
+    "New York Knicks": {
+     "exp_points": 43.9519,
+     "position": 7,
+     "zones": {
+      "best": 0.0001,
+      "playoffs": 0.6462,
+      "playin": 0.3414
+     }
+    },
+    "Cleveland Cavaliers": {
+     "exp_points": 39.1588,
+     "position": 8,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.1349,
+      "playin": 0.6857
+     }
+    },
+    "Chicago Bulls": {
+     "exp_points": 38.5968,
+     "position": 9,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.1067,
+      "playin": 0.6602
+     }
+    },
+    "Indiana Pacers": {
+     "exp_points": 39.7553,
+     "position": 10,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.1812,
+      "playin": 0.6722
+     }
+    },
+    "Toronto Raptors": {
+     "exp_points": 35.3071,
+     "position": 11,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0189,
+      "playin": 0.3597
+     }
+    },
+    "Charlotte Hornets": {
+     "exp_points": 33.8274,
+     "position": 12,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0071,
+      "playin": 0.2162
+     }
+    },
+    "Brooklyn Nets": {
+     "exp_points": 30.4083,
+     "position": 13,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0004,
+      "playin": 0.0456
+     }
+    },
+    "Washington Wizards": {
+     "exp_points": 27.2171,
+     "position": 14,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0038
+     }
+    },
+    "Milwaukee Bucks": {
+     "exp_points": 18.5885,
+     "position": 15,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    },
+    "San Antonio Spurs": {
+     "exp_points": 62.774,
+     "position": 1,
+     "zones": {
+      "best": 0.7341,
+      "playoffs": 1.0,
+      "playin": 0.0
+     }
+    },
+    "Los Angeles Lakers": {
+     "exp_points": 56.6503,
+     "position": 2,
+     "zones": {
+      "best": 0.0599,
+      "playoffs": 0.9951,
+      "playin": 0.0049
+     }
+    },
+    "Houston Rockets": {
+     "exp_points": 59.3261,
+     "position": 3,
+     "zones": {
+      "best": 0.2022,
+      "playoffs": 0.9999,
+      "playin": 0.0001
+     }
+    },
+    "Minnesota Timberwolves": {
+     "exp_points": 52.2911,
+     "position": 4,
+     "zones": {
+      "best": 0.0036,
+      "playoffs": 0.9325,
+      "playin": 0.0674
+     }
+    },
+    "Memphis Grizzlies": {
+     "exp_points": 48.241,
+     "position": 5,
+     "zones": {
+      "best": 0.0002,
+      "playoffs": 0.624,
+      "playin": 0.3718
+     }
+    },
+    "Dallas Mavericks": {
+     "exp_points": 47.1932,
+     "position": 6,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.4862,
+      "playin": 0.5039
+     }
+    },
+    "Denver Nuggets": {
+     "exp_points": 47.0666,
+     "position": 7,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.476,
+      "playin": 0.5116
+     }
+    },
+    "Portland Trail Blazers": {
+     "exp_points": 44.9083,
+     "position": 8,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.2315,
+      "playin": 0.729
+     }
+    },
+    "Oklahoma City Thunder": {
+     "exp_points": 44.5379,
+     "position": 9,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.2044,
+      "playin": 0.7461
+     }
+    },
+    "Golden State Warriors": {
+     "exp_points": 37.8994,
+     "position": 10,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0047,
+      "playin": 0.3106
+     }
+    },
+    "Phoenix Suns": {
+     "exp_points": 41.3581,
+     "position": 11,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0457,
+      "playin": 0.7541
+     }
+    },
+    "Utah Jazz": {
+     "exp_points": 26.9797,
+     "position": 12,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0005
+     }
+    },
+    "New Orleans Pelicans": {
+     "exp_points": 21.293,
+     "position": 13,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    },
+    "LA Clippers": {
+     "exp_points": 22.3971,
+     "position": 14,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    },
+    "Sacramento Kings": {
+     "exp_points": 15.9359,
+     "position": 15,
+     "zones": {
+      "best": 0.0,
+      "playoffs": 0.0,
+      "playin": 0.0
+     }
+    }
+   }
+  },
+  {
+   "date": "2026-12-25",
    "teams": {
     "Boston Celtics": {
      "exp_points": 60.8662,
