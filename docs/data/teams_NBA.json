@@ -2,7 +2,7 @@
  "league": "NBA",
  "name": "NBA",
  "kind": "nba",
- "generated_at": "2026-12-26T11:46:34Z",
+ "generated_at": "2026-12-26T19:04:48Z",
  "season": "2026",
  "teams": {
   "Atlanta Hawks": {
@@ -418,7 +418,7 @@
     {
      "player": "Amari Williams",
      "position": "F",
-     "status": "Out",
+     "status": "Day-To-Day",
      "injury": "Teeth",
      "return_date": "2026-12-28",
      "comment": "Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
@@ -804,6 +804,14 @@
      "comment": "White (groin) has been ruled out for Saturday's game against the Hawks."
     },
     {
+     "player": "Grayson Allen",
+     "position": "G",
+     "status": "Out",
+     "injury": "Knee",
+     "return_date": "2026-12-27",
+     "comment": "Allen (knee) is listed as questionable for Saturday's game against the Hawks."
+    },
+    {
      "player": "Kon Knueppel",
      "position": "G",
      "status": "Out",
@@ -818,14 +826,6 @@
      "injury": "Concussion",
      "return_date": "2026-12-27",
      "comment": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks."
-    },
-    {
-     "player": "Grayson Allen",
-     "position": "G",
-     "status": "Day-To-Day",
-     "injury": "Knee",
-     "return_date": "2026-12-26",
-     "comment": "Allen (knee) is listed as questionable for Saturday's game against the Hawks."
     }
    ]
   },
@@ -1015,7 +1015,7 @@
      "status": "Out",
      "injury": "Hand",
      "return_date": "2026-12-26",
-     "comment": "Wilson (hand) is listed as questionable for Saturday's game against Detroit."
+     "comment": "Wilson (hand) has been upgraded to probable for Saturday's game against the Pistons."
     },
     {
      "player": "Jalen Smith",
@@ -1026,20 +1026,20 @@
      "comment": "Smith (calf) has been ruled out for Saturday's game against the Pistons."
     },
     {
+     "player": "Patrick Williams",
+     "position": "F",
+     "status": "Out",
+     "injury": "Hamstring",
+     "return_date": "2026-12-29",
+     "comment": "Williams (hamstring) has been ruled out for Saturday's game against Detroit."
+    },
+    {
      "player": "Noa Essengue",
      "position": "F",
      "status": "Day-To-Day",
      "injury": "Hip",
      "return_date": "2026-12-26",
-     "comment": "Essengue (hip) is questionable for Saturday's game against the Pistons."
-    },
-    {
-     "player": "Patrick Williams",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Hamstring",
-     "return_date": "2026-12-26",
-     "comment": "Williams (hamstring) is listed as questionable for Saturday's game against Detroit."
+     "comment": "Essengue (hip) has been upgraded to probable for Saturday's game against Detroit."
     }
    ]
   },
@@ -1459,7 +1459,7 @@
      "status": "Out",
      "injury": "Heel",
      "return_date": "2026-12-26",
-     "comment": "Biberovic (heel) is questionable for Saturday's game against Phoenix."
+     "comment": "Biberovic (heel) has been upgraded to probable for Saturday's game against the Suns."
     },
     {
      "player": "Naji Marshall",
@@ -1467,7 +1467,7 @@
      "status": "Day-To-Day",
      "injury": "Shoulder",
      "return_date": "2026-12-26",
-     "comment": "Marshall (shoulder) is questionable for Saturday's game against the Suns."
+     "comment": "Marshall (shoulder) has been upgraded to probable for Saturday's game against Phoenix."
     },
     {
      "player": "Tobi Lawal",
@@ -1475,7 +1475,7 @@
      "status": "Day-To-Day",
      "injury": "Ankle",
      "return_date": "2026-12-26",
-     "comment": "Lawal (ankle) is questionable for Saturday's game against the Suns."
+     "comment": "Lawal (ankle) has been downgraded to doubtful for Saturday's game against Phoenix."
     }
    ]
   },
@@ -1668,14 +1668,6 @@
      "comment": "DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN reports."
     },
     {
-     "player": "Rui Hachimura",
-     "position": "F",
-     "status": "Out",
-     "injury": "Illness",
-     "return_date": "2026-12-27",
-     "comment": "Hachimura (illness) has been ruled out for Friday's game against the Warriors."
-    },
-    {
      "player": "Spencer Jones",
      "position": "F",
      "status": "Out",
@@ -1690,6 +1682,14 @@
      "injury": "Thumb",
      "return_date": "2026-12-27",
      "comment": "Brazile (thumb) has been ruled out for Friday's game against Golden State."
+    },
+    {
+     "player": "Rui Hachimura",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Illness",
+     "return_date": "2026-12-27",
+     "comment": "Hachimura (illness) has been ruled out for Friday's game against the Warriors."
     }
    ]
   },
@@ -2296,10 +2296,10 @@
     {
      "player": "Jabari Smith Jr.",
      "position": "F",
-     "status": "Out",
+     "status": "Day-To-Day",
      "injury": "Ankle",
      "return_date": "2026-12-27",
-     "comment": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
+     "comment": "Head coach Ime Udoka said Saturday that Smith (ankle) was a full participant in practice and will likely be listed as probable for Sunday's game against the Thunder, Ben DuBose of USA Today reports."
     }
    ]
   },
@@ -2906,7 +2906,7 @@
     {
      "player": "Luka Doncic",
      "position": "G",
-     "status": "Out",
+     "status": "Day-To-Day",
      "injury": "Quadriceps",
      "return_date": "2026-12-27",
      "comment": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers."
@@ -3529,20 +3529,20 @@
      "comment": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks."
     },
     {
-     "player": "Nate Ament",
-     "position": "F",
-     "status": "Out",
-     "injury": "Back",
-     "return_date": "2026-12-27",
-     "comment": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
-    },
-    {
      "player": "Tyler Herro",
      "position": "G",
      "status": "Out",
      "injury": "Back",
      "return_date": "2026-12-27",
      "comment": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
+    },
+    {
+     "player": "Nate Ament",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Back",
+     "return_date": "2026-12-27",
+     "comment": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
     }
    ]
   },
@@ -3955,24 +3955,7 @@
      "spread": -6.4074
     }
    ],
-   "injuries": [
-    {
-     "player": "Bennedict Mathurin",
-     "position": "G",
-     "status": "Out",
-     "injury": "Foot",
-     "return_date": "2026-12-26",
-     "comment": "Mathurin (foot) is questionable for Saturday's game against the Nets."
-    },
-    {
-     "player": "Karlo Matkovic",
-     "position": "F",
-     "status": "Out",
-     "injury": "Achilles",
-     "return_date": "2026-12-26",
-     "comment": "Matkovic (Achilles) is listed as questionable for Saturday's game against Brooklyn."
-    }
-   ]
+   "injuries": []
   },
   "New York Knicks": {
    "name": "New York Knicks",
@@ -4615,6 +4598,14 @@
      "comment": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
     },
     {
+     "player": "Jase Richardson",
+     "position": "G",
+     "status": "Out",
+     "injury": "Concussion",
+     "return_date": "2026-12-27",
+     "comment": "Richardson (concussion) has been ruled out for Saturday's game against Toronto."
+    },
+    {
      "player": "Jonathan Isaac",
      "position": "F",
      "status": "Out",
@@ -4637,14 +4628,6 @@
      "injury": "Ankle",
      "return_date": "2026-12-29",
      "comment": "Banchero (ankle) has been ruled out for Monday's game against the Kings."
-    },
-    {
-     "player": "Jase Richardson",
-     "position": "G",
-     "status": "Day-To-Day",
-     "injury": "Concussion",
-     "return_date": "2026-12-26",
-     "comment": "Richardson (concussion) is questionable for Saturday's game against the Raptors."
     }
    ]
   },
@@ -5465,7 +5448,7 @@
     {
      "player": "Leaky Black",
      "position": "F",
-     "status": "Out",
+     "status": "Day-To-Day",
      "injury": "Ankle",
      "return_date": "2026-12-27",
      "comment": "Black (ankle) is listed as out for Wednesday's game against Dallas."
@@ -6303,6 +6286,14 @@
    ],
    "injuries": [
     {
+     "player": "Anthony Davis",
+     "position": "F",
+     "status": "Out",
+     "injury": "Back",
+     "return_date": "2026-12-27",
+     "comment": "Davis (back) has been ruled out for Saturday's game against the Trail Blazers."
+    },
+    {
      "player": "Jamir Watkins",
      "position": "G",
      "status": "Out",
@@ -6319,28 +6310,20 @@
      "comment": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
     },
     {
+     "player": "Kyshawn George",
+     "position": "F",
+     "status": "Out",
+     "injury": "Groin",
+     "return_date": "2026-12-27",
+     "comment": "George (groin) has been ruled out for Saturday's game against Portland."
+    },
+    {
      "player": "Tristan Vukcevic",
      "position": "F",
      "status": "Out",
      "injury": "Hip",
      "return_date": "2026-12-27",
      "comment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
-    },
-    {
-     "player": "Anthony Davis",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Back",
-     "return_date": "2026-12-26",
-     "comment": "Davis (back) is listed as questionable for Saturday's game against the Trail Blazers."
-    },
-    {
-     "player": "Kyshawn George",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Groin",
-     "return_date": "2026-12-26",
-     "comment": "George (groin) is questionable for Saturday's game against Portland."
     }
    ]
   }

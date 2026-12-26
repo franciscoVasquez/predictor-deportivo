@@ -2,7 +2,7 @@
  "league": "E0",
  "name": "Premier League",
  "kind": "football",
- "generated_at": "2026-12-26T11:46:34Z",
+ "generated_at": "2026-12-26T19:04:48Z",
  "season": "2627",
  "teams": {
   "Arsenal": {
@@ -220,26 +220,42 @@
    "rank_attack": 6,
    "rank_defense": 13,
    "stats": {
-    "played": 16,
-    "goals_for": 1.81,
-    "goals_against": 1.44,
+    "played": 17,
+    "goals_for": 1.82,
+    "goals_against": 1.35,
     "shots": 13.75,
     "shots_against": 14.94,
     "shots_on_target": 4.38,
     "shots_on_target_against": 4.38,
     "corners": 4.69,
     "corners_against": 4.75,
-    "possession": 53.66,
-    "points_per_game": 1.56
+    "possession": 54.53,
+    "points_per_game": 1.65
    },
    "form": [
     "W",
     "W",
-    "D",
     "W",
-    "D"
+    "D",
+    "W"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Leeds",
+     "venue": "H",
+     "goals_for": 2,
+     "goals_against": 0,
+     "result": "W",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 58.9,
+     "provisional": true
+    },
     {
      "date": "2026-12-21",
      "opponent": "Chelsea",
@@ -374,42 +390,9 @@
      "corners": 4.0,
      "corners_against": 7.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-17",
-     "opponent": "Newcastle",
-     "venue": "A",
-     "goals_for": 1,
-     "goals_against": 0,
-     "result": "W",
-     "shots": 15.0,
-     "shots_against": 16.0,
-     "shots_on_target": 3.0,
-     "shots_on_target_against": 1.0,
-     "corners": 5.0,
-     "corners_against": 4.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "12:30",
-     "home": "Aston Villa",
-     "away": "Leeds",
-     "model": {
-      "home": 0.4627,
-      "draw": 0.2726,
-      "away": 0.2647
-     },
-     "bet365": {
-      "home": 0.4456,
-      "draw": 0.2664,
-      "away": 0.288,
-      "over25": 0.5
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Gomes",
@@ -442,6 +425,14 @@
      "injury": "Knee injury",
      "comment": "Knee injury - Unknown return date",
      "chance": null
+    },
+    {
+     "player": "Alysson",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Unspecified injury",
+     "comment": "Unspecified injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -452,26 +443,42 @@
    "rank_attack": 10,
    "rank_defense": 11,
    "stats": {
-    "played": 16,
-    "goals_for": 1.38,
-    "goals_against": 1.38,
+    "played": 17,
+    "goals_for": 1.29,
+    "goals_against": 1.35,
     "shots": 15.56,
     "shots_against": 10.69,
     "shots_on_target": 5.31,
     "shots_on_target_against": 3.5,
     "corners": 5.62,
     "corners_against": 3.88,
-    "possession": 56.76,
-    "points_per_game": 1.44
+    "possession": 55.82,
+    "points_per_game": 1.35
    },
    "form": [
+    "L",
     "D",
     "L",
     "L",
-    "D",
-    "W"
+    "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Tottenham",
+     "venue": "A",
+     "goals_for": 0,
+     "goals_against": 1,
+     "result": "L",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 51.1,
+     "provisional": true
+    },
     {
      "date": "2026-12-19",
      "opponent": "Coventry",
@@ -606,42 +613,9 @@
      "corners": 4.0,
      "corners_against": 5.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-18",
-     "opponent": "Sunderland",
-     "venue": "H",
-     "goals_for": 2,
-     "goals_against": 0,
-     "result": "W",
-     "shots": 29.0,
-     "shots_against": 3.0,
-     "shots_on_target": 6.0,
-     "shots_on_target_against": 0.0,
-     "corners": 5.0,
-     "corners_against": 3.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Tottenham",
-     "away": "Bournemouth",
-     "model": {
-      "home": 0.3794,
-      "draw": 0.2746,
-      "away": 0.346
-     },
-     "bet365": {
-      "home": 0.4258,
-      "draw": 0.2596,
-      "away": 0.3146,
-      "over25": 0.5523
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Sanchez",
@@ -649,6 +623,14 @@
      "status": "Out",
      "injury": "Ankle injury",
      "comment": "Ankle injury - Unknown return date",
+     "chance": null
+    },
+    {
+     "player": "Truffert",
+     "position": "DEF",
+     "status": "Suspended",
+     "injury": null,
+     "comment": "Suspended until 2 Jan",
      "chance": null
     },
     {
@@ -668,26 +650,42 @@
    "rank_attack": 9,
    "rank_defense": 12,
    "stats": {
-    "played": 16,
-    "goals_for": 1.81,
-    "goals_against": 1.06,
+    "played": 17,
+    "goals_for": 1.71,
+    "goals_against": 1.0,
     "shots": 13.75,
     "shots_against": 16.19,
     "shots_on_target": 3.88,
     "shots_on_target_against": 5.25,
     "corners": 4.06,
     "corners_against": 5.19,
-    "possession": 47.06,
-    "points_per_game": 1.56
+    "possession": 49.07,
+    "points_per_game": 1.53
    },
    "form": [
+    "D",
     "L",
     "W",
     "D",
-    "D",
-    "W"
+    "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Ipswich",
+     "venue": "A",
+     "goals_for": 0,
+     "goals_against": 0,
+     "result": "D",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 59.1,
+     "provisional": true
+    },
     {
      "date": "2026-12-19",
      "opponent": "Newcastle",
@@ -822,42 +820,9 @@
      "corners": 6.0,
      "corners_against": 5.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-17",
-     "opponent": "Liverpool",
-     "venue": "H",
-     "goals_for": 1,
-     "goals_against": 2,
-     "result": "L",
-     "shots": 10.0,
-     "shots_against": 21.0,
-     "shots_on_target": 2.0,
-     "shots_on_target_against": 5.0,
-     "corners": 3.0,
-     "corners_against": 9.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Ipswich",
-     "away": "Brentford",
-     "model": {
-      "home": 0.1643,
-      "draw": 0.214,
-      "away": 0.6217
-     },
-     "bet365": {
-      "home": 0.1904,
-      "draw": 0.2227,
-      "away": 0.5868,
-      "over25": 0.5936
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Collins",
@@ -881,14 +846,6 @@
      "status": "Out",
      "injury": "Hamstring injury",
      "comment": "Hamstring injury - Unknown return date",
-     "chance": null
-    },
-    {
-     "player": "Kelleher",
-     "position": "POR",
-     "status": "Suspended",
-     "injury": null,
-     "comment": "Suspended until 30 Dec",
      "chance": null
     },
     {
@@ -924,26 +881,42 @@
    "rank_attack": 5,
    "rank_defense": 3,
    "stats": {
-    "played": 16,
-    "goals_for": 2.0,
-    "goals_against": 0.69,
+    "played": 17,
+    "goals_for": 2.12,
+    "goals_against": 0.65,
     "shots": 17.81,
     "shots_against": 11.06,
     "shots_on_target": 5.44,
     "shots_on_target_against": 3.31,
     "corners": 5.12,
     "corners_against": 4.44,
-    "possession": 58.8,
-    "points_per_game": 1.88
+    "possession": 57.35,
+    "points_per_game": 1.94
    },
    "form": [
     "W",
     "W",
+    "W",
     "D",
-    "D",
-    "L"
+    "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Fulham",
+     "venue": "A",
+     "goals_for": 4,
+     "goals_against": 0,
+     "result": "W",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 50.1,
+     "provisional": true
+    },
     {
      "date": "2026-12-20",
      "opponent": "Ipswich",
@@ -1078,42 +1051,9 @@
      "corners": 2.0,
      "corners_against": 4.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-18",
-     "opponent": "Crystal Palace",
-     "venue": "H",
-     "goals_for": 5,
-     "goals_against": 0,
-     "result": "W",
-     "shots": 17.0,
-     "shots_against": 5.0,
-     "shots_on_target": 9.0,
-     "shots_on_target_against": 1.0,
-     "corners": 8.0,
-     "corners_against": 5.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Fulham",
-     "away": "Brighton",
-     "model": {
-      "home": 0.2357,
-      "draw": 0.2768,
-      "away": 0.4875
-     },
-     "bet365": {
-      "home": 0.2397,
-      "draw": 0.2533,
-      "away": 0.507,
-      "over25": 0.5285
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Dunk",
@@ -1932,26 +1872,42 @@
    "rank_attack": 17,
    "rank_defense": 7,
    "stats": {
-    "played": 16,
-    "goals_for": 1.12,
-    "goals_against": 1.44,
+    "played": 17,
+    "goals_for": 1.06,
+    "goals_against": 1.47,
     "shots": 13.31,
     "shots_against": 15.94,
     "shots_on_target": 4.44,
     "shots_on_target_against": 4.44,
     "corners": 5.0,
     "corners_against": 5.5,
-    "possession": 47.16,
-    "points_per_game": 1.12
+    "possession": 49.75,
+    "points_per_game": 1.06
    },
    "form": [
     "L",
     "L",
-    "D",
     "L",
-    "D"
+    "D",
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Sunderland",
+     "venue": "H",
+     "goals_for": 0,
+     "goals_against": 2,
+     "result": "L",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 62.7,
+     "provisional": true
+    },
     {
      "date": "2026-12-20",
      "opponent": "Nott'm Forest",
@@ -2086,51 +2042,10 @@
      "corners": 3.0,
      "corners_against": 12.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-17",
-     "opponent": "Chelsea",
-     "venue": "H",
-     "goals_for": 0,
-     "goals_against": 2,
-     "result": "L",
-     "shots": 6.0,
-     "shots_against": 18.0,
-     "shots_on_target": 5.0,
-     "shots_on_target_against": 7.0,
-     "corners": 5.0,
-     "corners_against": 7.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Everton",
-     "away": "Sunderland",
-     "model": {
-      "home": 0.4984,
-      "draw": 0.2938,
-      "away": 0.2078
-     },
-     "bet365": {
-      "home": 0.5218,
-      "draw": 0.2659,
-      "away": 0.2123,
-      "over25": 0.4477
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
-    {
-     "player": "Garner",
-     "position": "MED",
-     "status": "Suspended",
-     "injury": null,
-     "comment": "Suspended until 29 Dec",
-     "chance": null
-    },
     {
      "player": "Nørgaard",
      "position": "MED",
@@ -2148,26 +2063,42 @@
    "rank_attack": 16,
    "rank_defense": 9,
    "stats": {
-    "played": 16,
-    "goals_for": 0.94,
-    "goals_against": 1.44,
+    "played": 17,
+    "goals_for": 0.88,
+    "goals_against": 1.59,
     "shots": 12.75,
     "shots_against": 13.94,
     "shots_on_target": 4.38,
     "shots_on_target_against": 4.12,
     "corners": 5.19,
     "corners_against": 4.81,
-    "possession": 49.06,
-    "points_per_game": 0.81
+    "possession": 49.2,
+    "points_per_game": 0.76
    },
    "form": [
     "L",
     "L",
+    "L",
     "D",
-    "D",
-    "L"
+    "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Brighton",
+     "venue": "H",
+     "goals_for": 0,
+     "goals_against": 4,
+     "result": "L",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 49.9,
+     "provisional": true
+    },
     {
      "date": "2026-12-19",
      "opponent": "Leeds",
@@ -2302,42 +2233,9 @@
      "corners": 6.0,
      "corners_against": 4.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-17",
-     "opponent": "Hull",
-     "venue": "H",
-     "goals_for": 1,
-     "goals_against": 0,
-     "result": "W",
-     "shots": 18.0,
-     "shots_against": 5.0,
-     "shots_on_target": 6.0,
-     "shots_on_target_against": 0.0,
-     "corners": 10.0,
-     "corners_against": 2.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Fulham",
-     "away": "Brighton",
-     "model": {
-      "home": 0.2357,
-      "draw": 0.2768,
-      "away": 0.4875
-     },
-     "bet365": {
-      "home": 0.2397,
-      "draw": 0.2533,
-      "away": 0.507,
-      "over25": 0.5285
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Bobb",
@@ -2345,14 +2243,6 @@
      "status": "Out",
      "injury": "Groin injury",
      "comment": "Groin injury - Expected back 16 Jan",
-     "chance": null
-    },
-    {
-     "player": "Charles",
-     "position": "MED",
-     "status": "Suspended",
-     "injury": null,
-     "comment": "Suspended until 30 Dec",
      "chance": null
     },
     {
@@ -2369,14 +2259,6 @@
      "status": "Out",
      "injury": "Achilles injury",
      "comment": "Achilles injury - Unknown return date",
-     "chance": null
-    },
-    {
-     "player": "Robinson",
-     "position": "DEF",
-     "status": "Suspended",
-     "injury": null,
-     "comment": "Suspended until 30 Dec",
      "chance": null
     },
     {
@@ -2574,9 +2456,9 @@
      "home": "Hull",
      "away": "Liverpool",
      "model": {
-      "home": 0.2356,
-      "draw": 0.2671,
-      "away": 0.4974
+      "home": 0.2422,
+      "draw": 0.2685,
+      "away": 0.4892
      },
      "bet365": {
       "home": 0.1683,
@@ -2628,6 +2510,14 @@
      "chance": null
     },
     {
+     "player": "Norton-Cuffy",
+     "position": "DEF",
+     "status": "Suspended",
+     "injury": null,
+     "comment": "Suspended until 2 Jan",
+     "chance": null
+    },
+    {
      "player": "Stroud",
      "position": "MED",
      "status": "Out",
@@ -2658,6 +2548,14 @@
      "injury": "Thigh injury",
      "comment": "Thigh injury - 75% chance of playing",
      "chance": 75.0
+    },
+    {
+     "player": "Mendy",
+     "position": "DEF",
+     "status": "Doubtful",
+     "injury": "Thigh injury",
+     "comment": "Thigh injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -2668,26 +2566,42 @@
    "rank_attack": 20,
    "rank_defense": 20,
    "stats": {
-    "played": 16,
-    "goals_for": 1.12,
-    "goals_against": 2.19,
+    "played": 17,
+    "goals_for": 1.06,
+    "goals_against": 2.06,
     "shots": 10.75,
     "shots_against": 16.69,
     "shots_on_target": 3.5,
     "shots_on_target_against": 5.69,
     "corners": 3.31,
     "corners_against": 5.56,
-    "possession": 42.54,
-    "points_per_game": 0.75
+    "possession": 42.27,
+    "points_per_game": 0.76
    },
    "form": [
+    "D",
     "L",
     "L",
     "L",
-    "L",
-    "D"
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Brentford",
+     "venue": "H",
+     "goals_for": 0,
+     "goals_against": 0,
+     "result": "D",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 40.9,
+     "provisional": true
+    },
     {
      "date": "2026-12-20",
      "opponent": "Brighton",
@@ -2822,42 +2736,9 @@
      "corners": 0.0,
      "corners_against": 5.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-17",
-     "opponent": "Man City",
-     "venue": "A",
-     "goals_for": 2,
-     "goals_against": 3,
-     "result": "L",
-     "shots": 8.0,
-     "shots_against": 19.0,
-     "shots_on_target": 3.0,
-     "shots_on_target_against": 6.0,
-     "corners": 3.0,
-     "corners_against": 2.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Ipswich",
-     "away": "Brentford",
-     "model": {
-      "home": 0.1643,
-      "draw": 0.214,
-      "away": 0.6217
-     },
-     "bet365": {
-      "home": 0.1904,
-      "draw": 0.2227,
-      "away": 0.5868,
-      "over25": 0.5936
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Furlong",
@@ -2884,26 +2765,42 @@
    "rank_attack": 12,
    "rank_defense": 4,
    "stats": {
-    "played": 16,
-    "goals_for": 1.38,
-    "goals_against": 0.75,
+    "played": 17,
+    "goals_for": 1.29,
+    "goals_against": 0.82,
     "shots": 13.12,
     "shots_against": 12.12,
     "shots_on_target": 3.94,
     "shots_on_target_against": 3.88,
     "corners": 4.38,
     "corners_against": 4.0,
-    "possession": 52.6,
-    "points_per_game": 1.69
+    "possession": 50.68,
+    "points_per_game": 1.59
    },
    "form": [
+    "L",
     "W",
     "D",
     "W",
-    "L",
-    "W"
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Aston Villa",
+     "venue": "A",
+     "goals_for": 0,
+     "goals_against": 2,
+     "result": "L",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 41.1,
+     "provisional": true
+    },
     {
      "date": "2026-12-19",
      "opponent": "Fulham",
@@ -3038,42 +2935,9 @@
      "corners": 5.0,
      "corners_against": 4.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-18",
-     "opponent": "Man United",
-     "venue": "H",
-     "goals_for": 1,
-     "goals_against": 1,
-     "result": "D",
-     "shots": 12.0,
-     "shots_against": 13.0,
-     "shots_on_target": 5.0,
-     "shots_on_target_against": 3.0,
-     "corners": 2.0,
-     "corners_against": 3.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "12:30",
-     "home": "Aston Villa",
-     "away": "Leeds",
-     "model": {
-      "home": 0.4627,
-      "draw": 0.2726,
-      "away": 0.2647
-     },
-     "bet365": {
-      "home": 0.4456,
-      "draw": 0.2664,
-      "away": 0.288,
-      "over25": 0.5
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Aaronson",
@@ -3081,14 +2945,6 @@
      "status": "Out",
      "injury": "Foot injury",
      "comment": "Foot injury - Unknown return date",
-     "chance": null
-    },
-    {
-     "player": "Ampadu",
-     "position": "MED",
-     "status": "Suspended",
-     "injury": null,
-     "comment": "Suspended until 29 Dec",
      "chance": null
     },
     {
@@ -3100,27 +2956,11 @@
      "chance": null
     },
     {
-     "player": "Bahoya",
-     "position": "MED",
-     "status": "Doubtful",
-     "injury": "Groin injury",
-     "comment": "Groin injury - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
      "player": "Gudmundsson",
      "position": "DEF",
      "status": "Doubtful",
      "injury": "Groin injury",
      "comment": "Groin injury - 50% chance of playing",
-     "chance": 50.0
-    },
-    {
-     "player": "Okafor",
-     "position": "MED",
-     "status": "Doubtful",
-     "injury": "Thigh injury",
-     "comment": "Thigh injury - 50% chance of playing",
      "chance": 50.0
     },
     {
@@ -3318,9 +3158,9 @@
      "home": "Hull",
      "away": "Liverpool",
      "model": {
-      "home": 0.2356,
-      "draw": 0.2671,
-      "away": 0.4974
+      "home": 0.2422,
+      "draw": 0.2685,
+      "away": 0.4892
      },
      "bet365": {
       "home": 0.1683,
@@ -3380,12 +3220,20 @@
      "chance": null
     },
     {
-     "player": "Leoni",
-     "position": "DEF",
+     "player": "Barcola",
+     "position": "MED",
      "status": "Doubtful",
-     "injury": "Knee injury",
-     "comment": "Knee injury - 50% chance of playing",
-     "chance": 50.0
+     "injury": "Unspecified injury",
+     "comment": "Unspecified injury - 75% chance of playing",
+     "chance": 75.0
+    },
+    {
+     "player": "Gakpo",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Unspecified injury",
+     "comment": "Unspecified injury - 75% chance of playing",
+     "chance": 75.0
     },
     {
      "player": "Virgil",
@@ -3582,9 +3430,9 @@
      "home": "Newcastle",
      "away": "Man City",
      "model": {
-      "home": 0.2492,
-      "draw": 0.2489,
-      "away": 0.5019
+      "home": 0.2515,
+      "draw": 0.2494,
+      "away": 0.4991
      },
      "bet365": {
       "home": 0.2385,
@@ -4038,9 +3886,9 @@
      "home": "Newcastle",
      "away": "Man City",
      "model": {
-      "home": 0.2492,
-      "draw": 0.2489,
-      "away": 0.5019
+      "home": 0.2515,
+      "draw": 0.2494,
+      "away": 0.4991
      },
      "bet365": {
       "home": 0.2385,
@@ -4074,22 +3922,6 @@
      "injury": null,
      "comment": "Suspended until 30 Dec",
      "chance": null
-    },
-    {
-     "player": "Burn",
-     "position": "DEF",
-     "status": "Doubtful",
-     "injury": "Ankle injury",
-     "comment": "Ankle injury - 50% chance of playing",
-     "chance": 50.0
-    },
-    {
-     "player": "Dedić",
-     "position": "DEF",
-     "status": "Doubtful",
-     "injury": "Hamstring injury",
-     "comment": "Hamstring injury - 75% chance of playing",
-     "chance": 75.0
     }
    ]
   },
@@ -4332,26 +4164,42 @@
    "rank_attack": 18,
    "rank_defense": 10,
    "stats": {
-    "played": 16,
-    "goals_for": 0.88,
-    "goals_against": 1.56,
+    "played": 17,
+    "goals_for": 0.94,
+    "goals_against": 1.47,
     "shots": 11.25,
     "shots_against": 14.44,
     "shots_on_target": 3.19,
     "shots_on_target_against": 4.31,
     "corners": 3.44,
     "corners_against": 5.12,
-    "possession": 36.32,
-    "points_per_game": 0.88
+    "possession": 36.48,
+    "points_per_game": 1.0
    },
    "form": [
+    "W",
     "D",
     "D",
     "W",
-    "L",
     "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Everton",
+     "venue": "A",
+     "goals_for": 2,
+     "goals_against": 0,
+     "result": "W",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 37.3,
+     "provisional": true
+    },
     {
      "date": "2026-12-20",
      "opponent": "Crystal Palace",
@@ -4486,51 +4334,10 @@
      "corners": 4.0,
      "corners_against": 5.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-18",
-     "opponent": "Bournemouth",
-     "venue": "A",
-     "goals_for": 0,
-     "goals_against": 2,
-     "result": "L",
-     "shots": 3.0,
-     "shots_against": 29.0,
-     "shots_on_target": 0.0,
-     "shots_on_target_against": 6.0,
-     "corners": 3.0,
-     "corners_against": 5.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Everton",
-     "away": "Sunderland",
-     "model": {
-      "home": 0.4984,
-      "draw": 0.2938,
-      "away": 0.2078
-     },
-     "bet365": {
-      "home": 0.5218,
-      "draw": 0.2659,
-      "away": 0.2123,
-      "over25": 0.4477
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
-    {
-     "player": "Ballard",
-     "position": "DEF",
-     "status": "Out",
-     "injury": "Hamstring injury",
-     "comment": "Hamstring injury - Expected back 2 Jan",
-     "chance": null
-    },
     {
      "player": "Brobbey",
      "position": "DEL",
@@ -4553,6 +4360,14 @@
      "status": "Out",
      "injury": "Knee injury",
      "comment": "Knee injury - Expected back 2 Jan",
+     "chance": null
+    },
+    {
+     "player": "N.Angulo",
+     "position": "MED",
+     "status": "Suspended",
+     "injury": null,
+     "comment": "Suspended until 2 Jan",
      "chance": null
     },
     {
@@ -4588,14 +4403,6 @@
      "chance": 50.0
     },
     {
-     "player": "Isidor",
-     "position": "DEL",
-     "status": "Doubtful",
-     "injury": "Hamstring injury",
-     "comment": "Hamstring injury - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
      "player": "Rigg",
      "position": "MED",
      "status": "Doubtful",
@@ -4612,26 +4419,42 @@
    "rank_attack": 11,
    "rank_defense": 15,
    "stats": {
-    "played": 16,
+    "played": 17,
     "goals_for": 1.06,
-    "goals_against": 1.06,
+    "goals_against": 1.0,
     "shots": 15.44,
     "shots_against": 12.12,
     "shots_on_target": 4.69,
     "shots_on_target_against": 3.56,
     "corners": 7.06,
     "corners_against": 4.0,
-    "possession": 60.88,
-    "points_per_game": 1.25
+    "possession": 58.88,
+    "points_per_game": 1.35
    },
    "form": [
+    "W",
     "L",
     "L",
     "D",
-    "D",
-    "W"
+    "D"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Bournemouth",
+     "venue": "H",
+     "goals_for": 1,
+     "goals_against": 0,
+     "result": "W",
+     "shots": null,
+     "shots_against": null,
+     "shots_on_target": null,
+     "shots_on_target_against": null,
+     "corners": null,
+     "corners_against": null,
+     "possession": 48.9,
+     "provisional": true
+    },
     {
      "date": "2026-12-19",
      "opponent": "Liverpool",
@@ -4766,42 +4589,9 @@
      "corners": 6.0,
      "corners_against": 4.0,
      "possession": null
-    },
-    {
-     "date": "2026-10-19",
-     "opponent": "Coventry",
-     "venue": "H",
-     "goals_for": 3,
-     "goals_against": 1,
-     "result": "W",
-     "shots": 16.0,
-     "shots_against": 12.0,
-     "shots_on_target": 5.0,
-     "shots_on_target_against": 1.0,
-     "corners": 4.0,
-     "corners_against": 4.0,
-     "possession": null
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-26",
-     "time": "15:00",
-     "home": "Tottenham",
-     "away": "Bournemouth",
-     "model": {
-      "home": 0.3794,
-      "draw": 0.2746,
-      "away": 0.346
-     },
-     "bet365": {
-      "home": 0.4258,
-      "draw": 0.2596,
-      "away": 0.3146,
-      "over25": 0.5523
-     }
-    }
-   ],
+   "upcoming": [],
    "injuries": [
     {
      "player": "Mudryk",
