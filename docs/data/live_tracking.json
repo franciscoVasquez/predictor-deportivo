@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-26T02:40:09Z",
- "logged": 232,
- "played": 200,
+ "generated_at": "2026-12-26T11:46:34Z",
+ "logged": 236,
+ "played": 202,
  "log_since": "2026-12-04T19:27:45Z",
- "pending": 32,
+ "pending": 34,
  "leagues": {
   "SP1": {
    "name": "LaLiga",
@@ -887,30 +887,30 @@
    "until": "2026-12-25",
    "book": "Pinnacle",
    "model": {
-    "matches": 131,
-    "log_loss": 0.6525,
-    "brier": 0.2292,
-    "accuracy": 0.6412
+    "matches": 133,
+    "log_loss": 0.654,
+    "brier": 0.23,
+    "accuracy": 0.6391
    },
    "with_book": {
     "model": {
-     "matches": 130,
-     "log_loss": 0.6558,
-     "brier": 0.2307,
-     "accuracy": 0.6385
+     "matches": 132,
+     "log_loss": 0.6574,
+     "brier": 0.2314,
+     "accuracy": 0.6364
     },
     "book": {
-     "matches": 130,
-     "log_loss": 0.6388,
-     "brier": 0.2242,
-     "accuracy": 0.6077
+     "matches": 132,
+     "log_loss": 0.6406,
+     "brier": 0.225,
+     "accuracy": 0.6061
     },
     "diff": {
-     "matches": 130,
-     "log_loss": 0.017,
-     "se": 0.015,
-     "low": -0.0126,
-     "high": 0.0466,
+     "matches": 132,
+     "log_loss": 0.0167,
+     "se": 0.0148,
+     "low": -0.0125,
+     "high": 0.0459,
      "significant": false
     }
    },
@@ -950,17 +950,51 @@
     },
     {
      "week": "2026-12-21",
-     "matches": 31,
-     "model": 0.6332,
-     "book_matches": 31,
-     "model_with_book": 0.6332,
-     "book": 0.6095,
-     "cum_model": 0.6525,
-     "cum_model_with_book": 0.6558,
-     "cum_book": 0.6388
+     "matches": 33,
+     "model": 0.6407,
+     "book_matches": 33,
+     "model_with_book": 0.6407,
+     "book": 0.6185,
+     "cum_model": 0.654,
+     "cum_model_with_book": 0.6574,
+     "cum_book": 0.6406
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-25",
+     "kickoff": "2026-12-26T03:30:00Z",
+     "home": "Golden State Warriors",
+     "away": "Denver Nuggets",
+     "pick": "away",
+     "p": 0.5528,
+     "p_outcome": 0.5528,
+     "book_pick": "away",
+     "book_p": 0.5893,
+     "book_p_outcome": 0.5893,
+     "outcome": "away",
+     "score": "108-116",
+     "hit": true,
+     "book_hit": true,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-25",
+     "kickoff": "2026-12-26T01:00:00Z",
+     "home": "Minnesota Timberwolves",
+     "away": "Oklahoma City Thunder",
+     "pick": "home",
+     "p": 0.6011,
+     "p_outcome": 0.3989,
+     "book_pick": "home",
+     "book_p": 0.6268,
+     "book_p_outcome": 0.3732,
+     "outcome": "away",
+     "score": "107-114",
+     "hit": false,
+     "book_hit": false,
+     "provisional": false
+    },
     {
      "date": "2026-12-25",
      "kickoff": "2026-12-25T22:00:00Z",
@@ -1134,18 +1168,18 @@
     {
      "date": "2026-12-23",
      "kickoff": "2026-12-24T00:30:00Z",
-     "home": "Miami Heat",
-     "away": "Chicago Bulls",
-     "pick": "home",
-     "p": 0.7959,
-     "p_outcome": 0.2041,
-     "book_pick": "home",
-     "book_p": 0.7523,
-     "book_p_outcome": 0.2477,
+     "home": "Brooklyn Nets",
+     "away": "San Antonio Spurs",
+     "pick": "away",
+     "p": 0.7929,
+     "p_outcome": 0.7929,
+     "book_pick": "away",
+     "book_p": 0.8147,
+     "book_p_outcome": 0.8147,
      "outcome": "away",
-     "score": "110-143",
-     "hit": false,
-     "book_hit": false,
+     "score": "90-94",
+     "hit": true,
+     "book_hit": true,
      "provisional": false
     },
     {
@@ -1168,23 +1202,6 @@
     {
      "date": "2026-12-23",
      "kickoff": "2026-12-24T00:30:00Z",
-     "home": "New York Knicks",
-     "away": "Utah Jazz",
-     "pick": "home",
-     "p": 0.8041,
-     "p_outcome": 0.1959,
-     "book_pick": "home",
-     "book_p": 0.6898,
-     "book_p_outcome": 0.3102,
-     "outcome": "away",
-     "score": "114-127",
-     "hit": false,
-     "book_hit": false,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-23",
-     "kickoff": "2026-12-24T00:30:00Z",
      "home": "Philadelphia 76ers",
      "away": "Houston Rockets",
      "pick": "away",
@@ -1195,23 +1212,6 @@
      "book_p_outcome": 0.656,
      "outcome": "away",
      "score": "97-124",
-     "hit": true,
-     "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-23",
-     "kickoff": "2026-12-24T00:30:00Z",
-     "home": "Brooklyn Nets",
-     "away": "San Antonio Spurs",
-     "pick": "away",
-     "p": 0.7929,
-     "p_outcome": 0.7929,
-     "book_pick": "away",
-     "book_p": 0.8147,
-     "book_p_outcome": 0.8147,
-     "outcome": "away",
-     "score": "90-94",
      "hit": true,
      "book_hit": true,
      "provisional": false
@@ -1403,23 +1403,6 @@
     {
      "date": "2026-12-20",
      "kickoff": "2026-12-20T16:30:00Z",
-     "home": "Arsenal",
-     "away": "Man United",
-     "pick": "home",
-     "p": 0.695,
-     "p_outcome": 0.695,
-     "book_pick": "home",
-     "book_p": 0.707,
-     "book_p_outcome": 0.707,
-     "outcome": "home",
-     "score": "3-2",
-     "hit": true,
-     "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-20",
-     "kickoff": "2026-12-20T16:30:00Z",
      "home": "Union Berlin",
      "away": "Hoffenheim",
      "pick": "away",
@@ -1430,6 +1413,23 @@
      "book_p_outcome": 0.5545,
      "outcome": "away",
      "score": "1-5",
+     "hit": true,
+     "book_hit": true,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-20",
+     "kickoff": "2026-12-20T16:30:00Z",
+     "home": "Arsenal",
+     "away": "Man United",
+     "pick": "home",
+     "p": 0.695,
+     "p_outcome": 0.695,
+     "book_pick": "home",
+     "book_p": 0.707,
+     "book_p_outcome": 0.707,
+     "outcome": "home",
+     "score": "3-2",
      "hit": true,
      "book_hit": true,
      "provisional": false
