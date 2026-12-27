@@ -2,22 +2,22 @@
  "league": "NBA",
  "name": "NBA",
  "kind": "nba",
- "generated_at": "2026-12-26T19:04:48Z",
+ "generated_at": "2026-12-27T01:57:06Z",
  "season": "2026",
  "teams": {
   "Atlanta Hawks": {
    "name": "Atlanta Hawks",
-   "elo": 1570.5,
-   "rank_elo": 6,
+   "elo": 1560.5,
+   "rank_elo": 9,
    "stats": {
-    "played": 29,
+    "played": 30,
     "wins": 18,
-    "losses": 11,
-    "points_for": 114.24,
-    "points_against": 111.45,
+    "losses": 12,
+    "points_for": 114.0,
+    "points_against": 111.43,
     "home": [
      8,
-     6
+     7
     ],
     "away": [
      10,
@@ -29,13 +29,22 @@
     ]
    },
    "form": [
+    "L",
     "W",
     "L",
     "W",
-    "W",
-    "L"
+    "W"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Charlotte Hornets",
+     "venue": "H",
+     "points_for": 107,
+     "points_against": 111,
+     "result": "L",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "Detroit Pistons",
@@ -116,39 +125,19 @@
      "points_against": 127,
      "result": "L",
      "postseason": false
-    },
-    {
-     "date": "2026-12-01",
-     "opponent": "Miami Heat",
-     "venue": "A",
-     "points_for": 100,
-     "points_against": 105,
-     "result": "L",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T20:30:00.000Z",
-     "home": "Atlanta Hawks",
-     "away": "Charlotte Hornets",
-     "model": {
-      "home": 0.7075,
-      "away": 0.2925
-     },
-     "spread": 6.6428
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-28T00:00:00.000Z",
      "home": "San Antonio Spurs",
      "away": "Atlanta Hawks",
      "model": {
-      "home": 0.7782,
-      "away": 0.2218
+      "home": 0.788,
+      "away": 0.212
      },
-     "spread": 9.4415
+     "spread": 9.8715
     },
     {
      "date": "2026-12-29",
@@ -156,10 +145,10 @@
      "home": "Atlanta Hawks",
      "away": "Chicago Bulls",
      "model": {
-      "home": 0.6627,
-      "away": 0.3373
+      "home": 0.6494,
+      "away": 0.3506
      },
-     "spread": 5.0772
+     "spread": 4.6353
     },
     {
      "date": "2026-12-31",
@@ -167,10 +156,10 @@
      "home": "Atlanta Hawks",
      "away": "Milwaukee Bucks",
      "model": {
-      "home": 0.8713,
-      "away": 0.1287
+      "home": 0.8647,
+      "away": 0.1353
      },
-     "spread": 14.3799
+     "spread": 13.9478
     },
     {
      "date": "2027-01-02",
@@ -178,10 +167,21 @@
      "home": "Atlanta Hawks",
      "away": "Dallas Mavericks",
      "model": {
-      "home": 0.6702,
-      "away": 0.3298
+      "home": 0.6577,
+      "away": 0.3423
      },
-     "spread": 5.3329
+     "spread": 4.9111
+    },
+    {
+     "date": "2027-01-04",
+     "tipoff": "2027-01-05T00:00:00.000Z",
+     "home": "Philadelphia 76ers",
+     "away": "Atlanta Hawks",
+     "model": {
+      "home": 0.5091,
+      "away": 0.4909
+     },
+     "spread": 0.2725
     }
    ],
    "injuries": [
@@ -364,10 +364,10 @@
      "home": "Boston Celtics",
      "away": "Cleveland Cavaliers",
      "model": {
-      "home": 0.8616,
-      "away": 0.1384
+      "home": 0.8617,
+      "away": 0.1383
      },
-     "spread": 13.7548
+     "spread": 13.757
     },
     {
      "date": "2026-12-30",
@@ -378,7 +378,7 @@
       "home": 0.2008,
       "away": 0.7992
      },
-     "spread": -10.3885
+     "spread": -10.3891
     },
     {
      "date": "2027-01-01",
@@ -386,10 +386,10 @@
      "home": "Utah Jazz",
      "away": "Boston Celtics",
      "model": {
-      "home": 0.1652,
-      "away": 0.8348
+      "home": 0.1619,
+      "away": 0.8381
      },
-     "spread": -12.1818
+     "spread": -12.3639
     },
     {
      "date": "2027-01-02",
@@ -397,10 +397,10 @@
      "home": "Portland Trail Blazers",
      "away": "Boston Celtics",
      "model": {
-      "home": 0.3754,
-      "away": 0.6246
+      "home": 0.3536,
+      "away": 0.6464
      },
-     "spread": -3.8276
+     "spread": -4.5379
     },
     {
      "date": "2027-01-04",
@@ -408,10 +408,10 @@
      "home": "Phoenix Suns",
      "away": "Boston Celtics",
      "model": {
-      "home": 0.2886,
-      "away": 0.7114
+      "home": 0.2882,
+      "away": 0.7118
      },
-     "spread": -6.7844
+     "spread": -6.799
     }
    ],
    "injuries": [
@@ -427,16 +427,16 @@
   },
   "Brooklyn Nets": {
    "name": "Brooklyn Nets",
-   "elo": 1404.2,
+   "elo": 1407.9,
    "rank_elo": 24,
    "stats": {
-    "played": 30,
-    "wins": 11,
+    "played": 31,
+    "wins": 12,
     "losses": 19,
-    "points_for": 109.83,
-    "points_against": 114.17,
+    "points_for": 109.94,
+    "points_against": 114.03,
     "home": [
-     4,
+     5,
      11
     ],
     "away": [
@@ -449,13 +449,22 @@
     ]
    },
    "form": [
+    "W",
     "L",
     "W",
     "W",
-    "L",
     "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "New Orleans Pelicans",
+     "venue": "H",
+     "points_for": 113,
+     "points_against": 110,
+     "result": "W",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "San Antonio Spurs",
@@ -536,39 +545,19 @@
      "points_against": 91,
      "result": "W",
      "postseason": false
-    },
-    {
-     "date": "2026-12-02",
-     "opponent": "Oklahoma City Thunder",
-     "venue": "A",
-     "points_for": 119,
-     "points_against": 111,
-     "result": "W",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T23:00:00.000Z",
-     "home": "Brooklyn Nets",
-     "away": "New Orleans Pelicans",
-     "model": {
-      "home": 0.6445,
-      "away": 0.3555
-     },
-     "spread": 4.4739
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-27T23:00:00.000Z",
      "home": "New York Knicks",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.7968,
-      "away": 0.2032
+      "home": 0.7941,
+      "away": 0.2059
      },
-     "spread": 10.2735
+     "spread": 10.1503
     },
     {
      "date": "2026-12-29",
@@ -576,10 +565,10 @@
      "home": "Portland Trail Blazers",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.7406,
-      "away": 0.2594
+      "home": 0.7185,
+      "away": 0.2815
      },
-     "spread": 7.8912
+     "spread": 7.0485
     },
     {
      "date": "2026-12-31",
@@ -587,10 +576,10 @@
      "home": "Sacramento Kings",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.38,
-      "away": 0.62
+      "home": 0.3756,
+      "away": 0.6244
      },
-     "spread": -3.6803
+     "spread": -3.8213
     },
     {
      "date": "2027-01-02",
@@ -598,10 +587,21 @@
      "home": "Golden State Warriors",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.6379,
-      "away": 0.3621
+      "home": 0.6336,
+      "away": 0.3664
      },
-     "spread": 4.2577
+     "spread": 4.1186
+    },
+    {
+     "date": "2027-01-04",
+     "tipoff": "2027-01-05T02:00:00.000Z",
+     "home": "Utah Jazz",
+     "away": "Brooklyn Nets",
+     "model": {
+      "home": 0.5172,
+      "away": 0.4828
+     },
+     "spread": 0.5161
     }
    ],
    "injuries": [
@@ -617,35 +617,44 @@
   },
   "Charlotte Hornets": {
    "name": "Charlotte Hornets",
-   "elo": 1463.7,
+   "elo": 1473.7,
    "rank_elo": 21,
    "stats": {
-    "played": 29,
-    "wins": 11,
+    "played": 30,
+    "wins": 12,
     "losses": 18,
-    "points_for": 104.79,
-    "points_against": 108.66,
+    "points_for": 105.0,
+    "points_against": 108.6,
     "home": [
      8,
      9
     ],
     "away": [
-     3,
+     4,
      9
     ],
     "last10": [
-     6,
-     4
+     7,
+     3
     ]
    },
    "form": [
     "W",
     "W",
-    "L",
     "W",
+    "L",
     "W"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Atlanta Hawks",
+     "venue": "A",
+     "points_for": 111,
+     "points_against": 107,
+     "result": "W",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "Orlando Magic",
@@ -726,39 +735,19 @@
      "points_against": 117,
      "result": "L",
      "postseason": false
-    },
-    {
-     "date": "2026-12-02",
-     "opponent": "Boston Celtics",
-     "venue": "A",
-     "points_for": 99,
-     "points_against": 105,
-     "result": "L",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T20:30:00.000Z",
-     "home": "Atlanta Hawks",
-     "away": "Charlotte Hornets",
-     "model": {
-      "home": 0.7075,
-      "away": 0.2925
-     },
-     "spread": 6.6428
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-27T23:00:00.000Z",
      "home": "Miami Heat",
      "away": "Charlotte Hornets",
      "model": {
-      "home": 0.7037,
-      "away": 0.2963
+      "home": 0.6914,
+      "away": 0.3086
      },
-     "spread": 6.5066
+     "spread": 6.0667
     },
     {
      "date": "2026-12-29",
@@ -766,10 +755,10 @@
      "home": "Charlotte Hornets",
      "away": "Orlando Magic",
      "model": {
-      "home": 0.4804,
-      "away": 0.5196
+      "home": 0.495,
+      "away": 0.505
      },
-     "spread": -0.5892
+     "spread": -0.1503
     },
     {
      "date": "2026-12-31",
@@ -777,10 +766,10 @@
      "home": "Charlotte Hornets",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.2335,
-      "away": 0.7665
+      "home": 0.2446,
+      "away": 0.7554
      },
-     "spread": -8.94
+     "spread": -8.4801
     },
     {
      "date": "2027-01-02",
@@ -788,29 +777,24 @@
      "home": "Charlotte Hornets",
      "away": "Cleveland Cavaliers",
      "model": {
-      "home": 0.5122,
-      "away": 0.4878
+      "home": 0.5268,
+      "away": 0.4732
      },
-     "spread": 0.3658
+     "spread": 0.8064
+    },
+    {
+     "date": "2027-01-03",
+     "tipoff": "2027-01-03T22:30:00.000Z",
+     "home": "Milwaukee Bucks",
+     "away": "Charlotte Hornets",
+     "model": {
+      "home": 0.3834,
+      "away": 0.6166
+     },
+     "spread": -3.5737
     }
    ],
    "injuries": [
-    {
-     "player": "Coby White",
-     "position": "G",
-     "status": "Out",
-     "injury": "Groin",
-     "return_date": "2026-12-27",
-     "comment": "White (groin) has been ruled out for Saturday's game against the Hawks."
-    },
-    {
-     "player": "Grayson Allen",
-     "position": "G",
-     "status": "Out",
-     "injury": "Knee",
-     "return_date": "2026-12-27",
-     "comment": "Allen (knee) is listed as questionable for Saturday's game against the Hawks."
-    },
     {
      "player": "Kon Knueppel",
      "position": "G",
@@ -820,9 +804,25 @@
      "comment": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers."
     },
     {
+     "player": "Coby White",
+     "position": "G",
+     "status": "Day-To-Day",
+     "injury": "Groin",
+     "return_date": "2026-12-29",
+     "comment": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
+    },
+    {
+     "player": "Grayson Allen",
+     "position": "G",
+     "status": "Day-To-Day",
+     "injury": "Knee",
+     "return_date": "2026-12-27",
+     "comment": "Allen (knee) has been ruled out for Saturday's game at Atlanta."
+    },
+    {
      "player": "Moussa Diabate",
      "position": "F",
-     "status": "Out",
+     "status": "Day-To-Day",
      "injury": "Concussion",
      "return_date": "2026-12-27",
      "comment": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks."
@@ -969,10 +969,10 @@
      "home": "Atlanta Hawks",
      "away": "Chicago Bulls",
      "model": {
-      "home": 0.6627,
-      "away": 0.3373
+      "home": 0.6494,
+      "away": 0.3506
      },
-     "spread": 5.0772
+     "spread": 4.6353
     },
     {
      "date": "2026-12-30",
@@ -983,7 +983,7 @@
       "home": 0.2008,
       "away": 0.7992
      },
-     "spread": -10.3885
+     "spread": -10.3891
     },
     {
      "date": "2027-01-02",
@@ -991,10 +991,10 @@
      "home": "Chicago Bulls",
      "away": "Los Angeles Lakers",
      "model": {
-      "home": 0.4131,
-      "away": 0.5869
+      "home": 0.4137,
+      "away": 0.5863
      },
-     "spread": -2.6411
+     "spread": -2.622
     },
     {
      "date": "2027-01-04",
@@ -1002,28 +1002,20 @@
      "home": "Indiana Pacers",
      "away": "Chicago Bulls",
      "model": {
-      "home": 0.5922,
-      "away": 0.4078
+      "home": 0.5973,
+      "away": 0.4027
      },
-     "spread": 2.8047
+     "spread": 2.9647
     }
    ],
    "injuries": [
-    {
-     "player": "Caleb Wilson",
-     "position": "F",
-     "status": "Out",
-     "injury": "Hand",
-     "return_date": "2026-12-26",
-     "comment": "Wilson (hand) has been upgraded to probable for Saturday's game against the Pistons."
-    },
     {
      "player": "Jalen Smith",
      "position": "F",
      "status": "Out",
      "injury": "Calf",
-     "return_date": "2026-12-29",
-     "comment": "Smith (calf) has been ruled out for Saturday's game against the Pistons."
+     "return_date": "2027-01-04",
+     "comment": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports."
     },
     {
      "player": "Patrick Williams",
@@ -1032,21 +1024,13 @@
      "injury": "Hamstring",
      "return_date": "2026-12-29",
      "comment": "Williams (hamstring) has been ruled out for Saturday's game against Detroit."
-    },
-    {
-     "player": "Noa Essengue",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Hip",
-     "return_date": "2026-12-26",
-     "comment": "Essengue (hip) has been upgraded to probable for Saturday's game against Detroit."
     }
    ]
   },
   "Cleveland Cavaliers": {
    "name": "Cleveland Cavaliers",
    "elo": 1505.7,
-   "rank_elo": 18,
+   "rank_elo": 19,
    "stats": {
     "played": 31,
     "wins": 14,
@@ -1172,10 +1156,10 @@
      "home": "Cleveland Cavaliers",
      "away": "Washington Wizards",
      "model": {
-      "home": 0.7999,
-      "away": 0.2001
+      "home": 0.7846,
+      "away": 0.2154
      },
-     "spread": 10.4206
+     "spread": 9.7209
     },
     {
      "date": "2026-12-28",
@@ -1183,10 +1167,10 @@
      "home": "Boston Celtics",
      "away": "Cleveland Cavaliers",
      "model": {
-      "home": 0.8616,
-      "away": 0.1384
+      "home": 0.8617,
+      "away": 0.1383
      },
-     "spread": 13.7548
+     "spread": 13.757
     },
     {
      "date": "2026-12-31",
@@ -1194,10 +1178,10 @@
      "home": "Cleveland Cavaliers",
      "away": "LA Clippers",
      "model": {
-      "home": 0.7486,
-      "away": 0.2514
+      "home": 0.7488,
+      "away": 0.2512
      },
-     "spread": 8.2053
+     "spread": 8.215
     },
     {
      "date": "2027-01-02",
@@ -1205,10 +1189,10 @@
      "home": "Charlotte Hornets",
      "away": "Cleveland Cavaliers",
      "model": {
-      "home": 0.5122,
-      "away": 0.4878
+      "home": 0.5268,
+      "away": 0.4732
      },
-     "spread": 0.3658
+     "spread": 0.8064
     },
     {
      "date": "2027-01-03",
@@ -1216,10 +1200,10 @@
      "home": "Houston Rockets",
      "away": "Cleveland Cavaliers",
      "model": {
-      "home": 0.8358,
-      "away": 0.1642
+      "home": 0.8357,
+      "away": 0.1643
      },
-     "spread": 12.24
+     "spread": 12.2325
     }
    ],
    "injuries": [
@@ -1381,10 +1365,10 @@
      "home": "Dallas Mavericks",
      "away": "Miami Heat",
      "model": {
-      "home": 0.6004,
-      "away": 0.3996
+      "home": 0.6001,
+      "away": 0.3999
      },
-     "spread": 3.0615
+     "spread": 3.0516
     },
     {
      "date": "2027-01-01",
@@ -1392,10 +1376,10 @@
      "home": "Houston Rockets",
      "away": "Dallas Mavericks",
      "model": {
-      "home": 0.7042,
-      "away": 0.2958
+      "home": 0.7043,
+      "away": 0.2957
      },
-     "spread": 6.5215
+     "spread": 6.5265
     },
     {
      "date": "2027-01-02",
@@ -1403,10 +1387,10 @@
      "home": "Atlanta Hawks",
      "away": "Dallas Mavericks",
      "model": {
-      "home": 0.6702,
-      "away": 0.3298
+      "home": 0.6577,
+      "away": 0.3423
      },
-     "spread": 5.3329
+     "spread": 4.9111
     },
     {
      "date": "2027-01-04",
@@ -1414,10 +1398,10 @@
      "home": "New Orleans Pelicans",
      "away": "Dallas Mavericks",
      "model": {
-      "home": 0.2776,
-      "away": 0.7224
+      "home": 0.2742,
+      "away": 0.7258
      },
-     "spread": -7.1912
+     "spread": -7.3195
     }
    ],
    "injuries": [
@@ -1454,35 +1438,19 @@
      "comment": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
     },
     {
-     "player": "Tarik Biberovic",
-     "position": "F",
-     "status": "Out",
-     "injury": "Heel",
-     "return_date": "2026-12-26",
-     "comment": "Biberovic (heel) has been upgraded to probable for Saturday's game against the Suns."
-    },
-    {
-     "player": "Naji Marshall",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Shoulder",
-     "return_date": "2026-12-26",
-     "comment": "Marshall (shoulder) has been upgraded to probable for Saturday's game against Phoenix."
-    },
-    {
      "player": "Tobi Lawal",
      "position": "F",
-     "status": "Day-To-Day",
+     "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-26",
-     "comment": "Lawal (ankle) has been downgraded to doubtful for Saturday's game against Phoenix."
+     "return_date": "2026-12-29",
+     "comment": "Lawal (ankle) is out for Saturday's game against the Suns."
     }
    ]
   },
   "Denver Nuggets": {
    "name": "Denver Nuggets",
    "elo": 1568.4,
-   "rank_elo": 8,
+   "rank_elo": 7,
    "stats": {
     "played": 29,
     "wins": 17,
@@ -1608,10 +1576,10 @@
      "home": "Denver Nuggets",
      "away": "Indiana Pacers",
      "model": {
-      "home": 0.6915,
-      "away": 0.3085
+      "home": 0.6865,
+      "away": 0.3135
      },
-     "spread": 6.0716
+     "spread": 5.8959
     },
     {
      "date": "2026-12-28",
@@ -1619,10 +1587,10 @@
      "home": "Denver Nuggets",
      "away": "Minnesota Timberwolves",
      "model": {
-      "home": 0.5237,
-      "away": 0.4763
+      "home": 0.5238,
+      "away": 0.4762
      },
-     "spread": 0.7149
+     "spread": 0.7162
     },
     {
      "date": "2026-12-31",
@@ -1633,7 +1601,7 @@
       "home": 0.6073,
       "away": 0.3927
      },
-     "spread": 3.2778
+     "spread": 3.2789
     },
     {
      "date": "2027-01-02",
@@ -1641,10 +1609,10 @@
      "home": "Denver Nuggets",
      "away": "New York Knicks",
      "model": {
-      "home": 0.5813,
-      "away": 0.4187
+      "home": 0.5807,
+      "away": 0.4193
      },
-     "spread": 2.4686
+     "spread": 2.4504
     },
     {
      "date": "2027-01-03",
@@ -1652,10 +1620,10 @@
      "home": "Denver Nuggets",
      "away": "Detroit Pistons",
      "model": {
-      "home": 0.5016,
-      "away": 0.4984
+      "home": 0.5008,
+      "away": 0.4992
      },
-     "spread": 0.0478
+     "spread": 0.0249
     }
    ],
    "injuries": [
@@ -1680,8 +1648,8 @@
      "position": "F",
      "status": "Out",
      "injury": "Thumb",
-     "return_date": "2026-12-27",
-     "comment": "Brazile (thumb) has been ruled out for Friday's game against Golden State."
+     "return_date": "2026-12-28",
+     "comment": "Brazile (thumb) is out for Sunday's game against the Pacers."
     },
     {
      "player": "Rui Hachimura",
@@ -1689,14 +1657,14 @@
      "status": "Day-To-Day",
      "injury": "Illness",
      "return_date": "2026-12-27",
-     "comment": "Hachimura (illness) has been ruled out for Friday's game against the Warriors."
+     "comment": "Hachimura (illness) is listed as doubtful for Sunday's game against the Pacers."
     }
    ]
   },
   "Detroit Pistons": {
    "name": "Detroit Pistons",
    "elo": 1570.2,
-   "rank_elo": 7,
+   "rank_elo": 6,
    "stats": {
     "played": 30,
     "wins": 17,
@@ -1833,10 +1801,10 @@
      "home": "Detroit Pistons",
      "away": "Portland Trail Blazers",
      "model": {
-      "home": 0.6134,
-      "away": 0.3866
+      "home": 0.6358,
+      "away": 0.3642
      },
-     "spread": 3.4725
+     "spread": 4.1898
     },
     {
      "date": "2026-12-30",
@@ -1844,10 +1812,10 @@
      "home": "Detroit Pistons",
      "away": "New Orleans Pelicans",
      "model": {
-      "home": 0.834,
-      "away": 0.166
+      "home": 0.8367,
+      "away": 0.1633
      },
-     "spread": 12.1418
+     "spread": 12.2862
     },
     {
      "date": "2027-01-01",
@@ -1858,7 +1826,7 @@
       "home": 0.7077,
       "away": 0.2923
      },
-     "spread": 6.6481
+     "spread": 6.6485
     },
     {
      "date": "2027-01-03",
@@ -1866,10 +1834,10 @@
      "home": "Denver Nuggets",
      "away": "Detroit Pistons",
      "model": {
-      "home": 0.5016,
-      "away": 0.4984
+      "home": 0.5008,
+      "away": 0.4992
      },
-     "spread": 0.0478
+     "spread": 0.0249
     }
    ],
    "injuries": [
@@ -1878,8 +1846,8 @@
      "position": "G",
      "status": "Out",
      "injury": "Knee",
-     "return_date": "2026-12-27",
-     "comment": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
+     "return_date": "2027-01-10",
+     "comment": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks."
     },
     {
      "player": "Jalen Duren",
@@ -1888,6 +1856,14 @@
      "injury": "Hamstring",
      "return_date": "2026-12-27",
      "comment": "Duren (hamstring) has been ruled out for Saturday's game against the Bulls"
+    },
+    {
+     "player": "John Collins",
+     "position": "F",
+     "status": "Out",
+     "injury": "Ankle",
+     "return_date": "2026-12-27",
+     "comment": "Collins exited to the locker room during Saturday's game against the Bulls due to a lower body injury, Coty M. Davis of The Detroit News reports."
     },
     {
      "player": "Taurean Prince",
@@ -2028,10 +2004,10 @@
      "home": "Golden State Warriors",
      "away": "Minnesota Timberwolves",
      "model": {
-      "home": 0.379,
-      "away": 0.621
+      "home": 0.3793,
+      "away": 0.6207
      },
-     "spread": -3.7123
+     "spread": -3.7034
     },
     {
      "date": "2026-12-28",
@@ -2039,10 +2015,10 @@
      "home": "Phoenix Suns",
      "away": "Golden State Warriors",
      "model": {
-      "home": 0.6885,
-      "away": 0.3115
+      "home": 0.6886,
+      "away": 0.3114
      },
-     "spread": 5.9653
+     "spread": 5.967
     },
     {
      "date": "2026-12-30",
@@ -2050,10 +2026,10 @@
      "home": "Golden State Warriors",
      "away": "Houston Rockets",
      "model": {
-      "home": 0.3092,
-      "away": 0.6908
+      "home": 0.3093,
+      "away": 0.6907
      },
-     "spread": -6.0437
+     "spread": -6.041
     },
     {
      "date": "2027-01-02",
@@ -2061,10 +2037,10 @@
      "home": "Golden State Warriors",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.6379,
-      "away": 0.3621
+      "home": 0.6336,
+      "away": 0.3664
      },
-     "spread": 4.2577
+     "spread": 4.1186
     },
     {
      "date": "2027-01-06",
@@ -2072,10 +2048,10 @@
      "home": "Golden State Warriors",
      "away": "New York Knicks",
      "model": {
-      "home": 0.4356,
-      "away": 0.5644
+      "home": 0.4353,
+      "away": 0.5647
      },
-     "spread": -1.9471
+     "spread": -1.9576
     }
    ],
    "injuries": [
@@ -2084,8 +2060,8 @@
      "position": "G",
      "status": "Out",
      "injury": "Knee",
-     "return_date": "2026-12-27",
-     "comment": "Melton (knee) has been ruled out for Friday's game against Denver."
+     "return_date": "2026-12-28",
+     "comment": "Melton (knee) has been ruled out for Sunday's game against the Timberwolves."
     },
     {
      "player": "Jimmy Butler III",
@@ -2110,6 +2086,14 @@
      "injury": "Knee",
      "return_date": "2027-01-15",
      "comment": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks."
+    },
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Day-To-Day",
+     "injury": "Elbow",
+     "return_date": "2026-12-27",
+     "comment": "Curry is probable for Sunday's game against the Timberwolves due to right elbow injury management."
     }
    ]
   },
@@ -2242,10 +2226,10 @@
      "home": "Houston Rockets",
      "away": "Oklahoma City Thunder",
      "model": {
-      "home": 0.7265,
-      "away": 0.2735
+      "home": 0.7267,
+      "away": 0.2733
      },
-     "spread": 7.3477
+     "spread": 7.3526
     },
     {
      "date": "2026-12-29",
@@ -2253,10 +2237,10 @@
      "home": "Los Angeles Lakers",
      "away": "Houston Rockets",
      "model": {
-      "home": 0.4634,
-      "away": 0.5366
+      "home": 0.4632,
+      "away": 0.5368
      },
-     "spread": -1.1037
+     "spread": -1.1084
     },
     {
      "date": "2026-12-30",
@@ -2264,10 +2248,10 @@
      "home": "Golden State Warriors",
      "away": "Houston Rockets",
      "model": {
-      "home": 0.3092,
-      "away": 0.6908
+      "home": 0.3093,
+      "away": 0.6907
      },
-     "spread": -6.0437
+     "spread": -6.041
     },
     {
      "date": "2027-01-01",
@@ -2275,10 +2259,10 @@
      "home": "Houston Rockets",
      "away": "Dallas Mavericks",
      "model": {
-      "home": 0.7042,
-      "away": 0.2958
+      "home": 0.7043,
+      "away": 0.2957
      },
-     "spread": 6.5215
+     "spread": 6.5265
     },
     {
      "date": "2027-01-03",
@@ -2286,10 +2270,10 @@
      "home": "Houston Rockets",
      "away": "Cleveland Cavaliers",
      "model": {
-      "home": 0.8358,
-      "away": 0.1642
+      "home": 0.8357,
+      "away": 0.1643
      },
-     "spread": 12.24
+     "spread": 12.2325
     }
    ],
    "injuries": [
@@ -2299,26 +2283,26 @@
      "status": "Day-To-Day",
      "injury": "Ankle",
      "return_date": "2026-12-27",
-     "comment": "Head coach Ime Udoka said Saturday that Smith (ankle) was a full participant in practice and will likely be listed as probable for Sunday's game against the Thunder, Ben DuBose of USA Today reports."
+     "comment": "Smith (ankle) is listed as probable for Sunday's game against the Thunder."
     }
    ]
   },
   "Indiana Pacers": {
    "name": "Indiana Pacers",
-   "elo": 1504.8,
-   "rank_elo": 19,
+   "elo": 1509.5,
+   "rank_elo": 18,
    "stats": {
-    "played": 30,
-    "wins": 13,
+    "played": 31,
+    "wins": 14,
     "losses": 17,
-    "points_for": 113.77,
-    "points_against": 112.7,
+    "points_for": 113.9,
+    "points_against": 112.74,
     "home": [
      6,
      8
     ],
     "away": [
-     7,
+     8,
      9
     ],
     "last10": [
@@ -2328,12 +2312,21 @@
    },
    "form": [
     "W",
-    "L",
     "W",
     "L",
-    "W"
+    "W",
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Utah Jazz",
+     "venue": "A",
+     "points_for": 118,
+     "points_against": 114,
+     "result": "W",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "Phoenix Suns",
@@ -2414,39 +2407,19 @@
      "points_against": 119,
      "result": "W",
      "postseason": false
-    },
-    {
-     "date": "2026-12-01",
-     "opponent": "Cleveland Cavaliers",
-     "venue": "A",
-     "points_for": 124,
-     "points_against": 107,
-     "result": "W",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T22:00:00.000Z",
-     "home": "Utah Jazz",
-     "away": "Indiana Pacers",
-     "model": {
-      "home": 0.3794,
-      "away": 0.6206
-     },
-     "spread": -3.6996
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-28T01:00:00.000Z",
      "home": "Denver Nuggets",
      "away": "Indiana Pacers",
      "model": {
-      "home": 0.6915,
-      "away": 0.3085
+      "home": 0.6865,
+      "away": 0.3135
      },
-     "spread": 6.0716
+     "spread": 5.8959
     },
     {
      "date": "2026-12-29",
@@ -2454,10 +2427,10 @@
      "home": "Indiana Pacers",
      "away": "LA Clippers",
      "model": {
-      "home": 0.7669,
-      "away": 0.2331
+      "home": 0.7709,
+      "away": 0.2291
      },
-     "spread": 8.9577
+     "spread": 9.1253
     },
     {
      "date": "2026-12-31",
@@ -2465,10 +2438,10 @@
      "home": "Indiana Pacers",
      "away": "Orlando Magic",
      "model": {
-      "home": 0.5599,
-      "away": 0.4401
+      "home": 0.5651,
+      "away": 0.4349
      },
-     "spread": 1.8108
+     "spread": 1.968
     },
     {
      "date": "2027-01-02",
@@ -2476,10 +2449,21 @@
      "home": "Indiana Pacers",
      "away": "Minnesota Timberwolves",
      "model": {
-      "home": 0.4294,
-      "away": 0.5706
+      "home": 0.4353,
+      "away": 0.5647
      },
-     "spread": -2.1388
+     "spread": -1.9564
+    },
+    {
+     "date": "2027-01-04",
+     "tipoff": "2027-01-05T00:00:00.000Z",
+     "home": "Indiana Pacers",
+     "away": "Chicago Bulls",
+     "model": {
+      "home": 0.5973,
+      "away": 0.4027
+     },
+     "spread": 2.9647
     }
    ],
    "injuries": [
@@ -2512,7 +2496,7 @@
   "LA Clippers": {
    "name": "LA Clippers",
    "elo": 1357.2,
-   "rank_elo": 26,
+   "rank_elo": 27,
    "stats": {
     "played": 29,
     "wins": 6,
@@ -2649,10 +2633,10 @@
      "home": "LA Clippers",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.2641,
-      "away": 0.7359
+      "home": 0.264,
+      "away": 0.736
      },
-     "spread": -7.708
+     "spread": -7.7115
     },
     {
      "date": "2026-12-29",
@@ -2660,10 +2644,10 @@
      "home": "Indiana Pacers",
      "away": "LA Clippers",
      "model": {
-      "home": 0.7669,
-      "away": 0.2331
+      "home": 0.7709,
+      "away": 0.2291
      },
-     "spread": 8.9577
+     "spread": 9.1253
     },
     {
      "date": "2026-12-31",
@@ -2671,10 +2655,10 @@
      "home": "Cleveland Cavaliers",
      "away": "LA Clippers",
      "model": {
-      "home": 0.7486,
-      "away": 0.2514
+      "home": 0.7488,
+      "away": 0.2512
      },
-     "spread": 8.2053
+     "spread": 8.215
     },
     {
      "date": "2027-01-01",
@@ -2682,10 +2666,10 @@
      "home": "Toronto Raptors",
      "away": "LA Clippers",
      "model": {
-      "home": 0.7574,
-      "away": 0.2426
+      "home": 0.7578,
+      "away": 0.2422
      },
-     "spread": 8.5596
+     "spread": 8.5796
     }
    ],
    "injuries": [
@@ -2855,7 +2839,7 @@
       "home": 0.6611,
       "away": 0.3389
      },
-     "spread": 5.0257
+     "spread": 5.0262
     },
     {
      "date": "2026-12-29",
@@ -2863,10 +2847,10 @@
      "home": "Los Angeles Lakers",
      "away": "Houston Rockets",
      "model": {
-      "home": 0.4634,
-      "away": 0.5366
+      "home": 0.4632,
+      "away": 0.5368
      },
-     "spread": -1.1037
+     "spread": -1.1084
     },
     {
      "date": "2026-12-31",
@@ -2874,10 +2858,10 @@
      "home": "New Orleans Pelicans",
      "away": "Los Angeles Lakers",
      "model": {
-      "home": 0.1838,
-      "away": 0.8162
+      "home": 0.1812,
+      "away": 0.8188
      },
-     "spread": -11.2137
+     "spread": -11.3441
     },
     {
      "date": "2027-01-02",
@@ -2885,10 +2869,10 @@
      "home": "Chicago Bulls",
      "away": "Los Angeles Lakers",
      "model": {
-      "home": 0.4131,
-      "away": 0.5869
+      "home": 0.4137,
+      "away": 0.5863
      },
-     "spread": -2.6411
+     "spread": -2.622
     },
     {
      "date": "2027-01-03",
@@ -2896,27 +2880,35 @@
      "home": "Toronto Raptors",
      "away": "Los Angeles Lakers",
      "model": {
-      "home": 0.4364,
-      "away": 0.5636
+      "home": 0.4374,
+      "away": 0.5626
      },
-     "spread": -1.9222
+     "spread": -1.8919
     }
    ],
    "injuries": [
+    {
+     "player": "Cameron Carr",
+     "position": "G",
+     "status": "Day-To-Day",
+     "injury": "Hip",
+     "return_date": "2026-12-27",
+     "comment": "Carr (hip) is listed as questionable for Sunday's game against the Grizzlies."
+    },
     {
      "player": "Luka Doncic",
      "position": "G",
      "status": "Day-To-Day",
      "injury": "Quadriceps",
      "return_date": "2026-12-27",
-     "comment": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers."
+     "comment": "Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis."
     }
    ]
   },
   "Memphis Grizzlies": {
    "name": "Memphis Grizzlies",
    "elo": 1561.6,
-   "rank_elo": 9,
+   "rank_elo": 8,
    "stats": {
     "played": 32,
     "wins": 21,
@@ -3056,7 +3048,7 @@
       "home": 0.6611,
       "away": 0.3389
      },
-     "spread": 5.0257
+     "spread": 5.0262
     },
     {
      "date": "2026-12-29",
@@ -3064,10 +3056,10 @@
      "home": "Memphis Grizzlies",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.3362,
-      "away": 0.6638
+      "home": 0.3363,
+      "away": 0.6637
      },
-     "spread": -5.1173
+     "spread": -5.1109
     },
     {
      "date": "2027-01-03",
@@ -3075,10 +3067,10 @@
      "home": "Orlando Magic",
      "away": "Memphis Grizzlies",
      "model": {
-      "home": 0.4568,
-      "away": 0.5432
+      "home": 0.4574,
+      "away": 0.5426
      },
-     "spread": -1.3025
+     "spread": -1.2854
     },
     {
      "date": "2027-01-05",
@@ -3086,10 +3078,10 @@
      "home": "Miami Heat",
      "away": "Memphis Grizzlies",
      "model": {
-      "home": 0.5082,
-      "away": 0.4918
+      "home": 0.5085,
+      "away": 0.4915
      },
-     "spread": 0.2458
+     "spread": 0.2554
     }
    ],
    "injuries": [
@@ -3272,10 +3264,10 @@
      "home": "Miami Heat",
      "away": "Charlotte Hornets",
      "model": {
-      "home": 0.7037,
-      "away": 0.2963
+      "home": 0.6914,
+      "away": 0.3086
      },
-     "spread": 6.5066
+     "spread": 6.0667
     },
     {
      "date": "2026-12-29",
@@ -3283,10 +3275,10 @@
      "home": "Dallas Mavericks",
      "away": "Miami Heat",
      "model": {
-      "home": 0.6004,
-      "away": 0.3996
+      "home": 0.6001,
+      "away": 0.3999
      },
-     "spread": 3.0615
+     "spread": 3.0516
     },
     {
      "date": "2026-12-31",
@@ -3294,10 +3286,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Miami Heat",
      "model": {
-      "home": 0.6067,
-      "away": 0.3933
+      "home": 0.6064,
+      "away": 0.3936
      },
-     "spread": 3.2587
+     "spread": 3.2488
     },
     {
      "date": "2027-01-02",
@@ -3305,10 +3297,10 @@
      "home": "New Orleans Pelicans",
      "away": "Miami Heat",
      "model": {
-      "home": 0.299,
-      "away": 0.701
+      "home": 0.2951,
+      "away": 0.7049
      },
-     "spread": -6.4074
+     "spread": -6.5469
     },
     {
      "date": "2027-01-05",
@@ -3316,10 +3308,10 @@
      "home": "Miami Heat",
      "away": "Memphis Grizzlies",
      "model": {
-      "home": 0.5082,
-      "away": 0.4918
+      "home": 0.5085,
+      "away": 0.4915
      },
-     "spread": 0.2458
+     "spread": 0.2554
     }
    ],
    "injuries": []
@@ -3453,10 +3445,10 @@
      "home": "Orlando Magic",
      "away": "Milwaukee Bucks",
      "model": {
-      "home": 0.7718,
-      "away": 0.2282
+      "home": 0.772,
+      "away": 0.228
      },
-     "spread": 9.1644
+     "spread": 9.1739
     },
     {
      "date": "2026-12-29",
@@ -3464,10 +3456,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Milwaukee Bucks",
      "model": {
-      "home": 0.8641,
-      "away": 0.1359
+      "home": 0.864,
+      "away": 0.136
      },
-     "spread": 13.9105
+     "spread": 13.9057
     },
     {
      "date": "2026-12-31",
@@ -3475,10 +3467,10 @@
      "home": "Atlanta Hawks",
      "away": "Milwaukee Bucks",
      "model": {
-      "home": 0.8713,
-      "away": 0.1287
+      "home": 0.8647,
+      "away": 0.1353
      },
-     "spread": 14.3799
+     "spread": 13.9478
     },
     {
      "date": "2027-01-01",
@@ -3486,10 +3478,10 @@
      "home": "Milwaukee Bucks",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.2127,
-      "away": 0.7873
+      "home": 0.2126,
+      "away": 0.7874
      },
-     "spread": -9.8415
+     "spread": -9.847
     },
     {
      "date": "2027-01-03",
@@ -3497,10 +3489,10 @@
      "home": "Milwaukee Bucks",
      "away": "Charlotte Hornets",
      "model": {
-      "home": 0.3975,
-      "away": 0.6025
+      "home": 0.3834,
+      "away": 0.6166
      },
-     "spread": -3.1291
+     "spread": -3.5737
     }
    ],
    "injuries": [
@@ -3510,15 +3502,23 @@
      "status": "Out",
      "injury": "Knee",
      "return_date": "2026-12-27",
-     "comment": "LeVert (knee) has been ruled out for Wednesday's game against Minnesota."
+     "comment": "LeVert (knee) is probable for Sunday's game against Orlando."
     },
     {
      "player": "Jaime Jaquez Jr.",
      "position": "F",
      "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-27",
-     "comment": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
+     "return_date": "2026-12-29",
+     "comment": "Jaquez (ankle) has been ruled out for Sunday's game against the Magic."
+    },
+    {
+     "player": "Kyle Kuzma",
+     "position": "F",
+     "status": "Out",
+     "injury": "Abdomen",
+     "return_date": "2026-12-29",
+     "comment": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic."
     },
     {
      "player": "Myles Turner",
@@ -3529,20 +3529,20 @@
      "comment": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks."
     },
     {
-     "player": "Tyler Herro",
-     "position": "G",
+     "player": "Ousmane Dieng",
+     "position": "F",
      "status": "Out",
-     "injury": "Back",
-     "return_date": "2026-12-27",
-     "comment": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
+     "injury": "Finger",
+     "return_date": "2026-12-29",
+     "comment": "Dieng (finger) won't play in Sunday's game against the Magic."
     },
     {
-     "player": "Nate Ament",
-     "position": "F",
+     "player": "Kel'el Ware",
+     "position": "C",
      "status": "Day-To-Day",
-     "injury": "Back",
+     "injury": "Hamstring",
      "return_date": "2026-12-27",
-     "comment": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
+     "comment": "Ware (hamstring) is listed as questionable for Sunday's game against the Magic."
     }
    ]
   },
@@ -3675,10 +3675,10 @@
      "home": "Golden State Warriors",
      "away": "Minnesota Timberwolves",
      "model": {
-      "home": 0.379,
-      "away": 0.621
+      "home": 0.3793,
+      "away": 0.6207
      },
-     "spread": -3.7123
+     "spread": -3.7034
     },
     {
      "date": "2026-12-28",
@@ -3686,10 +3686,10 @@
      "home": "Denver Nuggets",
      "away": "Minnesota Timberwolves",
      "model": {
-      "home": 0.5237,
-      "away": 0.4763
+      "home": 0.5238,
+      "away": 0.4762
      },
-     "spread": 0.7149
+     "spread": 0.7162
     },
     {
      "date": "2026-12-31",
@@ -3700,7 +3700,7 @@
       "home": 0.6073,
       "away": 0.3927
      },
-     "spread": 3.2778
+     "spread": 3.2789
     },
     {
      "date": "2027-01-02",
@@ -3708,10 +3708,10 @@
      "home": "Indiana Pacers",
      "away": "Minnesota Timberwolves",
      "model": {
-      "home": 0.4294,
-      "away": 0.5706
+      "home": 0.4353,
+      "away": 0.5647
      },
-     "spread": -2.1388
+     "spread": -1.9564
     },
     {
      "date": "2027-01-03",
@@ -3719,10 +3719,10 @@
      "home": "Minnesota Timberwolves",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.3437,
-      "away": 0.6563
+      "home": 0.3434,
+      "away": 0.6566
      },
-     "spread": -4.8661
+     "spread": -4.873
     }
    ],
    "injuries": [
@@ -3735,28 +3735,36 @@
      "comment": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
     },
     {
-     "player": "Joan Beringer",
-     "position": "F",
-     "status": "Out",
-     "injury": "Knee",
-     "return_date": "2026-12-27",
-     "comment": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City."
-    },
-    {
      "player": "Bones Hyland",
      "position": "G",
-     "status": "Day-To-Day",
+     "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-27",
+     "return_date": "2026-12-28",
      "comment": "Hyland (right ankle sprain) is out for Friday's game against the Thunder."
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "position": "G",
+     "status": "Out",
+     "injury": "Achilles",
+     "return_date": "2026-12-28",
+     "comment": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors."
     },
     {
      "player": "Jaylen Clark",
      "position": "G",
-     "status": "Day-To-Day",
+     "status": "Out",
      "injury": "Hamstring",
-     "return_date": "2026-12-27",
-     "comment": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assists and one steal over 16 minutes."
+     "return_date": "2026-12-28",
+     "comment": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors."
+    },
+    {
+     "player": "Joan Beringer",
+     "position": "F",
+     "status": "Out",
+     "injury": "Knee",
+     "return_date": "2026-12-28",
+     "comment": "Beringer (knee) has been ruled out for Sunday's game against the Warriors."
     },
     {
      "player": "Jonathan Kuminga",
@@ -3764,35 +3772,35 @@
      "status": "Day-To-Day",
      "injury": "Foot",
      "return_date": "2026-12-27",
-     "comment": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder."
+     "comment": "Kuminga (foot) is questionable for Sunday's game against Golden State."
     },
     {
      "player": "Terrence Shannon Jr.",
      "position": "G",
      "status": "Day-To-Day",
      "injury": "Wrist",
-     "return_date": "2026-12-27",
+     "return_date": "2026-12-28",
      "comment": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City."
     }
    ]
   },
   "New Orleans Pelicans": {
    "name": "New Orleans Pelicans",
-   "elo": 1343.1,
+   "elo": 1339.4,
    "rank_elo": 28,
    "stats": {
-    "played": 32,
+    "played": 33,
     "wins": 8,
-    "losses": 24,
-    "points_for": 112.34,
-    "points_against": 118.62,
+    "losses": 25,
+    "points_for": 112.27,
+    "points_against": 118.45,
     "home": [
      4,
      15
     ],
     "away": [
      4,
-     9
+     10
     ],
     "last10": [
      1,
@@ -3807,6 +3815,15 @@
     "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Brooklyn Nets",
+     "venue": "A",
+     "points_for": 110,
+     "points_against": 113,
+     "result": "L",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "Oklahoma City Thunder",
@@ -3887,39 +3904,19 @@
      "points_against": 120,
      "result": "L",
      "postseason": false
-    },
-    {
-     "date": "2026-12-02",
-     "opponent": "Los Angeles Lakers",
-     "venue": "H",
-     "points_for": 123,
-     "points_against": 129,
-     "result": "L",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T23:00:00.000Z",
-     "home": "Brooklyn Nets",
-     "away": "New Orleans Pelicans",
-     "model": {
-      "home": 0.6445,
-      "away": 0.3555
-     },
-     "spread": 4.4739
-    },
     {
      "date": "2026-12-28",
      "tipoff": "2026-12-29T00:30:00.000Z",
      "home": "Toronto Raptors",
      "away": "New Orleans Pelicans",
      "model": {
-      "home": 0.7073,
-      "away": 0.2927
+      "home": 0.7115,
+      "away": 0.2885
      },
-     "spread": 6.6351
+     "spread": 6.7887
     },
     {
      "date": "2026-12-30",
@@ -3927,10 +3924,10 @@
      "home": "Detroit Pistons",
      "away": "New Orleans Pelicans",
      "model": {
-      "home": 0.834,
-      "away": 0.166
+      "home": 0.8367,
+      "away": 0.1633
      },
-     "spread": 12.1418
+     "spread": 12.2862
     },
     {
      "date": "2026-12-31",
@@ -3938,10 +3935,10 @@
      "home": "New Orleans Pelicans",
      "away": "Los Angeles Lakers",
      "model": {
-      "home": 0.1838,
-      "away": 0.8162
+      "home": 0.1812,
+      "away": 0.8188
      },
-     "spread": -11.2137
+     "spread": -11.3441
     },
     {
      "date": "2027-01-02",
@@ -3949,10 +3946,21 @@
      "home": "New Orleans Pelicans",
      "away": "Miami Heat",
      "model": {
-      "home": 0.299,
-      "away": 0.701
+      "home": 0.2951,
+      "away": 0.7049
      },
-     "spread": -6.4074
+     "spread": -6.5469
+    },
+    {
+     "date": "2027-01-04",
+     "tipoff": "2027-01-05T01:00:00.000Z",
+     "home": "New Orleans Pelicans",
+     "away": "Dallas Mavericks",
+     "model": {
+      "home": 0.2742,
+      "away": 0.7258
+     },
+     "spread": -7.3195
     }
    ],
    "injuries": []
@@ -4086,10 +4094,10 @@
      "home": "New York Knicks",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.7968,
-      "away": 0.2032
+      "home": 0.7941,
+      "away": 0.2059
      },
-     "spread": 10.2735
+     "spread": 10.1503
     },
     {
      "date": "2026-12-30",
@@ -4097,10 +4105,10 @@
      "home": "Utah Jazz",
      "away": "New York Knicks",
      "model": {
-      "home": 0.3251,
-      "away": 0.6749
+      "home": 0.3198,
+      "away": 0.6802
      },
-     "spread": -5.4943
+     "spread": -5.6759
     },
     {
      "date": "2026-12-31",
@@ -4108,10 +4116,10 @@
      "home": "Phoenix Suns",
      "away": "New York Knicks",
      "model": {
-      "home": 0.5112,
-      "away": 0.4888
+      "home": 0.5107,
+      "away": 0.4893
      },
-     "spread": 0.3357
+     "spread": 0.3215
     },
     {
      "date": "2027-01-02",
@@ -4119,10 +4127,10 @@
      "home": "Denver Nuggets",
      "away": "New York Knicks",
      "model": {
-      "home": 0.5813,
-      "away": 0.4187
+      "home": 0.5807,
+      "away": 0.4193
      },
-     "spread": 2.4686
+     "spread": 2.4504
     },
     {
      "date": "2027-01-04",
@@ -4130,10 +4138,10 @@
      "home": "Portland Trail Blazers",
      "away": "New York Knicks",
      "model": {
-      "home": 0.5565,
-      "away": 0.4435
+      "home": 0.533,
+      "away": 0.467
      },
-     "spread": 1.7084
+     "spread": 0.9945
     }
    ],
    "injuries": [
@@ -4143,23 +4151,23 @@
      "status": "Out",
      "injury": "Calf",
      "return_date": "2026-12-27",
-     "comment": "Shamet (calf) won't play Friday against the Spurs."
+     "comment": "Shamet (calf) is listed as questionable for Sunday's game against the Nets."
     },
     {
      "player": "Miles McBride",
      "position": "G",
      "status": "Out",
      "injury": "Groin",
-     "return_date": "2026-12-27",
-     "comment": "McBride (groin) won't play in Friday's game against the Spurs."
+     "return_date": "2026-12-30",
+     "comment": "McBride (groin) has been ruled out for Sunday's game against Brooklyn."
     },
     {
      "player": "Mohamed Diawara",
      "position": "F",
      "status": "Out",
      "injury": "Calf",
-     "return_date": "2026-12-27",
-     "comment": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
+     "return_date": "2026-12-30",
+     "comment": "Diawara (calf) has been ruled out for Sunday's game against the Nets."
     }
    ]
   },
@@ -4292,10 +4300,10 @@
      "home": "Houston Rockets",
      "away": "Oklahoma City Thunder",
      "model": {
-      "home": 0.7265,
-      "away": 0.2735
+      "home": 0.7267,
+      "away": 0.2733
      },
-     "spread": 7.3477
+     "spread": 7.3526
     },
     {
      "date": "2026-12-29",
@@ -4303,10 +4311,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Milwaukee Bucks",
      "model": {
-      "home": 0.8641,
-      "away": 0.1359
+      "home": 0.864,
+      "away": 0.136
      },
-     "spread": 13.9105
+     "spread": 13.9057
     },
     {
      "date": "2026-12-31",
@@ -4314,10 +4322,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Miami Heat",
      "model": {
-      "home": 0.6067,
-      "away": 0.3933
+      "home": 0.6064,
+      "away": 0.3936
      },
-     "spread": 3.2587
+     "spread": 3.2488
     },
     {
      "date": "2027-01-02",
@@ -4325,10 +4333,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Utah Jazz",
      "model": {
-      "home": 0.8347,
-      "away": 0.1653
+      "home": 0.8379,
+      "away": 0.1621
      },
-     "spread": 12.1791
+     "spread": 12.3543
     },
     {
      "date": "2027-01-03",
@@ -4336,10 +4344,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Sacramento Kings",
      "model": {
-      "home": 0.8806,
-      "away": 0.1194
+      "home": 0.8807,
+      "away": 0.1193
      },
-     "spread": 15.0298
+     "spread": 15.0317
     }
    ],
    "injuries": [
@@ -4350,6 +4358,14 @@
      "injury": "Knee",
      "return_date": "2027-10-01",
      "comment": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports."
+    },
+    {
+     "player": "Alex Caruso",
+     "position": "G",
+     "status": "Out",
+     "injury": "Ankle",
+     "return_date": "2026-12-29",
+     "comment": "Caruso is out for Sunday's game against the Rockets due to left ankle soreness."
     },
     {
      "player": "Cason Wallace",
@@ -4368,6 +4384,14 @@
      "comment": "Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports."
     },
     {
+     "player": "Isaiah Hartenstein",
+     "position": "C",
+     "status": "Out",
+     "injury": "Back",
+     "return_date": "2026-12-29",
+     "comment": "Hartenstein (back) has been ruled out for Sunday's game against the Rockets."
+    },
+    {
      "player": "Jalen Williams",
      "position": "G",
      "status": "Out",
@@ -4380,8 +4404,16 @@
      "position": "F",
      "status": "Out",
      "injury": "Illness",
-     "return_date": "2026-12-27",
-     "comment": "Williams (illness) is out for Friday's game against the Timberwolves, per Clemente Almanza of USA Today."
+     "return_date": "2026-12-29",
+     "comment": "Williams (illness) won't play in Sunday's game against the Rockets."
+    },
+    {
+     "player": "Shai Gilgeous-Alexander",
+     "position": "G",
+     "status": "Out",
+     "injury": "Ankle",
+     "return_date": "2026-12-29",
+     "comment": "Gilgeous-Alexander (ankle) has been ruled out for Sunday's game against the Rockets."
     },
     {
      "player": "Thomas Sorber",
@@ -4533,10 +4565,10 @@
      "home": "Orlando Magic",
      "away": "Milwaukee Bucks",
      "model": {
-      "home": 0.7718,
-      "away": 0.2282
+      "home": 0.772,
+      "away": 0.228
      },
-     "spread": 9.1644
+     "spread": 9.1739
     },
     {
      "date": "2026-12-29",
@@ -4544,10 +4576,10 @@
      "home": "Charlotte Hornets",
      "away": "Orlando Magic",
      "model": {
-      "home": 0.4804,
-      "away": 0.5196
+      "home": 0.495,
+      "away": 0.505
      },
-     "spread": -0.5892
+     "spread": -0.1503
     },
     {
      "date": "2026-12-31",
@@ -4555,10 +4587,10 @@
      "home": "Indiana Pacers",
      "away": "Orlando Magic",
      "model": {
-      "home": 0.5599,
-      "away": 0.4401
+      "home": 0.5651,
+      "away": 0.4349
      },
-     "spread": 1.8108
+     "spread": 1.968
     },
     {
      "date": "2027-01-01",
@@ -4569,7 +4601,7 @@
       "home": 0.7077,
       "away": 0.2923
      },
-     "spread": 6.6481
+     "spread": 6.6485
     }
    ],
    "injuries": [
@@ -4612,6 +4644,14 @@
      "injury": "Knee",
      "return_date": "2026-12-29",
      "comment": "Isaac (knee) won't play Wednesday versus the Cavs."
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "position": "G",
+     "status": "Out",
+     "injury": "Hip",
+     "return_date": "2026-12-27",
+     "comment": "Porter (hip) won't return to Saturday's game against Toronto."
     },
     {
      "player": "Noah Penda",
@@ -4760,10 +4800,10 @@
      "home": "LA Clippers",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.2641,
-      "away": 0.7359
+      "home": 0.264,
+      "away": 0.736
      },
-     "spread": -7.708
+     "spread": -7.7115
     },
     {
      "date": "2026-12-29",
@@ -4771,10 +4811,10 @@
      "home": "Sacramento Kings",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.2314,
-      "away": 0.7686
+      "home": 0.2312,
+      "away": 0.7688
      },
-     "spread": -9.0264
+     "spread": -9.0346
     },
     {
      "date": "2026-12-30",
@@ -4782,10 +4822,10 @@
      "home": "Phoenix Suns",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.6199,
-      "away": 0.3801
+      "home": 0.6197,
+      "away": 0.3803
      },
-     "spread": 3.6772
+     "spread": 3.6714
     },
     {
      "date": "2027-01-01",
@@ -4793,10 +4833,10 @@
      "home": "Milwaukee Bucks",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.2127,
-      "away": 0.7873
+      "home": 0.2126,
+      "away": 0.7874
      },
-     "spread": -9.8415
+     "spread": -9.847
     },
     {
      "date": "2027-01-04",
@@ -4804,10 +4844,10 @@
      "home": "Philadelphia 76ers",
      "away": "Atlanta Hawks",
      "model": {
-      "home": 0.4945,
-      "away": 0.5055
+      "home": 0.5091,
+      "away": 0.4909
      },
-     "spread": -0.1645
+     "spread": 0.2725
     }
    ],
    "injuries": [
@@ -4825,14 +4865,14 @@
      "status": "Out",
      "injury": "Ankle",
      "return_date": "2026-12-29",
-     "comment": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report."
+     "comment": "Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers."
     }
    ]
   },
   "Phoenix Suns": {
    "name": "Phoenix Suns",
    "elo": 1518.5,
-   "rank_elo": 16,
+   "rank_elo": 15,
    "stats": {
     "played": 30,
     "wins": 15,
@@ -4969,10 +5009,10 @@
      "home": "Phoenix Suns",
      "away": "Golden State Warriors",
      "model": {
-      "home": 0.6885,
-      "away": 0.3115
+      "home": 0.6886,
+      "away": 0.3114
      },
-     "spread": 5.9653
+     "spread": 5.967
     },
     {
      "date": "2026-12-30",
@@ -4980,10 +5020,10 @@
      "home": "Phoenix Suns",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.6199,
-      "away": 0.3801
+      "home": 0.6197,
+      "away": 0.3803
      },
-     "spread": 3.6772
+     "spread": 3.6714
     },
     {
      "date": "2026-12-31",
@@ -4991,10 +5031,10 @@
      "home": "Phoenix Suns",
      "away": "New York Knicks",
      "model": {
-      "home": 0.5112,
-      "away": 0.4888
+      "home": 0.5107,
+      "away": 0.4893
      },
-     "spread": 0.3357
+     "spread": 0.3215
     },
     {
      "date": "2027-01-02",
@@ -5005,18 +5045,10 @@
       "home": 0.8417,
       "away": 0.1583
      },
-     "spread": 12.564
+     "spread": 12.5635
     }
    ],
    "injuries": [
-    {
-     "player": "Collin Gillespie",
-     "position": "G",
-     "status": "Out",
-     "injury": "Ankle",
-     "return_date": "2026-12-26",
-     "comment": "Gillespie (ankle) is questionable for Saturday's game against the Mavericks."
-    },
     {
      "player": "Dillon Brooks",
      "position": "F",
@@ -5040,26 +5072,34 @@
      "injury": "Shoulder",
      "return_date": "2027-02-03",
      "comment": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+    },
+    {
+     "player": "Ryan Dunn",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Ankle",
+     "return_date": "2026-12-26",
+     "comment": "Dunn exited to the locker room during Saturday's game against the Mavericks after limping badly on his left ankle, Ron Harrod Jr. reports."
     }
    ]
   },
   "Portland Trail Blazers": {
    "name": "Portland Trail Blazers",
-   "elo": 1533.3,
-   "rank_elo": 15,
+   "elo": 1517.2,
+   "rank_elo": 16,
    "stats": {
-    "played": 30,
+    "played": 31,
     "wins": 17,
-    "losses": 13,
+    "losses": 14,
     "points_for": 112.87,
-    "points_against": 110.37,
+    "points_against": 110.77,
     "home": [
      7,
      6
     ],
     "away": [
      10,
-     7
+     8
     ],
     "last10": [
      3,
@@ -5069,11 +5109,20 @@
    "form": [
     "L",
     "L",
+    "L",
     "W",
-    "W",
-    "L"
+    "W"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Washington Wizards",
+     "venue": "A",
+     "points_for": 113,
+     "points_against": 123,
+     "result": "L",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "Boston Celtics",
@@ -5154,39 +5203,19 @@
      "points_against": 109,
      "result": "W",
      "postseason": false
-    },
-    {
-     "date": "2026-12-01",
-     "opponent": "Minnesota Timberwolves",
-     "venue": "H",
-     "points_for": 104,
-     "points_against": 113,
-     "result": "L",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T18:00:00.000Z",
-     "home": "Washington Wizards",
-     "away": "Portland Trail Blazers",
-     "model": {
-      "home": 0.2999,
-      "away": 0.7001
-     },
-     "spread": -6.3758
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-28T00:00:00.000Z",
      "home": "Detroit Pistons",
      "away": "Portland Trail Blazers",
      "model": {
-      "home": 0.6134,
-      "away": 0.3866
+      "home": 0.6358,
+      "away": 0.3642
      },
-     "spread": 3.4725
+     "spread": 4.1898
     },
     {
      "date": "2026-12-29",
@@ -5194,10 +5223,10 @@
      "home": "Portland Trail Blazers",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.7406,
-      "away": 0.2594
+      "home": 0.7185,
+      "away": 0.2815
      },
-     "spread": 7.8912
+     "spread": 7.0485
     },
     {
      "date": "2027-01-02",
@@ -5205,10 +5234,10 @@
      "home": "Portland Trail Blazers",
      "away": "Boston Celtics",
      "model": {
-      "home": 0.3754,
-      "away": 0.6246
+      "home": 0.3536,
+      "away": 0.6464
      },
-     "spread": -3.8276
+     "spread": -4.5379
     },
     {
      "date": "2027-01-04",
@@ -5216,10 +5245,21 @@
      "home": "Portland Trail Blazers",
      "away": "New York Knicks",
      "model": {
-      "home": 0.5565,
-      "away": 0.4435
+      "home": 0.533,
+      "away": 0.467
      },
-     "spread": 1.7084
+     "spread": 0.9945
+    },
+    {
+     "date": "2027-01-06",
+     "tipoff": "2027-01-07T01:00:00.000Z",
+     "home": "New Orleans Pelicans",
+     "away": "Portland Trail Blazers",
+     "model": {
+      "home": 0.335,
+      "away": 0.665
+     },
+     "spread": -5.1553
     }
    ],
    "injuries": [
@@ -5378,10 +5418,10 @@
      "home": "Sacramento Kings",
      "away": "Utah Jazz",
      "model": {
-      "home": 0.4722,
-      "away": 0.5278
+      "home": 0.478,
+      "away": 0.522
      },
-     "spread": -0.836
+     "spread": -0.6617
     },
     {
      "date": "2026-12-29",
@@ -5389,10 +5429,10 @@
      "home": "Sacramento Kings",
      "away": "Philadelphia 76ers",
      "model": {
-      "home": 0.2314,
-      "away": 0.7686
+      "home": 0.2312,
+      "away": 0.7688
      },
-     "spread": -9.0264
+     "spread": -9.0346
     },
     {
      "date": "2026-12-31",
@@ -5400,10 +5440,10 @@
      "home": "Sacramento Kings",
      "away": "Brooklyn Nets",
      "model": {
-      "home": 0.38,
-      "away": 0.62
+      "home": 0.3756,
+      "away": 0.6244
      },
-     "spread": -3.6803
+     "spread": -3.8213
     },
     {
      "date": "2027-01-02",
@@ -5414,7 +5454,7 @@
       "home": 0.8417,
       "away": 0.1583
      },
-     "spread": 12.564
+     "spread": 12.5635
     },
     {
      "date": "2027-01-03",
@@ -5422,10 +5462,10 @@
      "home": "Oklahoma City Thunder",
      "away": "Sacramento Kings",
      "model": {
-      "home": 0.8806,
-      "away": 0.1194
+      "home": 0.8807,
+      "away": 0.1193
      },
-     "spread": 15.0298
+     "spread": 15.0317
     }
    ],
    "injuries": [
@@ -5448,10 +5488,10 @@
     {
      "player": "Leaky Black",
      "position": "F",
-     "status": "Day-To-Day",
+     "status": "Out",
      "injury": "Ankle",
-     "return_date": "2026-12-27",
-     "comment": "Black (ankle) is listed as out for Wednesday's game against Dallas."
+     "return_date": "2026-12-29",
+     "comment": "Black (ankle) won't play in Sunday's game against the Jazz."
     }
    ]
   },
@@ -5584,10 +5624,10 @@
      "home": "San Antonio Spurs",
      "away": "Atlanta Hawks",
      "model": {
-      "home": 0.7782,
-      "away": 0.2218
+      "home": 0.788,
+      "away": 0.212
      },
-     "spread": 9.4415
+     "spread": 9.8715
     },
     {
      "date": "2026-12-29",
@@ -5595,10 +5635,10 @@
      "home": "Memphis Grizzlies",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.3362,
-      "away": 0.6638
+      "home": 0.3363,
+      "away": 0.6637
      },
-     "spread": -5.1173
+     "spread": -5.1109
     },
     {
      "date": "2026-12-31",
@@ -5606,10 +5646,10 @@
      "home": "Charlotte Hornets",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.2335,
-      "away": 0.7665
+      "home": 0.2446,
+      "away": 0.7554
      },
-     "spread": -8.94
+     "spread": -8.4801
     },
     {
      "date": "2027-01-01",
@@ -5617,10 +5657,10 @@
      "home": "Washington Wizards",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.1683,
-      "away": 0.8317
+      "home": 0.1823,
+      "away": 0.8177
      },
-     "spread": -12.0156
+     "spread": -11.2863
     },
     {
      "date": "2027-01-03",
@@ -5628,10 +5668,10 @@
      "home": "Minnesota Timberwolves",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.3437,
-      "away": 0.6563
+      "home": 0.3434,
+      "away": 0.6566
      },
-     "spread": -4.8661
+     "spread": -4.873
     }
    ],
    "injuries": [
@@ -5666,6 +5706,14 @@
      "injury": "Lower Leg",
      "return_date": "2026-12-27",
      "comment": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns."
+    },
+    {
+     "player": "Victor Wembanyama",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Ankle",
+     "return_date": "2026-12-27",
+     "comment": "Wembanyama (ankle) is listed as doubtful for Sunday's game against the Hawks, NBA reporter Matthew Tynan reports."
     }
    ]
   },
@@ -5809,10 +5857,10 @@
      "home": "Toronto Raptors",
      "away": "New Orleans Pelicans",
      "model": {
-      "home": 0.7073,
-      "away": 0.2927
+      "home": 0.7115,
+      "away": 0.2885
      },
-     "spread": 6.6351
+     "spread": 6.7887
     },
     {
      "date": "2026-12-30",
@@ -5820,10 +5868,10 @@
      "home": "Toronto Raptors",
      "away": "Washington Wizards",
      "model": {
-      "home": 0.7035,
-      "away": 0.2965
+      "home": 0.6838,
+      "away": 0.3162
      },
-     "spread": 6.4974
+     "spread": 5.8
     },
     {
      "date": "2027-01-01",
@@ -5831,10 +5879,10 @@
      "home": "Toronto Raptors",
      "away": "LA Clippers",
      "model": {
-      "home": 0.7574,
-      "away": 0.2426
+      "home": 0.7578,
+      "away": 0.2422
      },
-     "spread": 8.5596
+     "spread": 8.5796
     },
     {
      "date": "2027-01-03",
@@ -5842,20 +5890,20 @@
      "home": "Toronto Raptors",
      "away": "Los Angeles Lakers",
      "model": {
-      "home": 0.4364,
-      "away": 0.5636
+      "home": 0.4374,
+      "away": 0.5626
      },
-     "spread": -1.9222
+     "spread": -1.8919
     }
    ],
    "injuries": [
     {
-     "player": "Jakob Poeltl",
-     "position": "C",
+     "player": "Jamison Battle",
+     "position": "F",
      "status": "Out",
-     "injury": "Oblique",
-     "return_date": "2026-12-26",
-     "comment": "Poeltl (oblique) is questionable for Saturday's game against Orlando."
+     "injury": "Ankle",
+     "return_date": "2026-12-28",
+     "comment": "Battle (ankle) has been ruled out for Saturday's game against Orlando, Vivek Jacob of the Raptors' official site reports."
     },
     {
      "player": "Kawhi Leonard",
@@ -5880,48 +5928,49 @@
      "injury": "Ankle",
      "return_date": "2026-12-28",
      "comment": "Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
-    },
-    {
-     "player": "Jamison Battle",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Ankle",
-     "return_date": "2026-12-26",
-     "comment": "Battle (ankle) is considered questionable for Saturday's game against the Magic."
     }
    ]
   },
   "Utah Jazz": {
    "name": "Utah Jazz",
-   "elo": 1388.0,
+   "elo": 1383.4,
    "rank_elo": 25,
    "stats": {
-    "played": 31,
+    "played": 32,
     "wins": 8,
-    "losses": 23,
-    "points_for": 111.35,
-    "points_against": 117.32,
+    "losses": 24,
+    "points_for": 111.44,
+    "points_against": 117.34,
     "home": [
      3,
-     12
+     13
     ],
     "away": [
      5,
      11
     ],
     "last10": [
-     4,
-     6
+     3,
+     7
     ]
    },
    "form": [
-    "W",
     "L",
+    "W",
     "L",
     "L",
     "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Indiana Pacers",
+     "venue": "H",
+     "points_for": 114,
+     "points_against": 118,
+     "result": "L",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "New York Knicks",
@@ -6002,39 +6051,19 @@
      "points_against": 118,
      "result": "L",
      "postseason": false
-    },
-    {
-     "date": "2026-12-01",
-     "opponent": "Golden State Warriors",
-     "venue": "A",
-     "points_for": 114,
-     "points_against": 110,
-     "result": "W",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T22:00:00.000Z",
-     "home": "Utah Jazz",
-     "away": "Indiana Pacers",
-     "model": {
-      "home": 0.3794,
-      "away": 0.6206
-     },
-     "spread": -3.6996
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-27T23:00:00.000Z",
      "home": "Sacramento Kings",
      "away": "Utah Jazz",
      "model": {
-      "home": 0.4722,
-      "away": 0.5278
+      "home": 0.478,
+      "away": 0.522
      },
-     "spread": -0.836
+     "spread": -0.6617
     },
     {
      "date": "2026-12-30",
@@ -6042,10 +6071,10 @@
      "home": "Utah Jazz",
      "away": "New York Knicks",
      "model": {
-      "home": 0.3251,
-      "away": 0.6749
+      "home": 0.3198,
+      "away": 0.6802
      },
-     "spread": -5.4943
+     "spread": -5.6759
     },
     {
      "date": "2027-01-01",
@@ -6053,10 +6082,10 @@
      "home": "Utah Jazz",
      "away": "Boston Celtics",
      "model": {
-      "home": 0.1652,
-      "away": 0.8348
+      "home": 0.1619,
+      "away": 0.8381
      },
-     "spread": -12.1818
+     "spread": -12.3639
     },
     {
      "date": "2027-01-02",
@@ -6064,10 +6093,21 @@
      "home": "Oklahoma City Thunder",
      "away": "Utah Jazz",
      "model": {
-      "home": 0.8347,
-      "away": 0.1653
+      "home": 0.8379,
+      "away": 0.1621
      },
-     "spread": 12.1791
+     "spread": 12.3543
+    },
+    {
+     "date": "2027-01-04",
+     "tipoff": "2027-01-05T02:00:00.000Z",
+     "home": "Utah Jazz",
+     "away": "Brooklyn Nets",
+     "model": {
+      "home": 0.5172,
+      "away": 0.4828
+     },
+     "spread": 0.5161
     }
    ],
    "injuries": [
@@ -6076,8 +6116,8 @@
      "position": "G",
      "status": "Out",
      "injury": "Groin",
-     "return_date": "2026-12-30",
-     "comment": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
+     "return_date": "2027-01-04",
+     "comment": "Peterson (adductor) will be re-evaluated in one week."
     },
     {
      "player": "Josh Green",
@@ -6085,38 +6125,30 @@
      "status": "Out",
      "injury": "Ankle",
      "return_date": "2026-12-30",
-     "comment": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune."
+     "comment": "Green (ankle) was cleared to return to practice Saturday."
     },
     {
      "player": "Jusuf Nurkic",
      "position": "C",
-     "status": "Day-To-Day",
+     "status": "Out",
      "injury": "Foot",
-     "return_date": "2026-12-26",
-     "comment": "Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury."
-    },
-    {
-     "player": "Lauri Markkanen",
-     "position": "F",
-     "status": "Day-To-Day",
-     "injury": "Calf",
-     "return_date": "2026-12-26",
-     "comment": "Markkanen (calf) is listed as questionable for Saturday's game versus Indiana."
+     "return_date": "2026-12-27",
+     "comment": "Nurkic (foot) has been ruled out for Saturday's game against the Pacers."
     }
    ]
   },
   "Washington Wizards": {
    "name": "Washington Wizards",
-   "elo": 1355.0,
-   "rank_elo": 27,
+   "elo": 1371.1,
+   "rank_elo": 26,
    "stats": {
-    "played": 31,
-    "wins": 11,
+    "played": 32,
+    "wins": 12,
     "losses": 20,
-    "points_for": 108.9,
-    "points_against": 115.06,
+    "points_for": 109.34,
+    "points_against": 115.0,
     "home": [
-     6,
+     7,
      9
     ],
     "away": [
@@ -6124,18 +6156,27 @@
      11
     ],
     "last10": [
-     4,
-     6
+     5,
+     5
     ]
    },
    "form": [
-    "L",
     "W",
     "L",
     "W",
-    "L"
+    "L",
+    "W"
    ],
    "recent": [
+    {
+     "date": "2026-12-26",
+     "opponent": "Portland Trail Blazers",
+     "venue": "H",
+     "points_for": 123,
+     "points_against": 113,
+     "result": "W",
+     "postseason": false
+    },
     {
      "date": "2026-12-23",
      "opponent": "Cleveland Cavaliers",
@@ -6216,39 +6257,19 @@
      "points_against": 112,
      "result": "W",
      "postseason": false
-    },
-    {
-     "date": "2026-12-03",
-     "opponent": "Miami Heat",
-     "venue": "A",
-     "points_for": 121,
-     "points_against": 125,
-     "result": "L",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-26",
-     "tipoff": "2026-12-26T18:00:00.000Z",
-     "home": "Washington Wizards",
-     "away": "Portland Trail Blazers",
-     "model": {
-      "home": 0.2999,
-      "away": 0.7001
-     },
-     "spread": -6.3758
-    },
     {
      "date": "2026-12-27",
      "tipoff": "2026-12-27T23:00:00.000Z",
      "home": "Cleveland Cavaliers",
      "away": "Washington Wizards",
      "model": {
-      "home": 0.7999,
-      "away": 0.2001
+      "home": 0.7846,
+      "away": 0.2154
      },
-     "spread": 10.4206
+     "spread": 9.7209
     },
     {
      "date": "2026-12-30",
@@ -6256,10 +6277,10 @@
      "home": "Toronto Raptors",
      "away": "Washington Wizards",
      "model": {
-      "home": 0.7035,
-      "away": 0.2965
+      "home": 0.6838,
+      "away": 0.3162
      },
-     "spread": 6.4974
+     "spread": 5.8
     },
     {
      "date": "2027-01-01",
@@ -6267,10 +6288,10 @@
      "home": "Washington Wizards",
      "away": "San Antonio Spurs",
      "model": {
-      "home": 0.1683,
-      "away": 0.8317
+      "home": 0.1823,
+      "away": 0.8177
      },
-     "spread": -12.0156
+     "spread": -11.2863
     },
     {
      "date": "2027-01-03",
@@ -6278,21 +6299,24 @@
      "home": "Washington Wizards",
      "away": "LA Clippers",
      "model": {
-      "home": 0.5598,
-      "away": 0.4402
+      "home": 0.5831,
+      "away": 0.4169
      },
-     "spread": 1.8074
+     "spread": 2.5217
+    },
+    {
+     "date": "2027-01-05",
+     "tipoff": "2027-01-06T00:00:00.000Z",
+     "home": "Washington Wizards",
+     "away": "Los Angeles Lakers",
+     "model": {
+      "home": 0.2543,
+      "away": 0.7457
+     },
+     "spread": -8.0907
     }
    ],
    "injuries": [
-    {
-     "player": "Anthony Davis",
-     "position": "F",
-     "status": "Out",
-     "injury": "Back",
-     "return_date": "2026-12-27",
-     "comment": "Davis (back) has been ruled out for Saturday's game against the Trail Blazers."
-    },
     {
      "player": "Jamir Watkins",
      "position": "G",
@@ -6310,20 +6334,28 @@
      "comment": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
     },
     {
-     "player": "Kyshawn George",
-     "position": "F",
-     "status": "Out",
-     "injury": "Groin",
-     "return_date": "2026-12-27",
-     "comment": "George (groin) has been ruled out for Saturday's game against Portland."
-    },
-    {
      "player": "Tristan Vukcevic",
      "position": "F",
      "status": "Out",
      "injury": "Hip",
      "return_date": "2026-12-27",
      "comment": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
+    },
+    {
+     "player": "Anthony Davis",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Back",
+     "return_date": "2026-12-27",
+     "comment": "Davis (back) has been ruled out for Saturday's game against the Trail Blazers."
+    },
+    {
+     "player": "Kyshawn George",
+     "position": "F",
+     "status": "Day-To-Day",
+     "injury": "Groin",
+     "return_date": "2026-12-27",
+     "comment": "George (groin) has been ruled out for Saturday's game against Portland."
     }
    ]
   }
@@ -6643,168 +6675,203 @@
     "Utah Jazz": 1369.0,
     "Washington Wizards": 1344.7
    }
+  },
+  {
+   "date": "2026-12-26",
+   "teams": {
+    "Atlanta Hawks": 1570.5,
+    "Boston Celtics": 1705.6,
+    "Brooklyn Nets": 1404.2,
+    "Charlotte Hornets": 1463.7,
+    "Chicago Bulls": 1492.4,
+    "Cleveland Cavaliers": 1505.7,
+    "Dallas Mavericks": 1546.6,
+    "Denver Nuggets": 1568.4,
+    "Detroit Pistons": 1570.2,
+    "Golden State Warriors": 1458.0,
+    "Houston Rockets": 1667.9,
+    "Indiana Pacers": 1504.8,
+    "LA Clippers": 1357.2,
+    "Los Angeles Lakers": 1604.0,
+    "Memphis Grizzlies": 1561.6,
+    "Miami Heat": 1541.0,
+    "Milwaukee Bucks": 1303.3,
+    "Minnesota Timberwolves": 1602.3,
+    "New Orleans Pelicans": 1343.1,
+    "New York Knicks": 1545.3,
+    "Oklahoma City Thunder": 1559.2,
+    "Orlando Magic": 1513.1,
+    "Philadelphia 76ers": 1535.1,
+    "Phoenix Suns": 1518.5,
+    "Portland Trail Blazers": 1533.3,
+    "Sacramento Kings": 1286.4,
+    "San Antonio Spurs": 1709.3,
+    "Toronto Raptors": 1456.5,
+    "Utah Jazz": 1388.0,
+    "Washington Wizards": 1355.0
+   }
   }
  ],
  "pairs": {
   "Atlanta Hawks|Boston Celtics": [
-   0.3539,
-   0.6461,
-   -4.5258
+   0.3395,
+   0.6605,
+   -5.0033
   ],
   "Atlanta Hawks|Brooklyn Nets": [
-   0.7869,
-   0.2131,
-   9.8245
+   0.772,
+   0.228,
+   9.1704
   ],
   "Atlanta Hawks|Charlotte Hornets": [
-   0.7171,
-   0.2829,
-   6.9942
+   0.6906,
+   0.3094,
+   6.0392
   ],
   "Atlanta Hawks|Chicago Bulls": [
-   0.6788,
-   0.3212,
-   5.6255
+   0.6648,
+   0.3352,
+   5.148
   ],
   "Atlanta Hawks|Cleveland Cavaliers": [
-   0.6601,
-   0.3399,
-   4.9925
+   0.6457,
+   0.3543,
+   4.515
   ],
   "Atlanta Hawks|Dallas Mavericks": [
-   0.5999,
-   0.4001,
-   3.0447
+   0.5845,
+   0.4155,
+   2.5672
   ],
   "Atlanta Hawks|Denver Nuggets": [
-   0.5663,
-   0.4337,
-   2.0049
+   0.5506,
+   0.4494,
+   1.5274
   ],
   "Atlanta Hawks|Detroit Pistons": [
-   0.5634,
-   0.4366,
-   1.9188
+   0.5478,
+   0.4522,
+   1.4413
   ],
   "Atlanta Hawks|Golden State Warriors": [
-   0.7243,
-   0.2757,
-   7.2644
+   0.7115,
+   0.2885,
+   6.7869
   ],
   "Atlanta Hawks|Houston Rockets": [
-   0.4102,
-   0.5898,
-   -2.7295
+   0.395,
+   0.605,
+   -3.207
   ],
   "Atlanta Hawks|Indiana Pacers": [
-   0.6614,
-   0.3386,
-   5.0352
+   0.6403,
+   0.3597,
+   4.3357
   ],
   "Atlanta Hawks|LA Clippers": [
-   0.8326,
-   0.1674,
-   12.0641
+   0.8236,
+   0.1764,
+   11.5866
   ],
   "Atlanta Hawks|Los Angeles Lakers": [
-   0.5104,
-   0.4896,
-   0.3125
+   0.4945,
+   0.5055,
+   -0.165
   ],
   "Atlanta Hawks|Memphis Grizzlies": [
-   0.5769,
-   0.4231,
-   2.3305
+   0.5613,
+   0.4387,
+   1.853
   ],
   "Atlanta Hawks|Miami Heat": [
-   0.6084,
-   0.3916,
-   3.3129
+   0.5932,
+   0.4068,
+   2.8354
   ],
   "Atlanta Hawks|Milwaukee Bucks": [
-   0.8749,
-   0.1251,
-   14.6293
+   0.8678,
+   0.1322,
+   14.1518
   ],
   "Atlanta Hawks|Minnesota Timberwolves": [
-   0.513,
-   0.487,
-   0.3907
+   0.4971,
+   0.5029,
+   -0.0868
   ],
   "Atlanta Hawks|New Orleans Pelicans": [
-   0.8446,
-   0.1554,
-   12.7332
+   0.8393,
+   0.1607,
+   12.4323
   ],
   "Atlanta Hawks|New York Knicks": [
-   0.6019,
-   0.3981,
-   3.1076
+   0.5866,
+   0.4134,
+   2.6301
   ],
   "Atlanta Hawks|Oklahoma City Thunder": [
-   0.5806,
-   0.4194,
-   2.446
+   0.5651,
+   0.4349,
+   1.9685
   ],
   "Atlanta Hawks|Orlando Magic": [
-   0.6495,
-   0.3505,
-   4.64
+   0.6349,
+   0.3651,
+   4.1624
   ],
   "Atlanta Hawks|Philadelphia 76ers": [
-   0.6172,
-   0.3828,
-   3.5934
+   0.6021,
+   0.3979,
+   3.1159
   ],
   "Atlanta Hawks|Phoenix Suns": [
-   0.6417,
-   0.3583,
-   4.3836
+   0.627,
+   0.373,
+   3.906
   ],
   "Atlanta Hawks|Portland Trail Blazers": [
-   0.6199,
-   0.3801,
-   3.6768
+   0.6288,
+   0.3712,
+   3.9651
   ],
   "Atlanta Hawks|Sacramento Kings": [
-   0.8862,
-   0.1138,
-   15.4345
+   0.8796,
+   0.1204,
+   14.957
   ],
   "Atlanta Hawks|San Antonio Spurs": [
-   0.3485,
-   0.6515,
-   -4.7048
+   0.3342,
+   0.6658,
+   -5.1823
   ],
   "Atlanta Hawks|Toronto Raptors": [
-   0.7261,
-   0.2739,
-   7.3326
+   0.7133,
+   0.2867,
+   6.8551
   ],
   "Atlanta Hawks|Utah Jazz": [
-   0.8036,
-   0.1964,
-   10.5957
+   0.7982,
+   0.2018,
+   10.3403
   ],
   "Atlanta Hawks|Washington Wizards": [
-   0.8345,
-   0.1655,
-   12.1662
+   0.8104,
+   0.1896,
+   10.9229
   ],
   "Boston Celtics|Atlanta Hawks": [
-   0.7518,
-   0.2482,
-   8.3353
+   0.7635,
+   0.2365,
+   8.8128
   ],
   "Boston Celtics|Brooklyn Nets": [
-   0.8967,
-   0.1033,
-   16.2551
+   0.8945,
+   0.1055,
+   16.0785
   ],
   "Boston Celtics|Charlotte Hornets": [
-   0.8563,
-   0.1437,
-   13.4247
+   0.8483,
+   0.1517,
+   12.9472
   ],
   "Boston Celtics|Chicago Bulls": [
    0.8325,
@@ -6842,9 +6909,9 @@
    3.7011
   ],
   "Boston Celtics|Indiana Pacers": [
-   0.8212,
-   0.1788,
-   11.4657
+   0.8168,
+   0.1832,
+   11.2437
   ],
   "Boston Celtics|LA Clippers": [
    0.9212,
@@ -6877,9 +6944,9 @@
    6.8212
   ],
   "Boston Celtics|New Orleans Pelicans": [
-   0.9275,
-   0.0725,
-   19.1638
+   0.929,
+   0.071,
+   19.3404
   ],
   "Boston Celtics|New York Knicks": [
    0.7805,
@@ -6907,9 +6974,9 @@
    10.8141
   ],
   "Boston Celtics|Portland Trail Blazers": [
-   0.7932,
-   0.2068,
-   10.1074
+   0.8094,
+   0.1906,
+   10.8731
   ],
   "Boston Celtics|Sacramento Kings": [
    0.9482,
@@ -6927,309 +6994,309 @@
    13.7632
   ],
   "Boston Celtics|Utah Jazz": [
-   0.9059,
-   0.0941,
-   17.0263
+   0.9083,
+   0.0917,
+   17.2483
   ],
   "Boston Celtics|Washington Wizards": [
-   0.9222,
-   0.0778,
-   18.5967
+   0.9146,
+   0.0854,
+   17.8309
   ],
   "Brooklyn Nets|Atlanta Hawks": [
-   0.3101,
-   0.6899,
-   -6.015
+   0.329,
+   0.671,
+   -5.3609
   ],
   "Brooklyn Nets|Boston Celtics": [
-   0.1604,
-   0.8396,
-   -12.4455
+   0.1636,
+   0.8364,
+   -12.2689
   ],
   "Brooklyn Nets|Charlotte Hornets": [
-   0.4693,
-   0.5307,
-   -0.9256
+   0.4593,
+   0.5407,
+   -1.2265
   ],
   "Brooklyn Nets|Chicago Bulls": [
-   0.4243,
-   0.5757,
-   -2.2943
+   0.4301,
+   0.5699,
+   -2.1177
   ],
   "Brooklyn Nets|Cleveland Cavaliers": [
-   0.4039,
-   0.5961,
-   -2.9273
+   0.4096,
+   0.5904,
+   -2.7507
   ],
   "Brooklyn Nets|Dallas Mavericks": [
-   0.3434,
-   0.6566,
-   -4.8751
-  ],
-  "Brooklyn Nets|Denver Nuggets": [
-   0.3129,
-   0.6871,
-   -5.9149
-  ],
-  "Brooklyn Nets|Detroit Pistons": [
-   0.3105,
-   0.6895,
-   -6.001
-  ],
-  "Brooklyn Nets|Golden State Warriors": [
-   0.4782,
-   0.5218,
-   -0.6554
-  ],
-  "Brooklyn Nets|Houston Rockets": [
-   0.1953,
-   0.8047,
-   -10.6492
-  ],
-  "Brooklyn Nets|Indiana Pacers": [
-   0.4053,
-   0.5947,
-   -2.8846
-  ],
-  "Brooklyn Nets|LA Clippers": [
-   0.6344,
-   0.3656,
-   4.1444
-  ],
-  "Brooklyn Nets|Los Angeles Lakers": [
-   0.2667,
-   0.7333,
-   -7.6073
-  ],
-  "Brooklyn Nets|Memphis Grizzlies": [
-   0.3223,
-   0.6777,
-   -5.5892
-  ],
-  "Brooklyn Nets|Miami Heat": [
-   0.3515,
-   0.6485,
-   -4.6069
-  ],
-  "Brooklyn Nets|Milwaukee Bucks": [
-   0.7093,
-   0.2907,
-   6.7096
-  ],
-  "Brooklyn Nets|Minnesota Timberwolves": [
-   0.2687,
-   0.7313,
-   -7.5291
-  ],
-  "Brooklyn Nets|New Orleans Pelicans": [
-   0.6548,
-   0.3452,
-   4.8135
-  ],
-  "Brooklyn Nets|New York Knicks": [
-   0.3453,
-   0.6547,
-   -4.8121
-  ],
-  "Brooklyn Nets|Oklahoma City Thunder": [
-   0.3257,
-   0.6743,
-   -5.4737
-  ],
-  "Brooklyn Nets|Orlando Magic": [
-   0.3927,
-   0.6073,
-   -3.2798
-  ],
-  "Brooklyn Nets|Philadelphia 76ers": [
-   0.36,
-   0.64,
-   -4.3263
-  ],
-  "Brooklyn Nets|Phoenix Suns": [
-   0.3846,
-   0.6154,
-   -3.5362
-  ],
-  "Brooklyn Nets|Portland Trail Blazers": [
-   0.3626,
-   0.6374,
-   -4.2429
-  ],
-  "Brooklyn Nets|Sacramento Kings": [
-   0.7309,
-   0.2691,
-   7.5148
-  ],
-  "Brooklyn Nets|San Antonio Spurs": [
-   0.1573,
-   0.8427,
-   -12.6246
-  ],
-  "Brooklyn Nets|Toronto Raptors": [
-   0.4805,
-   0.5195,
-   -0.5871
-  ],
-  "Brooklyn Nets|Utah Jazz": [
-   0.588,
-   0.412,
-   2.676
-  ],
-  "Brooklyn Nets|Washington Wizards": [
-   0.6375,
-   0.3625,
-   4.2464
-  ],
-  "Charlotte Hornets|Atlanta Hawks": [
-   0.3957,
-   0.6043,
-   -3.1847
-  ],
-  "Charlotte Hornets|Boston Celtics": [
-   0.2178,
-   0.7822,
-   -9.6152
-  ],
-  "Charlotte Hornets|Brooklyn Nets": [
-   0.6524,
-   0.3476,
-   4.7351
-  ],
-  "Charlotte Hornets|Chicago Bulls": [
-   0.5178,
-   0.4822,
-   0.536
-  ],
-  "Charlotte Hornets|Cleveland Cavaliers": [
-   0.4968,
-   0.5032,
-   -0.0969
-  ],
-  "Charlotte Hornets|Dallas Mavericks": [
-   0.4324,
-   0.5676,
-   -2.0447
-  ],
-  "Charlotte Hornets|Denver Nuggets": [
-   0.3989,
-   0.6011,
-   -3.0846
-  ],
-  "Charlotte Hornets|Detroit Pistons": [
-   0.3961,
-   0.6039,
-   -3.1707
-  ],
-  "Charlotte Hornets|Golden State Warriors": [
-   0.5718,
-   0.4282,
-   2.175
-  ],
-  "Charlotte Hornets|Houston Rockets": [
-   0.2612,
-   0.7388,
-   -7.8189
-  ],
-  "Charlotte Hornets|Indiana Pacers": [
-   0.4982,
-   0.5018,
-   -0.0542
-  ],
-  "Charlotte Hornets|LA Clippers": [
-   0.7166,
-   0.2834,
-   6.9747
-  ],
-  "Charlotte Hornets|Los Angeles Lakers": [
-   0.3463,
-   0.6537,
-   -4.7769
-  ],
-  "Charlotte Hornets|Memphis Grizzlies": [
-   0.4093,
-   0.5907,
-   -2.7589
-  ],
-  "Charlotte Hornets|Miami Heat": [
-   0.4412,
-   0.5588,
-   -1.7766
-  ],
-  "Charlotte Hornets|Milwaukee Bucks": [
-   0.7805,
-   0.2195,
-   9.5399
-  ],
-  "Charlotte Hornets|Minnesota Timberwolves": [
    0.3487,
    0.6513,
-   -4.6988
+   -4.6985
+  ],
+  "Brooklyn Nets|Denver Nuggets": [
+   0.318,
+   0.682,
+   -5.7383
+  ],
+  "Brooklyn Nets|Detroit Pistons": [
+   0.3155,
+   0.6845,
+   -5.8244
+  ],
+  "Brooklyn Nets|Golden State Warriors": [
+   0.4841,
+   0.5159,
+   -0.4788
+  ],
+  "Brooklyn Nets|Houston Rockets": [
+   0.199,
+   0.801,
+   -10.4726
+  ],
+  "Brooklyn Nets|Indiana Pacers": [
+   0.4038,
+   0.5962,
+   -2.93
+  ],
+  "Brooklyn Nets|LA Clippers": [
+   0.6398,
+   0.3602,
+   4.321
+  ],
+  "Brooklyn Nets|Los Angeles Lakers": [
+   0.2713,
+   0.7287,
+   -7.4307
+  ],
+  "Brooklyn Nets|Memphis Grizzlies": [
+   0.3274,
+   0.6726,
+   -5.4126
+  ],
+  "Brooklyn Nets|Miami Heat": [
+   0.3568,
+   0.6432,
+   -4.4303
+  ],
+  "Brooklyn Nets|Milwaukee Bucks": [
+   0.7142,
+   0.2858,
+   6.8862
+  ],
+  "Brooklyn Nets|Minnesota Timberwolves": [
+   0.2734,
+   0.7266,
+   -7.3525
+  ],
+  "Brooklyn Nets|New Orleans Pelicans": [
+   0.6653,
+   0.3347,
+   5.1667
+  ],
+  "Brooklyn Nets|New York Knicks": [
+   0.3506,
+   0.6494,
+   -4.6355
+  ],
+  "Brooklyn Nets|Oklahoma City Thunder": [
+   0.3308,
+   0.6692,
+   -5.2971
+  ],
+  "Brooklyn Nets|Orlando Magic": [
+   0.3983,
+   0.6017,
+   -3.1032
+  ],
+  "Brooklyn Nets|Philadelphia 76ers": [
+   0.3654,
+   0.6346,
+   -4.1497
+  ],
+  "Brooklyn Nets|Phoenix Suns": [
+   0.3901,
+   0.6099,
+   -3.3596
+  ],
+  "Brooklyn Nets|Portland Trail Blazers": [
+   0.392,
+   0.608,
+   -3.3006
+  ],
+  "Brooklyn Nets|Sacramento Kings": [
+   0.7355,
+   0.2645,
+   7.6914
+  ],
+  "Brooklyn Nets|San Antonio Spurs": [
+   0.1604,
+   0.8396,
+   -12.448
+  ],
+  "Brooklyn Nets|Toronto Raptors": [
+   0.4864,
+   0.5136,
+   -0.4105
+  ],
+  "Brooklyn Nets|Utah Jazz": [
+   0.6008,
+   0.3992,
+   3.0746
+  ],
+  "Brooklyn Nets|Washington Wizards": [
+   0.6192,
+   0.3808,
+   3.6572
+  ],
+  "Charlotte Hornets|Atlanta Hawks": [
+   0.4264,
+   0.5736,
+   -2.2297
+  ],
+  "Charlotte Hornets|Boston Celtics": [
+   0.2288,
+   0.7712,
+   -9.1377
+  ],
+  "Charlotte Hornets|Brooklyn Nets": [
+   0.6614,
+   0.3386,
+   5.036
+  ],
+  "Charlotte Hornets|Chicago Bulls": [
+   0.5336,
+   0.4664,
+   1.0135
+  ],
+  "Charlotte Hornets|Cleveland Cavaliers": [
+   0.5126,
+   0.4874,
+   0.3806
+  ],
+  "Charlotte Hornets|Dallas Mavericks": [
+   0.4481,
+   0.5519,
+   -1.5672
+  ],
+  "Charlotte Hornets|Denver Nuggets": [
+   0.4142,
+   0.5858,
+   -2.607
+  ],
+  "Charlotte Hornets|Detroit Pistons": [
+   0.4114,
+   0.5886,
+   -2.6932
+  ],
+  "Charlotte Hornets|Golden State Warriors": [
+   0.5873,
+   0.4127,
+   2.6525
+  ],
+  "Charlotte Hornets|Houston Rockets": [
+   0.2736,
+   0.7264,
+   -7.3414
+  ],
+  "Charlotte Hornets|Indiana Pacers": [
+   0.5067,
+   0.4933,
+   0.2012
+  ],
+  "Charlotte Hornets|LA Clippers": [
+   0.7293,
+   0.2707,
+   7.4522
+  ],
+  "Charlotte Hornets|Los Angeles Lakers": [
+   0.3608,
+   0.6392,
+   -4.2994
+  ],
+  "Charlotte Hornets|Memphis Grizzlies": [
+   0.4247,
+   0.5753,
+   -2.2814
+  ],
+  "Charlotte Hornets|Miami Heat": [
+   0.4569,
+   0.5431,
+   -1.2991
+  ],
+  "Charlotte Hornets|Milwaukee Bucks": [
+   0.7912,
+   0.2088,
+   10.0174
+  ],
+  "Charlotte Hornets|Minnesota Timberwolves": [
+   0.3632,
+   0.6368,
+   -4.2212
   ],
   "Charlotte Hornets|New Orleans Pelicans": [
-   0.7343,
-   0.2657,
-   7.6438
+   0.7509,
+   0.2491,
+   8.2979
   ],
   "Charlotte Hornets|New York Knicks": [
-   0.4345,
-   0.5655,
-   -1.9818
+   0.4502,
+   0.5498,
+   -1.5043
   ],
   "Charlotte Hornets|Oklahoma City Thunder": [
-   0.413,
-   0.587,
-   -2.6434
+   0.4285,
+   0.5715,
+   -2.1659
   ],
   "Charlotte Hornets|Orlando Magic": [
-   0.4851,
-   0.5149,
-   -0.4495
+   0.5009,
+   0.4991,
+   0.028
   ],
   "Charlotte Hornets|Philadelphia 76ers": [
-   0.4504,
-   0.5496,
-   -1.496
+   0.4662,
+   0.5338,
+   -1.0185
   ],
   "Charlotte Hornets|Phoenix Suns": [
-   0.4766,
-   0.5234,
-   -0.7059
+   0.4924,
+   0.5076,
+   -0.2284
   ],
   "Charlotte Hornets|Portland Trail Blazers": [
-   0.4532,
-   0.5468,
-   -1.4126
+   0.4944,
+   0.5056,
+   -0.1693
   ],
   "Charlotte Hornets|Sacramento Kings": [
-   0.7983,
-   0.2017,
-   10.3451
+   0.8083,
+   0.1917,
+   10.8226
   ],
   "Charlotte Hornets|San Antonio Spurs": [
-   0.2138,
-   0.7862,
-   -9.7942
+   0.2246,
+   0.7754,
+   -9.3167
   ],
   "Charlotte Hornets|Toronto Raptors": [
-   0.574,
-   0.426,
-   2.2432
+   0.5895,
+   0.4105,
+   2.7207
   ],
   "Charlotte Hornets|Utah Jazz": [
-   0.6753,
-   0.3247,
-   5.5063
+   0.6953,
+   0.3047,
+   6.2059
   ],
   "Charlotte Hornets|Washington Wizards": [
-   0.7193,
-   0.2807,
-   7.0767
+   0.7115,
+   0.2885,
+   6.7885
   ],
   "Chicago Bulls|Atlanta Hawks": [
-   0.4399,
-   0.5601,
-   -1.8159
+   0.4556,
+   0.5444,
+   -1.3384
   ],
   "Chicago Bulls|Boston Celtics": [
    0.2504,
@@ -7237,14 +7304,14 @@
    -8.2465
   ],
   "Chicago Bulls|Brooklyn Nets": [
-   0.6925,
-   0.3075,
-   6.1038
+   0.6874,
+   0.3126,
+   5.9272
   ],
   "Chicago Bulls|Charlotte Hornets": [
-   0.6071,
-   0.3929,
-   3.2735
+   0.5919,
+   0.4081,
+   2.796
   ],
   "Chicago Bulls|Cleveland Cavaliers": [
    0.5422,
@@ -7277,9 +7344,9 @@
    -6.4502
   ],
   "Chicago Bulls|Indiana Pacers": [
-   0.5436,
-   0.4564,
-   1.3145
+   0.5363,
+   0.4637,
+   1.0925
   ],
   "Chicago Bulls|LA Clippers": [
    0.752,
@@ -7312,9 +7379,9 @@
    -3.33
   ],
   "Chicago Bulls|New Orleans Pelicans": [
-   0.7682,
-   0.2318,
-   9.0125
+   0.7724,
+   0.2276,
+   9.1891
   ],
   "Chicago Bulls|New York Knicks": [
    0.4796,
@@ -7342,9 +7409,9 @@
    0.6628
   ],
   "Chicago Bulls|Portland Trail Blazers": [
-   0.4985,
-   0.5015,
-   -0.0439
+   0.524,
+   0.476,
+   0.7219
   ],
   "Chicago Bulls|Sacramento Kings": [
    0.826,
@@ -7362,19 +7429,19 @@
    3.6119
   ],
   "Chicago Bulls|Utah Jazz": [
-   0.7139,
-   0.2861,
-   6.875
+   0.7199,
+   0.2801,
+   7.0971
   ],
   "Chicago Bulls|Washington Wizards": [
-   0.7545,
-   0.2455,
-   8.4455
+   0.7352,
+   0.2648,
+   7.6797
   ],
   "Cleveland Cavaliers|Atlanta Hawks": [
-   0.4608,
-   0.5392,
-   -1.183
+   0.4766,
+   0.5234,
+   -0.7055
   ],
   "Cleveland Cavaliers|Boston Celtics": [
    0.2665,
@@ -7382,14 +7449,14 @@
    -7.6135
   ],
   "Cleveland Cavaliers|Brooklyn Nets": [
-   0.7101,
-   0.2899,
-   6.7368
+   0.7052,
+   0.2948,
+   6.5602
   ],
   "Cleveland Cavaliers|Charlotte Hornets": [
-   0.627,
-   0.373,
-   3.9064
+   0.6121,
+   0.3879,
+   3.4289
   ],
   "Cleveland Cavaliers|Chicago Bulls": [
    0.5836,
@@ -7422,9 +7489,9 @@
    -5.8172
   ],
   "Cleveland Cavaliers|Indiana Pacers": [
-   0.5644,
-   0.4356,
-   1.9475
+   0.5571,
+   0.4429,
+   1.7254
   ],
   "Cleveland Cavaliers|LA Clippers": [
    0.7674,
@@ -7457,9 +7524,9 @@
    -2.6971
   ],
   "Cleveland Cavaliers|New Orleans Pelicans": [
-   0.7829,
-   0.2171,
-   9.6455
+   0.7869,
+   0.2131,
+   9.8221
   ],
   "Cleveland Cavaliers|New York Knicks": [
    0.5007,
@@ -7487,9 +7554,9 @@
    1.2958
   ],
   "Cleveland Cavaliers|Portland Trail Blazers": [
-   0.5196,
-   0.4804,
-   0.5891
+   0.5449,
+   0.4551,
+   1.3549
   ],
   "Cleveland Cavaliers|Sacramento Kings": [
    0.8378,
@@ -7507,19 +7574,19 @@
    4.2449
   ],
   "Cleveland Cavaliers|Utah Jazz": [
-   0.7307,
-   0.2693,
-   7.508
+   0.7365,
+   0.2635,
+   7.73
   ],
   "Cleveland Cavaliers|Washington Wizards": [
-   0.7698,
-   0.2302,
-   9.0784
+   0.7513,
+   0.2487,
+   8.3126
   ],
   "Dallas Mavericks|Atlanta Hawks": [
-   0.5254,
-   0.4746,
-   0.7648
+   0.5412,
+   0.4588,
+   1.2423
   ],
   "Dallas Mavericks|Boston Celtics": [
    0.3201,
@@ -7527,14 +7594,14 @@
    -5.6657
   ],
   "Dallas Mavericks|Brooklyn Nets": [
-   0.7604,
-   0.2396,
-   8.6846
+   0.7561,
+   0.2439,
+   8.508
   ],
   "Dallas Mavericks|Charlotte Hornets": [
-   0.6853,
-   0.3147,
-   5.8543
+   0.6715,
+   0.3285,
+   5.3768
   ],
   "Dallas Mavericks|Chicago Bulls": [
    0.6448,
@@ -7567,9 +7634,9 @@
    -3.8694
   ],
   "Dallas Mavericks|Indiana Pacers": [
-   0.6267,
-   0.3733,
-   3.8953
+   0.6197,
+   0.3803,
+   3.6732
   ],
   "Dallas Mavericks|LA Clippers": [
    0.8104,
@@ -7602,9 +7669,9 @@
    -0.7492
   ],
   "Dallas Mavericks|New Orleans Pelicans": [
-   0.8237,
-   0.1763,
-   11.5933
+   0.8271,
+   0.1729,
+   11.7699
   ],
   "Dallas Mavericks|New York Knicks": [
    0.565,
@@ -7632,9 +7699,9 @@
    3.2436
   ],
   "Dallas Mavericks|Portland Trail Blazers": [
-   0.5835,
-   0.4165,
-   2.5369
+   0.6081,
+   0.3919,
+   3.3027
   ],
   "Dallas Mavericks|Sacramento Kings": [
    0.87,
@@ -7652,19 +7719,19 @@
    6.1927
   ],
   "Dallas Mavericks|Utah Jazz": [
-   0.7786,
-   0.2214,
-   9.4558
+   0.7836,
+   0.2164,
+   9.6779
   ],
   "Dallas Mavericks|Washington Wizards": [
-   0.8125,
-   0.1875,
-   11.0262
+   0.7965,
+   0.2035,
+   10.2605
   ],
   "Denver Nuggets|Atlanta Hawks": [
-   0.5597,
-   0.4403,
-   1.8047
+   0.5753,
+   0.4247,
+   2.2822
   ],
   "Denver Nuggets|Boston Celtics": [
    0.3509,
@@ -7672,14 +7739,14 @@
    -4.6259
   ],
   "Denver Nuggets|Brooklyn Nets": [
-   0.7847,
-   0.2153,
-   9.7244
+   0.7807,
+   0.2193,
+   9.5478
   ],
   "Denver Nuggets|Charlotte Hornets": [
-   0.7144,
-   0.2856,
-   6.8941
+   0.7012,
+   0.2988,
+   6.4166
   ],
   "Denver Nuggets|Chicago Bulls": [
    0.6758,
@@ -7712,9 +7779,9 @@
    -2.8296
   ],
   "Denver Nuggets|Indiana Pacers": [
-   0.6584,
-   0.3416,
-   4.9351
+   0.6517,
+   0.3483,
+   4.7131
   ],
   "Denver Nuggets|LA Clippers": [
    0.8307,
@@ -7747,9 +7814,9 @@
    0.2906
   ],
   "Denver Nuggets|New Orleans Pelicans": [
-   0.8429,
-   0.1571,
-   12.6331
+   0.846,
+   0.154,
+   12.8097
   ],
   "Denver Nuggets|New York Knicks": [
    0.5987,
@@ -7777,9 +7844,9 @@
    4.2834
   ],
   "Denver Nuggets|Portland Trail Blazers": [
-   0.6167,
-   0.3833,
-   3.5767
+   0.6405,
+   0.3595,
+   4.3425
   ],
   "Denver Nuggets|Sacramento Kings": [
    0.8848,
@@ -7797,19 +7864,19 @@
    7.2325
   ],
   "Denver Nuggets|Utah Jazz": [
-   0.8015,
-   0.1985,
-   10.4956
+   0.8061,
+   0.1939,
+   10.7177
   ],
   "Denver Nuggets|Washington Wizards": [
-   0.8326,
-   0.1674,
-   12.0661
+   0.818,
+   0.182,
+   11.3003
   ],
   "Detroit Pistons|Atlanta Hawks": [
-   0.5625,
-   0.4375,
-   1.8908
+   0.5781,
+   0.4219,
+   2.3683
   ],
   "Detroit Pistons|Boston Celtics": [
    0.3535,
@@ -7817,14 +7884,14 @@
    -4.5398
   ],
   "Detroit Pistons|Brooklyn Nets": [
-   0.7866,
-   0.2134,
-   9.8105
+   0.7826,
+   0.2174,
+   9.6339
   ],
   "Detroit Pistons|Charlotte Hornets": [
-   0.7167,
-   0.2833,
-   6.9802
+   0.7036,
+   0.2964,
+   6.5027
   ],
   "Detroit Pistons|Chicago Bulls": [
    0.6783,
@@ -7857,9 +7924,9 @@
    -2.7435
   ],
   "Detroit Pistons|Indiana Pacers": [
-   0.661,
-   0.339,
-   5.0212
+   0.6543,
+   0.3457,
+   4.7992
   ],
   "Detroit Pistons|LA Clippers": [
    0.8323,
@@ -7892,9 +7959,9 @@
    0.3767
   ],
   "Detroit Pistons|New Orleans Pelicans": [
-   0.8444,
-   0.1556,
-   12.7192
+   0.8475,
+   0.1525,
+   12.8958
   ],
   "Detroit Pistons|New York Knicks": [
    0.6014,
@@ -7922,9 +7989,9 @@
    4.3696
   ],
   "Detroit Pistons|Portland Trail Blazers": [
-   0.6194,
-   0.3806,
-   3.6628
+   0.6431,
+   0.3569,
+   4.4286
   ],
   "Detroit Pistons|Sacramento Kings": [
    0.886,
@@ -7942,19 +8009,19 @@
    7.3186
   ],
   "Detroit Pistons|Utah Jazz": [
-   0.8033,
-   0.1967,
-   10.5817
+   0.8079,
+   0.1921,
+   10.8038
   ],
   "Detroit Pistons|Washington Wizards": [
-   0.8342,
-   0.1658,
-   12.1522
+   0.8197,
+   0.1803,
+   11.3864
   ],
   "Golden State Warriors|Atlanta Hawks": [
-   0.3871,
-   0.6129,
-   -3.4549
+   0.4023,
+   0.5977,
+   -2.9774
   ],
   "Golden State Warriors|Boston Celtics": [
    0.2117,
@@ -7962,14 +8029,14 @@
    -9.8854
   ],
   "Golden State Warriors|Brooklyn Nets": [
-   0.6442,
-   0.3558,
-   4.4649
+   0.6388,
+   0.3612,
+   4.2883
   ],
   "Golden State Warriors|Charlotte Hornets": [
-   0.5541,
-   0.4459,
-   1.6346
+   0.5384,
+   0.4616,
+   1.1571
   ],
   "Golden State Warriors|Chicago Bulls": [
    0.5088,
@@ -8002,9 +8069,9 @@
    -8.0891
   ],
   "Golden State Warriors|Indiana Pacers": [
-   0.4892,
-   0.5108,
-   -0.3244
+   0.4818,
+   0.5182,
+   -0.5465
   ],
   "Golden State Warriors|LA Clippers": [
    0.7092,
@@ -8037,9 +8104,9 @@
    -4.969
   ],
   "Golden State Warriors|New Orleans Pelicans": [
-   0.7272,
-   0.2728,
-   7.3736
+   0.7318,
+   0.2682,
+   7.5502
   ],
   "Golden State Warriors|New York Knicks": [
    0.4257,
@@ -8067,9 +8134,9 @@
    -0.9761
   ],
   "Golden State Warriors|Portland Trail Blazers": [
-   0.4443,
-   0.5557,
-   -1.6828
+   0.4696,
+   0.5304,
+   -0.917
   ],
   "Golden State Warriors|Sacramento Kings": [
    0.7924,
@@ -8087,19 +8154,19 @@
    1.973
   ],
   "Golden State Warriors|Utah Jazz": [
-   0.6674,
-   0.3326,
-   5.2361
+   0.6739,
+   0.3261,
+   5.4582
   ],
   "Golden State Warriors|Washington Wizards": [
-   0.712,
-   0.288,
-   6.8065
+   0.6907,
+   0.3093,
+   6.0407
   ],
   "Houston Rockets|Atlanta Hawks": [
-   0.7046,
-   0.2954,
-   6.539
+   0.7177,
+   0.2823,
+   7.0165
   ],
   "Houston Rockets|Boston Celtics": [
    0.5036,
@@ -8107,14 +8174,14 @@
    0.1084
   ],
   "Houston Rockets|Brooklyn Nets": [
-   0.8724,
-   0.1276,
-   14.4587
+   0.8698,
+   0.1302,
+   14.2821
   ],
   "Houston Rockets|Charlotte Hornets": [
-   0.8244,
-   0.1756,
-   11.6284
+   0.815,
+   0.185,
+   11.1509
   ],
   "Houston Rockets|Chicago Bulls": [
    0.7965,
@@ -8147,9 +8214,9 @@
    11.8986
   ],
   "Houston Rockets|Indiana Pacers": [
-   0.7834,
-   0.2166,
-   9.6694
+   0.7784,
+   0.2216,
+   9.4474
   ],
   "Houston Rockets|LA Clippers": [
    0.9021,
@@ -8182,9 +8249,9 @@
    5.0249
   ],
   "Houston Rockets|New Orleans Pelicans": [
-   0.9097,
-   0.0903,
-   17.3674
+   0.9116,
+   0.0884,
+   17.544
   ],
   "Houston Rockets|New York Knicks": [
    0.7368,
@@ -8212,9 +8279,9 @@
    9.0178
   ],
   "Houston Rockets|Portland Trail Blazers": [
-   0.7512,
-   0.2488,
-   8.311
+   0.7698,
+   0.2302,
+   9.0768
   ],
   "Houston Rockets|Sacramento Kings": [
    0.9351,
@@ -8232,164 +8299,164 @@
    11.9668
   ],
   "Houston Rockets|Utah Jazz": [
-   0.8834,
-   0.1166,
-   15.23
+   0.8864,
+   0.1136,
+   15.452
   ],
   "Houston Rockets|Washington Wizards": [
-   0.9033,
-   0.0967,
-   16.8004
+   0.894,
+   0.106,
+   16.0346
   ],
   "Indiana Pacers|Atlanta Hawks": [
-   0.4593,
-   0.5407,
-   -1.2257
+   0.4825,
+   0.5175,
+   -0.5261
   ],
   "Indiana Pacers|Boston Celtics": [
-   0.2654,
-   0.7346,
-   -7.6562
+   0.2712,
+   0.7288,
+   -7.4342
   ],
   "Indiana Pacers|Brooklyn Nets": [
-   0.7089,
-   0.2911,
-   6.6941
+   0.7102,
+   0.2898,
+   6.7395
   ],
   "Indiana Pacers|Charlotte Hornets": [
-   0.6257,
-   0.3743,
-   3.8637
+   0.6177,
+   0.3823,
+   3.6083
   ],
   "Indiana Pacers|Chicago Bulls": [
-   0.5822,
-   0.4178,
-   2.495
+   0.5894,
+   0.4106,
+   2.7171
   ],
   "Indiana Pacers|Cleveland Cavaliers": [
-   0.5616,
-   0.4384,
-   1.8621
+   0.5688,
+   0.4312,
+   2.0841
   ],
   "Indiana Pacers|Dallas Mavericks": [
-   0.4971,
-   0.5029,
-   -0.0858
+   0.5045,
+   0.4955,
+   0.1363
   ],
   "Indiana Pacers|Denver Nuggets": [
-   0.4627,
-   0.5373,
-   -1.1256
+   0.47,
+   0.53,
+   -0.9035
   ],
   "Indiana Pacers|Detroit Pistons": [
-   0.4598,
-   0.5402,
-   -1.2117
+   0.4671,
+   0.5329,
+   -0.9896
   ],
   "Indiana Pacers|Golden State Warriors": [
-   0.6341,
-   0.3659,
-   4.134
+   0.6409,
+   0.3591,
+   4.356
   ],
   "Indiana Pacers|Houston Rockets": [
-   0.3145,
-   0.6855,
-   -5.8599
+   0.3209,
+   0.6791,
+   -5.6379
   ],
   "Indiana Pacers|LA Clippers": [
-   0.7664,
-   0.2336,
-   8.9337
+   0.7716,
+   0.2284,
+   9.1557
   ],
   "Indiana Pacers|Los Angeles Lakers": [
-   0.4074,
-   0.5926,
-   -2.818
+   0.4145,
+   0.5855,
+   -2.5959
   ],
   "Indiana Pacers|Memphis Grizzlies": [
-   0.4734,
-   0.5266,
-   -0.7999
+   0.4808,
+   0.5192,
+   -0.5779
   ],
   "Indiana Pacers|Miami Heat": [
-   0.5061,
-   0.4939,
-   0.1824
+   0.5134,
+   0.4866,
+   0.4045
   ],
   "Indiana Pacers|Milwaukee Bucks": [
-   0.8219,
-   0.1781,
-   11.4989
+   0.8261,
+   0.1739,
+   11.7209
   ],
   "Indiana Pacers|Minnesota Timberwolves": [
-   0.4099,
-   0.5901,
-   -2.7398
+   0.4171,
+   0.5829,
+   -2.5177
   ],
   "Indiana Pacers|New Orleans Pelicans": [
-   0.7819,
-   0.2181,
-   9.6028
+   0.7908,
+   0.2092,
+   10.0014
   ],
   "Indiana Pacers|New York Knicks": [
-   0.4992,
-   0.5008,
-   -0.0228
+   0.5066,
+   0.4934,
+   0.1993
   ],
   "Indiana Pacers|Oklahoma City Thunder": [
-   0.4773,
-   0.5227,
-   -0.6844
+   0.4846,
+   0.5154,
+   -0.4624
   ],
   "Indiana Pacers|Orlando Magic": [
-   0.55,
-   0.45,
-   1.5095
+   0.5573,
+   0.4427,
+   1.7316
   ],
   "Indiana Pacers|Philadelphia 76ers": [
-   0.5154,
-   0.4846,
-   0.463
+   0.5228,
+   0.4772,
+   0.685
   ],
   "Indiana Pacers|Phoenix Suns": [
-   0.5416,
-   0.4584,
-   1.2531
+   0.5489,
+   0.4511,
+   1.4752
   ],
   "Indiana Pacers|Portland Trail Blazers": [
-   0.5182,
-   0.4818,
-   0.5464
+   0.5508,
+   0.4492,
+   1.5342
   ],
   "Indiana Pacers|Sacramento Kings": [
-   0.837,
-   0.163,
-   12.3041
+   0.841,
+   0.159,
+   12.5261
   ],
   "Indiana Pacers|San Antonio Spurs": [
-   0.2608,
-   0.7392,
-   -7.8353
+   0.2665,
+   0.7335,
+   -7.6132
   ],
   "Indiana Pacers|Toronto Raptors": [
-   0.6362,
-   0.3638,
-   4.2022
+   0.643,
+   0.357,
+   4.4242
   ],
   "Indiana Pacers|Utah Jazz": [
-   0.7296,
-   0.2704,
-   7.4653
+   0.7411,
+   0.2589,
+   7.9094
   ],
   "Indiana Pacers|Washington Wizards": [
-   0.7688,
-   0.2312,
-   9.0357
+   0.7557,
+   0.2443,
+   8.492
   ],
   "LA Clippers|Atlanta Hawks": [
-   0.2502,
-   0.7498,
-   -8.2546
+   0.2623,
+   0.7377,
+   -7.7771
   ],
   "LA Clippers|Boston Celtics": [
    0.1243,
@@ -8397,14 +8464,14 @@
    -14.6852
   ],
   "LA Clippers|Brooklyn Nets": [
-   0.4889,
-   0.5111,
-   -0.3349
+   0.483,
+   0.517,
+   -0.5115
   ],
   "LA Clippers|Charlotte Hornets": [
-   0.3963,
-   0.6037,
-   -3.1652
+   0.3812,
+   0.6188,
+   -3.6427
   ],
   "LA Clippers|Chicago Bulls": [
    0.3537,
@@ -8442,9 +8509,9 @@
    -12.8888
   ],
   "LA Clippers|Indiana Pacers": [
-   0.336,
-   0.664,
-   -5.1242
+   0.3294,
+   0.6706,
+   -5.3462
   ],
   "LA Clippers|Los Angeles Lakers": [
    0.2126,
@@ -8472,9 +8539,9 @@
    -9.7687
   ],
   "LA Clippers|New Orleans Pelicans": [
-   0.5847,
-   0.4153,
-   2.5738
+   0.5904,
+   0.4096,
+   2.7504
   ],
   "LA Clippers|New York Knicks": [
    0.2814,
@@ -8502,9 +8569,9 @@
    -5.7758
   ],
   "LA Clippers|Portland Trail Blazers": [
-   0.2969,
-   0.7031,
-   -6.4826
+   0.3186,
+   0.6814,
+   -5.7168
   ],
   "LA Clippers|Sacramento Kings": [
    0.6685,
@@ -8522,19 +8589,19 @@
    -2.8268
   ],
   "LA Clippers|Utah Jazz": [
-   0.5145,
-   0.4855,
-   0.4364
+   0.5219,
+   0.4781,
+   0.6584
   ],
   "LA Clippers|Washington Wizards": [
-   0.5663,
-   0.4337,
-   2.0068
+   0.5412,
+   0.4588,
+   1.241
   ],
   "Los Angeles Lakers|Atlanta Hawks": [
-   0.6142,
-   0.3858,
-   3.497
+   0.6291,
+   0.3709,
+   3.9745
   ],
   "Los Angeles Lakers|Boston Celtics": [
    0.4037,
@@ -8542,14 +8609,14 @@
    -2.9335
   ],
   "Los Angeles Lakers|Brooklyn Nets": [
-   0.8203,
-   0.1797,
-   11.4168
+   0.8168,
+   0.1832,
+   11.2402
   ],
   "Los Angeles Lakers|Charlotte Hornets": [
-   0.758,
-   0.242,
-   8.5865
+   0.7462,
+   0.2538,
+   8.109
   ],
   "Los Angeles Lakers|Chicago Bulls": [
    0.7231,
@@ -8587,9 +8654,9 @@
    -1.1372
   ],
   "Los Angeles Lakers|Indiana Pacers": [
-   0.7071,
-   0.2929,
-   6.6275
+   0.7009,
+   0.2991,
+   6.4054
   ],
   "Los Angeles Lakers|LA Clippers": [
    0.8601,
@@ -8617,9 +8684,9 @@
    1.983
   ],
   "Los Angeles Lakers|New Orleans Pelicans": [
-   0.8704,
-   0.1296,
-   14.3255
+   0.8731,
+   0.1269,
+   14.5021
   ],
   "Los Angeles Lakers|New York Knicks": [
    0.6513,
@@ -8647,9 +8714,9 @@
    5.9758
   ],
   "Los Angeles Lakers|Portland Trail Blazers": [
-   0.6683,
-   0.3317,
-   5.2691
+   0.6905,
+   0.3095,
+   6.0349
   ],
   "Los Angeles Lakers|Sacramento Kings": [
    0.9059,
@@ -8667,19 +8734,19 @@
    8.9249
   ],
   "Los Angeles Lakers|Utah Jazz": [
-   0.8349,
-   0.1651,
-   12.188
+   0.8389,
+   0.1611,
+   12.4101
   ],
   "Los Angeles Lakers|Washington Wizards": [
-   0.8617,
-   0.1383,
-   13.7584
+   0.8491,
+   0.1509,
+   12.9927
   ],
   "Memphis Grizzlies|Atlanta Hawks": [
-   0.549,
-   0.451,
-   1.479
+   0.5647,
+   0.4353,
+   1.9565
   ],
   "Memphis Grizzlies|Boston Celtics": [
    0.3411,
@@ -8687,14 +8754,14 @@
    -4.9515
   ],
   "Memphis Grizzlies|Brooklyn Nets": [
-   0.7773,
-   0.2227,
-   9.3988
+   0.7732,
+   0.2268,
+   9.2222
   ],
   "Memphis Grizzlies|Charlotte Hornets": [
-   0.7055,
-   0.2945,
-   6.5684
+   0.6921,
+   0.3079,
+   6.0909
   ],
   "Memphis Grizzlies|Chicago Bulls": [
    0.6663,
@@ -8732,9 +8799,9 @@
    -3.1552
   ],
   "Memphis Grizzlies|Indiana Pacers": [
-   0.6486,
-   0.3514,
-   4.6095
+   0.6419,
+   0.3581,
+   4.3874
   ],
   "Memphis Grizzlies|LA Clippers": [
    0.8246,
@@ -8762,9 +8829,9 @@
    -0.0351
   ],
   "Memphis Grizzlies|New Orleans Pelicans": [
-   0.8371,
-   0.1629,
-   12.3075
+   0.8402,
+   0.1598,
+   12.4841
   ],
   "Memphis Grizzlies|New York Knicks": [
    0.5882,
@@ -8792,9 +8859,9 @@
    3.9578
   ],
   "Memphis Grizzlies|Portland Trail Blazers": [
-   0.6064,
-   0.3936,
-   3.2511
+   0.6304,
+   0.3696,
+   4.0169
   ],
   "Memphis Grizzlies|Sacramento Kings": [
    0.8804,
@@ -8812,19 +8879,19 @@
    6.9069
   ],
   "Memphis Grizzlies|Utah Jazz": [
-   0.7945,
-   0.2055,
-   10.17
+   0.7993,
+   0.2007,
+   10.392
   ],
   "Memphis Grizzlies|Washington Wizards": [
-   0.8265,
-   0.1735,
-   11.7404
+   0.8114,
+   0.1886,
+   10.9746
   ],
   "Miami Heat|Atlanta Hawks": [
-   0.5165,
-   0.4835,
-   0.4967
+   0.5323,
+   0.4677,
+   0.9742
   ],
   "Miami Heat|Boston Celtics": [
    0.3124,
@@ -8832,14 +8899,14 @@
    -5.9339
   ],
   "Miami Heat|Brooklyn Nets": [
-   0.7538,
-   0.2462,
-   8.4164
+   0.7495,
+   0.2505,
+   8.2398
   ],
   "Miami Heat|Charlotte Hornets": [
-   0.6776,
-   0.3224,
-   5.5861
+   0.6636,
+   0.3364,
+   5.1086
   ],
   "Miami Heat|Chicago Bulls": [
    0.6366,
@@ -8877,9 +8944,9 @@
    -4.1376
   ],
   "Miami Heat|Indiana Pacers": [
-   0.6183,
-   0.3817,
-   3.6271
+   0.6113,
+   0.3887,
+   3.4051
   ],
   "Miami Heat|LA Clippers": [
    0.8049,
@@ -8907,9 +8974,9 @@
    -1.0174
   ],
   "Miami Heat|New Orleans Pelicans": [
-   0.8185,
-   0.1815,
-   11.3251
+   0.8219,
+   0.1781,
+   11.5017
   ],
   "Miami Heat|New York Knicks": [
    0.5563,
@@ -8937,9 +9004,9 @@
    2.9755
   ],
   "Miami Heat|Portland Trail Blazers": [
-   0.5749,
-   0.4251,
-   2.2687
+   0.5995,
+   0.4005,
+   3.0345
   ],
   "Miami Heat|Sacramento Kings": [
    0.8659,
@@ -8957,19 +9024,19 @@
    5.9245
   ],
   "Miami Heat|Utah Jazz": [
-   0.7724,
-   0.2276,
-   9.1876
+   0.7775,
+   0.2225,
+   9.4097
   ],
   "Miami Heat|Washington Wizards": [
-   0.807,
-   0.193,
-   10.7581
+   0.7906,
+   0.2094,
+   9.9923
   ],
   "Milwaukee Bucks|Atlanta Hawks": [
-   0.1917,
-   0.8083,
-   -10.8198
+   0.2018,
+   0.7982,
+   -10.3423
   ],
   "Milwaukee Bucks|Boston Celtics": [
    0.0916,
@@ -8977,14 +9044,14 @@
    -17.2503
   ],
   "Milwaukee Bucks|Brooklyn Nets": [
-   0.4048,
-   0.5952,
-   -2.9
+   0.3991,
+   0.6009,
+   -3.0766
   ],
   "Milwaukee Bucks|Charlotte Hornets": [
-   0.3182,
-   0.6818,
-   -5.7304
+   0.3046,
+   0.6954,
+   -6.2079
   ],
   "Milwaukee Bucks|Chicago Bulls": [
    0.2801,
@@ -9022,9 +9089,9 @@
    -15.454
   ],
   "Milwaukee Bucks|Indiana Pacers": [
-   0.2645,
-   0.7355,
-   -7.6893
+   0.2588,
+   0.7412,
+   -7.9114
   ],
   "Milwaukee Bucks|LA Clippers": [
    0.4781,
@@ -9052,9 +9119,9 @@
    -12.3339
   ],
   "Milwaukee Bucks|New Orleans Pelicans": [
-   0.5003,
-   0.4997,
-   0.0087
+   0.5062,
+   0.4938,
+   0.1853
   ],
   "Milwaukee Bucks|New York Knicks": [
    0.2178,
@@ -9082,9 +9149,9 @@
    -8.341
   ],
   "Milwaukee Bucks|Portland Trail Blazers": [
-   0.2309,
-   0.7691,
-   -9.0477
+   0.2495,
+   0.7505,
+   -8.282
   ],
   "Milwaukee Bucks|Sacramento Kings": [
    0.5891,
@@ -9102,19 +9169,19 @@
    -5.3919
   ],
   "Milwaukee Bucks|Utah Jazz": [
-   0.4297,
-   0.5703,
-   -2.1288
+   0.4369,
+   0.5631,
+   -1.9068
   ],
   "Milwaukee Bucks|Washington Wizards": [
-   0.4814,
-   0.5186,
-   -0.5584
+   0.4561,
+   0.5439,
+   -1.3242
   ],
   "Minnesota Timberwolves|Atlanta Hawks": [
-   0.6117,
-   0.3883,
-   3.4189
+   0.6267,
+   0.3733,
+   3.8964
   ],
   "Minnesota Timberwolves|Boston Celtics": [
    0.4012,
@@ -9122,14 +9189,14 @@
    -3.0117
   ],
   "Minnesota Timberwolves|Brooklyn Nets": [
-   0.8187,
-   0.1813,
-   11.3386
+   0.8152,
+   0.1848,
+   11.162
   ],
   "Minnesota Timberwolves|Charlotte Hornets": [
-   0.7561,
-   0.2439,
-   8.5083
+   0.7442,
+   0.2558,
+   8.0308
   ],
   "Minnesota Timberwolves|Chicago Bulls": [
    0.721,
@@ -9167,9 +9234,9 @@
    -1.2154
   ],
   "Minnesota Timberwolves|Indiana Pacers": [
-   0.7049,
-   0.2951,
-   6.5493
+   0.6988,
+   0.3012,
+   6.3273
   ],
   "Minnesota Timberwolves|LA Clippers": [
    0.8588,
@@ -9197,9 +9264,9 @@
    16.1434
   ],
   "Minnesota Timberwolves|New Orleans Pelicans": [
-   0.8693,
-   0.1307,
-   14.2473
+   0.8719,
+   0.1281,
+   14.4239
   ],
   "Minnesota Timberwolves|New York Knicks": [
    0.649,
@@ -9227,9 +9294,9 @@
    5.8976
   ],
   "Minnesota Timberwolves|Portland Trail Blazers": [
-   0.666,
-   0.334,
-   5.1909
+   0.6883,
+   0.3117,
+   5.9567
   ],
   "Minnesota Timberwolves|Sacramento Kings": [
    0.905,
@@ -9247,164 +9314,164 @@
    8.8467
   ],
   "Minnesota Timberwolves|Utah Jazz": [
-   0.8335,
-   0.1665,
-   12.1098
+   0.8375,
+   0.1625,
+   12.3319
   ],
   "Minnesota Timberwolves|Washington Wizards": [
-   0.8605,
-   0.1395,
-   13.6802
+   0.8478,
+   0.1522,
+   12.9145
   ],
   "New Orleans Pelicans|Atlanta Hawks": [
-   0.2339,
-   0.7661,
-   -8.9237
+   0.2411,
+   0.7589,
+   -8.6228
   ],
   "New Orleans Pelicans|Boston Celtics": [
-   0.1149,
-   0.8851,
-   -15.3542
-  ],
-  "New Orleans Pelicans|Brooklyn Nets": [
-   0.4667,
-   0.5333,
-   -1.0039
-  ],
-  "New Orleans Pelicans|Charlotte Hornets": [
-   0.3752,
-   0.6248,
-   -3.8343
-  ],
-  "New Orleans Pelicans|Chicago Bulls": [
-   0.3336,
-   0.6664,
-   -5.203
-  ],
-  "New Orleans Pelicans|Cleveland Cavaliers": [
-   0.3152,
-   0.6848,
-   -5.8359
-  ],
-  "New Orleans Pelicans|Dallas Mavericks": [
-   0.2621,
-   0.7379,
-   -7.7838
-  ],
-  "New Orleans Pelicans|Denver Nuggets": [
-   0.2363,
-   0.7637,
-   -8.8236
-  ],
-  "New Orleans Pelicans|Detroit Pistons": [
-   0.2342,
-   0.7658,
-   -8.9097
-  ],
-  "New Orleans Pelicans|Golden State Warriors": [
-   0.3837,
-   0.6163,
-   -3.5641
-  ],
-  "New Orleans Pelicans|Houston Rockets": [
-   0.1415,
-   0.8585,
-   -13.5579
-  ],
-  "New Orleans Pelicans|Indiana Pacers": [
-   0.3164,
-   0.6836,
-   -5.7932
-  ],
-  "New Orleans Pelicans|LA Clippers": [
-   0.541,
-   0.459,
-   1.2357
-  ],
-  "New Orleans Pelicans|Los Angeles Lakers": [
-   0.1981,
-   0.8019,
-   -10.516
-  ],
-  "New Orleans Pelicans|Memphis Grizzlies": [
-   0.2442,
-   0.7558,
-   -8.4979
-  ],
-  "New Orleans Pelicans|Miami Heat": [
-   0.2691,
-   0.7309,
-   -7.5156
-  ],
-  "New Orleans Pelicans|Milwaukee Bucks": [
-   0.6237,
-   0.3763,
-   3.8009
-  ],
-  "New Orleans Pelicans|Minnesota Timberwolves": [
-   0.1997,
-   0.8003,
-   -10.4378
-  ],
-  "New Orleans Pelicans|New York Knicks": [
-   0.2637,
-   0.7363,
-   -7.7208
-  ],
-  "New Orleans Pelicans|Oklahoma City Thunder": [
-   0.247,
-   0.753,
-   -8.3824
-  ],
-  "New Orleans Pelicans|Orlando Magic": [
-   0.3051,
-   0.6949,
-   -6.1885
-  ],
-  "New Orleans Pelicans|Philadelphia 76ers": [
-   0.2765,
-   0.7235,
-   -7.235
-  ],
-  "New Orleans Pelicans|Phoenix Suns": [
-   0.298,
-   0.702,
-   -6.4449
-  ],
-  "New Orleans Pelicans|Portland Trail Blazers": [
-   0.2787,
-   0.7213,
-   -7.1516
-  ],
-  "New Orleans Pelicans|Sacramento Kings": [
-   0.6485,
-   0.3515,
-   4.6061
-  ],
-  "New Orleans Pelicans|San Antonio Spurs": [
    0.1125,
    0.8875,
-   -15.5333
+   -15.5308
+  ],
+  "New Orleans Pelicans|Brooklyn Nets": [
+   0.455,
+   0.545,
+   -1.3571
+  ],
+  "New Orleans Pelicans|Charlotte Hornets": [
+   0.3551,
+   0.6449,
+   -4.4884
+  ],
+  "New Orleans Pelicans|Chicago Bulls": [
+   0.3284,
+   0.6716,
+   -5.3796
+  ],
+  "New Orleans Pelicans|Cleveland Cavaliers": [
+   0.3101,
+   0.6899,
+   -6.0125
+  ],
+  "New Orleans Pelicans|Dallas Mavericks": [
+   0.2576,
+   0.7424,
+   -7.9604
+  ],
+  "New Orleans Pelicans|Denver Nuggets": [
+   0.232,
+   0.768,
+   -9.0002
+  ],
+  "New Orleans Pelicans|Detroit Pistons": [
+   0.23,
+   0.77,
+   -9.0863
+  ],
+  "New Orleans Pelicans|Golden State Warriors": [
+   0.3781,
+   0.6219,
+   -3.7407
+  ],
+  "New Orleans Pelicans|Houston Rockets": [
+   0.1387,
+   0.8613,
+   -13.7345
+  ],
+  "New Orleans Pelicans|Indiana Pacers": [
+   0.3051,
+   0.6949,
+   -6.1919
+  ],
+  "New Orleans Pelicans|LA Clippers": [
+   0.5352,
+   0.4648,
+   1.0591
+  ],
+  "New Orleans Pelicans|Los Angeles Lakers": [
+   0.1944,
+   0.8056,
+   -10.6926
+  ],
+  "New Orleans Pelicans|Memphis Grizzlies": [
+   0.2399,
+   0.7601,
+   -8.6745
+  ],
+  "New Orleans Pelicans|Miami Heat": [
+   0.2645,
+   0.7355,
+   -7.6922
+  ],
+  "New Orleans Pelicans|Milwaukee Bucks": [
+   0.6182,
+   0.3818,
+   3.6243
+  ],
+  "New Orleans Pelicans|Minnesota Timberwolves": [
+   0.196,
+   0.804,
+   -10.6144
+  ],
+  "New Orleans Pelicans|New York Knicks": [
+   0.2592,
+   0.7408,
+   -7.8974
+  ],
+  "New Orleans Pelicans|Oklahoma City Thunder": [
+   0.2427,
+   0.7573,
+   -8.559
+  ],
+  "New Orleans Pelicans|Orlando Magic": [
+   0.3002,
+   0.6998,
+   -6.3651
+  ],
+  "New Orleans Pelicans|Philadelphia 76ers": [
+   0.2718,
+   0.7282,
+   -7.4116
+  ],
+  "New Orleans Pelicans|Phoenix Suns": [
+   0.2931,
+   0.7069,
+   -6.6215
+  ],
+  "New Orleans Pelicans|Portland Trail Blazers": [
+   0.2947,
+   0.7053,
+   -6.5625
+  ],
+  "New Orleans Pelicans|Sacramento Kings": [
+   0.6431,
+   0.3569,
+   4.4295
+  ],
+  "New Orleans Pelicans|San Antonio Spurs": [
+   0.1102,
+   0.8898,
+   -15.7099
   ],
   "New Orleans Pelicans|Toronto Raptors": [
-   0.3858,
-   0.6142,
-   -3.4958
+   0.3803,
+   0.6197,
+   -3.6724
   ],
   "New Orleans Pelicans|Utah Jazz": [
-   0.4923,
-   0.5077,
-   -0.2327
+   0.4938,
+   0.5062,
+   -0.1873
   ],
   "New Orleans Pelicans|Washington Wizards": [
-   0.5444,
-   0.4556,
-   1.3377
+   0.5131,
+   0.4869,
+   0.3953
   ],
   "New York Knicks|Atlanta Hawks": [
-   0.5233,
-   0.4767,
-   0.7019
+   0.5391,
+   0.4609,
+   1.1794
   ],
   "New York Knicks|Boston Celtics": [
    0.3183,
@@ -9412,14 +9479,14 @@
    -5.7287
   ],
   "New York Knicks|Brooklyn Nets": [
-   0.7589,
-   0.2411,
-   8.6216
+   0.7545,
+   0.2455,
+   8.445
   ],
   "New York Knicks|Charlotte Hornets": [
-   0.6835,
-   0.3165,
-   5.7913
+   0.6696,
+   0.3304,
+   5.3138
   ],
   "New York Knicks|Chicago Bulls": [
    0.6429,
@@ -9457,9 +9524,9 @@
    -3.9323
   ],
   "New York Knicks|Indiana Pacers": [
-   0.6247,
-   0.3753,
-   3.8323
+   0.6178,
+   0.3822,
+   3.6103
   ],
   "New York Knicks|LA Clippers": [
    0.8091,
@@ -9492,9 +9559,9 @@
    -0.8122
   ],
   "New York Knicks|New Orleans Pelicans": [
-   0.8225,
-   0.1775,
-   11.5303
+   0.8259,
+   0.1741,
+   11.7069
   ],
   "New York Knicks|Oklahoma City Thunder": [
    0.5412,
@@ -9517,9 +9584,9 @@
    3.1807
   ],
   "New York Knicks|Portland Trail Blazers": [
-   0.5815,
-   0.4185,
-   2.4739
+   0.6061,
+   0.3939,
+   3.2397
   ],
   "New York Knicks|Sacramento Kings": [
    0.869,
@@ -9537,19 +9604,19 @@
    6.1297
   ],
   "New York Knicks|Utah Jazz": [
-   0.7771,
-   0.2229,
-   9.3929
+   0.7822,
+   0.2178,
+   9.6149
   ],
   "New York Knicks|Washington Wizards": [
-   0.8112,
-   0.1888,
-   10.9633
+   0.7951,
+   0.2049,
+   10.1975
   ],
   "Oklahoma City Thunder|Atlanta Hawks": [
-   0.5452,
-   0.4548,
-   1.3635
+   0.5609,
+   0.4391,
+   1.841
   ],
   "Oklahoma City Thunder|Boston Celtics": [
    0.3376,
@@ -9557,14 +9624,14 @@
    -5.0671
   ],
   "Oklahoma City Thunder|Brooklyn Nets": [
-   0.7746,
-   0.2254,
-   9.2832
+   0.7705,
+   0.2295,
+   9.1066
   ],
   "Oklahoma City Thunder|Charlotte Hornets": [
-   0.7023,
-   0.2977,
-   6.4529
+   0.6888,
+   0.3112,
+   5.9754
   ],
   "Oklahoma City Thunder|Chicago Bulls": [
    0.6629,
@@ -9602,9 +9669,9 @@
    -3.2707
   ],
   "Oklahoma City Thunder|Indiana Pacers": [
-   0.6451,
-   0.3549,
-   4.4939
+   0.6383,
+   0.3617,
+   4.2719
   ],
   "Oklahoma City Thunder|LA Clippers": [
    0.8223,
@@ -9637,9 +9704,9 @@
    -0.1506
   ],
   "Oklahoma City Thunder|New Orleans Pelicans": [
-   0.835,
-   0.165,
-   12.1919
+   0.8382,
+   0.1618,
+   12.3685
   ],
   "Oklahoma City Thunder|New York Knicks": [
    0.5845,
@@ -9662,9 +9729,9 @@
    3.8423
   ],
   "Oklahoma City Thunder|Portland Trail Blazers": [
-   0.6028,
-   0.3972,
-   3.1355
+   0.6269,
+   0.3731,
+   3.9013
   ],
   "Oklahoma City Thunder|Sacramento Kings": [
    0.8787,
@@ -9682,19 +9749,19 @@
    6.7913
   ],
   "Oklahoma City Thunder|Utah Jazz": [
-   0.792,
-   0.208,
-   10.0545
+   0.7968,
+   0.2032,
+   10.2765
   ],
   "Oklahoma City Thunder|Washington Wizards": [
-   0.8243,
-   0.1757,
-   11.6249
+   0.8091,
+   0.1909,
+   10.8591
   ],
   "Orlando Magic|Atlanta Hawks": [
-   0.4724,
-   0.5276,
-   -0.8304
+   0.4883,
+   0.5117,
+   -0.3529
   ],
   "Orlando Magic|Boston Celtics": [
    0.2758,
@@ -9702,14 +9769,14 @@
    -7.261
   ],
   "Orlando Magic|Brooklyn Nets": [
-   0.7196,
-   0.2804,
-   7.0893
+   0.7149,
+   0.2851,
+   6.9127
   ],
   "Orlando Magic|Charlotte Hornets": [
-   0.6379,
-   0.3621,
-   4.259
+   0.6231,
+   0.3769,
+   3.7815
   ],
   "Orlando Magic|Chicago Bulls": [
    0.5949,
@@ -9747,9 +9814,9 @@
    -5.4646
   ],
   "Orlando Magic|Indiana Pacers": [
-   0.5759,
-   0.4241,
-   2.3
+   0.5686,
+   0.4314,
+   2.078
   ],
   "Orlando Magic|LA Clippers": [
    0.7757,
@@ -9782,9 +9849,9 @@
    -2.3445
   ],
   "Orlando Magic|New Orleans Pelicans": [
-   0.7908,
-   0.2092,
-   9.998
+   0.7946,
+   0.2054,
+   10.1746
   ],
   "Orlando Magic|New York Knicks": [
    0.5124,
@@ -9807,9 +9874,9 @@
    1.6484
   ],
   "Orlando Magic|Portland Trail Blazers": [
-   0.5313,
-   0.4687,
-   0.9416
+   0.5565,
+   0.4435,
+   1.7074
   ],
   "Orlando Magic|Sacramento Kings": [
    0.8441,
@@ -9827,19 +9894,19 @@
    4.5974
   ],
   "Orlando Magic|Utah Jazz": [
-   0.7399,
-   0.2601,
-   7.8606
+   0.7455,
+   0.2545,
+   8.0826
   ],
   "Orlando Magic|Washington Wizards": [
-   0.778,
-   0.222,
-   9.431
+   0.7599,
+   0.2401,
+   8.6652
   ],
   "Philadelphia 76ers|Atlanta Hawks": [
-   0.5072,
-   0.4928,
-   0.2161
+   0.523,
+   0.477,
+   0.6936
   ],
   "Philadelphia 76ers|Boston Celtics": [
    0.3044,
@@ -9847,14 +9914,14 @@
    -6.2145
   ],
   "Philadelphia 76ers|Brooklyn Nets": [
-   0.7468,
-   0.2532,
-   8.1358
+   0.7424,
+   0.2576,
+   7.9592
   ],
   "Philadelphia 76ers|Charlotte Hornets": [
-   0.6694,
-   0.3306,
-   5.3055
+   0.6552,
+   0.3448,
+   4.828
   ],
   "Philadelphia 76ers|Chicago Bulls": [
    0.628,
@@ -9892,9 +9959,9 @@
    -4.4181
   ],
   "Philadelphia 76ers|Indiana Pacers": [
-   0.6095,
-   0.3905,
-   3.3465
+   0.6024,
+   0.3976,
+   3.1245
   ],
   "Philadelphia 76ers|LA Clippers": [
    0.7989,
@@ -9927,9 +9994,9 @@
    -1.298
   ],
   "Philadelphia 76ers|New Orleans Pelicans": [
-   0.8129,
-   0.1871,
-   11.0445
+   0.8164,
+   0.1836,
+   11.2211
   ],
   "Philadelphia 76ers|New York Knicks": [
    0.547,
@@ -9952,9 +10019,9 @@
    2.6949
   ],
   "Philadelphia 76ers|Portland Trail Blazers": [
-   0.5657,
-   0.4343,
-   1.9881
+   0.5905,
+   0.4095,
+   2.7539
   ],
   "Philadelphia 76ers|Sacramento Kings": [
    0.8615,
@@ -9972,19 +10039,19 @@
    5.6439
   ],
   "Philadelphia 76ers|Utah Jazz": [
-   0.7657,
-   0.2343,
-   8.9071
+   0.771,
+   0.229,
+   9.1291
   ],
   "Philadelphia 76ers|Washington Wizards": [
-   0.8011,
-   0.1989,
-   10.4775
+   0.7844,
+   0.2156,
+   9.7117
   ],
   "Phoenix Suns|Atlanta Hawks": [
-   0.4809,
-   0.5191,
-   -0.574
+   0.4968,
+   0.5032,
+   -0.0965
   ],
   "Phoenix Suns|Boston Celtics": [
    0.2826,
@@ -9992,14 +10059,14 @@
    -7.0046
   ],
   "Phoenix Suns|Brooklyn Nets": [
-   0.7265,
-   0.2735,
-   7.3457
+   0.7218,
+   0.2782,
+   7.1691
   ],
   "Phoenix Suns|Charlotte Hornets": [
-   0.6458,
-   0.3542,
-   4.5154
+   0.6311,
+   0.3689,
+   4.0379
   ],
   "Phoenix Suns|Chicago Bulls": [
    0.6031,
@@ -10037,9 +10104,9 @@
    -5.2082
   ],
   "Phoenix Suns|Indiana Pacers": [
-   0.5842,
-   0.4158,
-   2.5564
+   0.577,
+   0.423,
+   2.3344
   ],
   "Phoenix Suns|LA Clippers": [
    0.7815,
@@ -10072,9 +10139,9 @@
    -2.0881
   ],
   "Phoenix Suns|New Orleans Pelicans": [
-   0.7963,
-   0.2037,
-   10.2544
+   0.8001,
+   0.1999,
+   10.431
   ],
   "Phoenix Suns|New York Knicks": [
    0.5209,
@@ -10097,9 +10164,9 @@
    1.1146
   ],
   "Phoenix Suns|Portland Trail Blazers": [
-   0.5397,
-   0.4603,
-   1.198
+   0.5649,
+   0.4351,
+   1.9638
   ],
   "Phoenix Suns|Sacramento Kings": [
    0.8485,
@@ -10117,164 +10184,164 @@
    4.8538
   ],
   "Phoenix Suns|Utah Jazz": [
-   0.7464,
-   0.2536,
-   8.117
+   0.7519,
+   0.2481,
+   8.339
   ],
   "Phoenix Suns|Washington Wizards": [
-   0.7838,
-   0.2162,
-   9.6874
+   0.7661,
+   0.2339,
+   8.9216
   ],
   "Portland Trail Blazers|Atlanta Hawks": [
-   0.5044,
-   0.4956,
-   0.1327
+   0.4948,
+   0.5052,
+   -0.1556
   ],
   "Portland Trail Blazers|Boston Celtics": [
-   0.3021,
-   0.6979,
-   -6.2978
+   0.281,
+   0.719,
+   -7.0636
   ],
   "Portland Trail Blazers|Brooklyn Nets": [
-   0.7447,
-   0.2553,
-   8.0525
+   0.7202,
+   0.2798,
+   7.1101
   ],
   "Portland Trail Blazers|Charlotte Hornets": [
-   0.6669,
-   0.3331,
-   5.2221
+   0.6293,
+   0.3707,
+   3.9788
   ],
   "Portland Trail Blazers|Chicago Bulls": [
-   0.6254,
-   0.3746,
-   3.8534
+   0.6012,
+   0.3988,
+   3.0876
   ],
   "Portland Trail Blazers|Cleveland Cavaliers": [
-   0.6055,
-   0.3945,
-   3.2205
+   0.5809,
+   0.4191,
+   2.4547
   ],
   "Portland Trail Blazers|Dallas Mavericks": [
-   0.5422,
-   0.4578,
-   1.2726
+   0.5168,
+   0.4832,
+   0.5068
   ],
   "Portland Trail Blazers|Denver Nuggets": [
-   0.5077,
-   0.4923,
-   0.2328
+   0.4823,
+   0.5177,
+   -0.533
   ],
   "Portland Trail Blazers|Detroit Pistons": [
-   0.5049,
-   0.4951,
-   0.1467
+   0.4794,
+   0.5206,
+   -0.6191
   ],
   "Portland Trail Blazers|Golden State Warriors": [
-   0.6749,
-   0.3251,
-   5.4923
+   0.6522,
+   0.3478,
+   4.7266
   ],
   "Portland Trail Blazers|Houston Rockets": [
-   0.3547,
-   0.6453,
-   -4.5015
+   0.3317,
+   0.6683,
+   -5.2673
   ],
   "Portland Trail Blazers|Indiana Pacers": [
-   0.6068,
-   0.3932,
-   3.2632
+   0.5751,
+   0.4249,
+   2.2753
   ],
   "Portland Trail Blazers|LA Clippers": [
-   0.7972,
-   0.2028,
-   10.2921
+   0.7802,
+   0.2198,
+   9.5263
   ],
   "Portland Trail Blazers|Los Angeles Lakers": [
-   0.4516,
-   0.5484,
-   -1.4596
+   0.4266,
+   0.5734,
+   -2.2254
   ],
   "Portland Trail Blazers|Memphis Grizzlies": [
-   0.5186,
-   0.4814,
-   0.5585
+   0.4931,
+   0.5069,
+   -0.2073
   ],
   "Portland Trail Blazers|Miami Heat": [
-   0.551,
-   0.449,
-   1.5408
+   0.5257,
+   0.4743,
+   0.775
   ],
   "Portland Trail Blazers|Milwaukee Bucks": [
-   0.8468,
-   0.1532,
-   12.8573
+   0.8331,
+   0.1669,
+   12.0915
   ],
   "Portland Trail Blazers|Minnesota Timberwolves": [
-   0.4542,
-   0.5458,
-   -1.3814
+   0.4291,
+   0.5709,
+   -2.1472
   ],
   "Portland Trail Blazers|New Orleans Pelicans": [
-   0.8112,
-   0.1888,
-   10.9612
+   0.7989,
+   0.2011,
+   10.372
   ],
   "Portland Trail Blazers|New York Knicks": [
-   0.5443,
-   0.4557,
-   1.3356
+   0.5189,
+   0.4811,
+   0.5698
   ],
   "Portland Trail Blazers|Oklahoma City Thunder": [
-   0.5224,
-   0.4776,
-   0.674
+   0.4969,
+   0.5031,
+   -0.0918
   ],
   "Portland Trail Blazers|Orlando Magic": [
-   0.5942,
-   0.4058,
-   2.8679
+   0.5694,
+   0.4306,
+   2.1021
   ],
   "Portland Trail Blazers|Philadelphia 76ers": [
-   0.5603,
-   0.4397,
-   1.8214
+   0.535,
+   0.465,
+   1.0556
   ],
   "Portland Trail Blazers|Phoenix Suns": [
-   0.586,
-   0.414,
-   2.6115
+   0.5611,
+   0.4389,
+   1.8457
   ],
   "Portland Trail Blazers|Sacramento Kings": [
-   0.8602,
-   0.1398,
-   13.6625
+   0.8475,
+   0.1525,
+   12.8967
   ],
   "Portland Trail Blazers|San Antonio Spurs": [
-   0.2971,
-   0.7029,
-   -6.4769
+   0.2763,
+   0.7237,
+   -7.2427
   ],
   "Portland Trail Blazers|Toronto Raptors": [
-   0.6769,
-   0.3231,
-   5.5606
+   0.6542,
+   0.3458,
+   4.7948
   ],
   "Portland Trail Blazers|Utah Jazz": [
-   0.7637,
-   0.2363,
-   8.8237
+   0.7505,
+   0.2495,
+   8.2799
   ],
   "Portland Trail Blazers|Washington Wizards": [
-   0.7993,
-   0.2007,
-   10.3941
+   0.7647,
+   0.2353,
+   8.8625
   ],
   "Sacramento Kings|Atlanta Hawks": [
-   0.1757,
-   0.8243,
-   -11.625
+   0.1851,
+   0.8149,
+   -11.1475
   ],
   "Sacramento Kings|Boston Celtics": [
    0.0831,
@@ -10282,14 +10349,14 @@
    -18.0556
   ],
   "Sacramento Kings|Brooklyn Nets": [
-   0.3793,
-   0.6207,
-   -3.7053
+   0.3737,
+   0.6263,
+   -3.8819
   ],
   "Sacramento Kings|Charlotte Hornets": [
-   0.2954,
-   0.7046,
-   -6.5356
+   0.2824,
+   0.7176,
+   -7.0131
   ],
   "Sacramento Kings|Chicago Bulls": [
    0.259,
@@ -10327,9 +10394,9 @@
    -16.2592
   ],
   "Sacramento Kings|Indiana Pacers": [
-   0.2442,
-   0.7558,
-   -8.4946
+   0.2388,
+   0.7612,
+   -8.7166
   ],
   "Sacramento Kings|LA Clippers": [
    0.4514,
@@ -10362,9 +10429,9 @@
    -13.1391
   ],
   "Sacramento Kings|New Orleans Pelicans": [
-   0.4735,
-   0.5265,
-   -0.7966
+   0.4794,
+   0.5206,
+   -0.62
   ],
   "Sacramento Kings|New York Knicks": [
    0.2001,
@@ -10392,9 +10459,9 @@
    -9.1462
   ],
   "Sacramento Kings|Portland Trail Blazers": [
-   0.2125,
-   0.7875,
-   -9.853
+   0.23,
+   0.77,
+   -9.0872
   ],
   "Sacramento Kings|San Antonio Spurs": [
    0.0813,
@@ -10407,19 +10474,19 @@
    -6.1972
   ],
   "Sacramento Kings|Utah Jazz": [
-   0.4037,
-   0.5963,
-   -2.934
+   0.4108,
+   0.5892,
+   -2.712
   ],
   "Sacramento Kings|Washington Wizards": [
-   0.4548,
-   0.5452,
-   -1.3636
+   0.4297,
+   0.5703,
+   -2.1294
   ],
   "San Antonio Spurs|Atlanta Hawks": [
-   0.7562,
-   0.2438,
-   8.5143
+   0.7678,
+   0.2322,
+   8.9918
   ],
   "San Antonio Spurs|Boston Celtics": [
    0.5688,
@@ -10427,14 +10494,14 @@
    2.0838
   ],
   "San Antonio Spurs|Brooklyn Nets": [
-   0.8989,
-   0.1011,
-   16.4341
+   0.8968,
+   0.1032,
+   16.2575
   ],
   "San Antonio Spurs|Charlotte Hornets": [
-   0.8592,
-   0.1408,
-   13.6038
+   0.8514,
+   0.1486,
+   13.1263
   ],
   "San Antonio Spurs|Chicago Bulls": [
    0.8358,
@@ -10472,9 +10539,9 @@
    3.8801
   ],
   "San Antonio Spurs|Indiana Pacers": [
-   0.8247,
-   0.1753,
-   11.6448
+   0.8204,
+   0.1796,
+   11.4227
   ],
   "San Antonio Spurs|LA Clippers": [
    0.923,
@@ -10507,9 +10574,9 @@
    7.0003
   ],
   "San Antonio Spurs|New Orleans Pelicans": [
-   0.929,
-   0.071,
-   19.3428
+   0.9306,
+   0.0694,
+   19.5194
   ],
   "San Antonio Spurs|New York Knicks": [
    0.7845,
@@ -10537,9 +10604,9 @@
    10.9931
   ],
   "San Antonio Spurs|Portland Trail Blazers": [
-   0.797,
-   0.203,
-   10.2864
+   0.813,
+   0.187,
+   11.0522
   ],
   "San Antonio Spurs|Sacramento Kings": [
    0.9494,
@@ -10552,19 +10619,19 @@
    13.9422
   ],
   "San Antonio Spurs|Utah Jazz": [
-   0.9079,
-   0.0921,
-   17.2053
+   0.9103,
+   0.0897,
+   17.4274
   ],
   "San Antonio Spurs|Washington Wizards": [
-   0.9239,
-   0.0761,
-   18.7757
+   0.9164,
+   0.0836,
+   18.0099
   ],
   "Toronto Raptors|Atlanta Hawks": [
-   0.385,
-   0.615,
-   -3.5231
+   0.4001,
+   0.5999,
+   -3.0456
   ],
   "Toronto Raptors|Boston Celtics": [
    0.2102,
@@ -10572,14 +10639,14 @@
    -9.9536
   ],
   "Toronto Raptors|Brooklyn Nets": [
-   0.6421,
-   0.3579,
-   4.3967
+   0.6367,
+   0.3633,
+   4.2201
   ],
   "Toronto Raptors|Charlotte Hornets": [
-   0.5519,
-   0.4481,
-   1.5663
+   0.5361,
+   0.4639,
+   1.0888
   ],
   "Toronto Raptors|Chicago Bulls": [
    0.5066,
@@ -10617,9 +10684,9 @@
    -8.1573
   ],
   "Toronto Raptors|Indiana Pacers": [
-   0.4869,
-   0.5131,
-   -0.3927
+   0.4796,
+   0.5204,
+   -0.6147
   ],
   "Toronto Raptors|LA Clippers": [
    0.7073,
@@ -10652,9 +10719,9 @@
    -5.0372
   ],
   "Toronto Raptors|New Orleans Pelicans": [
-   0.7254,
-   0.2746,
-   7.3054
+   0.7301,
+   0.2699,
+   7.482
   ],
   "Toronto Raptors|New York Knicks": [
    0.4235,
@@ -10682,9 +10749,9 @@
    -1.0443
   ],
   "Toronto Raptors|Portland Trail Blazers": [
-   0.4421,
-   0.5579,
-   -1.751
+   0.4673,
+   0.5327,
+   -0.9853
   ],
   "Toronto Raptors|Sacramento Kings": [
    0.7909,
@@ -10697,304 +10764,304 @@
    -10.1327
   ],
   "Toronto Raptors|Utah Jazz": [
-   0.6653,
-   0.3347,
-   5.1679
+   0.6719,
+   0.3281,
+   5.3899
   ],
   "Toronto Raptors|Washington Wizards": [
-   0.7101,
-   0.2899,
-   6.7383
+   0.6887,
+   0.3113,
+   5.9725
   ],
   "Utah Jazz|Atlanta Hawks": [
-   0.2886,
-   0.7114,
-   -6.7862
+   0.2956,
+   0.7044,
+   -6.5308
   ],
   "Utah Jazz|Boston Celtics": [
-   0.1471,
-   0.8529,
-   -13.2168
+   0.1434,
+   0.8566,
+   -13.4388
   ],
   "Utah Jazz|Brooklyn Nets": [
-   0.5376,
-   0.4624,
-   1.1335
+   0.5244,
+   0.4756,
+   0.7349
   ],
   "Utah Jazz|Charlotte Hornets": [
-   0.4438,
-   0.5562,
-   -1.6968
+   0.421,
+   0.579,
+   -2.3963
   ],
   "Utah Jazz|Chicago Bulls": [
-   0.3995,
-   0.6005,
-   -3.0655
+   0.3924,
+   0.6076,
+   -3.2876
   ],
   "Utah Jazz|Cleveland Cavaliers": [
-   0.3795,
-   0.6205,
-   -3.6985
+   0.3725,
+   0.6275,
+   -3.9205
   ],
   "Utah Jazz|Dallas Mavericks": [
-   0.3206,
-   0.6794,
-   -5.6463
+   0.3142,
+   0.6858,
+   -5.8683
   ],
   "Utah Jazz|Denver Nuggets": [
-   0.2913,
-   0.7087,
-   -6.6861
+   0.2852,
+   0.7148,
+   -6.9082
   ],
   "Utah Jazz|Detroit Pistons": [
-   0.2889,
-   0.7111,
-   -6.7722
+   0.2829,
+   0.7171,
+   -6.9943
   ],
   "Utah Jazz|Golden State Warriors": [
-   0.4527,
-   0.5473,
-   -1.4266
+   0.4454,
+   0.5546,
+   -1.6486
   ],
   "Utah Jazz|Houston Rockets": [
-   0.1797,
-   0.8203,
-   -11.4204
+   0.1754,
+   0.8246,
+   -11.6425
   ],
   "Utah Jazz|Indiana Pacers": [
-   0.3808,
-   0.6192,
-   -3.6558
+   0.367,
+   0.633,
+   -4.0999
   ],
   "Utah Jazz|LA Clippers": [
-   0.6103,
-   0.3897,
-   3.3732
+   0.6032,
+   0.3968,
+   3.1511
   ],
   "Utah Jazz|Los Angeles Lakers": [
-   0.2471,
-   0.7529,
-   -8.3785
+   0.2417,
+   0.7583,
+   -8.6005
   ],
   "Utah Jazz|Memphis Grizzlies": [
-   0.3003,
-   0.6997,
-   -6.3605
+   0.2942,
+   0.7058,
+   -6.5825
   ],
   "Utah Jazz|Miami Heat": [
-   0.3285,
-   0.6715,
-   -5.3781
+   0.322,
+   0.678,
+   -5.6002
   ],
   "Utah Jazz|Milwaukee Bucks": [
-   0.6878,
-   0.3122,
-   5.9383
+   0.6814,
+   0.3186,
+   5.7163
   ],
   "Utah Jazz|Minnesota Timberwolves": [
-   0.249,
-   0.751,
-   -8.3003
+   0.2436,
+   0.7564,
+   -8.5224
   ],
   "Utah Jazz|New Orleans Pelicans": [
-   0.6312,
-   0.3688,
-   4.0422
+   0.6298,
+   0.3702,
+   3.9968
   ],
   "Utah Jazz|New York Knicks": [
-   0.3225,
-   0.6775,
-   -5.5833
+   0.3161,
+   0.6839,
+   -5.8054
   ],
   "Utah Jazz|Oklahoma City Thunder": [
-   0.3036,
-   0.6964,
-   -6.2449
+   0.2974,
+   0.7026,
+   -6.467
   ],
   "Utah Jazz|Orlando Magic": [
-   0.3685,
-   0.6315,
-   -4.051
+   0.3617,
+   0.6383,
+   -4.2731
   ],
   "Utah Jazz|Philadelphia 76ers": [
-   0.3367,
-   0.6633,
-   -5.0975
+   0.3302,
+   0.6698,
+   -5.3196
   ],
   "Utah Jazz|Phoenix Suns": [
-   0.3606,
-   0.6394,
-   -4.3074
+   0.3538,
+   0.6462,
+   -4.5295
   ],
   "Utah Jazz|Portland Trail Blazers": [
-   0.3392,
-   0.6608,
-   -5.0142
+   0.3556,
+   0.6444,
+   -4.4704
   ],
   "Utah Jazz|Sacramento Kings": [
-   0.7103,
-   0.2897,
-   6.7436
+   0.7042,
+   0.2958,
+   6.5215
   ],
   "Utah Jazz|San Antonio Spurs": [
-   0.1441,
-   0.8559,
-   -13.3958
+   0.1405,
+   0.8595,
+   -13.6178
   ],
   "Utah Jazz|Toronto Raptors": [
-   0.455,
-   0.545,
-   -1.3584
+   0.4477,
+   0.5523,
+   -1.5804
   ],
   "Utah Jazz|Washington Wizards": [
-   0.6135,
-   0.3865,
-   3.4752
+   0.5819,
+   0.4181,
+   2.4873
   ],
   "Washington Wizards|Atlanta Hawks": [
-   0.2476,
-   0.7524,
-   -8.3566
+   0.2797,
+   0.7203,
+   -7.1133
   ],
   "Washington Wizards|Boston Celtics": [
-   0.1228,
-   0.8772,
-   -14.7872
+   0.1342,
+   0.8658,
+   -14.0214
   ],
   "Washington Wizards|Brooklyn Nets": [
-   0.4855,
-   0.5145,
-   -0.4369
+   0.5051,
+   0.4949,
+   0.1523
   ],
   "Washington Wizards|Charlotte Hornets": [
-   0.3931,
-   0.6069,
-   -3.2672
+   0.4022,
+   0.5978,
+   -2.9789
   ],
   "Washington Wizards|Chicago Bulls": [
-   0.3506,
-   0.6494,
-   -4.6359
+   0.3741,
+   0.6259,
+   -3.8701
   ],
   "Washington Wizards|Cleveland Cavaliers": [
-   0.3317,
-   0.6683,
-   -5.2689
+   0.3546,
+   0.6454,
+   -4.5031
   ],
   "Washington Wizards|Dallas Mavericks": [
-   0.277,
-   0.723,
-   -7.2167
+   0.2978,
+   0.7022,
+   -6.4509
   ],
   "Washington Wizards|Denver Nuggets": [
-   0.2501,
-   0.7499,
-   -8.2565
+   0.2697,
+   0.7303,
+   -7.4907
   ],
   "Washington Wizards|Detroit Pistons": [
-   0.248,
-   0.752,
-   -8.3426
+   0.2675,
+   0.7325,
+   -7.5768
   ],
   "Washington Wizards|Golden State Warriors": [
-   0.4017,
-   0.5983,
-   -2.997
+   0.4264,
+   0.5736,
+   -2.2312
   ],
   "Washington Wizards|Houston Rockets": [
-   0.1509,
-   0.8491,
-   -12.9909
+   0.1644,
+   0.8356,
+   -12.2251
   ],
   "Washington Wizards|Indiana Pacers": [
-   0.3329,
-   0.6671,
-   -5.2262
+   0.3492,
+   0.6508,
+   -4.6824
   ],
   "Washington Wizards|LA Clippers": [
-   0.5596,
-   0.4404,
-   1.8027
+   0.5846,
+   0.4154,
+   2.5685
   ],
   "Washington Wizards|Los Angeles Lakers": [
-   0.2103,
-   0.7897,
-   -9.9489
+   0.2277,
+   0.7723,
+   -9.1831
   ],
   "Washington Wizards|Memphis Grizzlies": [
-   0.2583,
-   0.7417,
-   -7.9309
+   0.2783,
+   0.7217,
+   -7.1651
   ],
   "Washington Wizards|Miami Heat": [
-   0.2841,
-   0.7159,
-   -6.9485
+   0.3053,
+   0.6947,
+   -6.1827
   ],
   "Washington Wizards|Milwaukee Bucks": [
-   0.6413,
-   0.3587,
-   4.3679
+   0.6643,
+   0.3357,
+   5.1337
   ],
   "Washington Wizards|Minnesota Timberwolves": [
-   0.2121,
-   0.7879,
-   -9.8707
+   0.2296,
+   0.7704,
+   -9.1049
   ],
   "Washington Wizards|New Orleans Pelicans": [
-   0.5814,
-   0.4186,
-   2.4718
+   0.6116,
+   0.3884,
+   3.4142
   ],
   "Washington Wizards|New York Knicks": [
-   0.2786,
-   0.7214,
-   -7.1537
+   0.2996,
+   0.7004,
+   -6.388
   ],
   "Washington Wizards|Oklahoma City Thunder": [
-   0.2613,
-   0.7387,
-   -7.8154
+   0.2814,
+   0.7186,
+   -7.0496
   ],
   "Washington Wizards|Orlando Magic": [
-   0.3214,
-   0.6786,
-   -5.6214
+   0.344,
+   0.656,
+   -4.8557
   ],
   "Washington Wizards|Philadelphia 76ers": [
-   0.2918,
-   0.7082,
-   -6.668
+   0.3133,
+   0.6867,
+   -5.9022
   ],
   "Washington Wizards|Phoenix Suns": [
-   0.314,
-   0.686,
-   -5.8778
+   0.3363,
+   0.6637,
+   -5.1121
   ],
   "Washington Wizards|Portland Trail Blazers": [
-   0.2941,
-   0.7059,
-   -6.5846
+   0.3381,
+   0.6619,
+   -5.053
   ],
   "Washington Wizards|Sacramento Kings": [
-   0.6655,
-   0.3345,
-   5.1732
+   0.6878,
+   0.3122,
+   5.9389
   ],
   "Washington Wizards|San Antonio Spurs": [
-   0.1202,
-   0.8798,
-   -14.9662
+   0.1314,
+   0.8686,
+   -14.2004
   ],
   "Washington Wizards|Toronto Raptors": [
-   0.4038,
-   0.5962,
-   -2.9288
+   0.4286,
+   0.5714,
+   -2.163
   ],
   "Washington Wizards|Utah Jazz": [
-   0.5111,
-   0.4889,
-   0.3343
+   0.5438,
+   0.4562,
+   1.3222
   ]
  },
  "matches": [
@@ -41937,6 +42004,34 @@
    "Denver Nuggets",
    108,
    116
+  ],
+  [
+   "2026-12-26",
+   "Washington Wizards",
+   "Portland Trail Blazers",
+   123,
+   113
+  ],
+  [
+   "2026-12-26",
+   "Atlanta Hawks",
+   "Charlotte Hornets",
+   107,
+   111
+  ],
+  [
+   "2026-12-26",
+   "Utah Jazz",
+   "Indiana Pacers",
+   114,
+   118
+  ],
+  [
+   "2026-12-26",
+   "Brooklyn Nets",
+   "New Orleans Pelicans",
+   113,
+   110
   ]
  ]
 }
