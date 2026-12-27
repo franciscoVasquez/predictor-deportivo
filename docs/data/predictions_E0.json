@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-27T01:57:06Z",
+ "generated_at": "2026-12-27T11:54:09Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -24,7 +24,7 @@
   "market_gap": {
    "matches": 3,
    "model": 0.0217,
-   "model_injuries": 0.0174
+   "model_injuries": 0.0175
   }
  },
  "form_source": "ESPN",
@@ -356,12 +356,12 @@
    "home": "Man United",
    "away": "Nott'm Forest",
    "model": {
-    "home": 0.4689,
-    "draw": 0.2613,
-    "away": 0.2698,
+    "home": 0.4685,
+    "draw": 0.2614,
+    "away": 0.2702,
     "over25": 0.5551,
-    "xg_home": 1.6772,
-    "xg_away": 1.2273,
+    "xg_home": 1.6763,
+    "xg_away": 1.2282,
     "top_score": "1-1"
    },
    "bet365": {
@@ -380,9 +380,9 @@
     }
    },
    "value": {
-    "home": -0.0261,
-    "draw": 0.016,
-    "away": 0.0101,
+    "home": -0.0266,
+    "draw": 0.0161,
+    "away": 0.0105,
     "over25": -0.0385
    },
    "flag": null,
@@ -396,7 +396,7 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.0183,
+    "home": 0.0196,
     "away": 0.0304
    },
    "injuries": {
@@ -441,9 +441,9 @@
       "position": "DEF",
       "status": "Doubtful",
       "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0007
+      "comment": "Unspecified injury - 25% chance of playing",
+      "chance": 25.0,
+      "impact": 0.002
      },
      {
       "player": "Martinez",

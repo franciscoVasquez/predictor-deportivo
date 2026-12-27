@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:NBA-2026-12-26-atlanta-hawks-charlotte-hornets@predictor-deportivo
-DTSTAMP:20261227T015706Z
+DTSTAMP:20261227T115409Z
 DTSTART:20261226T203000Z
 DTEND:20261226T230000Z
 SUMMARY:Atlanta Hawks – Charlotte Hornets (NBA)
@@ -22,14 +22,28 @@ URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
 END:VEVENT
 BEGIN:VEVENT
 UID:NBA-2026-12-27-san-antonio-spurs-atlanta-hawks@predictor-deportivo
-DTSTAMP:20261227T015706Z
+DTSTAMP:20261227T115409Z
 DTSTART:20261228T000000Z
 DTEND:20261228T023000Z
 SUMMARY:San Antonio Spurs – Atlanta Hawks (NBA)
-DESCRIPTION:Modelo: San Antonio Spurs 80 % · Atlanta Hawks 20 %\nDiferenci
- a esperada: 10.5 puntos a favor de San Antonio Spurs\nPuntos esperados: 11
- 3-103 (total 215.7)\nProyecto estadístico\, no es asesoramiento de apuest
- as.\nhttps://franciscovasquez.github.io/predictor-deportivo/#NBA
+DESCRIPTION:Modelo: San Antonio Spurs 80 % · Atlanta Hawks 20 %\nPinnacle 
+ sin margen: 67 % · 33 %\nDiferencia esperada: 10.4 puntos a favor de San 
+ Antonio Spurs\nPuntos esperados: 113-103 (total 215.9)\nMarcado como «val
+ or» (diferencia del modelo con la casa por encima del umbral).\nProyecto 
+ estadístico\, no es asesoramiento de apuestas.\nhttps://franciscovasquez.
+ github.io/predictor-deportivo/#NBA
+URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
+END:VEVENT
+BEGIN:VEVENT
+UID:NBA-2026-12-29-atlanta-hawks-chicago-bulls@predictor-deportivo
+DTSTAMP:20261227T115409Z
+DTSTART:20261230T000000Z
+DTEND:20261230T023000Z
+SUMMARY:Atlanta Hawks – Chicago Bulls (NBA)
+DESCRIPTION:Modelo: Atlanta Hawks 58 % · Chicago Bulls 42 %\nDiferencia es
+ perada: 2.3 puntos a favor de Atlanta Hawks\nPuntos esperados: 117-115 (to
+ tal 232.1)\nProyecto estadístico\, no es asesoramiento de apuestas.\nhttp
+ s://franciscovasquez.github.io/predictor-deportivo/#NBA
 URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
 END:VEVENT
 END:VCALENDAR

@@ -2,7 +2,7 @@
  "league": "E0",
  "name": "Premier League",
  "kind": "football",
- "generated_at": "2026-12-27T01:57:06Z",
+ "generated_at": "2026-12-27T11:54:09Z",
  "season": "2627",
  "teams": {
   "Arsenal": {
@@ -3603,9 +3603,9 @@
      "home": "Man United",
      "away": "Nott'm Forest",
      "model": {
-      "home": 0.4689,
-      "draw": 0.2613,
-      "away": 0.2698
+      "home": 0.4685,
+      "draw": 0.2614,
+      "away": 0.2702
      },
      "bet365": {
       "home": 0.4951,
@@ -3653,8 +3653,8 @@
      "position": "DEF",
      "status": "Doubtful",
      "injury": "Unspecified injury",
-     "comment": "Unspecified injury - 75% chance of playing",
-     "chance": 75.0
+     "comment": "Unspecified injury - 25% chance of playing",
+     "chance": 25.0
     },
     {
      "player": "Martinez",
@@ -3862,6 +3862,14 @@
      "injury": "Hamstring injury",
      "comment": "Hamstring injury - Unknown return date",
      "chance": null
+    },
+    {
+     "player": "Thiaw",
+     "position": "DEF",
+     "status": "Doubtful",
+     "injury": "Head injury",
+     "comment": "Head injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
@@ -4050,9 +4058,9 @@
      "home": "Man United",
      "away": "Nott'm Forest",
      "model": {
-      "home": 0.4689,
-      "draw": 0.2613,
-      "away": 0.2698
+      "home": 0.4685,
+      "draw": 0.2614,
+      "away": 0.2702
      },
      "bet365": {
       "home": 0.4951,
