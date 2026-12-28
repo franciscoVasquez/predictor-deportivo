@@ -2,7 +2,7 @@
  "league": "E0",
  "name": "Premier League",
  "kind": "football",
- "generated_at": "2026-12-28T02:26:01Z",
+ "generated_at": "2026-12-28T14:30:39Z",
  "season": "2627",
  "teams": {
   "Arsenal": {
@@ -2361,14 +2361,6 @@
    "upcoming": [],
    "injuries": [
     {
-     "player": "Coyle",
-     "position": "DEF",
-     "status": "Out",
-     "injury": "Concussion",
-     "comment": "Concussion - Expected back 29 Dec",
-     "chance": null
-    },
-    {
      "player": "Gourna-Douath",
      "position": "MED",
      "status": "Suspended",
@@ -2431,6 +2423,14 @@
      "injury": "Ankle injury",
      "comment": "Ankle injury - Unknown return date",
      "chance": null
+    },
+    {
+     "player": "Coyle",
+     "position": "DEF",
+     "status": "Doubtful",
+     "injury": "Concussion",
+     "comment": "Concussion - 25% chance of playing",
+     "chance": 25.0
     },
     {
      "player": "Giles",
@@ -3983,6 +3983,14 @@
      "status": "Doubtful",
      "injury": "Muscular injury",
      "comment": "Muscular injury - 75% chance of playing",
+     "chance": 75.0
+    },
+    {
+     "player": "Jair Cunha",
+     "position": "DEF",
+     "status": "Doubtful",
+     "injury": "Knee injury",
+     "comment": "Knee injury - 75% chance of playing",
      "chance": 75.0
     }
    ]
