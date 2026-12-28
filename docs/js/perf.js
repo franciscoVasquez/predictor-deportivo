@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=16";
-import { oddsSinceText } from "./nba.js?v=16";
-import { COMP_SHORT, nick } from "./today.js?v=16";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=16";
+import { t, LOCALE } from "../i18n.js?v=17";
+import { oddsSinceText } from "./nba.js?v=17";
+import { COMP_SHORT, nick } from "./today.js?v=17";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=17";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -14,7 +14,8 @@ export function renderPerf() {
   const s = state.summary;
   if (!s) { el.innerHTML = `<p class="empty">${t("perf.loadError")}</p>`; return; }
   if (state.perfScope === "NBA" && s.nba) { renderPerfNBA(el, s.nba); return; }
-  if (state.perfScope === "NBA") state.perfScope = "ALL";
+  if (state.perfScope === "NFL" && s.nfl) { renderPerfNFL(el, s.nfl); return; }
+  if (isUS(state.perfScope)) state.perfScope = "ALL";
   if (!s.leagues[state.perfScope]) state.perfScope = "ALL";   // liga aún sin backtest publicado
   const scope = s.leagues[state.perfScope];
   const m = scope.model, bo = scope.bet365_open, bc = scope.bet365_close, u = scope.baseline_uniform;
@@ -84,6 +85,7 @@ export function scopeButtons(s) {
   const scopes = [["ALL", t("perf.scopeFootball")],
     ...Object.keys(LEAGUES).filter((k) => s.leagues[k]).map((k) => [k, COMP_SHORT[k]])];
   if (s.nba) scopes.push(["NBA", "NBA"]);
+  if (s.nfl) scopes.push(["NFL", "NFL"]);
   return `<div class="segmented" role="group" aria-label="${esc(t("perf.scopeLabel"))}">
       ${scopes.map(([k, l]) => `<button data-scope="${k}" aria-pressed="${k === state.perfScope}">${l}</button>`).join("")}
     </div>`;
@@ -163,6 +165,51 @@ export function renderPerfNBA(el, n) {
   const series = [[t("model"), m.calibration, "--home"]];
   if (vp) series.push(["Pinnacle", vp.pinnacle.calibration, "--away"]);
   drawCalibration(series);
+  drawLive();
+}
+
+// NFL: hay cuotas del mercado de todos los partidos, así que cada métrica lleva la del mercado al lado.
+export function renderPerfNFL(el, n) {
+  const { model: m, market: k, roi_value_bets: roi, games } = n.vs_market;
+  const base = n.baseline_home_rate, coin = n.baseline_coin, pts = n.points, sp = n.spreads, p = n.params;
+  const mk = t("market"), home = t("perf.homeRate");
+  el.innerHTML = `
+    <h2>${t("perf.nflTitle")}</h2>
+    ${scopeButtons(state.summary)}
+    ${liveBlock()}
+
+    <h2>${t("perf.btTitle")}</h2>
+    <p class="muted prose">${t("seasonsRange", seasonLabel(n.seasons[0]), seasonLabel(n.seasons.at(-1)))}
+      ${t("perf.nflIntro", int(games), n.ties)}</p>
+    <p class="muted small prose">${t("perf.nbaTuned", seasonSpan(n.tune_seasons), seasonSpan(n.seasons))}</p>
+    <div class="kpis">
+      ${kpi(t("perf.ll"), num(m.log_loss), `${mk} ${num(k.log_loss)} · ${home} ${num(base.log_loss)} · ${t("random")} ${num(coin.log_loss)}`)}
+      ${kpi(t("perf.brier"), num(m.brier), `${mk} ${num(k.brier)} · ${home} ${num(base.brier)}`)}
+      ${kpi(t("perf.favHits"), pct(m.accuracy, 1), `${mk} ${pct(k.accuracy, 1)} · ${t("perf.alwaysHome")} ${pct(base.accuracy, 1)}`)}
+      ${kpi(t("perf.roi"), pct(roi.roi, 1), t("unitBets", roi.bets, num(roi.profit, 1)))}
+      ${kpi(t("perf.nflSpread"), dec(sp.mae.model, 1), `${mk} ${dec(sp.mae.market, 1)}`)}
+      ${kpi(t("perf.ptsMae"), dec(pts.vs_market.mae_model, 1), `${mk} ${dec(pts.vs_market.mae_line, 1)} · ${t("perf.ptsBase")} ${dec(pts.baseline_total.mae, 1)}`)}
+    </div>
+    <p class="muted small prose">${t("perf.nflText", Math.round(p.value_threshold * 100))}</p>
+
+    <h2>${t("perf.calibTitle")}</h2>
+    <p class="muted small prose">${t("perf.nbaCalibText")}</p>
+    <div class="chart-box"><canvas id="calib" aria-label="${esc(t("perf.calibLabel"))}"></canvas></div>
+
+    <h2>${t("perf.bySeason")}</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>${t("th.season")}</th><th class="num">${t("th.matches")}</th><th class="num">${t("perf.llModel")}</th>
+        <th class="num">${t("perf.llMarket")}</th><th class="num">${t("th.hits")}</th></tr></thead>
+      <tbody>${n.by_season.map((r) => `<tr><td>${seasonLabel(r.season)}</td><td class="num">${r.games}</td>
+        <td class="num">${num(r.model_log_loss)}</td><td class="num">${num(r.market_log_loss)}</td>
+        <td class="num">${pct(r.accuracy, 1)}</td></tr>`).join("")}</tbody>
+    </table></div>
+
+    <h2>${t("perf.howTo")}</h2>
+    <ul class="prose">${t("perf.nflHowItems", { coin: num(coin.log_loss), k: p.k, homeAdv: p.home_adv, carry: pct(p.carryover),
+      bye: p.bye_bonus, ppe: p.points_per_elo }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
+  bindScopes(el);
+  drawCalibration([[t("model"), m.calibration, "--home"], [mk, k.calibration, "--away"]]);
   drawLive();
 }
 
@@ -260,7 +307,10 @@ export function injuryPerfBlock(n) {
 // ------------------------------------------------------------------ seguimiento en vivo
 
 // Predicciones publicadas antes de cada partido frente al resultado real (docs/data/live_tracking.json).
-export const LIVE_SCOPE = { ALL: "FOOTBALL", ...Object.fromEntries(Object.keys(LEAGUES).map((c) => [c, c])), NBA: "NBA" };
+export const LIVE_SCOPE = { ALL: "FOOTBALL", ...Object.fromEntries(Object.keys(LEAGUES).map((c) => [c, c])), NBA: "NBA", NFL: "NFL" };
+
+// La casa de referencia de un bloque en vivo: en la NFL el registro guarda «Mercado», que se traduce.
+const bookName = (L) => (L.book === "Mercado" ? t("market") : L.book);
 
 export function liveScope() {
   const leagues = state.live?.leagues ?? {};
@@ -276,14 +326,14 @@ export const liveMark = (hit) => (hit == null ? "" : hit
 
 export function livePick(r, pick, p, nba) {
   if (pick == null) return "–";
-  const label = nba ? esc(nick("NBA", r[pick])) : OUTCOME_LABEL[pick];
+  const label = nba ? esc(nick(state.perfScope, r[pick])) : OUTCOME_LABEL[pick];
   return `${label} · ${pct(p)}`;
 }
 
 export function liveCmp(L, key, fmt) {
   const wb = L.with_book;
   if (!wb.book.matches) return t("live.noBook");
-  const book = `${esc(L.book)} ${fmt(wb.book[key])}`;
+  const book = `${esc(bookName(L))} ${fmt(wb.book[key])}`;
   return wb.book.matches === L.model.matches
     ? book : `${book} · ${t("live.sameMatches", wb.book.matches, fmt(wb.model[key]))}`;
 }
@@ -293,7 +343,7 @@ export function liveDiff(L) {
   const d = L.with_book?.diff;
   if (!d) return `<p class="muted small prose">${t("live.sample")}</p>`;
   const verdict = !d.significant ? "live.diffNoise" : d.log_loss < 0 ? "live.diffBetter" : "live.diffWorse";
-  return `<p class="muted small prose">${t("live.diff", esc(L.book ?? t("live.book")), int(d.matches),
+  return `<p class="muted small prose">${t("live.diff", esc(bookName(L) ?? t("live.book")), int(d.matches),
     signed(d.log_loss, 3), signed(d.low, 3), signed(d.high, 3))} ${t(verdict)}</p>`;
 }
 
@@ -302,7 +352,7 @@ export function liveBlock() {
   if (!state.live) return `${head}<p class="empty">${t("live.loadError")}</p>`;
   const L = liveScope();
   if (!L) return `${head}<p class="empty">${t("live.empty")}</p>`;
-  const nba = state.perfScope === "NBA";
+  const nba = isUS(state.perfScope);
   const m = L.model;
   const rows = L.recent.map((r) => `<tr>
       <td>${esc(formatDate(r.date))}</td>
@@ -313,7 +363,7 @@ export function liveBlock() {
       <td class="num">${livePick(r, r.book_pick, r.book_p, nba)} ${liveMark(r.book_hit)}</td>
     </tr>`).join("");
   return `${head}
-    <p class="muted prose">${t("live.intro", int(m.matches), longDate(L.since), esc(L.book ?? ""))}</p>
+    <p class="muted prose">${t("live.intro", int(m.matches), longDate(L.since), esc(bookName(L) ?? ""))}</p>
     <div class="kpis">
       ${kpi(t("perf.ll"), num(m.log_loss), liveCmp(L, "log_loss", (v) => num(v)))}
       ${kpi(t("perf.brier"), num(m.brier), liveCmp(L, "brier", (v) => num(v)))}
@@ -324,7 +374,7 @@ export function liveBlock() {
     <h3>${t("live.recentTitle")}</h3>
     <div class="table-scroll"><table>
       <thead><tr><th>${t("th.date")}</th><th>${t("th.match")}</th><th class="num">${t("th.result")}</th>
-        <th class="num">${t("model")}</th><th class="num">${esc(L.book ?? t("live.book"))}</th></tr></thead>
+        <th class="num">${t("model")}</th><th class="num">${esc(bookName(L) ?? t("live.book"))}</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <p class="muted small">${t("live.recentNote")}</p>`;
 }
@@ -341,7 +391,7 @@ export function drawLive() {
   const line = (label, data, c, dash) => ({ label, data, borderColor: color(c), backgroundColor: color(c),
     borderWidth: 2, pointRadius: 3, tension: 0, spanGaps: true, borderDash: dash });
   const datasets = [line(t("model"), L.weeks.map((w) => w.cum_model_with_book ?? w.cum_model), "--home", [])];
-  if (L.with_book.book.matches) datasets.push(line(L.book, L.weeks.map((w) => w.cum_book), "--away", [6, 3]));
+  if (L.with_book.book.matches) datasets.push(line(bookName(L), L.weeks.map((w) => w.cum_book), "--away", [6, 3]));
   state.liveChart = new Chart(canvas, {
     type: "line",
     data: { labels, datasets },

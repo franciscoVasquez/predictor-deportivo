@@ -1,10 +1,10 @@
 """Punto de entrada: descarga → entrena → predice → backtest → exporta JSON para la web.
 
-Fútbol (football-data.co.uk) y NBA (balldontlie + Pinnacle vía The Odds API). La NBA
+Fútbol (football-data.co.uk), NBA (balldontlie + Pinnacle vía The Odds API) y NFL (nflverse, sin clave). La NBA
 necesita las claves BALLDONTLIE_API_KEY y ODDS_API_KEY; si faltan o falla su fuente,
 se omite con un aviso y se conserva su último JSON, sin romper el fútbol.
 
-Uso: python scripts/run_pipeline.py [--today AAAA-MM-DD] [--skip-backtest] [--no-refresh] [--skip-nba]
+Uso: python scripts/run_pipeline.py [--today AAAA-MM-DD] [--skip-backtest] [--no-refresh] [--skip-nba] [--skip-nfl]
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
+from predictor.data import nfl as nfl_data
 from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
                                           load_fixtures, load_history)
@@ -36,6 +37,7 @@ from predictor.models.nba_points import PointsModel
 from predictor.models.nba_win import WinModel
 from predictor.nba_backtest import evaluate_clv, evaluate_nba, evaluate_points, evaluate_spreads
 from predictor.nba_forecast import SpreadSettings, nba_payload, odds_since, predict_nba
+from predictor import nfl_forecast as nfl
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import live_tracking as live
@@ -62,6 +64,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--no-refresh", action="store_true",
                     help="usar la caché también para la temporada actual")
     ap.add_argument("--skip-nba", action="store_true", help="no actualizar la NBA")
+    ap.add_argument("--skip-nfl", action="store_true", help="no actualizar la NFL")
     return ap.parse_args()
 
 
@@ -201,26 +204,35 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         with TIMER.phase("NBA · cuotas, bajas, modelo y backtest"):
             nba = run_nba(cfg, now, out_dir, status, refresh=not args.no_refresh, games_future=nba_games)
     nba_summary = nba.summary if nba is not None else None
+    nfl_run = None
+    if not args.skip_nfl:
+        with TIMER.phase("NFL · descarga, modelo y backtest"):
+            nfl_run = optional_step("NFL", "NFL", run_nfl, cfg, now, out_dir, status, refresh=not args.no_refresh)
     with TIMER.phase("matriz de valor"):
         run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
     with TIMER.phase("seguimiento en vivo"):
-        run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir)
+        run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir, nfl_run)
     with TIMER.phase("calendarios .ics"):
         teams = {lg: sorted(set(h[h.season == h.season.max()].home)) for lg, h in histories.items()}
         if nba is not None:
             cur = nba.games[nba.games.season == nba.games.season.max()]
             teams["NBA"] = sorted(set(cur.home) | set(cur.away))
-        optional_step("Calendarios", "Calendario", run_calendars, cfg, {**fd.leagues_named, "NBA": "NBA"},
+        teams["NFL"] = sorted(set(cfg["nfl"]["teams"].values()))
+        optional_step("Calendarios", "Calendario", run_calendars, cfg, {**fd.leagues_named, "NBA": "NBA", "NFL": "NFL"},
                       teams, now, out_dir)
 
     if nba_summary is not None:
         summary["nba"] = nba_summary
     elif "nba" in previous:
         summary["nba"] = previous["nba"]
+    if nfl_run is not None:
+        summary["nfl"] = nfl_run.summary
+    elif "nfl" in previous:
+        summary["nfl"] = previous["nfl"]
     for league, ev in injury_perf.items():
         if league in summary.get("leagues", {}):
             summary["leagues"][league]["injuries"] = ev
-    if all_bt or nba_summary is not None or injury_perf:
+    if all_bt or nba_summary is not None or nfl_run is not None or injury_perf:
         write_json(summary_path, summary)
         log.info("Resumen de rendimiento exportado")
     return 0
@@ -425,6 +437,39 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
                params=model_info,
                odds_since=odds_since(odds_history))
     return NbaRun(res, upcoming, preds, games)
+
+
+class NflRun(NamedTuple):
+    """Lo que deja la NFL para el resto del pipeline."""
+    summary: dict[str, Any]     # resumen de backtest
+    games: pd.DataFrame         # partidos de nflverse (resultados del seguimiento en vivo)
+
+
+def run_nfl(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTracker, *,
+            refresh: bool) -> NflRun | None:
+    """Actualiza la NFL (predicciones, fichas de equipo y backtest). None si falla su fuente."""
+    n = cfg["nfl"]
+    try:
+        games = nfl_data.load_games(nfl_data.NflSettings.from_config(cfg, root=ROOT), refresh=refresh)
+    except nfl_data.NflDataError as exc:
+        warn(f"NFL omitida: fallo en nflverse: {exc}", title="NFL")
+        status.fail("nflverse", exc)
+        return None
+    status.ok("nflverse", games=len(games))
+    threshold, margin = float(n["value_threshold"]), cfg["odds"]["margin_method"]
+    models = nfl.NflModels.from_config(cfg)
+    preds = nfl.predict_all(games, models, threshold=threshold, margin_method=margin)
+    upcoming, recent = nfl.split_upcoming(preds, pd.Timestamp(now), int(n["upcoming_days"]),
+                                          int(cfg["output"]["recent_matches"]))
+    info = nfl.model_info(cfg, models, threshold, margin)
+    write_json(out_dir / "predictions_NFL.json", nfl.nfl_payload(info, upcoming, recent, now, models.bye_days))
+    write_json(out_dir / "teams_NFL.json", nfl.nfl_teams(preds, models, now, TeamSettings.from_config(cfg)))
+    log.info("NFL: %d próximos partidos exportados", len(upcoming))
+    bt = n["backtest"]
+    res = nfl.evaluate_nfl(preds, bt["seasons"], bins=int(bt["calibration_bins"]), threshold=threshold,
+                           early_games=int(bt["early_games"]))
+    res.update(name="NFL", seasons=list(bt["seasons"]), tune_seasons=list(bt["tune_seasons"]), params=info)
+    return NflRun(res, games)
 
 
 def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, games: pd.DataFrame,
@@ -670,7 +715,7 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
 
 def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],
                       provisional_by_league: dict[str, pd.DataFrame], nba: NbaRun | None, now: datetime,
-                      out_dir: Path) -> None:
+                      out_dir: Path, nfl_run: NflRun | None = None) -> None:
     """Apunta en el registro las predicciones recién publicadas y exporta live_tracking.json.
 
     En fútbol cuentan también los resultados provisionales de ESPN (los que football-data aún no ha
@@ -682,7 +727,7 @@ def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: 
     lc = cfg["live_tracking"]
     path = ROOT / lc["log_path"]
     log_df = live.read_log(path)
-    names = {**fd.leagues_named, "NBA": "NBA"}
+    names = {**fd.leagues_named, "NBA": "NBA", "NFL": "NFL"}
     for league in names:
         f = out_dir / f"predictions_{league}.json"
         if f.is_file():
@@ -692,12 +737,14 @@ def run_live_tracking(cfg: dict[str, Any], fd: FootballDataSettings, histories: 
     results = [live.football_results(histories[lg], lg, provisional_by_league.get(lg)) for lg in fd.leagues]
     if nba is not None:
         results.append(live.nba_results(nba.games))
+    if nfl_run is not None:
+        results.append(live.nba_results(nfl_run.games, "NFL"))
     payload = live.live_payload(log_df, results, names, iso(now), int(lc["recent_matches"]))
     out_path = out_dir / "live_tracking.json"
-    if nba is None and out_path.is_file():
+    skipped = [code for code, ran in (("NBA", nba), ("NFL", nfl_run)) if ran is None]
+    if skipped and out_path.is_file():
         prev = json.loads(out_path.read_text(encoding="utf-8")).get("leagues", {})
-        if "NBA" in prev:
-            payload["leagues"]["NBA"] = prev["NBA"]
+        payload["leagues"].update({code: prev[code] for code in skipped if code in prev})
     write_json(out_path, payload)
     for lg, b in payload["leagues"].items():
         wb = b["with_book"]

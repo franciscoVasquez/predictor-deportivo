@@ -1,10 +1,10 @@
 // Comparador rápido de dos equipos de la misma competición (pestaña «Comparar»). Datos de teams_<liga>.json.
-import { t, LOCALE } from "../i18n.js?v=16";
-import { COMP_NAMES, SOURCES, dec, dec1, esc, loadTeams, readPref, savePref, state } from "./util.js?v=16";
-import { bar } from "./football.js?v=16";
-import { bar2 } from "./nba.js?v=16";
-import { h2hTable, teamLink } from "./team.js?v=16";
-import { prob } from "./standings.js?v=16";
+import { t, LOCALE } from "../i18n.js?v=17";
+import { COMP_NAMES, SOURCES, dec, dec1, esc, isUS, loadTeams, readPref, savePref, state } from "./util.js?v=17";
+import { bar } from "./football.js?v=17";
+import { bar2 } from "./nba.js?v=17";
+import { h2hTable, recordText, teamLink } from "./team.js?v=17";
+import { prob } from "./standings.js?v=17";
 
 function getSel() {
   try { return JSON.parse(readPref("compare") || "{}"); } catch { return {}; }
@@ -17,17 +17,17 @@ const pills = (list) => `<span class="pills">${(list || []).map((r) =>
 function rows(code, a, b, st) {
   const ra = st?.table?.find((r) => r.team === a.name), rb = st?.table?.find((r) => r.team === b.name);
   const s = (tm, k) => tm.stats[k];
-  if (code === "NBA") {
+  if (isUS(code)) {
     return [
       ["Elo", Math.round(a.elo), Math.round(b.elo), "high"],
-      [t("st.record"), `${a.stats.wins}–${a.stats.losses}`, `${b.stats.wins}–${b.stats.losses}`, null,
+      [t("st.record"), recordText(a.stats), recordText(b.stats), null,
         a.stats.wins / Math.max(1, a.stats.played), b.stats.wins / Math.max(1, b.stats.played)],
       [t("team.ppg"), s(a, "points_for"), s(b, "points_for"), "high"],
       [t("team.oppgShort"), s(a, "points_against"), s(b, "points_against"), "low"],
       [t("team.last10"), a.stats.last10.join("–"), b.stats.last10.join("–"), null, a.stats.last10[0], b.stats.last10[0]],
-      [t("team.projected"), ra ? `${Math.round(ra.exp_wins)}–${Math.round(ra.exp_losses)}` : "–",
+      ...(!st ? [] : [[t("team.projected"), ra ? `${Math.round(ra.exp_wins)}–${Math.round(ra.exp_losses)}` : "–",
         rb ? `${Math.round(rb.exp_wins)}–${Math.round(rb.exp_losses)}` : "–", null, ra?.exp_wins, rb?.exp_wins],
-      [t("st.zone.playoffs"), prob(ra?.zones.playoffs), prob(rb?.zones.playoffs), null, ra?.zones.playoffs, rb?.zones.playoffs],
+      [t("st.zone.playoffs"), prob(ra?.zones.playoffs), prob(rb?.zones.playoffs), null, ra?.zones.playoffs, rb?.zones.playoffs]]),
     ];
   }
   return [
@@ -69,7 +69,7 @@ function probs(code, data, a, b) {
   const one = (h, aw) => {
     const p = data.pairs[`${h}|${aw}`];
     if (!p) return "";
-    const nba = code === "NBA";
+    const nba = isUS(code);
     const model = nba ? { home: p[0], away: p[1] } : { home: p[0], draw: p[1], away: p[2] };
     const extra = nba ? t("compare.spread", dec1(Math.abs(p[2])), esc(p[2] >= 0 ? h : aw))
       : t("compare.xg", dec(p[3]), dec(p[4]));
@@ -115,5 +115,5 @@ export async function renderCompare() {
     ${probs(code, data, a, b)}
     <h3 class="sub-h">${t("team.h2h")}</h3>
     ${h2hTable(code, data, a, b)}
-    <p class="muted small">${t(code === "NBA" ? "compare.noteNBA" : "compare.note")}</p>`;
+    <p class="muted small">${t(isUS(code) ? "compare.noteNBA" : "compare.note")}</p>`;
 }

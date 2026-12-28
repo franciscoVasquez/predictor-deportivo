@@ -20,7 +20,8 @@ from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo
 
 FOOTBALL_TZ = ZoneInfo("Europe/London")       # football-data publica la hora de Reino Unido
-DURATION = {"NBA": timedelta(minutes=150)}
+DURATION = {"NBA": timedelta(minutes=150), "NFL": timedelta(minutes=195)}
+US_LEAGUES = ("NBA", "NFL")
 DEFAULT_DURATION = timedelta(minutes=110)
 
 
@@ -70,7 +71,7 @@ def _pct(p: float | None) -> str:
 
 def match_start(code: str, m: Mapping[str, Any]) -> tuple[datetime, bool]:
     """(inicio en UTC, sin hora conocida)."""
-    if code == "NBA":
+    if code in US_LEAGUES:
         if m.get("tipoff"):
             return datetime.fromisoformat(str(m["tipoff"]).replace("Z", "+00:00")).astimezone(timezone.utc), False
         return datetime.fromisoformat(f"{m['date']}T00:00:00+00:00"), True
@@ -88,11 +89,14 @@ def describe(code: str, m: Mapping[str, Any], site_url: str) -> str:
         hs = res.get("home_goals", res.get("home_score"))
         as_ = res.get("away_goals", res.get("away_score"))
         lines.append(f"Resultado: {m['home']} {hs}-{as_} {m['away']}" + (" (provisional)" if m.get("provisional") else ""))
-    if code == "NBA":
+    if code in US_LEAGUES:
         lines.append(f"Modelo: {m['home']} {_pct(model.get('home'))} · {m['away']} {_pct(model.get('away'))}")
         fair = (m.get("pinnacle") or {}).get("fair_prob")
         if fair:
             lines.append(f"Pinnacle sin margen: {_pct(fair.get('home'))} · {_pct(fair.get('away'))}")
+        market = (m.get("market") or {}).get("fair_prob")
+        if market:
+            lines.append(f"Mercado sin margen: {_pct(market.get('home'))} · {_pct(market.get('away'))}")
         if model.get("spread") is not None:
             fav = m["home"] if model["spread"] >= 0 else m["away"]
             lines.append(f"Diferencia esperada: {abs(model['spread']):.1f} puntos a favor de {fav}")

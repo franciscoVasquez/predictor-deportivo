@@ -2,6 +2,7 @@
 
 Uso: python scripts/run_backtest.py [--league I1] [--model dixon-coles]
      python scripts/run_backtest.py --nba     # rejilla del Elo NBA (elige con tune_seasons, mide en seasons) [--ridge 3] [--xi 0.002] [--window 730]
+     python scripts/run_backtest.py --nfl     # lo mismo para la NFL (Elo, puntos y mezcla)
 
 Sin opciones, cada liga usa sus parámetros de config.yaml (``model`` y ``model.leagues.<liga>``);
 una opción sustituye ese parámetro en todas las ligas.
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
@@ -20,6 +22,9 @@ import pandas as pd
 from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
+from predictor.data import nfl as nfl_data
+from predictor import nfl_tuning
+from predictor.nfl_forecast import NflModels
 from predictor.models.elo import EloModel
 from predictor.nba_tuning import keep_if_better, score
 from predictor.data.football_data import FootballDataSettings, load_history
@@ -38,11 +43,15 @@ def main() -> None:
     ap.add_argument("--window", type=int, dest="window_days")
     ap.add_argument("--league", action="append", help="solo esta liga (se puede repetir)")
     ap.add_argument("--nba", action="store_true", help="rejilla del Elo de la NBA (con la caché local)")
+    ap.add_argument("--nfl", action="store_true", help="rejilla de la NFL (descarga el CSV si no está en la caché)")
     ap.add_argument("--refresh", action="store_true", help="volver a descargar la temporada actual")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     if args.nba:
         nba_grid(cfg)
+        return
+    if args.nfl:
+        nfl_grid(cfg, args.refresh)
         return
 
     fd = FootballDataSettings.from_config(cfg, root=ROOT)
@@ -99,6 +108,38 @@ def nba_grid(cfg: dict) -> None:
     for f in ("k", "home_adv", "carryover", "b2b_penalty", "three_in_four_penalty", "altitude_bonus",
               "travel_per_1000km", "early_games", "early_k_mult", "playoff_home_adv", "playoff_k_mult"):
         print(f"  {f}: {getattr(model, f)}")
+
+
+def nfl_grid(cfg: dict, refresh: bool) -> None:
+    """Rejilla de la NFL por etapas; cada una parte de la mejor combinación de ajuste de la anterior."""
+    bt = cfg["nfl"]["backtest"]
+    tune, ev = list(bt["tune_seasons"]), list(bt["seasons"])
+    games = nfl_data.load_games(nfl_data.NflSettings.from_config(cfg, root=ROOT), refresh=refresh)
+    models = NflModels.from_config(cfg)
+    print(f"NFL: ajuste {tune[0]}-{tune[-1]}, evaluación {ev[0]}-{ev[-1]}")
+
+    def show(name: str, table: pd.DataFrame) -> dict:
+        print(f"\n== {name}\n{table.head(6).to_string(index=False, float_format=lambda v: f'{v:.4f}')}")
+        return {k: getattr(v, "item", lambda v=v: v)() for k, v in table.iloc[0].items() if k not in ("tune", "eval")}
+
+    with ProcessPoolExecutor() as pool:
+        def elo(name: str, fixed: dict, space: dict) -> dict:
+            return show(name, nfl_tuning.elo_grid(games, models.elo, models.bye_days, fixed, space, tune, ev, pool))
+        off = {"early_games": 0, "early_k_mult": 1.0, "playoff_k_mult": 1.0, "bye_bonus": 0.0}
+        best = elo("Elo base (log loss)", off, {"k": [20, 30, 35, 40, 50], "home_adv": [40, 50, 60],
+                                                "carryover": [0.5, 0.6, 0.7]})
+        elo("descanso (bye)", best, {"bye_bonus": [0.0, 10.0, 20.0, 30.0]})
+        elo("arranque de temporada", best, {"early_games": [2, 4, 6], "early_k_mult": [1.0, 1.25, 1.5, 2.0]})
+        elo("playoffs", best, {"playoff_k_mult": [0.75, 1.0, 1.25], "playoff_home_adv": [None, 30, 60, 80]})
+        preds = nfl_tuning.run_elo(games, models.elo, models.bye_days, best)
+        ppe = nfl_tuning.fit_points_per_elo(preds, tune)
+        print(f"\nPuntos Elo por punto de diferencia (ajuste): {ppe:.1f}")
+        pts = show("Modelo de puntos (error cuadrático medio del total)", nfl_tuning.points_grid(
+            preds, replace(models.points, refit_days=7), {"time_decay_xi": [0.002, 0.004, 0.006],
+                                                          "ridge": [20, 40, 60, 90]}, tune, ev, pool))
+    preds = replace(models.points, **pts).run(preds)
+    show("Mezcla Elo + puntos (log loss)", nfl_tuning.win_grid(
+        preds, round(ppe), {"elo_weight": [0.0, 0.25, 0.5, 0.75, 1.0], "prob_scale": [0.8, 0.9, 1.0, 1.1, 1.2]}, tune, ev))
 
 
 def report(name: str, preds: pd.DataFrame, cfg: dict) -> None:

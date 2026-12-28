@@ -1,4 +1,4 @@
-import { t, LANG, LOCALE } from "../i18n.js?v=16";
+import { t, LANG, LOCALE } from "../i18n.js?v=17";
 
 // Constantes, estado compartido de la web y formatos según el idioma (los textos están en i18n.js).
 
@@ -11,8 +11,10 @@ const LEAGUE_LIST = (await fetch("data/leagues.json", { cache: "no-cache" })
 export const LEAGUES = Object.fromEntries(LEAGUE_LIST.map((l) => [l.code, l.name]));
 // Nombre corto (pestañas y etiquetas de «Hoy»)
 export const LEAGUE_SHORT = Object.fromEntries(LEAGUE_LIST.map((l) => [l.code, l.short || l.name]));
-export const SOURCES = [...Object.keys(LEAGUES), "NBA"];
-export const COMP_NAMES = { ...LEAGUES, NBA: "NBA" };
+export const SOURCES = [...Object.keys(LEAGUES), "NBA", "NFL"];
+export const COMP_NAMES = { ...LEAGUES, NBA: "NBA", NFL: "NFL" };
+// NBA y NFL: dos resultados, puntos en vez de goles y Elo (el resto son ligas de fútbol).
+export const isUS = (code) => code === "NBA" || code === "NFL";
 export const VIEWS = ["hoy", ...SOURCES, "vm", "compare", "perf"];
 export const DEFAULT_VIEW = "hoy";
 export const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };

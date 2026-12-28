@@ -26,7 +26,7 @@ DOCS = Path(os.environ.get("WEB_DOCS") or Path(__file__).resolve().parents[1] / 
 _LEAGUES = DOCS / "data" / "leagues.json"
 FOOTBALL = ([lg["code"] for lg in json.loads(_LEAGUES.read_text(encoding="utf-8"))["football"]]
             if _LEAGUES.is_file() else ["SP1", "E0", "D1"])
-VIEWS = ["hoy", *FOOTBALL, "NBA", "vm", "compare", "perf"]
+VIEWS = ["hoy", *FOOTBALL, "NBA", "NFL", "vm", "compare", "perf"]
 CHART_STUB = ("window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } destroy() {} update() {} };"
               "window.Chart.defaults = { font: {}, plugins: {} };")
 

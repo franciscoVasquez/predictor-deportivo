@@ -1,6 +1,6 @@
 # Predictor deportivo
 
-Modelo estadístico (Poisson / Dixon-Coles para fútbol, Elo para NBA) que calcula probabilidades para los próximos partidos de **LaLiga**, **Premier League**, **Bundesliga**, **Serie A**, **Ligue 1** y **NBA**, y las compara con las probabilidades implícitas (sin margen) en las cuotas de Bet365 (fútbol) y Pinnacle (NBA; Bet365 no está disponible para la NBA en The Odds API).
+Modelo estadístico (Poisson / Dixon-Coles para fútbol, Elo para NBA y NFL) que calcula probabilidades para los próximos partidos de **LaLiga**, **Premier League**, **Bundesliga**, **Serie A**, **Ligue 1**, **NBA** y **NFL**, y las compara con las probabilidades implícitas (sin margen) en las cuotas de Bet365 (fútbol) y Pinnacle (NBA; Bet365 no está disponible para la NBA en The Odds API); en la NFL, con la línea del mercado que publica nflverse.
 
 Los resultados se publican en GitHub Pages (carpeta `docs/`) y se actualizan a diario con GitHub Actions (`update.yml`).
 
@@ -58,10 +58,20 @@ La pestaña Rendimiento da, para el seguimiento en vivo, la diferencia de log lo
 en los mismos partidos con su intervalo de confianza del 95 % (t de Student): mientras incluya el 0, la
 diferencia no se distingue de la suerte.
 
+**NFL** (`src/predictor/data/nfl.py`, `src/predictor/nfl_forecast.py`): resultados, calendario y cuotas salen
+de un único CSV público de nflverse (`games.csv`), sin clave y sin gastar créditos de The Odds API. nflverse no
+dice de qué casa son las cuotas, así que la web las llama «Mercado». El modelo reutiliza el Elo y el modelo de
+puntos de la NBA con sus propios parámetros (`config.yaml` → `nfl`), sin ventaja de campo en sede neutral y con
+un extra para quien llega de la semana libre. Los parámetros se eligieron con 2012-2019 y se miden en
+2020-2026 (1.925 partidos): log loss 0,6338 frente a 0,6068 del mercado, y apostar a las diferencias de más de
+10 puntos habría perdido un 13,8 %. No conoce lesiones ni cambios de quarterback. Quedan fuera la
+clasificación, la matriz de valor y el resumen de Telegram. Para repetir la búsqueda de parámetros:
+`python scripts/run_backtest.py --nfl`; para omitir la NFL en el pipeline: `--skip-nfl`.
+
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
 
-La web abre en la pestaña **Hoy**: todas las ligas de fútbol y la NBA juntas en una lista por hora (zona horaria del
+La web abre en la pestaña **Hoy**: todas las ligas de fútbol, la NBA y la NFL juntas en una lista por hora (zona horaria del
 navegador; las horas de football-data, que son del Reino Unido, se convierten), con ventana de 24 h / 48 h /
 7 días y un filtro de destacados (VALOR o REVISAR en la matriz de valor, o 3+ bajas en un equipo de fútbol).
 Se genera en el navegador a partir de los mismos JSON; no hay fichero nuevo.
@@ -113,7 +123,7 @@ lo muestra arriba («En vivo esta temporada»), separado del backtest. El regist
 de 2026: se reconstruyó desde el historial de git de los JSON publicados con
 `python scripts/backfill_predictions_log.py` (`--dry-run` para ver qué añadiría).
 
-Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA). Detalles de diseño en [CLAUDE.md](CLAUDE.md).
+Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA), [nflverse](https://github.com/nflverse/nfldata) (NFL). Detalles de diseño en [CLAUDE.md](CLAUDE.md).
 
 ## Variantes del modelo de fútbol (issue #16)
 

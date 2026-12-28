@@ -1,11 +1,11 @@
 // Ficha de equipo (#team/<competición>/<equipo>): se abre desde cualquier nombre de equipo.
 // Todo sale de teams_<liga>.json (y standings_<liga>.json): sin peticiones externas.
-import { t, LOCALE } from "../i18n.js?v=16";
-import { COMP_NAMES, esc, dec, dec1, formatDate, formatTipoff, loadTeams, pct, state } from "./util.js?v=16";
-import { star } from "./favorites.js?v=16";
-import { bar } from "./football.js?v=16";
-import { bar2, injuryItem } from "./nba.js?v=16";
-import { prob } from "./standings.js?v=16";
+import { t, LOCALE } from "../i18n.js?v=17";
+import { COMP_NAMES, esc, dec, dec1, formatDate, formatTipoff, isUS, loadTeams, pct, state } from "./util.js?v=17";
+import { star } from "./favorites.js?v=17";
+import { bar } from "./football.js?v=17";
+import { bar2, injuryItem } from "./nba.js?v=17";
+import { prob } from "./standings.js?v=17";
 
 export const teamHref = (code, team) => `#team/${code}/${encodeURIComponent(team)}`;
 export const teamLink = (code, team, label = team) =>
@@ -17,11 +17,14 @@ export function parseTeamRoute(hash) {
   return m ? [m[1], decodeURIComponent(m[2])] : null;
 }
 
+/** Récord «10–5», o «10–5–1» si hay empates (NFL). */
+export const recordText = (s) => [s.wins, s.losses, ...(s.ties ? [s.ties] : [])].join("–");
+
 const pills = (list) => `<span class="pills">${(list || []).map((r) =>
   `<span class="pill r${r}">${t("form.letter")[r]}</span>`).join("")}</span>`;
 
 export function strengthText(code, tm) {
-  if (code === "NBA") return t("team.eloRank", Math.round(tm.elo), tm.rank_elo);
+  if (isUS(code)) return t("team.eloRank", Math.round(tm.elo), tm.rank_elo, code);
   return t("team.strength", dec(tm.attack), tm.rank_attack, dec(tm.defense), tm.rank_defense);
 }
 
@@ -29,9 +32,9 @@ function kpis(code, tm, st) {
   const k = (label, big, small = "") => `<div class="kpi"><div class="muted small">${label}</div><div class="big">${big}</div><div class="cmp">${small}</div></div>`;
   const row = st?.table?.find((r) => r.team === tm.name);
   const out = [];
-  if (code === "NBA") {
+  if (isUS(code)) {
     out.push(k("Elo", Math.round(tm.elo), t("team.rankOf", tm.rank_elo)));
-    out.push(k(t("st.record"), `${tm.stats.wins}–${tm.stats.losses}`, t("team.homeAway", tm.stats.home.join("–"), tm.stats.away.join("–"))));
+    out.push(k(t("st.record"), recordText(tm.stats), t("team.homeAway", tm.stats.home.join("–"), tm.stats.away.join("–"))));
     out.push(k(t("team.ppg"), dec1(tm.stats.points_for), t("team.oppg", dec1(tm.stats.points_against))));
     if (row) out.push(k(t("team.projected"), `${Math.round(row.exp_wins)}–${Math.round(row.exp_losses)}`, t("team.playoffs", prob(row.zones.playoffs))));
   } else {
@@ -45,7 +48,7 @@ function kpis(code, tm, st) {
 
 function statsTable(code, tm) {
   const s = tm.stats;
-  const rows = code === "NBA"
+  const rows = isUS(code)
     ? [[t("team.ppg"), dec1(s.points_for)], [t("team.oppgShort"), dec1(s.points_against)],
        [t("team.last10"), s.last10.join("–")], [t("team.home"), s.home.join("–")], [t("team.away"), s.away.join("–")]]
     : [[t("team.gf"), dec(s.goals_for)], [t("team.ga"), dec(s.goals_against)],
@@ -58,7 +61,7 @@ function statsTable(code, tm) {
 
 function recentTable(code, tm) {
   if (!tm.recent.length) return `<p class="empty">${t("team.noRecent")}</p>`;
-  const nba = code === "NBA";
+  const nba = isUS(code);
   const body = tm.recent.map((m) => `<tr>
     <td class="muted small">${esc(formatDate(m.date))}</td>
     <td>${t("form.venue")[m.venue === "H" ? "H" : "A"]} ${teamLink(code, m.opponent)}</td>
@@ -74,10 +77,10 @@ function recentTable(code, tm) {
 }
 
 function upcomingBlock(code, tm) {
-  if (!tm.upcoming.length) return `<p class="empty">${t("team.noUpcoming")}</p>`;
+  if (!tm.upcoming.length) return `<p class="empty">${t(code === "NFL" ? "team.noUpcomingNFL" : "team.noUpcoming")}</p>`;
   return tm.upcoming.map((m) => {
     const when = m.tipoff ? formatTipoff(m.tipoff) : formatDate(m.date, m.time);
-    const draw = code === "NBA" ? bar2 : bar;
+    const draw = isUS(code) ? bar2 : bar;
     return `<div class="up-row"><span class="muted small">${esc(when)}</span>
       <div class="t-teams">${teamLink(code, m.home)}<span class="vs">vs</span>${teamLink(code, m.away)}</div>
       <div class="prob-row"><span class="label">${t("model")}</span>${draw(m.model)}</div>
@@ -98,7 +101,7 @@ export function h2hTable(code, data, a, b) {
     const ga = h === a ? hg : ag, gb = h === a ? ag : hg;
     if (ga > gb) wa++; else if (gb > ga) wb++; else dr++;
   });
-  const summary = code === "NBA" ? t("team.h2hSummaryNBA", esc(a), wa, esc(b), wb) : t("team.h2hSummary", esc(a), wa, dr, esc(b), wb);
+  const summary = isUS(code) ? t("team.h2hSummaryNBA", esc(a), wa, esc(b), wb) : t("team.h2hSummary", esc(a), wa, dr, esc(b), wb);
   return `<p class="small">${summary}</p><ul class="h2h">${rows.map(([d, h, aw, hg, ag]) =>
     `<li><span class="muted small">${esc(formatDate(d))}</span> ${esc(h)} <b>${hg}–${ag}</b> ${esc(aw)}</li>`).join("")}</ul>`;
 }
@@ -130,7 +133,7 @@ export async function renderTeam(code, team) {
     <h2 class="team-title">${star(code, team)} ${esc(team)} <span class="muted small">${pills(tm.form)}</span></h2>
     <p class="muted small">${strengthText(code, tm)}</p>
     ${kpis(code, tm, st)}
-    <h3 class="sub-h">${t(code === "NBA" ? "team.evoElo" : "team.evo")}</h3>
+    <h3 class="sub-h">${t(isUS(code) ? "team.evoElo" : "team.evo")}</h3>
     <div class="chart-box chart-short"><canvas id="team-chart"></canvas></div>
     <div class="team-grid">
       <section><h3 class="sub-h">${t("team.season")}</h3>${statsTable(code, tm)}${injuries}</section>
@@ -141,7 +144,7 @@ export async function renderTeam(code, team) {
     <h3 class="sub-h">${t("team.h2h")}</h3>
     ${opponentPicker(code, data, team, opp)}
     <div data-h2h-out>${h2hTable(code, data, team, opp)}</div>
-    <p class="muted small">${t(code === "NBA" ? "team.noteNBA" : "team.note")}</p>`;
+    <p class="muted small">${t(isUS(code) ? `team.note${code}` : "team.note")}</p>`;
   el.querySelector("[data-h2h]")?.addEventListener("change", (e) => {
     el.querySelector("[data-h2h-out]").innerHTML = h2hTable(code, data, team, e.target.value);
   });
@@ -160,7 +163,7 @@ function drawEvolution(code, data, team) {
   const css = getComputedStyle(document.documentElement);
   const color = (v) => css.getPropertyValue(v).trim();
   const labels = pts.map((p) => formatDate(p.date));
-  const datasets = code === "NBA"
+  const datasets = isUS(code)
     ? [{ label: "Elo", data: pts.map((p) => p.teams[team]), borderColor: color("--home"), backgroundColor: color("--home") }]
     : [{ label: t("team.attack"), data: pts.map((p) => p.teams[team][0]), borderColor: color("--home"), backgroundColor: color("--home") },
        { label: t("team.defense"), data: pts.map((p) => p.teams[team][1]), borderColor: color("--away"), backgroundColor: color("--away") }];
