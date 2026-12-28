@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-27T19:06:49Z",
+ "generated_at": "2026-12-28T02:26:01Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -21,27 +21,24 @@
   "scale": 0.5,
   "max_reduction": 0.3,
   "keep_total": true,
-  "market_gap": {
-   "matches": 3,
-   "model": 0.0217,
-   "model_injuries": 0.019
-  }
+  "market_gap": null
  },
  "form_source": "ESPN",
  "form_ok": true,
- "matches": [
+ "matches": [],
+ "recent": [
   {
    "date": "2026-12-27",
    "time": "19:00",
    "home": "Crystal Palace",
    "away": "Arsenal",
    "model": {
-    "home": 0.1266,
-    "draw": 0.2169,
-    "away": 0.6565,
-    "over25": 0.5406,
-    "xg_home": 0.7952,
-    "xg_away": 2.0472,
+    "home": 0.1353,
+    "draw": 0.2217,
+    "away": 0.6431,
+    "over25": 0.5405,
+    "xg_home": 0.8244,
+    "xg_away": 2.0176,
     "top_score": "0-2"
    },
    "bet365": {
@@ -60,287 +57,31 @@
     }
    },
    "value": {
-    "home": -0.001,
-    "draw": 0.0245,
-    "away": -0.0235,
-    "over25": -0.0709
+    "home": 0.0076,
+    "draw": 0.0293,
+    "away": -0.0369,
+    "over25": -0.071
    },
    "flag": null,
-   "model_raw": {
-    "home": 0.1351,
-    "draw": 0.2216,
-    "away": 0.6433,
-    "over25": 0.5406,
-    "xg_home": 0.8242,
-    "xg_away": 2.0182,
-    "top_score": "0-2"
+   "result": {
+    "home_goals": 1,
+    "away_goals": 1,
+    "outcome": "draw"
    },
-   "injury_adjustment": {
-    "home": 0.0947,
-    "away": 0.0482
-   },
-   "injuries": {
-    "home": [
-     {
-      "player": "Ahanor",
-      "position": "DEF",
-      "status": "Out",
-      "injury": "Hamstring injury",
-      "comment": "Hamstring injury - Expected back 6 Jan",
-      "chance": null,
-      "impact": 0.0002
-     },
-     {
-      "player": "Chadi Riad",
-      "position": "DEF",
-      "status": "Out",
-      "injury": "Knee injury",
-      "comment": "Knee injury - Unknown return date",
-      "chance": null,
-      "impact": 0.0002
-     },
-     {
-      "player": "Chilwell",
-      "position": "DEF",
-      "status": "Out",
-      "injury": "Calf injury",
-      "comment": "Calf injury - Unknown return date",
-      "chance": null,
-      "impact": 0.0057
-     },
-     {
-      "player": "Mateta",
-      "position": "DEL",
-      "status": "Out",
-      "injury": "Hamstring injury",
-      "comment": "Hamstring injury - Unknown return date",
-      "chance": null,
-      "impact": 0.075
-     },
-     {
-      "player": "Sarr",
-      "position": "MED",
-      "status": "Out",
-      "injury": "Groin injury",
-      "comment": "Groin injury - Unknown return date",
-      "chance": null,
-      "impact": 0.0002
-     },
-     {
-      "player": "Timber",
-      "position": "MED",
-      "status": "Out",
-      "injury": "Ankle injury",
-      "comment": "Ankle injury - Expected back 2 Jan",
-      "chance": null,
-      "impact": 0.0134
-     },
-     {
-      "player": "Doucouré",
-      "position": "MED",
-      "status": "Doubtful",
-      "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 75% chance of playing",
-      "chance": 75.0
-     }
-    ],
-    "away": [
-     {
-      "player": "Saka",
-      "position": "MED",
-      "status": "Out",
-      "injury": "Thigh injury",
-      "comment": "Thigh injury - Expected back 30 Dec",
-      "chance": null,
-      "impact": 0.0482
-     }
-    ]
-   },
-   "form": {
-    "home": {
-     "matches": [
-      {
-       "date": "2026-12-20",
-       "opponent": "Sunderland",
-       "venue": "A",
-       "goals_for": 2,
-       "goals_against": 2,
-       "result": "D",
-       "possession": 47.1,
-       "shots": 7.0,
-       "shots_on_target": 4.0,
-       "corners": 2.0,
-       "shots_against": 16.0,
-       "shots_on_target_against": 5.0
-      },
-      {
-       "date": "2026-12-13",
-       "opponent": "Man United",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 1,
-       "result": "W",
-       "possession": 36.0,
-       "shots": 9.0,
-       "shots_on_target": 4.0,
-       "corners": 0.0,
-       "shots_against": 25.0,
-       "shots_on_target_against": 8.0
-      },
-      {
-       "date": "2026-12-05",
-       "opponent": "Aston Villa",
-       "venue": "A",
-       "goals_for": 3,
-       "goals_against": 3,
-       "result": "D",
-       "possession": 32.3,
-       "shots": 5.0,
-       "shots_on_target": 4.0,
-       "corners": 0.0,
-       "shots_against": 22.0,
-       "shots_on_target_against": 7.0
-      },
-      {
-       "date": "2026-12-02",
-       "opponent": "Chelsea",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 2,
-       "result": "L",
-       "possession": 26.8,
-       "shots": 9.0,
-       "shots_on_target": 2.0,
-       "corners": 1.0,
-       "shots_against": 24.0,
-       "shots_on_target_against": 10.0
-      },
-      {
-       "date": "2026-11-29",
-       "opponent": "Hull",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 3,
-       "result": "L",
-       "possession": 67.0,
-       "shots": 9.0,
-       "shots_on_target": 4.0,
-       "corners": 5.0,
-       "shots_against": 11.0,
-       "shots_on_target_against": 5.0
-      }
-     ],
-     "avg": {
-      "possession": 41.8,
-      "shots": 7.8,
-      "shots_on_target": 3.6,
-      "corners": 1.6,
-      "shots_against": 19.6,
-      "shots_on_target_against": 7.0,
-      "goals_for": 2.0,
-      "goals_against": 2.2
-     }
-    },
-    "away": {
-     "matches": [
-      {
-       "date": "2026-12-20",
-       "opponent": "Man United",
-       "venue": "H",
-       "goals_for": 3,
-       "goals_against": 2,
-       "result": "W",
-       "possession": 49.1,
-       "shots": 11.0,
-       "shots_on_target": 6.0,
-       "corners": 4.0,
-       "shots_against": 16.0,
-       "shots_on_target_against": 6.0
-      },
-      {
-       "date": "2026-12-13",
-       "opponent": "Bournemouth",
-       "venue": "H",
-       "goals_for": 4,
-       "goals_against": 1,
-       "result": "W",
-       "possession": 53.9,
-       "shots": 13.0,
-       "shots_on_target": 8.0,
-       "corners": 5.0,
-       "shots_against": 18.0,
-       "shots_on_target_against": 3.0
-      },
-      {
-       "date": "2026-12-06",
-       "opponent": "Tottenham",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 61.1,
-       "shots": 10.0,
-       "shots_on_target": 4.0,
-       "corners": 3.0,
-       "shots_against": 13.0,
-       "shots_on_target_against": 4.0
-      },
-      {
-       "date": "2026-12-02",
-       "opponent": "Brentford",
-       "venue": "A",
-       "goals_for": 1,
-       "goals_against": 1,
-       "result": "D",
-       "possession": 50.0,
-       "shots": 17.0,
-       "shots_on_target": 6.0,
-       "corners": 3.0,
-       "shots_against": 13.0,
-       "shots_on_target_against": 4.0
-      },
-      {
-       "date": "2026-11-29",
-       "opponent": "Man City",
-       "venue": "H",
-       "goals_for": 2,
-       "goals_against": 2,
-       "result": "D",
-       "possession": 55.8,
-       "shots": 13.0,
-       "shots_on_target": 5.0,
-       "corners": 6.0,
-       "shots_against": 15.0,
-       "shots_on_target_against": 5.0
-      }
-     ],
-     "avg": {
-      "possession": 54.0,
-      "shots": 12.8,
-      "shots_on_target": 5.8,
-      "corners": 4.2,
-      "shots_against": 15.0,
-      "shots_on_target_against": 4.4,
-      "goals_for": 2.2,
-      "goals_against": 1.4
-     }
-    }
-   }
-  }
- ],
- "recent": [
+   "provisional": true
+  },
   {
    "date": "2026-12-27",
    "time": "16:30",
    "home": "Man United",
    "away": "Nott'm Forest",
    "model": {
-    "home": 0.4648,
-    "draw": 0.2619,
-    "away": 0.2733,
+    "home": 0.465,
+    "draw": 0.2618,
+    "away": 0.2732,
     "over25": 0.5551,
-    "xg_home": 1.6684,
-    "xg_away": 1.2361,
+    "xg_home": 1.6688,
+    "xg_away": 1.2359,
     "top_score": "1-1"
    },
    "bet365": {
@@ -359,9 +100,9 @@
     }
    },
    "value": {
-    "home": -0.0303,
+    "home": -0.0301,
     "draw": 0.0166,
-    "away": 0.0137,
+    "away": 0.0136,
     "over25": -0.0385
    },
    "flag": null,
@@ -378,12 +119,12 @@
    "home": "Coventry",
    "away": "Chelsea",
    "model": {
-    "home": 0.1744,
+    "home": 0.1745,
     "draw": 0.2097,
-    "away": 0.6159,
+    "away": 0.6158,
     "over25": 0.6606,
-    "xg_home": 1.146,
-    "xg_away": 2.2561,
+    "xg_home": 1.1461,
+    "xg_away": 2.2558,
     "top_score": "1-2"
    },
    "bet365": {
@@ -402,9 +143,9 @@
     }
    },
    "value": {
-    "home": -0.0306,
+    "home": -0.0305,
     "draw": 0.0047,
-    "away": 0.0259,
+    "away": 0.0258,
     "over25": 0.0304
    },
    "flag": null,
@@ -421,12 +162,12 @@
    "home": "Newcastle",
    "away": "Man City",
    "model": {
-    "home": 0.2672,
-    "draw": 0.2523,
-    "away": 0.4805,
-    "over25": 0.5893,
-    "xg_home": 1.2813,
-    "xg_away": 1.7751,
+    "home": 0.2677,
+    "draw": 0.2525,
+    "away": 0.4799,
+    "over25": 0.589,
+    "xg_home": 1.2821,
+    "xg_away": 1.773,
     "top_score": "1-1"
    },
    "bet365": {
@@ -445,10 +186,10 @@
     }
    },
    "value": {
-    "home": 0.0287,
-    "draw": 0.0138,
-    "away": -0.0425,
-    "over25": -0.0409
+    "home": 0.0292,
+    "draw": 0.014,
+    "away": -0.0432,
+    "over25": -0.0412
    },
    "flag": null,
    "result": {
@@ -468,8 +209,8 @@
     "draw": 0.274,
     "away": 0.4536,
     "over25": 0.5074,
-    "xg_home": 1.154,
-    "xg_away": 1.5502,
+    "xg_home": 1.1541,
+    "xg_away": 1.55,
     "top_score": "1-1"
    },
    "bet365": {
@@ -488,9 +229,9 @@
     }
    },
    "value": {
-    "home": 0.104,
+    "home": 0.1041,
     "draw": 0.0664,
-    "away": -0.1704,
+    "away": -0.1705,
     "over25": -0.1041
    },
    "flag": null,
@@ -507,12 +248,12 @@
    "home": "Everton",
    "away": "Sunderland",
    "model": {
-    "home": 0.4539,
+    "home": 0.454,
     "draw": 0.3023,
     "away": 0.2437,
     "over25": 0.3915,
-    "xg_home": 1.3391,
-    "xg_away": 0.9139,
+    "xg_home": 1.3393,
+    "xg_away": 0.9137,
     "top_score": "1-1"
    },
    "bet365": {
@@ -531,7 +272,7 @@
     }
    },
    "value": {
-    "home": -0.0679,
+    "home": -0.0678,
     "draw": 0.0364,
     "away": 0.0314,
     "over25": -0.0563
@@ -550,12 +291,12 @@
    "home": "Fulham",
    "away": "Brighton",
    "model": {
-    "home": 0.2781,
-    "draw": 0.2843,
-    "away": 0.4376,
+    "home": 0.2782,
+    "draw": 0.2844,
+    "away": 0.4374,
     "over25": 0.472,
-    "xg_home": 1.1111,
-    "xg_away": 1.4509,
+    "xg_home": 1.1113,
+    "xg_away": 1.4507,
     "top_score": "1-1"
    },
    "bet365": {
@@ -574,9 +315,9 @@
     }
    },
    "value": {
-    "home": 0.0384,
-    "draw": 0.031,
-    "away": -0.0695,
+    "home": 0.0385,
+    "draw": 0.0311,
+    "away": -0.0696,
     "over25": -0.0566
    },
    "flag": null,
@@ -593,12 +334,12 @@
    "home": "Ipswich",
    "away": "Brentford",
    "model": {
-    "home": 0.1598,
-    "draw": 0.212,
-    "away": 0.6281,
-    "over25": 0.6263,
-    "xg_home": 1.0368,
-    "xg_away": 2.1931,
+    "home": 0.1599,
+    "draw": 0.2121,
+    "away": 0.628,
+    "over25": 0.6262,
+    "xg_home": 1.037,
+    "xg_away": 2.1927,
     "top_score": "1-2"
    },
    "bet365": {
@@ -617,10 +358,10 @@
     }
    },
    "value": {
-    "home": -0.0306,
-    "draw": -0.0107,
-    "away": 0.0413,
-    "over25": 0.0327
+    "home": -0.0305,
+    "draw": -0.0106,
+    "away": 0.0412,
+    "over25": 0.0326
    },
    "flag": "away",
    "result": {
@@ -636,12 +377,12 @@
    "home": "Tottenham",
    "away": "Bournemouth",
    "model": {
-    "home": 0.3861,
+    "home": 0.3862,
     "draw": 0.2744,
-    "away": 0.3395,
+    "away": 0.3394,
     "over25": 0.5298,
-    "xg_home": 1.4499,
-    "xg_away": 1.347,
+    "xg_home": 1.4501,
+    "xg_away": 1.3468,
     "top_score": "1-1"
    },
    "bet365": {
@@ -660,9 +401,9 @@
     }
    },
    "value": {
-    "home": -0.0397,
-    "draw": 0.0147,
-    "away": 0.0249,
+    "home": -0.0396,
+    "draw": 0.0148,
+    "away": 0.0248,
     "over25": -0.0225
    },
    "flag": null,
@@ -679,12 +420,12 @@
    "home": "Aston Villa",
    "away": "Leeds",
    "model": {
-    "home": 0.4546,
-    "draw": 0.2737,
-    "away": 0.2716,
-    "over25": 0.5079,
-    "xg_home": 1.5533,
-    "xg_away": 1.1531,
+    "home": 0.4539,
+    "draw": 0.274,
+    "away": 0.2722,
+    "over25": 0.5074,
+    "xg_home": 1.5507,
+    "xg_away": 1.1536,
     "top_score": "1-1"
    },
    "bet365": {
@@ -703,10 +444,10 @@
     }
    },
    "value": {
-    "home": 0.009,
-    "draw": 0.0074,
-    "away": -0.0164,
-    "over25": 0.0079
+    "home": 0.0083,
+    "draw": 0.0076,
+    "away": -0.0159,
+    "over25": 0.0074
    },
    "flag": null,
    "result": {
