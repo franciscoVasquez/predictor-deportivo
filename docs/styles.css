@@ -493,3 +493,19 @@ details.cal { margin: 1rem 0; padding: .6rem .85rem; background: var(--surface);
 details.cal summary { cursor: pointer; font-weight: 600; }
 .cal-list { list-style: none; padding: 0; margin: .6rem 0 .3rem; display: grid; gap: .35rem; font-size: .92rem; }
 .cal-list a { color: var(--accent); }
+
+/* Estilo de los equipos (js/style.js) */
+.tag.style-att { border-color: var(--home); color: var(--home); }
+.tag.style-def { border-color: var(--away); color: var(--away); }
+.style-line { margin-top: .6rem; font-size: .85rem; line-height: 1.7; }
+.style-team { white-space: nowrap; margin-right: .5rem; }
+.style-bar { position: relative; min-width: 9rem; background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat; }
+.style-bar span { position: absolute; top: 30%; height: 40%; background: var(--draw); }
+.style-bar span.att { background: var(--home); }
+.style-bar span.def { background: var(--away); }
+.style-axis span + span { float: right; margin-left: .75rem; }
+@media (max-width: 560px) {
+  .style-bar, .style-axis { display: none; }
+  table.styles-t td, table.styles-t th { padding-left: .3rem; padding-right: .3rem; }
+  table.standings.styles-t .team-cell { min-width: 0; }
+}

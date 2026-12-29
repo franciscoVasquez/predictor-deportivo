@@ -1,10 +1,11 @@
 // Comparador rápido de dos equipos de la misma competición (pestaña «Comparar»). Datos de teams_<liga>.json.
-import { t, LOCALE } from "../i18n.js?v=18";
-import { COMP_NAMES, SOURCES, dec, dec1, esc, isUS, loadTeams, readPref, savePref, state } from "./util.js?v=18";
-import { bar } from "./football.js?v=18";
-import { bar2 } from "./nba.js?v=18";
-import { h2hTable, recordText, teamLink } from "./team.js?v=18";
-import { prob } from "./standings.js?v=18";
+import { t, LOCALE } from "../i18n.js?v=19";
+import { COMP_NAMES, SOURCES, dec, dec1, esc, isUS, loadTeams, readPref, savePref, state } from "./util.js?v=19";
+import { bar } from "./football.js?v=19";
+import { bar2 } from "./nba.js?v=19";
+import { h2hTable, recordText, teamLink } from "./team.js?v=19";
+import { styleTag, teamStyle } from "./style.js?v=19";
+import { prob } from "./standings.js?v=19";
 
 function getSel() {
   try { return JSON.parse(readPref("compare") || "{}"); } catch { return {}; }
@@ -61,8 +62,10 @@ function table(code, a, b, st) {
     }
     return `<tr><td class="num ${ca}">${fmt(va)}</td><th>${label}</th><td class="num ${cb}">${fmt(vb)}</td></tr>`;
   }).join("");
+  const sa = teamStyle(code, a.name), sb = teamStyle(code, b.name);
+  const styleRow = sa && sb ? `<tr><td class="num">${styleTag(code, sa)}</td><th>${t("style.title")}</th><td class="num">${styleTag(code, sb)}</td></tr>` : "";
   return `<table class="compare-t"><thead><tr><th class="num">${teamLink(code, a.name)}</th><th></th><th class="num">${teamLink(code, b.name)}</th></tr></thead>
-    <tbody><tr><td class="num">${pills(a.form)}</td><th>${t("st.form")}</th><td class="num">${pills(b.form)}</td></tr>${body}</tbody></table>`;
+    <tbody><tr><td class="num">${pills(a.form)}</td><th>${t("st.form")}</th><td class="num">${pills(b.form)}</td></tr>${styleRow}${body}</tbody></table>`;
 }
 
 function probs(code, data, a, b) {

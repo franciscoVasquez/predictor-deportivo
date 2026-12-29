@@ -1,12 +1,13 @@
-import { t } from "../i18n.js?v=18";
-import { hasFav, star } from "./favorites.js?v=18";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=18";
-import { teamLink } from "./team.js?v=18";
-import { standingsBlock } from "./standings.js?v=18";
-import { calendarBlock } from "./calendar.js?v=18";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=18";
-import { injuriesBlock } from "./nba.js?v=18";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=18";
+import { t } from "../i18n.js?v=19";
+import { hasFav, star } from "./favorites.js?v=19";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=19";
+import { teamLink } from "./team.js?v=19";
+import { standingsBlock } from "./standings.js?v=19";
+import { styleLine, stylesBlock } from "./style.js?v=19";
+import { calendarBlock } from "./calendar.js?v=19";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=19";
+import { injuriesBlock } from "./nba.js?v=19";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=19";
 
 // ------------------------------------------------------------------ partidos
 
@@ -47,6 +48,7 @@ export function matchCard(m, code) {
       </div>
       ${values}
       ${refereeBlock(m)}
+      ${styleLine(code, m)}
       ${formBlock(m)}
       ${injuriesBlock(m, false, goalImpact)}
     </article>`;
@@ -176,6 +178,7 @@ export function renderLeague(code) {
     ${d.form_ok ? t("league.form", esc(d.form_source)) : d.form_source ? t("league.formFailed") : ""}
     ${d.referees_ok ? t("league.referees", d.referees_source && `<a href="${esc(d.referees_source.url)}" rel="noopener">${esc(d.referees_source.name)}</a>`) : ""}</p>
     ${calendarBlock(code)}
+    ${stylesBlock(code)}
     ${standingsBlock(code)}
     <h2>${t("lastResults")}</h2>
     ${resultsUntil(d.recent)}

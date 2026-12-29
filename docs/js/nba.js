@@ -1,12 +1,13 @@
-import { t } from "../i18n.js?v=18";
-import { hasFav, star } from "./favorites.js?v=18";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=18";
-import { teamLink } from "./team.js?v=18";
-import { standingsBlock } from "./standings.js?v=18";
-import { calendarBlock } from "./calendar.js?v=18";
-import { bar } from "./football.js?v=18";
-import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=18";
-import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=18";
+import { t } from "../i18n.js?v=19";
+import { hasFav, star } from "./favorites.js?v=19";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=19";
+import { teamLink } from "./team.js?v=19";
+import { standingsBlock } from "./standings.js?v=19";
+import { styleLine, stylesBlock } from "./style.js?v=19";
+import { calendarBlock } from "./calendar.js?v=19";
+import { bar } from "./football.js?v=19";
+import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=19";
+import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=19";
 
 // ------------------------------------------------------------------ NBA
 
@@ -86,6 +87,7 @@ export function nbaCard(m, code = "NBA") {
       </div>
       ${values}
       ${adjusted}
+      ${styleLine(code, m, (x) => nick("NBA", x))}
       ${injuriesBlock(m)}
     </article>`;
 }
@@ -183,6 +185,7 @@ export function renderNBA() {
     ${injuryAdjText(d)}</p>
     ${d.matches.some((m) => m.points) ? `<p class="muted small">${t("nba.pointsNote", d.model_params?.points?.window_days)}</p>` : ""}
     ${calendarBlock("NBA")}
+    ${stylesBlock("NBA")}
     ${standingsBlock("NBA")}
     <h2>${t("lastResults")}</h2>
     ${nbaRecentTable(d.recent)}`;
