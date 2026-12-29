@@ -15,7 +15,6 @@ import pandas as pd
 
 from predictor.models.poisson import MatchPrediction, Prior, promoted_prior
 from predictor.odds import fair_probs, value_mask
-from predictor.style import football_strengths
 
 log = logging.getLogger(__name__)
 
@@ -85,14 +84,12 @@ def walk_forward(history: pd.DataFrame, model_factory: Callable[[], GoalModel],
                 weights = time_weights(train["date"], start, settings.xi) if settings.xi else None
                 model = model_factory()
                 model.fit(train, weights=weights, teams=sorted(teams), priors=priors)
-                style = {t: a + c for t, (a, c) in football_strengths(model, sorted(teams)).items()}
                 for match in block.itertuples(index=False):
                     p = model.predict(match.home, match.away)
                     rows.append({**match._asdict(), "fit_date": start,
                                  "p_home": p.home, "p_draw": p.draw, "p_away": p.away,
                                  "p_over25": p.over25, "xg_home_pred": p.xg_home,
-                                 "xg_away_pred": p.xg_away, "top_score": p.top_score,
-                                 "style_home": style[match.home], "style_away": style[match.away]})
+                                 "xg_away_pred": p.xg_away, "top_score": p.top_score})
             start += step
     return pd.DataFrame(rows)
 

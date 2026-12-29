@@ -180,9 +180,10 @@ LIVE = {
 CALENDAR_INDEX = {"generated_at": str, "calendars": [{"key": str, "file": str, "events": int}],
                   "teams": Map([{"team": str, "file": str, "events": int}])}
 STYLES = {"generated_at": str,
-          "leagues": Map({"teams": Map({"attack": NUM, "conceded": NUM, "index": NUM, "label": str})}),
-          "sports": Map({"team_threshold": NUM, "match_threshold": NUM,
-                         "history": Map({"matches": int, "total": NUM})})}
+          "leagues": Map({"teams": Map({"attack": NUM, "conceded": NUM, "index": NUM, "label": str,
+                                          "stats": Map([Opt(NUM)])})}),
+          "sports": Map({"team_threshold": NUM, "match_threshold": NUM, "shown": [str],
+                         "history": Map({"matches": int, "stats": Map(NUM)})})}
 LEAGUES = {"football": [{"code": str, "name": str, "short": str}]}
 TEAMS = {"league": str, "kind": str, "generated_at": str,
          "teams": Map({"name": str, "form": [str], "stats": dict, "upcoming": [dict], "recent": [dict]}),

@@ -25,7 +25,7 @@ from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
 from predictor.data import nfl as nfl_data
-from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, odds_api
+from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, nba_boxscores, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
                                           load_fixtures, load_history)
 from predictor.export import iso, league_payload, leagues_payload, write_json
@@ -137,8 +137,6 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     upcoming_by_league: dict[str, pd.DataFrame] = {}
     provisional_by_league: dict[str, pd.DataFrame] = {}
     injury_perf: dict[str, dict[str, Any]] = {}
-    styles: dict[str, dict[str, Any]] = {}
-    style_cfg = {s: style.StyleSettings.from_config(cfg, s) for s in ("football", "nba")}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
         fx = fixtures[fixtures.league == league]
@@ -151,8 +149,6 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             model = fit_current(hist, fx, lms, ref)
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
-        styles[league] = style.football_styles(model, sorted(set(hist[hist.season == hist.season.max()].home)),
-                                               style_cfg["football"])
         upcoming = predict_fixtures(model, fx, **vrule, margin_method=margin)
         with TIMER.phase("fútbol · bajas"):
             fpl = load_football_injuries(cfg, league, hist, status)
@@ -213,7 +209,9 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     if not args.skip_nfl:
         with TIMER.phase("NFL · descarga, modelo y backtest"):
             nfl_run = optional_step("NFL", "NFL", run_nfl, cfg, now, out_dir, status, refresh=not args.no_refresh)
-    optional_step("Estilo de los equipos", "Estilo", run_styles, cfg, styles, style_cfg, all_bt, nba, now, out_dir)
+    with TIMER.phase("estilo de los equipos"):
+        optional_step("Estilo de los equipos", "Estilo", run_styles, cfg, histories, ref, now, out_dir, status,
+                      refresh=not args.no_refresh, with_history=not args.skip_backtest, with_nba=not args.skip_nba)
     with TIMER.phase("matriz de valor"):
         run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
     with TIMER.phase("seguimiento en vivo"):
@@ -256,17 +254,28 @@ def optional_step(what: str, title: str, fn: Any, *args: Any, **kwargs: Any) -> 
         return None
 
 
-def run_styles(cfg: dict[str, Any], football: dict[str, dict[str, Any]],
-               settings: dict[str, style.StyleSettings], bt_preds: list[pd.DataFrame], nba: NbaRun | None,
-               now: datetime, out_dir: Path) -> None:
+def run_styles(cfg: dict[str, Any], histories: dict[str, pd.DataFrame], today: pd.Timestamp, now: datetime,
+               out_dir: Path, status: StatusTracker, *, refresh: bool, with_history: bool, with_nba: bool) -> None:
     """styles.json: estilo ofensivo o defensivo de cada equipo (informativo, no cambia los pronósticos)."""
+    settings = {s: style.StyleSettings.from_config(cfg, s) for s in ("football", "nba")}
     path = out_dir / "styles.json"
-    teams, history = dict(football), {}
-    if bt_preds:
-        history["football"] = style.football_history(pd.concat(bt_preds, ignore_index=True), settings["football"])
-    if nba is not None:
-        teams["NBA"] = style.nba_styles(nba.preds, settings["nba"])
-        history["nba"] = style.nba_history(nba.preds, cfg["nba"]["backtest"]["seasons"], settings["nba"])
+    fs, ns = settings["football"], settings["nba"]
+    teams = {lg: style.team_styles(h, today, fs) for lg, h in histories.items()}
+    history: dict[str, Any] = {}
+    if with_history:
+        played = [style.walk_forward(h, cfg["backtest"]["seasons"], fs) for h in histories.values()]
+        history["football"] = style.history(pd.concat(played, ignore_index=True), fs, "goals")
+    if with_nba:
+        try:
+            box = nba_boxscores.load_boxscores(nba_boxscores.BoxscoreSettings.from_config(cfg, root=ROOT), refresh=refresh)
+        except nba_boxscores.BoxscoreError as exc:
+            warn(f"Estilo de la NBA sin actualizar: {exc}")
+            status.fail("hoopr", exc)
+        else:
+            status.ok("hoopr", games=len(box))
+            teams["NBA"] = style.team_styles(box, today, ns)
+            if with_history:
+                history["nba"] = style.history(style.walk_forward(box, cfg["nba"]["backtest"]["seasons"], ns), ns, "points")
     write_json(path, style.styles_payload(teams, history, settings, now, read_previous(path)))
     log.info("Estilo de los equipos exportado (%d competiciones)", len(teams))
 

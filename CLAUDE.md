@@ -72,7 +72,8 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 - Parámetros: elegir con 2012-2019, medir en 2020-2026; un cambio se queda solo si mejora en los dos.
 
 ### Estilo de los equipos (`style.py` → `styles.json`)
-- Ofensivo o defensivo, en fútbol y NBA, a partir de las fuerzas que ya ajustan los modelos. **Solo informativo**:
+- Ofensivo o defensivo por volumen de ataque, no por goles: remates, tiros a puerta y córners en fútbol; tiros de campo y
+  canastas en la NBA (CSV diario de hoopR, `data/nba_boxscores.py`, sin clave). **Solo informativo**:
   no entra en ningún pronóstico. Umbrales en `config.yaml` → `style`; la web lo pinta en `js/style.js`.
 
 ### Probabilidades de la casa
