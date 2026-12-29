@@ -1,12 +1,12 @@
-import { t } from "../i18n.js?v=16";
-import { hasFav, star } from "./favorites.js?v=16";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=16";
-import { teamLink } from "./team.js?v=16";
-import { standingsBlock } from "./standings.js?v=16";
-import { calendarBlock } from "./calendar.js?v=16";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=16";
-import { injuriesBlock } from "./nba.js?v=16";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=16";
+import { t } from "../i18n.js?v=17";
+import { hasFav, star } from "./favorites.js?v=17";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=17";
+import { teamLink } from "./team.js?v=17";
+import { standingsBlock } from "./standings.js?v=17";
+import { calendarBlock } from "./calendar.js?v=17";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=17";
+import { injuriesBlock } from "./nba.js?v=17";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=17";
 
 // ------------------------------------------------------------------ partidos
 

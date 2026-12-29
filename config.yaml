@@ -292,6 +292,7 @@ status:
     odds_api: "The Odds API"
     espn_injuries: "ESPN (bajas NBA)"
     espn_players: "ESPN (jugadores NBA)"
+    nflverse: "nflverse (NFL)"
 
 nba:
   games_url: "https://api.balldontlie.io/v1/games"
@@ -479,6 +480,95 @@ nba:
   # El pipeline avisa si aparece un equipo de las cuotas que no esté en balldontlie.
   team_aliases:
     "Los Angeles Clippers": "LA Clippers"
+
+nfl:
+  # Resultados, calendario y cuotas en un solo CSV público y sin clave de nflverse (github.com/nflverse/nfldata).
+  # Se actualiza varias veces al día en temporada. Formato verificado el 28-dic-2026: 32 equipos, 272 partidos
+  # de 2026-27, cuotas de casi todos los partidos desde 2006 y de la jornada siguiente. No dice de qué casa
+  # son las cuotas: en la web, «mercado».
+  games_url: "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+  cache_path: "data/nfl/games.csv"     # ignorado por git: es un fichero y se descarga entero en cada ejecución
+  timeout: 60
+  first_season: 2006          # 2006-2009 solo calientan el Elo
+  upcoming_days: 7            # una jornada (jueves a lunes)
+  # Elegido el 28-dic-2026 con `python scripts/run_backtest.py --nfl`, ESCOGIENDO CON 2012-2019 Y MIDIENDO EN
+  # 2020-2026 (log loss sin empates). Un ajuste se queda solo si mejora en las dos muestras.
+  elo:
+    # Base (K 20–50 × ventaja 40–60 × arrastre 0,5–0,7): 0,6237 en ajuste y 0,6344 en evaluación.
+    k: 40
+    home_adv: 50                # puntos Elo; 0 en campo neutral
+    carryover: 0.6
+    mean: 1505
+    b2b_penalty: 0            # en la NFL no hay partidos en días seguidos
+    points_per_elo: 23          # mínimos cuadrados con 2012-2019
+    use_mov: true
+    # Semana libre (bye): el equipo que llega con 13 días o más de descanso, si el rival no: 20 puntos Elo
+    # (≈ 1 punto): 0,6237 → 0,6234 y 0,6344 → 0,6338. Se queda.
+    rest: {bye_bonus: 20, bye_days: 13}
+    # Probados y descartados: K mayor en las primeras jornadas (no mejora en ajuste) y K 0,75 en playoffs
+    # (0,6237 → 0,6234, pero 0,6344 → 0,6346).
+  # Total de puntos (ataque y defensa por equipo). ξ 0,002–0,006 × ridge 20–90: error cuadrático medio del
+  # total 13,72 en ajuste y 13,52 en evaluación.
+  points:
+    time_decay_xi: 0.004
+    ridge: 40
+    window_days: 730
+    refit_days: 7
+    min_train_games: 200
+    sd_games: 800
+    default_sd: 13.5
+  # Mezclar la diferencia del Elo con la del modelo de puntos mejora en ajuste (0,6237 → 0,6226 con 50 % y
+  # escala 1,2) pero empeora en evaluación (0,6344 → 0,6352): solo el Elo.
+  win:
+    elo_weight: 1.0
+    prob_scale: 1.0
+  spread: {sd_games: 800, min_games: 200, default_sd: 13.5}
+  # Diferencia con el mercado a partir de la que se marca un partido. Con los 5 pp de la NBA saldrían marcados
+  # 6 de cada 10 (el Elo se separa más de las cuotas en la NFL); con 10, 3 de cada 10. No es una señal de
+  # apuesta: en 2020-2026 esas apuestas pierden (ver Rendimiento).
+  value_threshold: 0.10
+  backtest:
+    tune_seasons: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
+    seasons: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    early_games: 4            # «arranque»: algún equipo con menos de 4 partidos
+    calibration_bins: 10
+  # Siglas de nflverse → nombre. Las franquicias mudadas llevan el nombre actual (mismo Elo).
+  teams:
+    ARI: "Arizona Cardinals"
+    ATL: "Atlanta Falcons"
+    BAL: "Baltimore Ravens"
+    BUF: "Buffalo Bills"
+    CAR: "Carolina Panthers"
+    CHI: "Chicago Bears"
+    CIN: "Cincinnati Bengals"
+    CLE: "Cleveland Browns"
+    DAL: "Dallas Cowboys"
+    DEN: "Denver Broncos"
+    DET: "Detroit Lions"
+    GB: "Green Bay Packers"
+    HOU: "Houston Texans"
+    IND: "Indianapolis Colts"
+    JAX: "Jacksonville Jaguars"
+    KC: "Kansas City Chiefs"
+    LA: "Los Angeles Rams"
+    LAC: "Los Angeles Chargers"
+    LV: "Las Vegas Raiders"
+    MIA: "Miami Dolphins"
+    MIN: "Minnesota Vikings"
+    NE: "New England Patriots"
+    "NO": "New Orleans Saints"
+    NYG: "New York Giants"
+    NYJ: "New York Jets"
+    PHI: "Philadelphia Eagles"
+    PIT: "Pittsburgh Steelers"
+    SEA: "Seattle Seahawks"
+    SF: "San Francisco 49ers"
+    TB: "Tampa Bay Buccaneers"
+    TEN: "Tennessee Titans"
+    WAS: "Washington Commanders"
+    OAK: "Las Vegas Raiders"
+    SD: "Los Angeles Chargers"
+    STL: "Los Angeles Rams"
 
 # Calendarios .ics suscribibles (src/predictor/calendar.py → docs/calendar/): uno por competición,
 # uno con todo y uno por equipo. Se suscriben por URL desde Google Calendar o el móvil.

@@ -1,9 +1,9 @@
 // Búsqueda, orden y filtros de las listas de partidos (cada liga, NBA y Matriz de valor).
 // Cada vista guarda su último filtro en localStorage. Al escribir en la búsqueda solo se repinta la lista,
 // no la barra, para no perder el foco.
-import { t } from "../i18n.js?v=16";
-import { esc, readPref, savePref } from "./util.js?v=16";
-import { hasFav } from "./favorites.js?v=16";
+import { t } from "../i18n.js?v=17";
+import { esc, readPref, savePref } from "./util.js?v=17";
+import { hasFav } from "./favorites.js?v=17";
 
 const DEFAULT = { q: "", sort: "date", value: false, injuries: false, today: false, fav: false };
 const cache = {};

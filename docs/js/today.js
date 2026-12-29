@@ -1,11 +1,11 @@
-import { t, LOCALE } from "../i18n.js?v=16";
-import { favFirst, hasFav, star } from "./favorites.js?v=16";
-import { teamLink } from "./team.js?v=16";
-import { calendarBlock } from "./calendar.js?v=16";
-import { bar, formPill } from "./football.js?v=16";
-import { bar2 } from "./nba.js?v=16";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, SOURCES, esc, formatTipoff, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=16";
-import { statusBadge } from "./vm.js?v=16";
+import { t, LOCALE } from "../i18n.js?v=17";
+import { favFirst, hasFav, star } from "./favorites.js?v=17";
+import { teamLink } from "./team.js?v=17";
+import { calendarBlock } from "./calendar.js?v=17";
+import { bar, formPill } from "./football.js?v=17";
+import { bar2 } from "./nba.js?v=17";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=17";
+import { statusBadge } from "./vm.js?v=17";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -15,7 +15,7 @@ export function renderSummary() {
   if (!el || !all.length) return;
   const flagged = all.filter((m) => m.flag).length;
   const per = SOURCES.filter((c) => state.data[c]?.matches?.length)
-    .map((c) => `${state.data[c].matches.length} ${c === "NBA" ? "NBA" : LEAGUES[c]}`).join(", ");
+    .map((c) => `${state.data[c].matches.length} ${COMP_NAMES[c]}`).join(", ");
   el.innerHTML = `
     <li>${t("sum.toPlay", all.length, esc(per))}</li>
     <li class="marcados">${t("sum.flagged", flagged)}</li>`;
@@ -23,9 +23,9 @@ export function renderSummary() {
 
 // ------------------------------------------------------------------ hoy
 
-export const COMP_SHORT = { ...LEAGUE_SHORT, NBA: "NBA" };
+export const COMP_SHORT = { ...LEAGUE_SHORT, NBA: "NBA", NFL: "NFL" };
 export const TODAY_WINDOWS = [[24, () => "24 h"], [48, () => "48 h"], [168, () => t("today.days7")]];
-export const IN_PLAY_MS = { ...Object.fromEntries(Object.keys(LEAGUES).map((c) => [c, 2 * 3600e3])), NBA: 2.5 * 3600e3 }; // tras el inicio sigue en la lista
+export const IN_PLAY_MS = { ...Object.fromEntries(Object.keys(LEAGUES).map((c) => [c, 2 * 3600e3])), NBA: 2.5 * 3600e3, NFL: 3.5 * 3600e3 }; // tras el inicio sigue en la lista
 
 // football-data da la hora del Reino Unido; se pasa a un instante real para ordenar y mostrarla en tu zona.
 export function londonToDate(date, time) {
@@ -40,7 +40,7 @@ export function londonToDate(date, time) {
 }
 
 export function kickoff(code, m) {
-  if (code === "NBA") {
+  if (isUS(code)) {
     return { at: m.tipoff ? new Date(m.tipoff) : new Date(`${m.date}T19:00:00-05:00`), hasTime: !!m.tipoff };
   }
   return { at: londonToDate(m.date, m.time), hasTime: !!m.time };
@@ -69,7 +69,7 @@ export function vmTag(code, m, vm) {
 export const matchHref = (code, m) => `#${code}/${m.date}/${encodeURIComponent(m.home)}`;
 export const matchKey = (m) => `${m.date}/${m.home}`;
 
-export const nick = (code, team) => (code === "NBA" ? team.split(" ").slice(-1)[0] : team);
+export const nick = (code, team) => (isUS(code) ? team.split(" ").slice(-1)[0] : team);
 
 export function injuryCount(list) {
   const out = (list || []).filter((p) => p.status === "Out" || p.status === "Suspended").length;
@@ -82,7 +82,7 @@ export function todayTags(it) {
   const vm = vmHot(code, m);
   const tags = [];
   if (m.flag) {
-    const side = code === "NBA" ? nick(code, m[m.flag]) : OUTCOME_LABEL[m.flag];
+    const side = isUS(code) ? nick(code, m[m.flag]) : OUTCOME_LABEL[m.flag];
     tags.push({ hot: false, html: `<span class="badge" title="${esc(t("today.badgeTitle"))}">${esc(t("today.badge", pp(m.value[m.flag]), side))}</span>` });
   }
   if (vm) tags.push({ hot: true, html: vmTag(code, m, vm) });
@@ -90,7 +90,7 @@ export function todayTags(it) {
     const h = injuryCount(m.injuries.home), a = injuryCount(m.injuries.away);
     const out = h.out + a.out;
     // En la NBA casi todos los equipos tienen 3+ bajas (contratos dobles, lesiones largas): solo destaca en fútbol.
-    const many = code !== "NBA" && Math.max(h.out, a.out) >= 3;
+    const many = !isUS(code) && Math.max(h.out, a.out) >= 3;
     if (out || h.doubt + a.doubt) {
       const title = t("today.injTitle", m.home, h, m.away, a);
       tags.push({ hot: many, html: `<span class="tag${many ? " tag-warn" : ""}" title="${esc(title)}">${t("today.inj", h.out, a.out)}${
@@ -100,6 +100,9 @@ export function todayTags(it) {
   if (code === "NBA") {
     const b2b = [m.model.b2b_home && m.home, m.model.b2b_away && m.away].filter(Boolean).map((tm) => nick(code, tm));
     if (b2b.length) tags.push({ hot: false, html: `<span class="tag" title="${esc(t("today.b2bTitle"))}">Back-to-back: ${esc(b2b.join(", "))}</span>` });
+  } else if (code === "NFL") {
+    const bye = ["home", "away"].filter((k) => m.bye[k]).map((k) => nick(code, m[k]));
+    if (bye.length) tags.push({ hot: false, html: `<span class="tag" title="${esc(t("nfl.byeTitle"))}">${t("nfl.bye")}: ${esc(bye.join(", "))}</span>` });
   } else if (m.model.over25 != null) {
     tags.push({ hot: false, html: `<span class="tag">${t("today.over25", LINE25(), pct(m.model.over25))}</span>` });
   }
@@ -109,9 +112,9 @@ export function todayTags(it) {
 export function todayRow(it) {
   const { code, m, at, hasTime, started, tags } = it;
   const hot = tags.some((tg) => tg.hot);
-  const fair = code === "NBA" ? m.pinnacle?.fair_prob : m.bet365?.fair_prob;
-  const house = code === "NBA" ? "Pinnacle*" : "Bet365*";
-  const draw = code === "NBA" ? bar2 : bar;
+  const fair = (m.pinnacle ?? m.market ?? m.bet365)?.fair_prob;
+  const house = code === "NBA" ? "Pinnacle*" : code === "NFL" ? `${t("market")}*` : "Bet365*";
+  const draw = isUS(code) ? bar2 : bar;
   const time = hasTime ? at.toLocaleTimeString(LOCALE(), { hour: "2-digit", minute: "2-digit" }) : "–";
   const form = (k) => m.form?.[k]?.matches?.length
     ? `<span class="pills">${m.form[k].matches.map(formPill).join("")}</span>` : "";
@@ -126,7 +129,7 @@ export function todayRow(it) {
       </div>
       <div class="t-main">
         <div class="t-teams"><span>${star(code, m.home)}${teamLink(code, m.home, nick(code, m.home))}</span><span class="vs">vs</span><span>${teamLink(code, m.away, nick(code, m.away))}${star(code, m.away)}</span></div>
-        <div class="prob-row"><span class="label">${code === "NBA" && !m.model.elo_only ? "Elo" : t("model")}</span>${draw(m.model)}</div>
+        <div class="prob-row"><span class="label">${isUS(code) && !m.model.elo_only ? "Elo" : t("model")}</span>${draw(m.model)}</div>
         ${fair ? `<div class="prob-row"><span class="label">${house}</span>${draw(fair)}</div>` : ""}
         ${formLine}
         ${tags.length ? `<div class="t-tags">${tags.map((tg) => tg.html).join("")}</div>` : ""}

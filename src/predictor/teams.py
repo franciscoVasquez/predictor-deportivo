@@ -169,8 +169,9 @@ def football_teams_payload(league: str, name: str, history: pd.DataFrame, provis
 # ------------------------------------------------------------------ NBA
 
 def nba_teams_payload(preds: pd.DataFrame, win_prob: Callable[[float], float], home_adv: float,
-                      points_per_elo: float, now: datetime, settings: TeamSettings) -> dict[str, Any]:
-    """JSON de fichas de la NBA a partir de las predicciones del Elo sobre todo el histórico.
+                      points_per_elo: float, now: datetime, settings: TeamSettings,
+                      league: str = "NBA") -> dict[str, Any]:
+    """JSON de fichas de la NBA (o de la NFL, con ``league``) a partir de las predicciones del Elo sobre todo el histórico.
 
     ``preds``: salida de ``predict_nba`` (Elo previo a cada partido, ``final``, probabilidades).
     Elo actual = el previo al próximo partido de cada equipo (o el posterior al último jugado).
@@ -201,14 +202,15 @@ def nba_teams_payload(preds: pd.DataFrame, win_prob: Callable[[float], float], h
             pf, pa = (r["home_score"], r["away_score"]) if home else (r["away_score"], r["home_score"])
             recent.append({"date": pd.Timestamp(r["date"]).strftime("%Y-%m-%d"),
                            "opponent": r["away"] if home else r["home"], "venue": "H" if home else "A",
-                           "points_for": int(pf), "points_against": int(pa), "result": "W" if pf > pa else "L",
+                           "points_for": int(pf), "points_against": int(pa), "result": "W" if pf > pa else "L" if pf < pa else "D",
                            "postseason": bool(r.get("postseason", False))})
         regular = [m for m in recent if not m["postseason"]]
         wins = sum(m["result"] == "W" for m in regular)
         nxt = pending[(pending.home == t) | (pending.away == t)].head(settings.upcoming)
         out_teams[t] = {
             "name": t, "elo": round(elo_now[t], 1), "rank_elo": order.index(t) + 1,
-            "stats": {"played": len(regular), "wins": wins, "losses": len(regular) - wins,
+            "stats": {"played": len(regular), "wins": wins, "losses": sum(m["result"] == "L" for m in regular),
+                      "ties": sum(m["result"] == "D" for m in regular),
                       "points_for": _avg(regular, "points_for"), "points_against": _avg(regular, "points_against"),
                       "home": _record([m for m in regular if m["venue"] == "H"]),
                       "away": _record([m for m in regular if m["venue"] == "A"]),
@@ -229,7 +231,7 @@ def nba_teams_payload(preds: pd.DataFrame, win_prob: Callable[[float], float], h
                 pairs[f"{h}|{a}"] = [win_prob(d), 1.0 - win_prob(d), d / points_per_elo]
     h2h = preds[preds["final"] & (preds.season >= season - settings.h2h_seasons + 1)]
     return clean({
-        "league": "NBA", "name": "NBA", "kind": "nba", "generated_at": iso(now), "season": str(season),
+        "league": league, "name": league, "kind": "nba", "generated_at": iso(now), "season": str(season),
         "teams": out_teams, "evolution": evolution_pts, "pairs": pairs,
         "matches": [[pd.Timestamp(r.date).strftime("%Y-%m-%d"), r.home, r.away, int(r.home_score), int(r.away_score)]
                     for r in h2h.sort_values(["date", "game_id"]).itertuples(index=False)],
@@ -237,8 +239,9 @@ def nba_teams_payload(preds: pd.DataFrame, win_prob: Callable[[float], float], h
 
 
 def _record(matches: list[dict[str, Any]]) -> list[int]:
-    w = sum(m["result"] == "W" for m in matches)
-    return [w, len(matches) - w]
+    """[victorias, derrotas], y los empates detrás si los hay (NFL)."""
+    w, l_, d = (sum(m["result"] == r for m in matches) for r in "WLD")
+    return [w, l_, d] if d else [w, l_]
 
 
 def _nba_current_elo(cur: pd.DataFrame, teams: list[str]) -> dict[str, float]:

@@ -230,10 +230,11 @@ p.muted.small { max-width: 80ch; }
 /* la casa, en franja más fina: la referencia, no la protagonista */
 .prob-row + .prob-row .bar { height: 1.15rem; font-size: .82rem; opacity: .78; }
 
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: .75rem;
+.facts { display: grid; grid-template-columns: repeat(3, auto); gap: 1px; margin-top: .75rem;
   background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; font-size: .76rem; color: var(--muted); }
 .facts div { background: var(--surface-2); padding: .35rem .45rem .4rem; text-align: center; line-height: 1.2; }
-.facts b { display: block; font-family: var(--display); font-size: 1.35rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; margin-top: .1rem; white-space: nowrap; }
+.facts b { display: block; font-family: var(--display); font-size: 1.35rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; margin-top: .1rem; }
+.facts.facts-nfl b { font-size: 1.15rem; }  /* apodos largos: «Buccaneers +2,9» */
 .facts .muted { display: block; font-size: .72rem; }
 
 .values { margin-top: .6rem; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -385,6 +386,7 @@ td.neg { color: var(--neg); }
 .comp-I1 { background: #0a6fb5; }
 .comp-F1 { background: #1d2a5b; }
 .comp-NBA { background: #c4421a; }
+.comp-NFL { background: #5a3d1e; }
 @media (prefers-color-scheme: dark) { .comp-SP1 { background: var(--cesped-2); box-shadow: inset 0 0 0 1px var(--accent); } }
 .live { font-size: .7rem; font-weight: 700; color: var(--neg); text-transform: uppercase; letter-spacing: .03em; }
 .t-teams { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.05; margin-bottom: .35rem; }

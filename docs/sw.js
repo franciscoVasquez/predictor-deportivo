@@ -7,7 +7,7 @@
 const VERSION = new URL(self.location.href).searchParams.get("v") || "0";
 const STATIC = `static-v${VERSION}`;
 const DATA = "data";
-const MODULES = ["util", "football", "nba", "vm", "perf", "today", "status", "favorites", "filters", "team",
+const MODULES = ["util", "football", "nba", "nfl", "vm", "perf", "today", "status", "favorites", "filters", "team",
   "compare", "calendar", "standings", "offline"];
 const PRECACHE = ["./", "index.html", "manifest.webmanifest", "img/favicon.svg", "img/logo-mark.svg",
   "img/icon-192.png", "img/icon-512.png",

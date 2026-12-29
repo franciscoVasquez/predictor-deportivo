@@ -112,8 +112,9 @@ class EloModel:
                postseason: bool = False) -> None:
         d = self.diff(home, away, b2b_home, b2b_away, extra, postseason)
         p = self.prob(d)
-        result = 1.0 if home_score > away_score else 0.0
-        winner_diff = d if result == 1.0 else -d
+        # Empate (solo en la NFL): medio punto para cada uno; cuenta como «ganador» el no favorito.
+        result = 1.0 if home_score > away_score else 0.0 if home_score < away_score else 0.5
+        winner_diff = d if result == 1.0 or (result == 0.5 and d < 0) else -d
         delta = self.mov_multiplier(home_score - away_score, winner_diff) * (result - p)
         # Con el mismo K para los dos (lo normal) la suma de Elo no cambia.
         self.ratings[home] = self.rating(home) + self.k_factor(home, postseason) * delta
@@ -132,6 +133,8 @@ class EloModel:
         b2b = back_to_back(g)
         sched = schedule_features(g, self.arenas)
         extra = np.array([self.schedule_adjustment(r) for r in sched.to_dict("records")]) if len(g) else np.array([])
+        if "elo_extra" in g:   # ajustes propios del deporte ya en puntos Elo (NFL: campo neutral y descanso)
+            extra = extra + g["elo_extra"].to_numpy(float)
         post = (g["postseason"].fillna(False).astype(bool).to_numpy() if "postseason" in g
                 else np.zeros(len(g), bool))
         out = {k: np.empty(len(g)) for k in ("elo_home", "elo_away", "elo_diff", "p_home")}

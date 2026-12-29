@@ -8,10 +8,10 @@ export const LANGS = { es: "es-ES", en: "en-GB" };
 export const I18N = {
   es: {
     // ---------------------------------------------------------------- página fija (index.html)
-    "doc.title": "Predictor deportivo · fútbol europeo y NBA",
-    "doc.description": "Modelos estadísticos para LaLiga, Premier League, Bundesliga, Serie A y Ligue 1 (Dixon-Coles frente a Bet365) y NBA (Elo frente a Pinnacle), comparados con las probabilidades sin margen de las casas.",
+    "doc.title": "Predictor deportivo · fútbol europeo, NBA y NFL",
+    "doc.description": "Modelos estadísticos para LaLiga, Premier League, Bundesliga, Serie A y Ligue 1 (Dixon-Coles frente a Bet365), NBA (Elo frente a Pinnacle) y NFL (Elo frente al mercado), comparados con las probabilidades sin margen de las casas.",
     "head.title": "Predictor deportivo",
-    "head.subtitle": "Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA)",
+    "head.subtitle": "Modelos estadísticos frente a las cuotas sin margen de las casas (Bet365 en fútbol, Pinnacle en la NBA, línea del mercado en la NFL)",
     "head.summaryLabel": "Resumen de los próximos días",
     "head.notice": `<strong>Aviso:</strong> proyecto de aprendizaje y curiosidad estadística.
       No es asesoramiento de apuestas. El modelo acierta menos que las casas de apuestas.`,
@@ -22,8 +22,9 @@ export const I18N = {
     "tabs.perf": "Rendimiento",
     "foot.sources": `Datos: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a> (fútbol),
       <a href="https://www.balldontlie.io/" rel="noopener">balldontlie</a> y
-      <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA).
-      Modelos: Dixon-Coles con decaimiento temporal (fútbol) y Elo (NBA). Código en
+      <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA), y
+      <a href="https://github.com/nflverse/nfldata" rel="noopener">nflverse</a> (NFL).
+      Modelos: Dixon-Coles con decaimiento temporal (fútbol) y Elo (NBA y NFL). Código en
       <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.`,
     "foot.updated": (when) => `Actualizado: ${when}`,
     "status.title": "Estado de las fuentes",
@@ -562,7 +563,7 @@ export const I18N = {
     "team.noData": "Las fichas de equipo se generan en la próxima actualización de los datos.",
     "team.notFound": "Este equipo no está en los datos de la temporada.",
     "team.strength": (a, ra, d, rd) => `Ataque ×${a} (${ra}.º de la liga) y defensa ×${d} (${rd}.º): multiplican los goles a favor y en contra frente a un equipo medio (en defensa, menos es mejor).`,
-    "team.eloRank": (e, r) => `Elo ${e}: ${r}.º de la NBA.`,
+    "team.eloRank": (e, r, lg) => `Elo ${e}: ${r}.º de la ${lg}.`,
     "team.attack": "Ataque",
     "team.defense": "Defensa",
     "team.rankOf": (r) => `${r}.º de la liga`,
@@ -658,14 +659,56 @@ export const I18N = {
     "perf.clvValue": "CLV de los marcados como valor",
     "perf.clvValueSub": (n, pos) => `${n} apuestas con la cuota de apertura · mejor que el cierre en el ${pos}`,
     "perf.clvNone": "La cuota de cierre se guarda desde diciembre de 2026 (una tercera consulta diaria, cerca del inicio de los partidos). Cuando haya partidos con apertura y cierre distintos, aquí aparecerá el CLV.",
+
+    // ---------------------------------------------------------------- NFL
+    "market": "Mercado",
+    "theNFL": "la NFL",
+    "legend.market": "* Mercado sin margen",
+    "nfl.title": "Próximos partidos de la NFL",
+    "nfl.noMatches": "No hay partidos de la NFL en los próximos días.",
+    "nfl.week": (n) => `semana ${n}`,
+    "nfl.neutral": "campo neutral",
+    "nfl.bye": "Viene de descanso",
+    "nfl.byeTitle": "Equipo que llega de su semana libre (bye)",
+    "nfl.badgeTitle": (v) => `El modelo da ${v} más que el mercado sin margen`,
+    "nfl.diff": "Elo − mercado:",
+    "nfl.noOdds": "Sin cuotas para este partido todavía.",
+    "nfl.overTitle": "Probabilidad del modelo de que se supere la línea de puntos totales (y la del mercado sin margen)",
+    "nfl.coverTitle": (sd) => `Hándicap del local y probabilidad de que lo cubra: la diferencia real se reparte como una normal alrededor de la esperada, con desviación típica ≈ ${sd} puntos`,
+    "nfl.pMarket": "P. mercado*",
+    "nfl.spreadMarket": "Dif. mercado",
+    "nfl.reference": `La referencia es la <b>línea del mercado</b> sin margen que publica nflverse junto a los resultados.
+      No indica de qué casa es, así que no es Bet365 ni Pinnacle.`,
+    "nfl.note": (p) => `Se marcan los partidos en los que el modelo da a un equipo más de ${p.threshold} puntos por encima del
+      mercado. Lo normal es que la diferencia sea un error del modelo: el Elo solo ve resultados y no sabe quién juega de
+      quarterback, ni las lesiones, ni el tiempo; en el backtest, apostar a esos partidos pierde dinero
+      (<a href="#perf">Rendimiento</a>). El Elo suma ${p.homeAdv} puntos al local (0 en campo neutral) y ${p.bye} al
+      equipo que llega de su semana libre si el rival no. El <b>total</b> de puntos sale de un modelo de ataque y defensa por
+      equipo, y se reparte con la diferencia esperada del Elo.`,
+    "team.noteNFL": "Datos: nflverse (resultados y calendario). El modelo no tiene en cuenta las bajas.",
+    "team.noUpcomingNFL": "Sin partidos pendientes en el calendario publicado.",
+    "perf.nflTitle": "Rendimiento del modelo NFL",
+    "perf.nflIntro": (n, ties) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados
+      anteriores. ${n} partidos evaluados, todos con cuotas; los ${ties} empates no cuentan.`,
+    "perf.nflText": (thr) => `El mercado de referencia es el de cierre (la última línea antes del partido), el más difícil de
+      igualar. ROI: apuesta de 1 unidad a esas cuotas cuando el modelo da más de ${thr} puntos por encima del mercado.`,
+    "perf.nflSpread": "Error medio de la diferencia (puntos)",
+    "perf.llMarket": "Log loss mercado",
+    "perf.nflHowItems": (p) => [
+      `La <b>tasa local histórica</b> da a cada local la proporción de victorias locales de las temporadas
+        anteriores: es lo mínimo que hay que mejorar. El <b>azar</b> (50 %) da ${p.coin} de log loss.`,
+      `Parámetros: K = ${p.k}, ventaja de campo ${p.homeAdv} puntos Elo, ${p.bye} por llegar de la semana libre, se conserva
+        el ${p.carry} del Elo entre temporadas y ${p.ppe} puntos Elo ≈ 1 punto de diferencia.`,
+      "El modelo solo sabe de resultados: no conoce lesiones, cambios de quarterback ni el tiempo. Las casas sí.",
+    ],
   },
 
   en: {
     // ---------------------------------------------------------------- static page (index.html)
-    "doc.title": "Sports predictor · European football and NBA",
-    "doc.description": "Statistical models for LaLiga, the Premier League, the Bundesliga, Serie A and Ligue 1 (Dixon-Coles against Bet365) and the NBA (Elo against Pinnacle), compared with the bookmakers' margin-free probabilities.",
+    "doc.title": "Sports predictor · European football, NBA and NFL",
+    "doc.description": "Statistical models for LaLiga, the Premier League, the Bundesliga, Serie A and Ligue 1 (Dixon-Coles against Bet365), the NBA (Elo against Pinnacle) and the NFL (Elo against the market), compared with the bookmakers' margin-free probabilities.",
     "head.title": "Sports predictor",
-    "head.subtitle": "Statistical models against the bookmakers' margin-free odds (Bet365 for football, Pinnacle for the NBA)",
+    "head.subtitle": "Statistical models against the bookmakers' margin-free odds (Bet365 for football, Pinnacle for the NBA, market line for the NFL)",
     "head.summaryLabel": "Summary of the coming days",
     "head.notice": `<strong>Notice:</strong> a learning project driven by statistical curiosity.
       This is not betting advice. The model is less accurate than the bookmakers.`,
@@ -676,8 +719,9 @@ export const I18N = {
     "tabs.perf": "Performance",
     "foot.sources": `Data: <a href="https://www.football-data.co.uk/" rel="noopener">football-data.co.uk</a> (football),
       <a href="https://www.balldontlie.io/" rel="noopener">balldontlie</a> and
-      <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA).
-      Models: Dixon-Coles with time decay (football) and Elo (NBA). Code on
+      <a href="https://the-odds-api.com/" rel="noopener">The Odds API</a> (NBA), and
+      <a href="https://github.com/nflverse/nfldata" rel="noopener">nflverse</a> (NFL).
+      Models: Dixon-Coles with time decay (football) and Elo (NBA and NFL). Code on
       <a href="https://github.com/franciscoVasquez/predictor-deportivo" rel="noopener">GitHub</a>.`,
     "foot.updated": (when) => `Updated: ${when}`,
     "status.title": "Data source status",
@@ -1213,7 +1257,7 @@ export const I18N = {
     "team.noData": "Team pages are generated in the next data update.",
     "team.notFound": "This team is not in this season's data.",
     "team.strength": (a, ra, d, rd) => `Attack ×${a} (${ra} in the league) and defence ×${d} (${rd}): they multiply goals scored and conceded against an average team (for defence, lower is better).`,
-    "team.eloRank": (e, r) => `Elo ${e}: #${r} in the NBA.`,
+    "team.eloRank": (e, r, lg) => `Elo ${e}: #${r} in the ${lg}.`,
     "team.attack": "Attack",
     "team.defense": "Defence",
     "team.rankOf": (r) => `#${r} in the league`,
@@ -1309,6 +1353,48 @@ export const I18N = {
     "perf.clvValue": "CLV of value picks",
     "perf.clvValueSub": (n, pos) => `${n} bets at the opening price · better than closing in ${pos}`,
     "perf.clvNone": "Closing odds are stored since December 2026 (a third daily check, close to tip-off). Once there are games with different opening and closing odds, CLV will appear here.",
+
+    // ---------------------------------------------------------------- NFL
+    "market": "Market",
+    "theNFL": "NFL",
+    "legend.market": "* Market without margin",
+    "nfl.title": "Upcoming NFL games",
+    "nfl.noMatches": "No NFL games in the coming days.",
+    "nfl.week": (n) => `week ${n}`,
+    "nfl.neutral": "neutral site",
+    "nfl.bye": "Off a bye",
+    "nfl.byeTitle": "Team coming off its bye week",
+    "nfl.badgeTitle": (v) => `The model gives ${v} more than the margin-free market`,
+    "nfl.diff": "Elo − market:",
+    "nfl.noOdds": "No odds for this game yet.",
+    "nfl.overTitle": "Model probability of going over the total points line (and the margin-free market's)",
+    "nfl.coverTitle": (sd) => `Handicap for the home team and the probability that it covers: the real margin is spread as a normal around the expected one, with standard deviation ≈ ${sd} points`,
+    "nfl.pMarket": "P. market*",
+    "nfl.spreadMarket": "Market margin",
+    "nfl.reference": `The reference is the margin-free <b>market line</b> that nflverse publishes with the results.
+      It does not say which bookmaker it comes from, so it is neither Bet365 nor Pinnacle.`,
+    "nfl.note": (p) => `Games are flagged when the model gives a team more than ${p.threshold} points above the market. The gap
+      is usually a model error: Elo only sees results and does not know who plays quarterback, who is injured or
+      what the weather is like; in the backtest, betting on those games loses money
+      (<a href="#perf">Performance</a>). Elo adds ${p.homeAdv} points to the home team (0 at a neutral site) and ${p.bye} to a
+      team coming off its bye if the opponent is not. The <b>total</b> comes from an attack and defence model per
+      team, split with Elo's expected margin.`,
+    "team.noteNFL": "Data: nflverse (results and schedule). The model does not account for absences.",
+    "team.noUpcomingNFL": "No games left in the published schedule.",
+    "perf.nflTitle": "NFL model performance",
+    "perf.nflIntro": (n, ties) => `Elo is updated game by game, so each prediction only uses earlier results.
+      ${n} games evaluated, all with odds; the ${ties} ties do not count.`,
+    "perf.nflText": (thr) => `The reference is the closing market (the last line before the game), the hardest one to match.
+      ROI: 1-unit bets at those odds when the model is more than ${thr} points above the market.`,
+    "perf.nflSpread": "Mean margin error (points)",
+    "perf.llMarket": "Market log loss",
+    "perf.nflHowItems": (p) => [
+      `The <b>historical home rate</b> gives every home team the share of home wins in previous seasons:
+        it is the minimum to beat. <b>Random</b> (50%) scores ${p.coin} log loss.`,
+      `Parameters: K = ${p.k}, home advantage ${p.homeAdv} Elo points, ${p.bye} for coming off a bye, ${p.carry} of Elo carried
+        over between seasons, and ${p.ppe} Elo points ≈ 1 point of margin.`,
+      "The model only knows results: it knows nothing of injuries, quarterback changes or the weather. The bookmakers do.",
+    ],
   },
 };
 

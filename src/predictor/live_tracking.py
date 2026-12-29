@@ -32,11 +32,12 @@ KEY = ["league", "date", "home", "away"]
 OUTCOMES = ("home", "draw", "away")
 LOG_COLUMNS = KEY + ["kickoff", "logged_at", "p_home", "p_draw", "p_away", "book",
                      "odds_home", "odds_draw", "odds_away", "fair_home", "fair_draw", "fair_away"]
-BOOKS = (("bet365", "Bet365"), ("pinnacle", "Pinnacle"))
+BOOKS = (("bet365", "Bet365"), ("pinnacle", "Pinnacle"), ("market", "Mercado"))
+US_LEAGUES = ("NBA", "NFL")               # dos resultados y hora de inicio en UTC
 
 
 def kickoff(m: Mapping[str, Any]) -> datetime | None:
-    """Instante de inicio en UTC: ``tipoff`` (NBA) o fecha + hora del Reino Unido (fútbol)."""
+    """Instante de inicio en UTC: ``tipoff`` (NBA y NFL) o fecha + hora del Reino Unido (fútbol)."""
     if m.get("tipoff"):
         return datetime.fromisoformat(str(m["tipoff"]).replace("Z", "+00:00")).astimezone(timezone.utc)
     if not m.get("date"):
@@ -128,13 +129,13 @@ def football_results(hist: pd.DataFrame, league: str,
     return out
 
 
-def nba_results(games: pd.DataFrame) -> pd.DataFrame:
-    """Partidos terminados de la temporada NBA en curso (balldontlie)."""
+def nba_results(games: pd.DataFrame, league: str = "NBA") -> pd.DataFrame:
+    """Partidos terminados de la temporada en curso de la NBA (balldontlie) o la NFL (sin los empates)."""
     cur = games[(games.season == games.season.max()) & (games.status == "Final")]
     cur = cur.dropna(subset=["home_score", "away_score"])
     cur = cur[cur.home_score != cur.away_score]
     return pd.DataFrame({
-        "league": "NBA", "date": pd.to_datetime(cur.date).dt.strftime("%Y-%m-%d"),
+        "league": league, "date": pd.to_datetime(cur.date).dt.strftime("%Y-%m-%d"),
         "home": cur.home, "away": cur.away,
         "outcome": np.where(cur.home_score > cur.away_score, "home", "away"),
         "score": cur.home_score.astype(int).astype(str) + "-" + cur.away_score.astype(int).astype(str),
@@ -276,7 +277,7 @@ def live_payload(log: pd.DataFrame, results: Iterable[pd.DataFrame], names: Mapp
         g = df[df.league == league]
         if len(g):
             leagues[league] = {"name": name, **league_block(g, recent_n)}
-    football = df[df.league != "NBA"]
+    football = df[~df.league.isin(US_LEAGUES)]
     if football.league.nunique() > 1:
         leagues["FOOTBALL"] = {"name": "Fútbol", **league_block(football, recent_n)}
     pending = log.merge(df[KEY], on=KEY, how="left", indicator=True)

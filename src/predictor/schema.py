@@ -133,6 +133,23 @@ NBA = {
     "matches": [_NBA_MATCH], "recent": [_NBA_MATCH],
 }
 
+# ------------------------------------------------------------------ NFL
+
+_SIDES = {"home": NUM, "away": NUM}
+_NFL_MATCH = {
+    "date": str, "tipoff": Opt(str), "home": str, "away": str, "week": int, "postseason": bool, "neutral": bool,
+    "bye": {"home": bool, "away": bool},
+    "model": {**_SIDES, "spread": NUM, "elo_home": NUM, "elo_away": NUM, "cover?": {**_SIDES, "sd": NUM}},
+    "points": Opt({**_SIDES, "total": NUM, "sd": NUM, "line": Opt(NUM), "over": Opt(NUM)}),
+    "market": Opt({"odds": _SIDES, "fair_prob": _SIDES}),
+    "market_total": Opt({"line": NUM, "fair_prob": {"over": NUM, "under": NUM}}),
+    "market_spread": Opt({"line": NUM, "fair_prob": _SIDES}),
+    "value": Opt(_SIDES), "flag": Opt(str),
+    "result?": {"home_score": int, "away_score": int, "outcome": str},
+}
+NFL = {"league": str, "name": str, "generated_at": str, "model": str, "model_params": dict, "source": str,
+       "matches": [_NFL_MATCH], "recent": [_NFL_MATCH]}
+
 # ------------------------------------------------------------------ resto
 
 _METRICS = {"log_loss": NUM, "brier": NUM}
@@ -142,6 +159,9 @@ BACKTEST = {
                     "by_season?": [dict]}),
     "nba?": {"model": _METRICS, "seasons": [int], "tune_seasons?": [int], "by_phase?": dict,
              "early_season?": {"games_threshold": int}},
+    "nfl?": {"model": _METRICS, "seasons": [int], "tune_seasons": [int], "ties": int, "by_season": [dict],
+             "vs_market": {"games": int, "model": _METRICS, "market": _METRICS, "roi_value_bets": dict},
+             "points": dict, "spreads": dict},
 }
 _VM_ROW = {"date": str, "home": str, "away": str, "status": str}
 VALUE_MATRIX = {
@@ -173,6 +193,8 @@ def schema_for(filename: str) -> Any | None:
     """Esquema de un fichero de docs/data por su nombre (None si no tiene)."""
     if filename == "predictions_NBA.json":
         return NBA
+    if filename == "predictions_NFL.json":
+        return NFL
     if filename.startswith("predictions_") and filename.endswith(".json"):
         return FOOTBALL
     if filename.startswith("teams_") and filename.endswith(".json"):

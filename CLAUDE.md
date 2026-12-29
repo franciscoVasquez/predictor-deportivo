@@ -1,4 +1,4 @@
-# Predictor deportivo — LaLiga, Premier League y NBA
+# Predictor deportivo — LaLiga, Premier League, NBA y NFL
 
 ## Objetivo
 
@@ -47,6 +47,11 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 - Cuotas: **The Odds API** (plan gratuito limitado). Comprobar si incluye Bet365 para la región elegida; si no, usar la casa europea disponible y dejarlo indicado en la web.
 - Claves en **GitHub Secrets**, nunca en el repo.
 
+### NFL
+- `https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv` (nflverse, sin clave): resultados,
+  calendario y cuotas en un solo CSV. No indica la casa: en la web es «Mercado», nunca Bet365 ni Pinnacle.
+- No gastar créditos de The Odds API en la NFL.
+
 ---
 
 ## Modelos
@@ -60,6 +65,11 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 ### NBA
 - Elo con K-factor, ventaja de campo y regresión a la media entre temporadas; ajuste por back-to-back opcional.
 - Convertir diferencia de Elo → probabilidad de victoria y diferencia de puntos esperada.
+
+### NFL
+- Las mismas clases que la NBA (`EloModel`, `PointsModel`) con los parámetros de `config.yaml` → `nfl`. Sede neutral
+  sin ventaja de campo, extra por semana libre, empate = medio punto en el Elo y fuera de las métricas.
+- Parámetros: elegir con 2012-2019, medir en 2020-2026; un cambio se queda solo si mejora en los dos.
 
 ### Probabilidades de la casa
 - Probabilidad implícita = 1 / cuota; **eliminar el margen** (normalización proporcional como mínimo; opcionalmente el método de Shin).
@@ -147,13 +157,13 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
 ## Web (GitHub Pages)
 
 - HTML + JS vanilla (sin build). Chart.js desde CDN para las gráficas.
-- Pestañas: LaLiga · Premier · NBA (fase 2) · Rendimiento del modelo.
+- Pestañas: LaLiga · Premier · NBA (fase 2) · NFL · Rendimiento del modelo.
 - Tabla de próximos partidos: probabilidades del modelo vs Bet365, con los partidos de "valor" resaltados.
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).
 - Aviso visible: proyecto estadístico, no asesoramiento de apuestas.
 - Módulos ES nativos, sin build: `app.js` (entrada, navegación) importa `i18n.js` y `js/*.js` (`util.js`
-  formatos y estado, `football.js`, `nba.js`, `vm.js`, `perf.js`, `today.js`, `status.js`...). Test de humo
+  formatos y estado, `football.js`, `nba.js`, `nfl.js`, `vm.js`, `perf.js`, `today.js`, `status.js`...). Test de humo
   con Playwright en `tests/test_web_smoke.py` (abre cada pestaña con los JSON de `docs/data`).
 - Caché: `index.html` carga `styles.css` y `app.js` con `?v=N`, y cada `import` lleva el mismo `?v=N`. Al cambiar cualquier fichero,
   subir `N` en todos a la vez: GitHub Pages deja que el navegador guarde los ficheros unos 10 minutos y, sin
