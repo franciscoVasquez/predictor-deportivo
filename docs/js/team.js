@@ -1,11 +1,12 @@
 // Ficha de equipo (#team/<competición>/<equipo>): se abre desde cualquier nombre de equipo.
 // Todo sale de teams_<liga>.json (y standings_<liga>.json): sin peticiones externas.
-import { t, LOCALE } from "../i18n.js?v=17";
-import { COMP_NAMES, esc, dec, dec1, formatDate, formatTipoff, isUS, loadTeams, pct, state } from "./util.js?v=17";
-import { star } from "./favorites.js?v=17";
-import { bar } from "./football.js?v=17";
-import { bar2, injuryItem } from "./nba.js?v=17";
-import { prob } from "./standings.js?v=17";
+import { t, LOCALE } from "../i18n.js?v=18";
+import { COMP_NAMES, esc, dec, dec1, formatDate, formatTipoff, isUS, loadTeams, pct, state } from "./util.js?v=18";
+import { star } from "./favorites.js?v=18";
+import { bar } from "./football.js?v=18";
+import { bar2, injuryItem } from "./nba.js?v=18";
+import { styleTag, styleText, teamStyle } from "./style.js?v=18";
+import { prob } from "./standings.js?v=18";
 
 export const teamHref = (code, team) => `#team/${code}/${encodeURIComponent(team)}`;
 export const teamLink = (code, team, label = team) =>
@@ -124,6 +125,7 @@ export async function renderTeam(code, team) {
     return;
   }
   const st = state.standings?.[code];
+  const style = teamStyle(code, team);
   const nextOpp = tm.upcoming[0] ? (tm.upcoming[0].home === team ? tm.upcoming[0].away : tm.upcoming[0].home) : null;
   const opp = nextOpp ?? Object.keys(data.teams).find((x) => x !== team);
   const injuries = tm.injuries == null ? "" : `<h3 class="sub-h">${t("team.injuries")}</h3>${tm.injuries.length
@@ -132,6 +134,7 @@ export async function renderTeam(code, team) {
     ${back}
     <h2 class="team-title">${star(code, team)} ${esc(team)} <span class="muted small">${pills(tm.form)}</span></h2>
     <p class="muted small">${strengthText(code, tm)}</p>
+    ${style ? `<p>${t("style.title")}: ${styleTag(code, style)} <span class="muted small">${styleText(code, style)}</span></p>` : ""}
     ${kpis(code, tm, st)}
     <h3 class="sub-h">${t(isUS(code) ? "team.evoElo" : "team.evo")}</h3>
     <div class="chart-box chart-short"><canvas id="team-chart"></canvas></div>

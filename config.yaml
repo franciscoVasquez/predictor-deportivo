@@ -293,6 +293,7 @@ status:
     espn_injuries: "ESPN (bajas NBA)"
     espn_players: "ESPN (jugadores NBA)"
     nflverse: "nflverse (NFL)"
+    hoopr: "hoopR (tiros de la NBA)"
 
 nba:
   games_url: "https://api.balldontlie.io/v1/games"
@@ -304,6 +305,11 @@ nba:
   # terminado (1–2 páginas); cada 7 días, la temporada entera por si balldontlie corrige alguno.
   full_refresh_days: 7
   incremental_overlap_days: 3
+  # Canastas y tiros por partido (solo para el estilo de los equipos): balldontlie no los da gratis. hoopR los saca de
+  # ESPN y publica un CSV por temporada, sin clave, rehecho cada día (CC BY 4.0). {year}: año en que acaba.
+  boxscores:
+    url: "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_team_boxscores/team_box_{year}.csv"
+    cache_dir: "data/raw"
   # Año de inicio de cada temporada (2026 = 2026-27). La última es la temporada en curso.
   seasons: [2021, 2022, 2023, 2024, 2025, 2026]
   cache_dir: "data/nba"
@@ -582,6 +588,34 @@ teams:
   upcoming: 5               # próximos partidos con probabilidades (los que ya tienen fecha)
   evolution_days: 14        # la fuerza del modelo se recalcula cada 14 días de la temporada (gráfico)
   h2h_seasons: 4            # temporadas de resultados para el cara a cara
+
+# Estilo de los equipos, ofensivo o defensivo (src/predictor/style.py → docs/data/styles.json). Solo informativo:
+# no entra en ningún pronóstico. Se mide por el volumen de ataque (stats, cada una entre su media de la liga), no por
+# goles ni puntos. Índice = lo que ataca + lo que le atacan frente a la media (0,06 = 6 %), descontando a los rivales.
+# Comprobado el 29-dic-2026: entre la primera y la segunda mitad de la temporada se mantiene mejor que medido por
+# goles (correlación 0,48 frente a 0,36) o puntos (0,70 frente a 0,54). ξ y ridge: rejilla walk-forward con 2023-25
+# (fútbol) y 2022-24 (NBA), la que mejor anticipa el volumen de los partidos siguientes. Con el estilo previo al
+# partido, 2025-27: cerrados 24,1 remates y 2,45 goles, abiertos 28,2 y 3,32; NBA 2024-27: 79 canastas y 220 puntos
+# frente a 86 y 236.
+style:
+  football:
+    stats: [shots, sot, corners]    # remates, tiros a puerta y córners, a partes iguales
+    shown: [shots, sot, corners]
+    team_threshold: 0.06
+    match_threshold: 0.10
+    dominance_threshold: 0.20
+    time_decay_xi: 0.004
+    ridge: 40
+    window_days: 730
+  nba:
+    stats: [fgm, fga]               # canastas y tiros de campo intentados
+    shown: [fgm, fga]
+    team_threshold: 0.02
+    match_threshold: 0.04
+    dominance_threshold: 0.04
+    time_decay_xi: 0.01
+    ridge: 20
+    window_days: 730
 
 # Clasificación real y proyectada (src/predictor/standings.py → docs/data/standings_<liga>.json).
 # Monte Carlo con semilla fija (reproducible). Zonas: posiciones [primera, última], ambas incluidas.

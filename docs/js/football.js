@@ -1,12 +1,13 @@
-import { t } from "../i18n.js?v=17";
-import { hasFav, star } from "./favorites.js?v=17";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=17";
-import { teamLink } from "./team.js?v=17";
-import { standingsBlock } from "./standings.js?v=17";
-import { calendarBlock } from "./calendar.js?v=17";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=17";
-import { injuriesBlock } from "./nba.js?v=17";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=17";
+import { t } from "../i18n.js?v=18";
+import { hasFav, star } from "./favorites.js?v=18";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=18";
+import { teamLink } from "./team.js?v=18";
+import { standingsBlock } from "./standings.js?v=18";
+import { styleLine, stylesBlock } from "./style.js?v=18";
+import { calendarBlock } from "./calendar.js?v=18";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=18";
+import { injuriesBlock } from "./nba.js?v=18";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=18";
 
 // ------------------------------------------------------------------ partidos
 
@@ -46,6 +47,7 @@ export function matchCard(m, code) {
         <div>${t("card.over25", LINE25())}<b>${pct(m.model.over25)}</b>${fair?.over25 != null ? `<span class="muted">B365 ${pct(fair.over25)}</span>` : ""}</div>
       </div>
       ${values}
+      ${styleLine(code, m)}
       ${formBlock(m)}
       ${injuriesBlock(m, false, goalImpact)}
     </article>`;
@@ -161,6 +163,7 @@ export function renderLeague(code) {
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}
     ${d.form_ok ? t("league.form", esc(d.form_source)) : d.form_source ? t("league.formFailed") : ""}</p>
     ${calendarBlock(code)}
+    ${stylesBlock(code)}
     ${standingsBlock(code)}
     <h2>${t("lastResults")}</h2>
     ${resultsUntil(d.recent)}

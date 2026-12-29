@@ -123,7 +123,7 @@ lo muestra arriba («En vivo esta temporada»), separado del backtest. El regist
 de 2026: se reconstruyó desde el historial de git de los JSON publicados con
 `python scripts/backfill_predictions_log.py` (`--dry-run` para ver qué añadiría).
 
-Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA), [nflverse](https://github.com/nflverse/nfldata) (NFL). Detalles de diseño en [CLAUDE.md](CLAUDE.md).
+Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldontlie y The Odds API (NBA), [hoopR](https://github.com/sportsdataverse/hoopR-nba-data) (canastas y tiros de la NBA, CC BY 4.0), [nflverse](https://github.com/nflverse/nfldata) (NFL). Detalles de diseño en [CLAUDE.md](CLAUDE.md).
 
 ## Variantes del modelo de fútbol (issue #16)
 
