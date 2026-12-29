@@ -25,6 +25,7 @@ from predictor.value_matrix import ProjectionSettings, corner_walk_forward
 
 STATS = ("fouls", "cards")
 STRICT, LENIENT, AVERAGE, NEW = "strict", "lenient", "average", "new"
+FOULS_NOT_CARDS, CARDS_NOT_FOULS = "fouls_not_cards", "cards_not_fouls"   # pita mucho y amonesta poco, y al revés
 
 
 @dataclass(frozen=True)
@@ -103,13 +104,15 @@ def league_level(proj: pd.DataFrame, stat: str, matches: int = 380) -> float:
 
 
 def style(factors: Mapping[str, float], matches: int, rs: RefereeSettings) -> str:
-    """Etiqueta del árbitro según la media de sus factores de faltas y de tarjetas."""
+    """Etiqueta del árbitro según sus factores de faltas y de tarjetas (sobre, en o bajo la media)."""
     if matches < rs.min_matches:
         return NEW
-    mean = sum(factors[s] for s in STATS) / len(STATS)
-    if mean >= 1 + rs.style_margin:
-        return STRICT
-    return LENIENT if mean <= 1 - rs.style_margin else AVERAGE
+    fouls, cards = (int(factors[s] >= 1 + rs.style_margin) - int(factors[s] <= 1 - rs.style_margin)
+                    for s in STATS)
+    if fouls * cards < 0:
+        return FOULS_NOT_CARDS if fouls > 0 else CARDS_NOT_FOULS
+    total = fouls + cards
+    return STRICT if total > 0 else LENIENT if total < 0 else AVERAGE
 
 
 def fixture_referees(history: pd.DataFrame, fixtures: pd.DataFrame, rs: RefereeSettings,

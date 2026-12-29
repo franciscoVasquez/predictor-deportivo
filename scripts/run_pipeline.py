@@ -30,6 +30,8 @@ from predictor.data.football_data import (FootballDataError, FootballDataSetting
                                           load_fixtures, load_history)
 from predictor.export import iso, league_payload, leagues_payload, write_json
 from predictor.schema import SchemaError
+from predictor.data.quienpita import (RefereeDataError, RefereeSource, attach_referees, fetch_designations,
+                                      read_log, update_log)
 from predictor.referees import RefereeSettings, fixture_referees
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
@@ -187,7 +189,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             refs = load_referees(cfg, league, hist, upcoming, ref)
         payload = league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
                                  form, form_source, impacts=impacts, injury_adjustment=adj_info,
-                                 referees=refs)
+                                 referees=refs, referees_source=cfg["football"]["referees"].get("sources", {}).get(league))
         write_json(out_dir / f"predictions_{league}.json", payload)
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
         with TIMER.phase("fútbol · fichas y clasificación"):
@@ -626,10 +628,32 @@ def provisional(league: str, model: Any, hist: pd.DataFrame, all_fixtures: pd.Da
     return prov
 
 
+def with_designations(source: RefereeSource, league: str, season: str, hist: pd.DataFrame,
+                      upcoming: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Historial y próximos partidos con el árbitro del registro, puesto al día con la fuente si responde."""
+    try:
+        new = fetch_designations(source, season)
+        current = hist[hist.season == season]
+        unknown = (set(new.home) | set(new.away)) - (set(current.home) | set(current.away))
+        if unknown:
+            warn(f"Equipos de {source.name} sin equivalente en football-data (añadir a "
+                 f"football.referees.sources.{league}.team_aliases): {sorted(unknown)}", title=league)
+            new = new[~new.home.isin(unknown) & ~new.away.isin(unknown)]
+        register = update_log(source.log_path, new)
+    except RefereeDataError as exc:
+        warn(f"{league}: designaciones sin actualizar: {exc}", title=league)
+        register = read_log(source.log_path)
+    return attach_referees(hist, register), attach_referees(upcoming, register, season)
+
+
 def load_referees(cfg: dict[str, Any], league: str, hist: pd.DataFrame, upcoming: pd.DataFrame,
                   ref: pd.Timestamp) -> dict[tuple[str, str], dict[str, Any]] | None:
     """Árbitro designado de cada próximo partido y su tendencia (None si la liga no los publica o falla)."""
     try:
+        source = RefereeSource.from_config(cfg, league, ROOT)
+        if source is not None:
+            season = hist["season"].max()
+            hist, upcoming = with_designations(source, league, season, hist, upcoming)
         refs = fixture_referees(hist, upcoming, RefereeSettings.from_config(cfg),
                                 vm.ProjectionSettings.from_config(cfg), ref)
     except Exception as exc:  # noqa: BLE001 - es informativo: no debe tumbar la liga

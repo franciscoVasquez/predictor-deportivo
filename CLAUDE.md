@@ -40,6 +40,8 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 - Próximos partidos con cuotas: `https://www.football-data.co.uk/fixtures.csv` (filtrar por `Div` = `SP1` / `E0` / `D1` / `I1` / `F1`)
 - Columnas clave: `Date`, `HomeTeam`, `AwayTeam`, `FTHG`, `FTAG`, `FTR`, cuotas Bet365 `B365H`, `B365D`, `B365A` (y de cierre `B365CH`, `B365CD`, `B365CA` si existen), más/menos 2.5 `B365>2.5`, `B365<2.5`.
 - ⚠️ **Verificar primero**: descargar los CSV reales y confirmar las URLs, el formato de fecha y los nombres de columna antes de escribir el parser. Las columnas han cambiado entre temporadas.
+- Árbitro de LaLiga: designaciones de `https://quienpita.com/designaciones/designaciones-arbitrales/` (salen la víspera; citar
+  la fuente en la web) y registro versionado `data/football/referees_SP1.csv`. La Premier lo trae en la columna `Referee`.
 - Usar al menos 3–5 temporadas para entrenar y hacer backtest.
 
 ### NBA (fase 2)

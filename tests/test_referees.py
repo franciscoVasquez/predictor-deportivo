@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from predictor.config import load_config
-from predictor.referees import (AVERAGE, LENIENT, NEW, STRICT, RefereeSettings, backtest, fixture_referees,
+from predictor.referees import (AVERAGE, CARDS_NOT_FOULS, FOULS_NOT_CARDS, LENIENT, NEW, STRICT, RefereeSettings, backtest, fixture_referees,
                                 has_referees, projections, referee_factor, referee_name, style)
 from predictor.value_matrix import ProjectionSettings
 
@@ -51,6 +51,9 @@ def test_style_labels() -> None:
     def label(f, n=50):
         return style({"fouls": f, "cards": f}, n, RS)
     assert (label(1.1), label(0.9), label(1.01), label(1.1, 5)) == (STRICT, LENIENT, AVERAGE, NEW)
+    assert style({"fouls": 1.05, "cards": 0.9}, 50, RS) == FOULS_NOT_CARDS
+    assert style({"fouls": 0.95, "cards": 1.1}, 50, RS) == CARDS_NOT_FOULS
+    assert style({"fouls": 1.0, "cards": 1.1}, 50, RS) == STRICT
 
 
 def test_projections_do_not_use_the_future() -> None:
