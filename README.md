@@ -84,6 +84,10 @@ ganador de cada partido NBA (Elo frente a Pinnacle sin margen, con las mismas re
 Pinnacle publica, ~1 día antes). Debajo muestra el historial de cada estado en el backtest (en la NBA, solo
 los partidos con cuotas guardadas) y la calibración de la proyección de córners.
 
+**Árbitros** (`src/predictor/referees.py`): en la Premier, la única liga en la que football-data publica el
+árbitro, cada próximo partido muestra al designado, si deja jugar o es estricto, y las faltas y tarjetas
+esperadas con él. No cambia goles ni córners: en 6.630 partidos no se ve efecto (números en `config.yaml`).
+
 **Resultados provisionales** (`src/predictor/provisional.py`): football-data.co.uk publica los resultados con
 unos días de retraso. Mientras tanto, la tabla de últimos resultados de cada liga añade los partidos que ESPN
 ya da por terminados (el mismo marcador que se descarga para la forma reciente), con la hora y las cuotas

@@ -1,11 +1,11 @@
-import { t } from "../i18n.js?v=17";
-import { hasFav, star } from "./favorites.js?v=17";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=17";
-import { teamLink } from "./team.js?v=17";
-import { calendarBlock } from "./calendar.js?v=17";
-import { bar2, spreadText } from "./nba.js?v=17";
-import { kickoff, matchKey, nick } from "./today.js?v=17";
-import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=17";
+import { t } from "../i18n.js?v=18";
+import { hasFav, star } from "./favorites.js?v=18";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=18";
+import { teamLink } from "./team.js?v=18";
+import { calendarBlock } from "./calendar.js?v=18";
+import { bar2, spreadText } from "./nba.js?v=18";
+import { kickoff, matchKey, nick } from "./today.js?v=18";
+import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=18";
 
 // ------------------------------------------------------------------ NFL
 

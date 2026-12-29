@@ -30,6 +30,7 @@ from predictor.data.football_data import (FootballDataError, FootballDataSetting
                                           load_fixtures, load_history)
 from predictor.export import iso, league_payload, leagues_payload, write_json
 from predictor.schema import SchemaError
+from predictor.referees import RefereeSettings, fixture_referees
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
 from predictor.models.elo import EloModel
@@ -182,8 +183,11 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             recent = pd.concat([prov, recent], ignore_index=True) if len(recent) else prov
             upcoming = drop_finished(upcoming, prov)
             upcoming_by_league[league] = upcoming
+        with TIMER.phase("fútbol · árbitros"):
+            refs = load_referees(cfg, league, hist, upcoming, ref)
         payload = league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
-                                 form, form_source, impacts=impacts, injury_adjustment=adj_info)
+                                 form, form_source, impacts=impacts, injury_adjustment=adj_info,
+                                 referees=refs)
         write_json(out_dir / f"predictions_{league}.json", payload)
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
         with TIMER.phase("fútbol · fichas y clasificación"):
@@ -620,6 +624,20 @@ def provisional(league: str, model: Any, hist: pd.DataFrame, all_fixtures: pd.Da
         status.lag("football_data", f"{league}: sin resultados después del {last.date()}; "
                                     f"ESPN ya tiene {len(prov)} partidos terminados (hace {days} días el primero)")
     return prov
+
+
+def load_referees(cfg: dict[str, Any], league: str, hist: pd.DataFrame, upcoming: pd.DataFrame,
+                  ref: pd.Timestamp) -> dict[tuple[str, str], dict[str, Any]] | None:
+    """Árbitro designado de cada próximo partido y su tendencia (None si la liga no los publica o falla)."""
+    try:
+        refs = fixture_referees(hist, upcoming, RefereeSettings.from_config(cfg),
+                                vm.ProjectionSettings.from_config(cfg), ref)
+    except Exception as exc:  # noqa: BLE001 - es informativo: no debe tumbar la liga
+        warn(f"{league} sin árbitros: {exc}", title=league)
+        return None
+    if refs is not None:
+        log.info("%s: árbitro designado en %d de %d próximos partidos", league, len(refs), len(upcoming))
+    return refs
 
 
 def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date,

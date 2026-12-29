@@ -233,8 +233,9 @@ def fit_dispersion(mu: np.ndarray, y: np.ndarray, bounds: tuple[float, float] = 
 
 
 def corner_walk_forward(history: pd.DataFrame, *, refit_days: int = 7, min_matches: int = 5,
-                        min_league_matches: int = 60, prior_matches: float = 0.0) -> pd.DataFrame:
-    """Proyección de córners fuera de muestra para cada temporada con una anterior en el histórico.
+                        min_league_matches: int = 60, prior_matches: float = 0.0,
+                        home_col: str = "home_corners", away_col: str = "away_corners") -> pd.DataFrame:
+    """Proyección de córners (u otra estadística: ``home_col``/``away_col``) fuera de muestra para cada temporada con una anterior en el histórico.
 
     En cada bloque de ``refit_days`` días se usan solo los partidos anteriores al bloque.
     """
@@ -243,14 +244,14 @@ def corner_walk_forward(history: pd.DataFrame, *, refit_days: int = 7, min_match
     step = pd.Timedelta(days=refit_days)
     for season in seasons[1:]:
         cur, prev = season_split(history, season)
-        cur = cur.dropna(subset=["home_corners", "away_corners"]).sort_values("date")
+        cur = cur.dropna(subset=[home_col, away_col]).sort_values("date")
         if cur.empty:
             continue
         start, end = cur["date"].min(), cur["date"].max()
         while start <= end:
             block = cur[(cur.date >= start) & (cur.date < start + step)]
             if not block.empty:
-                st = venue_strengths(cur[cur.date < start], prev, "home_corners", "away_corners",
+                st = venue_strengths(cur[cur.date < start], prev, home_col, away_col,
                                      min_matches=min_matches, min_league_matches=min_league_matches,
                                      prior_matches=prior_matches)
                 if st is not None:
@@ -258,7 +259,7 @@ def corner_walk_forward(history: pd.DataFrame, *, refit_days: int = 7, min_match
                         mu_h, mu_a = st.project(m.home, m.away)
                         rows.append({"season": season, "date": m.date, "home": m.home, "away": m.away,
                                      "mu_home": mu_h, "mu_away": mu_a, "mu": mu_h + mu_a,
-                                     "total": m.home_corners + m.away_corners})
+                                     "total": getattr(m, home_col) + getattr(m, away_col)})
             start += step
     return pd.DataFrame(rows, columns=["season", "date", "home", "away", "mu_home", "mu_away", "mu",
                                        "total"])

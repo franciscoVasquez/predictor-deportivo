@@ -179,6 +179,27 @@ football:
           "ESTAC Troyes": "Troyes"
           "Le Mans FC": "Le Mans"
 
+  # Árbitros (src/predictor/referees.py): tendencia de cada uno y faltas y tarjetas esperadas.
+  # football-data solo da el árbitro de la Premier (histórico y designado, éste
+  # unos días antes); las demás ligas van sin árbitro.
+  # Medido el 29-dic-2026 fuera de muestra en la Premier 2009-27 (6.630 partidos). Desviación de Poisson
+  # que gana el árbitro frente a mirar solo a los equipos (negativo = mejora; prior 40):
+  #   faltas:   2009-23 −0,034 · 2023-25 −0,012 · 2025-27 −0,008
+  #   tarjetas: 2009-23 −0,016 · 2023-25 +0,015 · 2025-27 −0,013 (mejora en 16 de 18 temporadas; en
+  #             2024-25 empeora). Con prior 15 y 80, parecido.
+  # Goles y córners: SIN efecto. Pendiente de los goles sobre el rigor en faltas −0,07 ± 0,17 y de los
+  # córners +0,06 ± 0,09 (1 = efecto proporcional). Con un factor de goles y córners propio de cada
+  # árbitro, el log loss del más/menos 2,5 cambia +0,0010 ± 0,0005 (2009-23), +0,0010 ± 0,0015 (2023-25)
+  # y −0,0006 ± 0,0019 (2025-27), y el de más de 9,5 córners, +0,0002, −0,0005 y +0,0007.
+  referees:
+    prior_matches: {fouls: 40, cards: 40}   # partidos ficticios en la media: encogen el factor hacia 1
+    half_life_days: 730        # un partido de hace dos años pesa la mitad
+    min_matches: 15            # con menos partidos no se le pone etiqueta
+    style_margin: 0.03         # «estricto» / «deja jugar» a partir de un 3 % sobre o bajo la media
+    aliases:                   # erratas de football-data
+      "K Kavanagh": "C Kavanagh"
+      "O Oliver": "M Oliver"
+
 model:
   type: "dixon-coles"        # poisson | dixon-coles
   max_goals: 10              # matriz de marcadores 0..10

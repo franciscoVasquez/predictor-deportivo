@@ -1,20 +1,20 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=17";
-import { clearFilter } from "./js/filters.js?v=17";
-import { toggleFav } from "./js/favorites.js?v=17";
-import { renderCompare } from "./js/compare.js?v=17";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=17";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=17";
-import { renderLeague } from "./js/football.js?v=17";
-import { renderNBA } from "./js/nba.js?v=17";
-import { renderNFL } from "./js/nfl.js?v=17";
-import { renderPerf } from "./js/perf.js?v=17";
-import { renderStatus } from "./js/status.js?v=17";
-import { renderSummary, renderToday } from "./js/today.js?v=17";
-import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=17";
-import { renderVM } from "./js/vm.js?v=17";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=18";
+import { clearFilter } from "./js/filters.js?v=18";
+import { toggleFav } from "./js/favorites.js?v=18";
+import { renderCompare } from "./js/compare.js?v=18";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=18";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=18";
+import { renderLeague } from "./js/football.js?v=18";
+import { renderNBA } from "./js/nba.js?v=18";
+import { renderNFL } from "./js/nfl.js?v=18";
+import { renderPerf } from "./js/perf.js?v=18";
+import { renderStatus } from "./js/status.js?v=18";
+import { renderSummary, renderToday } from "./js/today.js?v=18";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=18";
+import { renderVM } from "./js/vm.js?v=18";
 
 // ------------------------------------------------------------------ navegación e idioma
 

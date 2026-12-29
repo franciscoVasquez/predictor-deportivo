@@ -1,11 +1,11 @@
-import { t, LOCALE } from "../i18n.js?v=17";
-import { favFirst, hasFav, star } from "./favorites.js?v=17";
-import { teamLink } from "./team.js?v=17";
-import { calendarBlock } from "./calendar.js?v=17";
-import { bar, formPill } from "./football.js?v=17";
-import { bar2 } from "./nba.js?v=17";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=17";
-import { statusBadge } from "./vm.js?v=17";
+import { t, LOCALE } from "../i18n.js?v=18";
+import { favFirst, hasFav, star } from "./favorites.js?v=18";
+import { teamLink } from "./team.js?v=18";
+import { calendarBlock } from "./calendar.js?v=18";
+import { bar, formPill } from "./football.js?v=18";
+import { bar2 } from "./nba.js?v=18";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=18";
+import { statusBadge } from "./vm.js?v=18";
 
 // ------------------------------------------------------------------ resumen de cabecera
 

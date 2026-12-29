@@ -98,6 +98,14 @@ export const I18N = {
     "form.home": "Local",
     "form.away": "Visit.",
     "form.short": "forma",
+    // ---------------------------------------------------------------- árbitros
+    "ref.title": (name) => `Árbitro: ${name}`,
+    "ref.style": { strict: "Estricto", lenient: "Deja jugar", average: "En la media", new: "Pocos partidos" },
+    "ref.styleTitle": "Faltas y tarjetas que pita frente a lo esperado por los equipos que ha arbitrado",
+    "ref.matches": (n) => `${n} partidos`,
+    "ref.avg": "Su media",
+    "ref.expected": "Este partido",
+    "ref.rows": ["Faltas", "Tarjetas"],
 
     // ---------------------------------------------------------------- fútbol: últimos resultados
     "recent.empty": "Todavía no hay partidos de esta temporada evaluados.",
@@ -135,6 +143,8 @@ export const I18N = {
       tiros y córners en los partidos de liga, según ${src}. Pasa el ratón (o mantén
       pulsado) sobre cada letra para ver el partido. Son informativos: el modelo no los usa.`,
     "league.formFailed": "No se han podido descargar los últimos partidos en esta actualización.",
+    "league.referees": `<b>Árbitro</b>: sus faltas y tarjetas (amarillas y rojas) por partido en la liga y las que se esperan en
+      este, según los equipos y él. No cambia los goles ni los córners: en el backtest no se nota ningún efecto.`,
     "league.adjNone": "Son informativas: el modelo no las tiene en cuenta en esta actualización.",
     "league.adj": (a) => `<b>Modelo</b> = Dixon-Coles ajustado por bajas: cada baja resta a los goles esperados de su equipo
       ${a.scale} × su parte de los xG + xA del equipo en la temporada (que ya pesa los minutos
@@ -795,6 +805,14 @@ export const I18N = {
     "form.home": "Home",
     "form.away": "Away",
     "form.short": "form",
+    // ---------------------------------------------------------------- referees
+    "ref.title": (name) => `Referee: ${name}`,
+    "ref.style": { strict: "Strict", lenient: "Lets play go on", average: "Average", new: "Few matches" },
+    "ref.styleTitle": "Fouls and cards given compared with what was expected from the teams refereed",
+    "ref.matches": (n) => `${n} matches`,
+    "ref.avg": "Own average",
+    "ref.expected": "This match",
+    "ref.rows": ["Fouls", "Cards"],
 
     // ---------------------------------------------------------------- football: latest results
     "recent.empty": "No matches from this season have been evaluated yet.",
@@ -832,6 +850,8 @@ export const I18N = {
       shots and corners in league matches, according to ${src}. Hover over (or long-press)
       each letter to see the match. They are for information only: the model does not use them.`,
     "league.formFailed": "Recent matches could not be downloaded in this update.",
+    "league.referees": `<b>Referee</b>: fouls and cards (yellow and red) per league match, and those expected in this one given
+      the teams and the referee. Goals and corners do not change: the backtest shows no effect on them.`,
     "league.adjNone": "They are for information only: the model does not take them into account in this update.",
     "league.adj": (a) => `<b>Model</b> = Dixon-Coles adjusted for absences: each absence takes off its team's expected goals
       ${a.scale} × its share of the team's xG + xA this season (which already weighs minutes played:
