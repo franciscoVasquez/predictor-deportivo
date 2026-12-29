@@ -114,7 +114,7 @@ _FOOTBALL_MATCH["referee?"] = Opt({"name": str, "matches": int, "style": str,
 FOOTBALL = {
     "league": str, "name": str, "generated_at": str, "model": str, "model_params": dict,
     "injuries_source": Opt(str), "injuries_ok": bool, "form_source": Opt(str), "form_ok": bool,
-    "referees_ok?": bool, "referees_source?": Opt({"name": str, "url": str}),
+    "referees_ok?": bool, "referees_corners?": bool, "referees_source?": Opt({"name": str, "url": str}),
     "matches": [_FOOTBALL_MATCH], "recent": [_FOOTBALL_MATCH],
 }
 

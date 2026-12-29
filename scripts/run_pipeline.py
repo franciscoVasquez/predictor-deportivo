@@ -32,7 +32,7 @@ from predictor.export import iso, league_payload, leagues_payload, write_json
 from predictor.schema import SchemaError
 from predictor.data.quienpita import (RefereeDataError, RefereeSource, attach_referees, fetch_designations,
                                       read_log, update_log)
-from predictor.referees import RefereeSettings, fixture_referees
+from predictor.referees import RefereeSettings, corner_multipliers, fixture_referees, has_referees, projections
 from predictor.forecast import ModelSettings, add_market, fit_current, predict_fixtures
 from predictor.env import MissingApiKeyError, require_key
 from predictor.models.elo import EloModel
@@ -140,6 +140,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     upcoming_by_league: dict[str, pd.DataFrame] = {}
     provisional_by_league: dict[str, pd.DataFrame] = {}
     injury_perf: dict[str, dict[str, Any]] = {}
+    corner_refs: dict[str, dict[tuple[str, str, str], float]] = {}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
         fx = fixtures[fixtures.league == league]
@@ -187,10 +188,11 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             upcoming = drop_finished(upcoming, prov)
             upcoming_by_league[league] = upcoming
         with TIMER.phase("fútbol · árbitros"):
-            refs = load_referees(cfg, league, hist, upcoming, ref)
+            refs, corner_refs[league] = load_referees(cfg, league, hist, upcoming, ref)
         payload = league_payload(league, name, lg_info, upcoming, recent, now, fpl.by_team, fpl.source,
                                  form, form_source, impacts=impacts, injury_adjustment=adj_info,
-                                 referees=refs, referees_source=cfg["football"]["referees"].get("sources", {}).get(league))
+                                 referees=refs, referees_source=cfg["football"]["referees"].get("sources", {}).get(league),
+                                 referees_corners=bool(corner_refs[league]))
         write_json(out_dir / f"predictions_{league}.json", payload)
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
         with TIMER.phase("fútbol · fichas y clasificación"):
@@ -219,7 +221,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
         optional_step("Estilo de los equipos", "Estilo", run_styles, cfg, histories, ref, now, out_dir, status,
                       refresh=not args.no_refresh, with_history=not args.skip_backtest, with_nba=not args.skip_nba)
     with TIMER.phase("matriz de valor"):
-        run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
+        run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba, corner_refs)
     with TIMER.phase("seguimiento en vivo"):
         run_live_tracking(cfg, fd, histories, provisional_by_league, nba, now, out_dir, nfl_run)
     with TIMER.phase("calendarios .ics"):
@@ -677,21 +679,31 @@ def with_designations(source: RefereeSource, league: str, season: str, hist: pd.
 
 
 def load_referees(cfg: dict[str, Any], league: str, hist: pd.DataFrame, upcoming: pd.DataFrame,
-                  ref: pd.Timestamp) -> dict[tuple[str, str], dict[str, Any]] | None:
-    """Árbitro designado de cada próximo partido y su tendencia (None si la liga no los publica o falla)."""
+                  ref: pd.Timestamp) -> tuple[dict[tuple[str, str], dict[str, Any]] | None,
+                                              dict[tuple[str, str, str], float]]:
+    """Árbitro designado de cada próximo partido y su tendencia (None si la liga no los publica o falla), y
+    multiplicadores de los córners por (temporada, local, visitante) (vacío si la liga no los ajusta)."""
     try:
         source = RefereeSource.from_config(cfg, league, ROOT)
         if source is not None:
             season = hist["season"].max()
             hist, upcoming = with_designations(source, league, season, hist, upcoming)
-        refs = fixture_referees(hist, upcoming, RefereeSettings.from_config(cfg),
-                                vm.ProjectionSettings.from_config(cfg), ref)
+        rs, ps = RefereeSettings.from_config(cfg), vm.ProjectionSettings.from_config(cfg)
+        if not has_referees(hist):
+            return None, {}
+        proj = projections(hist, rs, ps)
+        refs = fixture_referees(hist, upcoming, rs, ps, ref, proj) or {}
+        corners: dict[tuple[str, str, str], float] = {}
+        exponent = (rs.corners_exponent or {}).get(league)
+        if exponent is not None:
+            corners = corner_multipliers(proj, rs, exponent)
+            season = hist["season"].max()
+            corners.update({(season, h, a): r["fouls"]["factor"] ** exponent for (h, a), r in refs.items()})
     except Exception as exc:  # noqa: BLE001 - es informativo: no debe tumbar la liga
         warn(f"{league} sin árbitros: {exc}", title=league)
-        return None
-    if refs is not None:
-        log.info("%s: árbitro designado en %d de %d próximos partidos", league, len(refs), len(upcoming))
-    return refs
+        return None, {}
+    log.info("%s: árbitro designado en %d de %d próximos partidos", league, len(refs), len(upcoming))
+    return refs, corners
 
 
 def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, today: date,
@@ -727,7 +739,8 @@ def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, tod
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],
                      upcoming: dict[str, pd.DataFrame], bt_preds: list[pd.DataFrame],
                      summary: dict[str, Any], now: datetime, out_dir: Path,
-                     nba: NbaRun | None = None) -> None:
+                     nba: NbaRun | None = None,
+                     corner_refs: dict[str, dict[tuple[str, str, str], float]] | None = None) -> None:
     """Exporta value_matrix.json. Cada parte va por separado: si una falla (o se omite el
     backtest o la NBA), se conserva esa parte del JSON anterior y el resto se actualiza."""
     path = out_dir / "value_matrix.json"
@@ -749,7 +762,8 @@ def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: d
             warn(f"Matriz de valor {league}: fallo en goles ({exc}); se conserva la anterior", "Matriz")
             entry["goals"] = prev.get("goals", [])
         try:
-            entry["corners"], entry["corners_backtest"] = vm.league_corners(hist, upcoming[league], ps)
+            entry["corners"], entry["corners_backtest"] = vm.league_corners(
+                hist, upcoming[league], ps, (corner_refs or {}).get(league))
         except Exception as exc:  # noqa: BLE001
             warn(f"Matriz de valor {league}: fallo en córners ({exc}); se conserva la anterior", "Matriz")
             entry["corners"] = prev.get("corners", [])

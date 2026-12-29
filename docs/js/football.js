@@ -176,7 +176,7 @@ export function renderLeague(code) {
       ? `${t("league.injuries", esc(d.injuries_source))} ${footballAdjText(d)}`
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}
     ${d.form_ok ? t("league.form", esc(d.form_source)) : d.form_source ? t("league.formFailed") : ""}
-    ${d.referees_ok ? t("league.referees", d.referees_source && `<a href="${esc(d.referees_source.url)}" rel="noopener">${esc(d.referees_source.name)}</a>`) : ""}</p>
+    ${d.referees_ok ? t("league.referees", d.referees_source && `<a href="${esc(d.referees_source.url)}" rel="noopener">${esc(d.referees_source.name)}</a>`, d.referees_corners) : ""}</p>
     ${calendarBlock(code)}
     ${stylesBlock(code)}
     ${standingsBlock(code)}

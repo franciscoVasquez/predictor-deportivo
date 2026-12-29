@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from predictor.config import load_config
-from predictor.referees import (AVERAGE, CARDS_NOT_FOULS, FOULS_NOT_CARDS, LENIENT, NEW, STRICT, RefereeSettings, backtest, fixture_referees,
+from predictor.referees import (AVERAGE, CARDS_NOT_FOULS, FOULS_NOT_CARDS, LENIENT, NEW, STRICT, RefereeSettings, backtest, corner_multipliers, fixture_referees,
                                 has_referees, projections, referee_factor, referee_name, style)
 from predictor.value_matrix import ProjectionSettings
 
@@ -93,3 +93,21 @@ def test_league_without_referees() -> None:
 
 def test_config_loads() -> None:
     assert RefereeSettings.from_config(load_config()).prior["fouls"] > 0
+
+
+def test_corner_multipliers_lower_corners_with_strict_referees_and_ignore_the_future() -> None:
+    # Una sola vuelta: en una liga cada local-visitante se juega una vez por temporada.
+    proj = projections(history(), RS, PS).drop_duplicates(["season", "home", "away"])
+    k = corner_multipliers(proj, RS, -1.0)
+    last = proj.tail(40)
+    values = {r: np.mean([k[(m.season, m.home, m.away)] for m in g.itertuples()]) for r, g in last.groupby("referee")}
+    assert values["Duro"] < 1 < values["Blando"]
+    first = proj[proj.date == proj.date.min()].iloc[0]
+    assert k[(first.season, first.home, first.away)] == 1.0
+    changed = proj.assign(fouls=proj.fouls.where(proj.date < last.date.min(), 99))
+    m = last.iloc[0]
+    assert corner_multipliers(changed, RS, -1.0)[(m.season, m.home, m.away)] == k[(m.season, m.home, m.away)]
+
+
+def test_config_adjusts_corners_only_in_laliga() -> None:
+    assert RefereeSettings.from_config(load_config()).corners_exponent == {"SP1": -1.0}

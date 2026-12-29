@@ -10,7 +10,8 @@ ligas sin ese dato se quedan sin bloque de árbitro.
   un árbitro no parece estricto solo por haberle tocado equipos que hacen muchas faltas.
 - **Esperado con árbitro** = esperado por los equipos × factor.
 
-No toca los goles ni los córners: en el backtest el árbitro no los mejora (números en ``config.yaml``).
+No toca los goles: en el backtest el árbitro no los mejora (números en ``config.yaml``). Los córners solo
+cambian en las ligas de ``corners_exponent`` (LaLiga): córners esperados × factor de faltas ^ exponente.
 """
 
 from __future__ import annotations
@@ -35,13 +36,15 @@ class RefereeSettings:
     min_matches: int = 15
     style_margin: float = 0.03
     aliases: Mapping[str, str] | None = None
+    corners_exponent: Mapping[str, float] | None = None    # por liga; sin entrada, los córners no cambian
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any]) -> "RefereeSettings":
         r = cfg["football"]["referees"]
         return cls(prior={k: float(r["prior_matches"][k]) for k in STATS},
                    half_life_days=float(r["half_life_days"]), min_matches=int(r["min_matches"]),
-                   style_margin=float(r["style_margin"]), aliases=dict(r.get("aliases") or {}))
+                   style_margin=float(r["style_margin"]), aliases=dict(r.get("aliases") or {}),
+                   corners_exponent={k: float(v) for k, v in (r.get("corners_exponent") or {}).items()})
 
 
 def referee_name(value: Any, aliases: Mapping[str, str] | None = None) -> str | None:
@@ -116,15 +119,16 @@ def style(factors: Mapping[str, float], matches: int, rs: RefereeSettings) -> st
 
 
 def fixture_referees(history: pd.DataFrame, fixtures: pd.DataFrame, rs: RefereeSettings,
-                     ps: ProjectionSettings, ref_date: pd.Timestamp
+                     ps: ProjectionSettings, ref_date: pd.Timestamp, proj: pd.DataFrame | None = None
                      ) -> dict[tuple[str, str], dict[str, Any]] | None:
     """Bloque del árbitro designado de cada próximo partido, por (local, visitante).
 
-    None si la liga no publica árbitros. Un partido sin árbitro designado no aparece.
+    None si la liga no publica árbitros. Un partido sin árbitro designado no aparece. ``proj``: la salida
+    de ``projections`` si ya está calculada.
     """
     if not has_referees(history):
         return None
-    proj = projections(history, rs, ps)
+    proj = projections(history, rs, ps) if proj is None else proj
     level = {s: league_level(proj, s) for s in STATS}
     hist = _with_stats(history, rs.aliases)
     teams = {s: ps.strengths(hist, f"home_{s}", f"away_{s}") for s in STATS}
@@ -143,6 +147,20 @@ def fixture_referees(history: pd.DataFrame, fixtures: pd.DataFrame, rs: RefereeS
             block[s] = {"avg": float(past[s].mean()) if len(past) else None,
                         "factor": factors[s], "expected": expected}
         out[(m.home, m.away)] = block
+    return out
+
+
+def corner_multipliers(proj: pd.DataFrame, rs: RefereeSettings, exponent: float
+                       ) -> dict[tuple[str, str, str], float]:
+    """Multiplicador de los córners de cada partido jugado, por (temporada, local, visitante), solo con lo
+    que se sabía antes de su fecha: sirve para que el backtest de córners mida también este ajuste."""
+    out: dict[tuple[str, str, str], float] = {}
+    for day, block in proj.groupby("date"):
+        before = proj[proj.date < day]
+        level = league_level(before, "fouls")
+        for m in block.itertuples(index=False):
+            past = before[before.referee == m.referee]
+            out[(m.season, m.home, m.away)] = referee_factor(past, "fouls", day, rs, level) ** exponent
     return out
 
 

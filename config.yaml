@@ -195,12 +195,16 @@ football:
   #   faltas:   2020-23 −0,026 · 2023-25 −0,033 · 2025-27 −0,053
   #   tarjetas: 2020-23 −0,018 · 2023-25 −0,036 · 2025-27 −0,035
   # Goles: sin efecto claro (−0,79 ± 0,59). Córners: con árbitros de más faltas hay menos (pendiente
-  # −1,29 ± 0,52 en 2023-25 y −1,51 ± 0,60 en 2025-27, pero +0,55 ± 0,86 en 2020-23). No se aplica.
+  # −1,29 ± 0,52 en 2023-25 y −1,51 ± 0,60 en 2025-27, pero +0,55 ± 0,86 en 2020-23). Se aplica
+  # solo en LaLiga (decisión de Javi, 29-dic-2026) con exponente −1. Log loss de más de 9,5
+  # córners en el backtest publicado (2023-27): 0,6835 → 0,6811 (frecuencia base 0,6928). Mueve ≈ 0,2 córners por partido.
   referees:
     prior_matches: {fouls: 40, cards: 40}   # partidos ficticios en la media: encogen el factor hacia 1
     half_life_days: 730        # un partido de hace dos años pesa la mitad
     min_matches: 15            # con menos partidos no se le pone etiqueta
     style_margin: 0.03         # «estricto» / «deja jugar» si faltas o tarjetas están un 3 % sobre o bajo la media
+    corners_exponent:          # córners esperados × (factor de faltas del árbitro) ^ exponente
+      SP1: -1.0
     aliases:                   # erratas de football-data
       "K Kavanagh": "C Kavanagh"
       "O Oliver": "M Oliver"

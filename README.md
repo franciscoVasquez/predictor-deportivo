@@ -87,7 +87,9 @@ los partidos con cuotas guardadas) y la calibración de la proyección de córne
 **Árbitros** (`src/predictor/referees.py`): en la Premier (árbitro de football-data) y LaLiga (designaciones de
 [Quién Pita](https://quienpita.com/designaciones/designaciones-arbitrales/), que salen la víspera; registro en
 `data/football/referees_SP1.csv`), cada próximo partido muestra al designado, si deja jugar o es estricto, y las
-faltas y tarjetas esperadas con él. No cambia goles ni córners: en 6.630 partidos no se ve efecto (números en `config.yaml`).
+faltas y tarjetas esperadas con él. No cambia los goles. En LaLiga ajusta un poco los córners esperados
+(menos con los árbitros que pitan más faltas); en la Premier no, porque en 6.630 partidos no se ve efecto (números en
+`config.yaml`).
 
 **Resultados provisionales** (`src/predictor/provisional.py`): football-data.co.uk publica los resultados con
 unos días de retraso. Mientras tanto, la tabla de últimos resultados de cada liga añade los partidos que ESPN

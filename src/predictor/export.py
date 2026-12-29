@@ -115,7 +115,7 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
                    impacts: Mapping[str, Mapping[str, Any]] | None = None,
                    injury_adjustment: Mapping[str, Any] | None = None,
                    referees: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
-                   referees_source: Mapping[str, Any] | None = None) -> dict[str, Any]:
+                   referees_source: Mapping[str, Any] | None = None, referees_corners: bool = False) -> dict[str, Any]:
     """JSON de una liga.
 
     ``injuries_source``: fuente de bajas configurada para la liga (None si no tiene).
@@ -124,7 +124,7 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
     ``injury_adjustment``: parámetros y distancia a Bet365 del ajuste por bajas (None = sin ajuste).
     ``referees``: árbitro designado por (local, visitante) (``referees.fixture_referees``; None = la liga
     no publica árbitros). ``referees_source``: nombre y url de quien da las designaciones, para citarlo
-    (None = football-data).
+    (None = football-data). ``referees_corners``: el árbitro ajusta los córners esperados de esta liga.
     """
     return {
         "league": league,
@@ -138,6 +138,7 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
         "form_source": form_source,
         "form_ok": form is not None,
         "referees_ok": referees is not None,
+        "referees_corners": referees_corners,
         "referees_source": ({k: referees_source[k] for k in ("name", "url")} if referees_source else None),
         "matches": [match_record(r, injuries, form, impacts, referees) for r in upcoming.to_dict("records")],
         "recent": [match_record(r) for r in recent.to_dict("records")],
