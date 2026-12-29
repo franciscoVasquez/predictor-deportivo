@@ -54,13 +54,15 @@ def _with_impact(plist: list[dict[str, Any]], impact: Mapping[str, Any] | None) 
 def match_record(row: Mapping[str, Any],
                  injuries: Mapping[str, list[dict[str, Any]]] | None = None,
                  form: Mapping[str, dict[str, Any]] | None = None,
-                 impacts: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
+                 impacts: Mapping[str, Mapping[str, Any]] | None = None,
+                 referees: Mapping[tuple[str, str], Mapping[str, Any]] | None = None) -> dict[str, Any]:
     """Un partido en el formato de CLAUDE.md (más hora, más/menos 2.5 y resultado si existe).
 
     Con ``injuries`` (bajas por equipo) se añaden las bajas de cada lado; sin él, no se
     incluye la clave ``injuries`` (resultados pasados, ligas sin fuente de bajas o si falla).
     Con ``form`` (últimos partidos por equipo) se añade la forma de cada lado (None si el
     equipo no aparece); sin él, no se incluye la clave ``form``.
+    Con ``referees`` se añade el árbitro designado y su tendencia (None si aún no se sabe).
     Si el partido viene ajustado por bajas (``football_injuries.apply_injuries``), ``model`` es
     la predicción con bajas, ``model_raw`` la del Dixon-Coles solo e ``injury_adjustment`` la
     parte de los goles esperados que se resta a cada equipo; ``impacts`` añade a cada baja lo
@@ -99,6 +101,8 @@ def match_record(row: Mapping[str, Any],
                            "away": _with_impact(list(injuries.get(row["away"], [])), imp.get(row["away"]))}
     if form is not None:
         rec["form"] = {"home": form.get(row["home"]), "away": form.get(row["away"])}
+    if referees is not None:
+        rec["referee"] = referees.get((row["home"], row["away"]))
     return clean(rec)
 
 
@@ -109,13 +113,18 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
                    form: Mapping[str, dict[str, Any]] | None = None,
                    form_source: str | None = None,
                    impacts: Mapping[str, Mapping[str, Any]] | None = None,
-                   injury_adjustment: Mapping[str, Any] | None = None) -> dict[str, Any]:
+                   injury_adjustment: Mapping[str, Any] | None = None,
+                   referees: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
+                   referees_source: Mapping[str, Any] | None = None, referees_corners: bool = False) -> dict[str, Any]:
     """JSON de una liga.
 
     ``injuries_source``: fuente de bajas configurada para la liga (None si no tiene).
     ``injuries`` None con fuente = no se pudieron descargar en esta actualización.
     ``form_source`` / ``form``: lo mismo para la forma reciente (últimos partidos por equipo).
     ``injury_adjustment``: parámetros y distancia a Bet365 del ajuste por bajas (None = sin ajuste).
+    ``referees``: árbitro designado por (local, visitante) (``referees.fixture_referees``; None = la liga
+    no publica árbitros). ``referees_source``: nombre y url de quien da las designaciones, para citarlo
+    (None = football-data). ``referees_corners``: el árbitro ajusta los córners esperados de esta liga.
     """
     return {
         "league": league,
@@ -128,7 +137,10 @@ def league_payload(league: str, name: str, model_info: Mapping[str, Any], upcomi
         "injury_adjustment": clean(dict(injury_adjustment)) if injury_adjustment is not None else None,
         "form_source": form_source,
         "form_ok": form is not None,
-        "matches": [match_record(r, injuries, form, impacts) for r in upcoming.to_dict("records")],
+        "referees_ok": referees is not None,
+        "referees_corners": referees_corners,
+        "referees_source": ({k: referees_source[k] for k in ("name", "url")} if referees_source else None),
+        "matches": [match_record(r, injuries, form, impacts, referees) for r in upcoming.to_dict("records")],
         "recent": [match_record(r) for r in recent.to_dict("records")],
     }
 

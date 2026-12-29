@@ -60,6 +60,14 @@ OPTIONAL_COLUMNS: dict[str, str] = {
     "AST": "away_sot",
     "HC": "home_corners",
     "AC": "away_corners",
+    # Faltas y tarjetas, en todas las ligas; el árbitro, solo en la Premier (y en fixtures.csv).
+    "HF": "home_fouls",
+    "AF": "away_fouls",
+    "HY": "home_yellows",
+    "AY": "away_yellows",
+    "HR": "home_reds",
+    "AR": "away_reds",
+    "Referee": "referee",
 }
 
 

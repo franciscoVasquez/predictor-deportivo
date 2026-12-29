@@ -179,6 +179,67 @@ football:
           "ESTAC Troyes": "Troyes"
           "Le Mans FC": "Le Mans"
 
+  # Árbitros (src/predictor/referees.py): tendencia de cada uno y faltas y tarjetas esperadas.
+  # football-data solo da el árbitro de la Premier (histórico y designado, éste
+  # unos días antes); el de LaLiga sale de `sources` (abajo). Las demás ligas van sin árbitro.
+  # Medido el 29-dic-2026 fuera de muestra en la Premier 2009-27 (6.630 partidos). Desviación de Poisson
+  # que gana el árbitro frente a mirar solo a los equipos (negativo = mejora; prior 40):
+  #   faltas:   2009-23 −0,034 · 2023-25 −0,012 · 2025-27 −0,008
+  #   tarjetas: 2009-23 −0,016 · 2023-25 +0,015 · 2025-27 −0,013 (mejora en 16 de 18 temporadas; en
+  #             2024-25 empeora). Con prior 15 y 80, parecido.
+  # Goles y córners: SIN efecto. Pendiente de los goles sobre el rigor en faltas −0,07 ± 0,17 y de los
+  # córners +0,06 ± 0,09 (1 = efecto proporcional). Con un factor de goles y córners propio de cada
+  # árbitro, el log loss del más/menos 2,5 cambia +0,0010 ± 0,0005 (2009-23), +0,0010 ± 0,0015 (2023-25)
+  # y −0,0006 ± 0,0019 (2025-27), y el de más de 9,5 córners, +0,0002, −0,0005 y +0,0007.
+  # LaLiga (29-dic-2026, 1.790 partidos con árbitro conocido desde 2020; casi todos desde 2022-23), lo mismo:
+  #   faltas:   2020-23 −0,026 · 2023-25 −0,033 · 2025-27 −0,053
+  #   tarjetas: 2020-23 −0,018 · 2023-25 −0,036 · 2025-27 −0,035
+  # Goles: sin efecto claro (−0,79 ± 0,59). Córners: con árbitros de más faltas hay menos (pendiente
+  # −1,29 ± 0,52 en 2023-25 y −1,51 ± 0,60 en 2025-27, pero +0,55 ± 0,86 en 2020-23). Se aplica
+  # solo en LaLiga (decisión de Javi, 29-dic-2026) con exponente −1. Log loss de más de 9,5
+  # córners en el backtest publicado (2023-27): 0,6835 → 0,6811 (frecuencia base 0,6928). Mueve ≈ 0,2 córners por partido.
+  referees:
+    prior_matches: {fouls: 40, cards: 40}   # partidos ficticios en la media: encogen el factor hacia 1
+    half_life_days: 730        # un partido de hace dos años pesa la mitad
+    min_matches: 15            # con menos partidos no se le pone etiqueta
+    style_margin: 0.03         # «estricto» / «deja jugar» si faltas o tarjetas están un 3 % sobre o bajo la media
+    corners_exponent:          # córners esperados × (factor de faltas del árbitro) ^ exponente
+      SP1: -1.0
+    aliases:                   # erratas de football-data
+      "K Kavanagh": "C Kavanagh"
+      "O Oliver": "M Oliver"
+    # Ligas en las que football-data no da el árbitro: designaciones de otra fuente y registro versionado de
+    # quién pitó cada partido (src/predictor/data/quienpita.py). quienpita.com publica las del CTA la víspera.
+    # Su aviso legal permite citar los datos indicando la fuente (la web la enlaza), no copiarla entera.
+    # Serie A, Bundesliga y Ligue 1: sin fuente gratuita de designaciones (29-dic-2026).
+    sources:
+      SP1:
+        name: "Quién Pita"
+        url: "https://quienpita.com/designaciones/designaciones-arbitrales/"
+        log_path: "data/football/referees_SP1.csv"
+        timeout: 30
+        team_aliases:          # nombres de quienpita.com → football-data (2026-27)
+          "Athletic Club": "Ath Bilbao"
+          "Club Atlético Osasuna": "Osasuna"
+          "Club Atlético de Madrid": "Ath Madrid"
+          "Deportivo Alavés": "Alaves"
+          "Elche CF": "Elche"
+          "FC Barcelona": "Barcelona"
+          "Getafe CF": "Getafe"
+          "Levante UD": "Levante"
+          "Málaga CF": "Malaga"
+          "RC Celta de Vigo": "Celta"
+          "RC Deportivo": "La Coruna"
+          "RCD Espanyol de Barcelona": "Espanol"
+          "Rayo Vallecano de Madrid": "Vallecano"
+          "Real Betis Balompié": "Betis"
+          "Real Madrid CF": "Real Madrid"
+          "Real Racing Club de Santander": "Santander"
+          "Real Sociedad de Fútbol": "Sociedad"
+          "Sevilla FC": "Sevilla"
+          "Valencia CF": "Valencia"
+          "Villarreal CF": "Villarreal"
+
 model:
   type: "dixon-coles"        # poisson | dixon-coles
   max_goals: 10              # matriz de marcadores 0..10

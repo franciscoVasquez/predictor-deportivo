@@ -1,13 +1,13 @@
-import { t } from "../i18n.js?v=18";
-import { hasFav, star } from "./favorites.js?v=18";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=18";
-import { teamLink } from "./team.js?v=18";
-import { standingsBlock } from "./standings.js?v=18";
-import { styleLine, stylesBlock } from "./style.js?v=18";
-import { calendarBlock } from "./calendar.js?v=18";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=18";
-import { injuriesBlock } from "./nba.js?v=18";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=18";
+import { t } from "../i18n.js?v=19";
+import { hasFav, star } from "./favorites.js?v=19";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=19";
+import { teamLink } from "./team.js?v=19";
+import { standingsBlock } from "./standings.js?v=19";
+import { styleLine, stylesBlock } from "./style.js?v=19";
+import { calendarBlock } from "./calendar.js?v=19";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=19";
+import { injuriesBlock } from "./nba.js?v=19";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=19";
 
 // ------------------------------------------------------------------ partidos
 
@@ -47,10 +47,24 @@ export function matchCard(m, code) {
         <div>${t("card.over25", LINE25())}<b>${pct(m.model.over25)}</b>${fair?.over25 != null ? `<span class="muted">B365 ${pct(fair.over25)}</span>` : ""}</div>
       </div>
       ${values}
+      ${refereeBlock(m)}
       ${styleLine(code, m)}
       ${formBlock(m)}
       ${injuriesBlock(m, false, goalImpact)}
     </article>`;
+}
+
+// Árbitro designado: si deja jugar o es estricto, y faltas y tarjetas que se esperan con él.
+export function refereeBlock(m) {
+  const r = m.referee;
+  if (!r) return "";
+  const cell = (s, d) => `<td class="num">${s.avg == null ? "–" : num(s.avg, d)}</td><td class="num"><b>${s.expected == null ? "–" : num(s.expected, d)}</b></td>`;
+  const labels = t("ref.rows");
+  return `<div class="referee">
+    <b>${t("ref.title", esc(r.name))} <span class="tag ref-${esc(r.style)}" title="${esc(t("ref.styleTitle"))}">${t("ref.style")[r.style] ?? ""}</span></b>
+    <table class="form-avg"><thead><tr><th>${t("ref.matches", r.matches)}</th><th class="num">${t("ref.avg")}</th><th class="num">${t("ref.expected")}</th></tr></thead>
+      <tbody><tr><td>${labels[0]}</td>${cell(r.fouls, 1)}</tr><tr><td>${labels[1]}</td>${cell(r.cards, 1)}</tr></tbody></table>
+  </div>`;
 }
 
 // Parte de los goles esperados que resta una baja (fútbol); solo se muestra desde 0,5 %.
@@ -161,7 +175,8 @@ export function renderLeague(code) {
     ${d.injuries_ok
       ? `${t("league.injuries", esc(d.injuries_source))} ${footballAdjText(d)}`
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}
-    ${d.form_ok ? t("league.form", esc(d.form_source)) : d.form_source ? t("league.formFailed") : ""}</p>
+    ${d.form_ok ? t("league.form", esc(d.form_source)) : d.form_source ? t("league.formFailed") : ""}
+    ${d.referees_ok ? t("league.referees", d.referees_source && `<a href="${esc(d.referees_source.url)}" rel="noopener">${esc(d.referees_source.name)}</a>`, d.referees_corners) : ""}</p>
     ${calendarBlock(code)}
     ${stylesBlock(code)}
     ${standingsBlock(code)}

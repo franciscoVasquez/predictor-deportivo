@@ -108,9 +108,13 @@ _FOOTBALL_MATCH = {
     "injuries?": {"home": [{"player": str}], "away": [{"player": str}]},
     "form?": {"home": Opt(dict), "away": Opt(dict)},
 }
+_REFEREE_STAT = {"avg": Opt(NUM), "factor": NUM, "expected": Opt(NUM)}
+_FOOTBALL_MATCH["referee?"] = Opt({"name": str, "matches": int, "style": str,
+                                   "fouls": _REFEREE_STAT, "cards": _REFEREE_STAT})
 FOOTBALL = {
     "league": str, "name": str, "generated_at": str, "model": str, "model_params": dict,
     "injuries_source": Opt(str), "injuries_ok": bool, "form_source": Opt(str), "form_ok": bool,
+    "referees_ok?": bool, "referees_corners?": bool, "referees_source?": Opt({"name": str, "url": str}),
     "matches": [_FOOTBALL_MATCH], "recent": [_FOOTBALL_MATCH],
 }
 

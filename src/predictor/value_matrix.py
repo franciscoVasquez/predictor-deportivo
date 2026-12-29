@@ -233,8 +233,9 @@ def fit_dispersion(mu: np.ndarray, y: np.ndarray, bounds: tuple[float, float] = 
 
 
 def corner_walk_forward(history: pd.DataFrame, *, refit_days: int = 7, min_matches: int = 5,
-                        min_league_matches: int = 60, prior_matches: float = 0.0) -> pd.DataFrame:
-    """Proyección de córners fuera de muestra para cada temporada con una anterior en el histórico.
+                        min_league_matches: int = 60, prior_matches: float = 0.0,
+                        home_col: str = "home_corners", away_col: str = "away_corners") -> pd.DataFrame:
+    """Proyección de córners (u otra estadística: ``home_col``/``away_col``) fuera de muestra para cada temporada con una anterior en el histórico.
 
     En cada bloque de ``refit_days`` días se usan solo los partidos anteriores al bloque.
     """
@@ -243,14 +244,14 @@ def corner_walk_forward(history: pd.DataFrame, *, refit_days: int = 7, min_match
     step = pd.Timedelta(days=refit_days)
     for season in seasons[1:]:
         cur, prev = season_split(history, season)
-        cur = cur.dropna(subset=["home_corners", "away_corners"]).sort_values("date")
+        cur = cur.dropna(subset=[home_col, away_col]).sort_values("date")
         if cur.empty:
             continue
         start, end = cur["date"].min(), cur["date"].max()
         while start <= end:
             block = cur[(cur.date >= start) & (cur.date < start + step)]
             if not block.empty:
-                st = venue_strengths(cur[cur.date < start], prev, "home_corners", "away_corners",
+                st = venue_strengths(cur[cur.date < start], prev, home_col, away_col,
                                      min_matches=min_matches, min_league_matches=min_league_matches,
                                      prior_matches=prior_matches)
                 if st is not None:
@@ -258,7 +259,7 @@ def corner_walk_forward(history: pd.DataFrame, *, refit_days: int = 7, min_match
                         mu_h, mu_a = st.project(m.home, m.away)
                         rows.append({"season": season, "date": m.date, "home": m.home, "away": m.away,
                                      "mu_home": mu_h, "mu_away": mu_a, "mu": mu_h + mu_a,
-                                     "total": m.home_corners + m.away_corners})
+                                     "total": getattr(m, home_col) + getattr(m, away_col)})
             start += step
     return pd.DataFrame(rows, columns=["season", "date", "home", "away", "mu_home", "mu_away", "mu",
                                        "total"])
@@ -323,8 +324,11 @@ def _calibration(p: np.ndarray, y: np.ndarray, edges: Iterable[float] = (0, .3, 
 
 
 def corner_rows(fixtures: pd.DataFrame, strengths: Strengths | None, r: float,
-                lines: Sequence[float]) -> list[dict[str, Any]]:
-    """Córners esperados y P(más/menos) de cada línea para los próximos partidos."""
+                lines: Sequence[float], referees: Mapping[tuple[str, str], float] | None = None
+                ) -> list[dict[str, Any]]:
+    """Córners esperados y P(más/menos) de cada línea para los próximos partidos.
+
+    ``referees``: multiplicador por el árbitro designado, por (local, visitante)."""
     out = []
     for m in fixtures.itertuples(index=False):
         row: dict[str, Any] = {"date": m.date, "time": getattr(m, "time", None),
@@ -333,6 +337,10 @@ def corner_rows(fixtures: pd.DataFrame, strengths: Strengths | None, r: float,
             row.update(projection=None, lines=[], status=NO_DATA)
         else:
             mu_h, mu_a = strengths.project(m.home, m.away)
+            k = (referees or {}).get((m.home, m.away))
+            if k is not None:
+                mu_h, mu_a = mu_h * k, mu_a * k
+                row["referee_factor"] = k
             row["projection"] = {"home": mu_h, "away": mu_a, "total": mu_h + mu_a}
             row["lines"] = [{"line": ln, "p_over": float(nb_over(mu_h + mu_a, r, ln)),
                              "p_under": 1 - float(nb_over(mu_h + mu_a, r, ln))} for ln in lines]
@@ -683,14 +691,23 @@ def league_goals(history: pd.DataFrame, upcoming: pd.DataFrame, rules: ValueRule
     return goal_rows(upcoming, xg, rules, margin_method)
 
 
-def league_corners(history: pd.DataFrame, fixtures: pd.DataFrame, ps: ProjectionSettings
-                   ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """(filas de córners de los próximos partidos, backtest y dispersión de la liga)."""
+def league_corners(history: pd.DataFrame, fixtures: pd.DataFrame, ps: ProjectionSettings,
+                   referees: Mapping[tuple[str, str, str], float] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """(filas de córners de los próximos partidos, backtest y dispersión de la liga).
+
+    ``referees``: multiplicador de los córners por el árbitro, por (temporada, local, visitante), de partidos
+    jugados y próximos (``referees.corner_multipliers``); 1 si el partido no aparece.
+    """
     proj = corner_walk_forward(history, refit_days=ps.refit_days, min_matches=ps.min_matches,
                                min_league_matches=ps.min_league_matches,
                                prior_matches=ps.prior_matches)
+    if referees:
+        k = np.array([referees.get(key, 1.0) for key in zip(proj.season, proj.home, proj.away)])
+        proj = proj.assign(**{c: proj[c] * k for c in ("mu_home", "mu_away", "mu")})
     r = fit_dispersion(proj.mu.to_numpy(), proj.total.to_numpy())
     bt = corner_backtest(proj, history, ps.backtest_seasons, ps.backtest_line)
     bt["dispersion"] = r
-    rows = corner_rows(fixtures, ps.strengths(history, "home_corners", "away_corners"), r, ps.lines)
+    season = history["season"].max()
+    by_match = {(h, a): k for (s, h, a), k in (referees or {}).items() if s == season}
+    rows = corner_rows(fixtures, ps.strengths(history, "home_corners", "away_corners"), r, ps.lines, by_match)
     return rows, bt

@@ -173,6 +173,12 @@ def test_corner_backtest_and_rows() -> None:
     for ln in row["lines"]:
         assert ln["p_over"] + ln["p_under"] == pytest.approx(1)
     assert row["projection"]["total"] == pytest.approx(row["projection"]["home"] + row["projection"]["away"])
+    # Con el árbitro designado, la proyección se multiplica; un multiplicador de otra temporada no cuenta.
+    adj, bt_adj = vm.league_corners(hist, fixtures, ps, {("2627", "T5", "T0"): 0.9, ("2526", "T5", "T0"): 2.0})
+    assert adj[0]["projection"]["total"] == pytest.approx(0.9 * row["projection"]["total"])
+    assert adj[0]["referee_factor"] == 0.9 and "referee_factor" not in row
+    assert adj[0]["lines"][0]["p_over"] < row["lines"][0]["p_over"]
+    assert bt_adj["log_loss_nb"] != bt["log_loss_nb"]
 
 
 def test_binary_log_loss() -> None:
