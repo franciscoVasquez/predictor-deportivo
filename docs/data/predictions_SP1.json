@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2026-12-29T13:40:44Z",
+ "generated_at": "2026-12-29T21:30:24Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -19,6 +19,12 @@
  "injury_adjustment": null,
  "form_source": "ESPN",
  "form_ok": true,
+ "referees_ok": true,
+ "referees_corners": true,
+ "referees_source": {
+  "name": "Quién Pita",
+  "url": "https://quienpita.com/designaciones/designaciones-arbitrales/"
+ },
  "matches": [],
  "recent": [
   {
