@@ -179,6 +179,10 @@ LIVE = {
 }
 CALENDAR_INDEX = {"generated_at": str, "calendars": [{"key": str, "file": str, "events": int}],
                   "teams": Map([{"team": str, "file": str, "events": int}])}
+STYLES = {"generated_at": str,
+          "leagues": Map({"teams": Map({"attack": NUM, "conceded": NUM, "index": NUM, "label": str})}),
+          "sports": Map({"team_threshold": NUM, "match_threshold": NUM,
+                         "history": Map({"matches": int, "total": NUM})})}
 LEAGUES = {"football": [{"code": str, "name": str, "short": str}]}
 TEAMS = {"league": str, "kind": str, "generated_at": str,
          "teams": Map({"name": str, "form": [str], "stats": dict, "upcoming": [dict], "recent": [dict]}),
@@ -203,7 +207,7 @@ def schema_for(filename: str) -> Any | None:
         return STANDINGS
     return {"backtest_summary.json": BACKTEST, "value_matrix.json": VALUE_MATRIX,
             "status.json": STATUS, "live_tracking.json": LIVE,
-            "calendars.json": CALENDAR_INDEX, "leagues.json": LEAGUES}.get(filename)
+            "calendars.json": CALENDAR_INDEX, "leagues.json": LEAGUES, "styles.json": STYLES}.get(filename)
 
 
 def validate(filename: str, payload: Any, max_errors: int = 5) -> None:

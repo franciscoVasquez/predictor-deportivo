@@ -41,6 +41,7 @@ from predictor import nfl_forecast as nfl
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import live_tracking as live
+from predictor import style
 from predictor import value_matrix as vm
 from predictor.provisional import drop_finished, lag_days, provisional_results
 from predictor.source_status import StatusSettings, StatusTracker
@@ -136,6 +137,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     upcoming_by_league: dict[str, pd.DataFrame] = {}
     provisional_by_league: dict[str, pd.DataFrame] = {}
     injury_perf: dict[str, dict[str, Any]] = {}
+    styles: dict[str, dict[str, Any]] = {}
+    style_cfg = {s: style.StyleSettings.from_config(cfg, s) for s in ("football", "nba")}
     for league, name in fd.leagues_named.items():
         hist = histories[league]
         fx = fixtures[fixtures.league == league]
@@ -148,6 +151,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
             model = fit_current(hist, fx, lms, ref)
         log.info("%s: modelo ajustado (local=%.3f%s)", league, model.home_adv,
                  f", rho={model.rho:.3f}" if hasattr(model, "rho") else "")
+        styles[league] = style.football_styles(model, sorted(set(hist[hist.season == hist.season.max()].home)),
+                                               style_cfg["football"])
         upcoming = predict_fixtures(model, fx, **vrule, margin_method=margin)
         with TIMER.phase("fútbol · bajas"):
             fpl = load_football_injuries(cfg, league, hist, status)
@@ -208,6 +213,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     if not args.skip_nfl:
         with TIMER.phase("NFL · descarga, modelo y backtest"):
             nfl_run = optional_step("NFL", "NFL", run_nfl, cfg, now, out_dir, status, refresh=not args.no_refresh)
+    optional_step("Estilo de los equipos", "Estilo", run_styles, cfg, styles, style_cfg, all_bt, nba, now, out_dir)
     with TIMER.phase("matriz de valor"):
         run_value_matrix(cfg, fd, histories, upcoming_by_league, all_bt, summary, now, out_dir, nba)
     with TIMER.phase("seguimiento en vivo"):
@@ -248,6 +254,21 @@ def optional_step(what: str, title: str, fn: Any, *args: Any, **kwargs: Any) -> 
     except Exception as exc:  # noqa: BLE001 - una parte opcional rota no debe tumbar el resto
         warn(f"{what}: fallo ({exc}); se conserva el JSON anterior", title)
         return None
+
+
+def run_styles(cfg: dict[str, Any], football: dict[str, dict[str, Any]],
+               settings: dict[str, style.StyleSettings], bt_preds: list[pd.DataFrame], nba: NbaRun | None,
+               now: datetime, out_dir: Path) -> None:
+    """styles.json: estilo ofensivo o defensivo de cada equipo (informativo, no cambia los pronósticos)."""
+    path = out_dir / "styles.json"
+    teams, history = dict(football), {}
+    if bt_preds:
+        history["football"] = style.football_history(pd.concat(bt_preds, ignore_index=True), settings["football"])
+    if nba is not None:
+        teams["NBA"] = style.nba_styles(nba.preds, settings["nba"])
+        history["nba"] = style.nba_history(nba.preds, cfg["nba"]["backtest"]["seasons"], settings["nba"])
+    write_json(path, style.styles_payload(teams, history, settings, now, read_previous(path)))
+    log.info("Estilo de los equipos exportado (%d competiciones)", len(teams))
 
 
 def read_previous(path: Path) -> dict[str, Any] | None:

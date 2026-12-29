@@ -583,6 +583,21 @@ teams:
   evolution_days: 14        # la fuerza del modelo se recalcula cada 14 días de la temporada (gráfico)
   h2h_seasons: 4            # temporadas de resultados para el cara a cara
 
+# Estilo de los equipos, ofensivo o defensivo (src/predictor/style.py → docs/data/styles.json). Solo informativo:
+# no entra en ningún pronóstico. Índice = lo que anota + lo que encaja frente a la media (en fútbol, en escala log:
+# 0,10 ≈ 10 %; en la NBA, puntos por partido). El partido se clasifica con la suma de los dos índices.
+# Comprobado el 29-dic-2026 en walk-forward (estilo previo al partido): los goles suben con el índice tanto en
+# 2023-25 como en 2025-27, y los puntos de la NBA igual en 2022-23 y en 2024-25. El estilo se mantiene a medias
+# dentro de una temporada: correlación entre la primera y la segunda mitad 0,33 en goles, 0,47 en tiros (fútbol)
+# y 0,39 en puntos (NBA). La diferencia de goles, que mide el nivel del equipo, es más estable (0,74).
+style:
+  football:
+    team_threshold: 0.10
+    match_threshold: 0.15
+  nba:
+    team_threshold: 3.0
+    match_threshold: 5.0
+
 # Clasificación real y proyectada (src/predictor/standings.py → docs/data/standings_<liga>.json).
 # Monte Carlo con semilla fija (reproducible). Zonas: posiciones [primera, última], ambas incluidas.
 # Las plazas europeas son las habituales; las extra (coeficiente UEFA, copas) no se modelan.

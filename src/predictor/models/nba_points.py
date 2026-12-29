@@ -65,6 +65,9 @@ class PointsModel:
     def run(self, preds: pd.DataFrame) -> pd.DataFrame:
         """Añade ``total_pred``, ``total_sd``, ``pts_home_raw`` y ``pts_away_raw`` a cada partido.
 
+        Y, para el estilo de los equipos (``predictor.style``), ``att_*`` y ``conc_*``: puntos que anota y que
+        encaja cada uno frente a la media de la liga antes del partido.
+
         ``preds`` es la salida de ``EloModel.run`` (con ``final``, ``b2b_home``, ``b2b_away``).
         Cada partido se predice solo con los terminados antes de su fecha.
         """
@@ -72,6 +75,9 @@ class PointsModel:
         teams = sorted(set(g["home"]) | set(g["away"]))
         home = np.full(len(g), np.nan)
         away = np.full(len(g), np.nan)
+        side = {k: np.full(len(g), np.nan) for k in ("att_home", "conc_home", "att_away", "conc_away")}
+        n_t = len(teams)
+        ih, ia = (g[k].map({t: i for i, t in enumerate(teams)}).to_numpy() for k in ("home", "away"))
         beta, fitted_at = None, None
         final = g["final"].to_numpy(bool)
         for day in sorted(g["date"].unique()):
@@ -86,7 +92,11 @@ class PointsModel:
             X, _, _ = _design(g.iloc[idx], teams, day)
             p = X @ beta
             home[idx], away[idx] = p[: len(idx)], p[len(idx):]
-        out = g.assign(pts_home_raw=home, pts_away_raw=away, total_pred=home + away)
+            att, conc = beta[3:3 + n_t], -beta[3 + n_t:]
+            att, conc = att - att.mean(), conc - conc.mean()
+            side["att_home"][idx], side["conc_home"][idx] = att[ih[idx]], conc[ih[idx]]
+            side["att_away"][idx], side["conc_away"][idx] = att[ia[idx]], conc[ia[idx]]
+        out = g.assign(pts_home_raw=home, pts_away_raw=away, total_pred=home + away, **side)
         out["total_sd"] = self._rolling_sd(out)
         return out
 

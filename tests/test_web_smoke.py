@@ -58,7 +58,7 @@ def browser():
 
 
 # Ficheros que pueden no existir aún (los crea la próxima actualización): su 404 no es un error de la web.
-OPTIONAL_DATA = ("/data/standings_", "/data/teams_", "/data/calendars.json", "/data/leagues.json")
+OPTIONAL_DATA = ("/data/standings_", "/data/teams_", "/data/calendars.json", "/data/styles.json", "/data/leagues.json")
 
 
 def expected_noise(msg) -> bool:
