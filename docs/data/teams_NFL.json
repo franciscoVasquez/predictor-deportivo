@@ -2,7 +2,7 @@
  "league": "NFL",
  "name": "NFL",
  "kind": "nba",
- "generated_at": "2026-12-28T22:20:51Z",
+ "generated_at": "2026-12-29T13:40:44Z",
  "season": "2026",
  "teams": {
   "Arizona Cardinals": {
@@ -882,10 +882,10 @@
      "home": "Chicago Bears",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.5955,
-      "away": 0.4045
+      "home": 0.586,
+      "away": 0.414
      },
-     "spread": 2.9198
+     "spread": 2.6237
     },
     {
      "date": "2027-01-10",
@@ -1329,10 +1329,10 @@
      "home": "Dallas Cowboys",
      "away": "New York Giants",
      "model": {
-      "home": 0.497,
-      "away": 0.503
+      "home": 0.5068,
+      "away": 0.4932
      },
-     "spread": -0.0894
+     "spread": 0.2067
     },
     {
      "date": "2027-01-10",
@@ -1499,17 +1499,17 @@
   },
   "Detroit Lions": {
    "name": "Detroit Lions",
-   "elo": 1645.5,
+   "elo": 1652.3,
    "rank_elo": 6,
    "stats": {
-    "played": 14,
-    "wins": 11,
+    "played": 15,
+    "wins": 12,
     "losses": 3,
     "ties": 0,
-    "points_for": 28.64,
-    "points_against": 22.79,
+    "points_for": 27.87,
+    "points_against": 21.93,
     "home": [
-     7,
+     8,
      1
     ],
     "away": [
@@ -1525,10 +1525,19 @@
     "W",
     "W",
     "W",
-    "L",
-    "W"
+    "W",
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-28",
+     "opponent": "New York Giants",
+     "venue": "H",
+     "points_for": 17,
+     "points_against": 10,
+     "result": "W",
+     "postseason": false
+    },
     {
      "date": "2026-12-20",
      "opponent": "Minnesota Vikings",
@@ -1609,39 +1618,19 @@
      "points_against": 17,
      "result": "W",
      "postseason": false
-    },
-    {
-     "date": "2026-10-11",
-     "opponent": "Arizona Cardinals",
-     "venue": "A",
-     "points_for": 45,
-     "points_against": 21,
-     "result": "W",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-28",
-     "tipoff": "2026-12-29T01:15:00Z",
-     "home": "Detroit Lions",
-     "away": "New York Giants",
-     "model": {
-      "home": 0.7645,
-      "away": 0.2355
-     },
-     "spread": 8.8944
-    },
     {
      "date": "2027-01-03",
      "tipoff": "2027-01-03T21:25:00Z",
      "home": "Chicago Bears",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.5955,
-      "away": 0.4045
+      "home": 0.586,
+      "away": 0.414
      },
-     "spread": 2.9198
+     "spread": 2.6237
     },
     {
      "date": "2027-01-10",
@@ -1649,10 +1638,10 @@
      "home": "Green Bay Packers",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.4177,
-      "away": 0.5823
+      "home": 0.4081,
+      "away": 0.5919
      },
-     "spread": -2.5108
+     "spread": -2.8068
     }
    ],
    "injuries": null
@@ -1798,10 +1787,10 @@
      "home": "Green Bay Packers",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.4177,
-      "away": 0.5823
+      "home": 0.4081,
+      "away": 0.5919
      },
-     "spread": -2.5108
+     "spread": -2.8068
     }
    ],
    "injuries": null
@@ -3447,38 +3436,46 @@
   },
   "New York Giants": {
    "name": "New York Giants",
-   "elo": 1490.9,
-   "rank_elo": 17,
+   "elo": 1484.1,
+   "rank_elo": 18,
    "stats": {
-    "played": 14,
+    "played": 15,
     "wins": 8,
-    "losses": 5,
+    "losses": 6,
     "ties": 1,
-    "points_for": 22.43,
-    "points_against": 23.43,
+    "points_for": 21.6,
+    "points_against": 23.0,
     "home": [
      5,
      3
     ],
     "away": [
      3,
-     2,
+     3,
      1
     ],
     "last10": [
      5,
-     4,
-     1
+     5
     ]
    },
    "form": [
+    "L",
     "W",
     "L",
     "L",
-    "W",
     "W"
    ],
    "recent": [
+    {
+     "date": "2026-12-28",
+     "opponent": "Detroit Lions",
+     "venue": "A",
+     "points_for": 10,
+     "points_against": 17,
+     "result": "L",
+     "postseason": false
+    },
     {
      "date": "2026-12-20",
      "opponent": "Cleveland Browns",
@@ -3559,39 +3556,19 @@
      "points_against": 34,
      "result": "L",
      "postseason": false
-    },
-    {
-     "date": "2026-10-11",
-     "opponent": "Washington Commanders",
-     "venue": "A",
-     "points_for": 27,
-     "points_against": 27,
-     "result": "D",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-28",
-     "tipoff": "2026-12-29T01:15:00Z",
-     "home": "Detroit Lions",
-     "away": "New York Giants",
-     "model": {
-      "home": 0.7645,
-      "away": 0.2355
-     },
-     "spread": 8.8944
-    },
     {
      "date": "2027-01-03",
      "tipoff": "2027-01-03T18:00:00Z",
      "home": "Dallas Cowboys",
      "away": "New York Giants",
      "model": {
-      "home": 0.497,
-      "away": 0.503
+      "home": 0.5068,
+      "away": 0.4932
      },
-     "spread": -0.0894
+     "spread": 0.2067
     },
     {
      "date": "2027-01-10",
@@ -3599,10 +3576,10 @@
      "home": "New York Giants",
      "away": "Philadelphia Eagles",
      "model": {
-      "home": 0.7439,
-      "away": 0.2561
+      "home": 0.7363,
+      "away": 0.2637
      },
-     "spread": 8.0532
+     "spread": 7.7572
     }
    ],
    "injuries": null
@@ -3610,7 +3587,7 @@
   "New York Jets": {
    "name": "New York Jets",
    "elo": 1485.0,
-   "rank_elo": 18,
+   "rank_elo": 17,
    "stats": {
     "played": 15,
     "wins": 6,
@@ -3897,10 +3874,10 @@
      "home": "New York Giants",
      "away": "Philadelphia Eagles",
      "model": {
-      "home": 0.7439,
-      "away": 0.2561
+      "home": 0.7363,
+      "away": 0.2637
      },
-     "spread": 8.0532
+     "spread": 7.7572
     }
    ],
    "injuries": null
@@ -5148,9 +5125,9 @@
    -10.9509
   ],
   "Arizona Cardinals|Detroit Lions": [
-   0.1488,
-   0.8512,
-   -13.1708
+   0.1439,
+   0.8561,
+   -13.4669
   ],
   "Arizona Cardinals|Green Bay Packers": [
    0.2454,
@@ -5213,9 +5190,9 @@
    -3.5124
   ],
   "Arizona Cardinals|New York Giants": [
-   0.2986,
-   0.7014,
-   -6.4503
+   0.3069,
+   0.6931,
+   -6.1542
   ],
   "Arizona Cardinals|New York Jets": [
    0.3057,
@@ -5303,9 +5280,9 @@
    -7.6214
   ],
   "Atlanta Falcons|Detroit Lions": [
-   0.2137,
-   0.7863,
-   -9.8413
+   0.2072,
+   0.7928,
+   -10.1374
   ],
   "Atlanta Falcons|Green Bay Packers": [
    0.3357,
@@ -5368,9 +5345,9 @@
    -0.183
   ],
   "Atlanta Falcons|New York Giants": [
-   0.3981,
-   0.6019,
-   -3.1208
+   0.4076,
+   0.5924,
+   -2.8248
   ],
   "Atlanta Falcons|New York Jets": [
    0.4063,
@@ -5458,9 +5435,9 @@
    -4.3845
   ],
   "Baltimore Ravens|Detroit Lions": [
-   0.2943,
-   0.7057,
-   -6.6044
+   0.2863,
+   0.7137,
+   -6.9005
   ],
   "Baltimore Ravens|Green Bay Packers": [
    0.4368,
@@ -5523,9 +5500,9 @@
    3.0539
   ],
   "Baltimore Ravens|New York Giants": [
-   0.5038,
-   0.4962,
-   0.1161
+   0.5136,
+   0.4864,
+   0.4122
   ],
   "Baltimore Ravens|New York Jets": [
    0.5123,
@@ -5613,9 +5590,9 @@
    7.383
   ],
   "Buffalo Bills|Detroit Lions": [
-   0.6645,
-   0.3355,
-   5.1631
+   0.6557,
+   0.3443,
+   4.8671
   ],
   "Buffalo Bills|Green Bay Packers": [
    0.7865,
@@ -5678,9 +5655,9 @@
    14.8215
   ],
   "Buffalo Bills|New York Giants": [
-   0.8283,
-   0.1717,
-   11.8836
+   0.8338,
+   0.1662,
+   12.1797
   ],
   "Buffalo Bills|New York Jets": [
    0.833,
@@ -5768,9 +5745,9 @@
    0.8538
   ],
   "Carolina Panthers|Detroit Lions": [
-   0.4549,
-   0.5451,
-   -1.3661
+   0.4452,
+   0.5548,
+   -1.6621
   ],
   "Carolina Panthers|Green Bay Packers": [
    0.6081,
@@ -5833,9 +5810,9 @@
    8.2923
   ],
   "Carolina Panthers|New York Giants": [
-   0.6702,
-   0.3298,
-   5.3544
+   0.6788,
+   0.3212,
+   5.6505
   ],
   "Carolina Panthers|New York Jets": [
    0.6776,
@@ -5923,9 +5900,9 @@
    5.1397
   ],
   "Chicago Bears|Detroit Lions": [
-   0.5955,
-   0.4045,
-   2.9198
+   0.586,
+   0.414,
+   2.6237
   ],
   "Chicago Bears|Green Bay Packers": [
    0.7324,
@@ -5988,9 +5965,9 @@
    12.5781
   ],
   "Chicago Bears|New York Giants": [
-   0.7818,
-   0.2182,
-   9.6403
+   0.7884,
+   0.2116,
+   9.9363
   ],
   "Chicago Bears|New York Jets": [
    0.7876,
@@ -6078,9 +6055,9 @@
    0.967
   ],
   "Cincinnati Bengals|Detroit Lions": [
-   0.4586,
-   0.5414,
-   -1.2529
+   0.4489,
+   0.5511,
+   -1.549
   ],
   "Cincinnati Bengals|Green Bay Packers": [
    0.6117,
@@ -6143,9 +6120,9 @@
    8.4054
   ],
   "Cincinnati Bengals|New York Giants": [
-   0.6735,
-   0.3265,
-   5.4675
+   0.682,
+   0.318,
+   5.7636
   ],
   "Cincinnati Bengals|New York Jets": [
    0.6809,
@@ -6233,9 +6210,9 @@
    -3.2982
   ],
   "Cleveland Browns|Detroit Lions": [
-   0.3251,
-   0.6749,
-   -5.5181
+   0.3165,
+   0.6835,
+   -5.8141
   ],
   "Cleveland Browns|Green Bay Packers": [
    0.4724,
@@ -6298,9 +6275,9 @@
    4.1403
   ],
   "Cleveland Browns|New York Giants": [
-   0.5397,
-   0.4603,
-   1.2024
+   0.5494,
+   0.4506,
+   1.4985
   ],
   "Cleveland Browns|New York Jets": [
    0.5481,
@@ -6388,9 +6365,9 @@
    -4.59
   ],
   "Dallas Cowboys|Detroit Lions": [
-   0.2887,
-   0.7113,
-   -6.8099
+   0.2807,
+   0.7193,
+   -7.106
   ],
   "Dallas Cowboys|Green Bay Packers": [
    0.4301,
@@ -6453,9 +6430,9 @@
    2.8485
   ],
   "Dallas Cowboys|New York Giants": [
-   0.497,
-   0.503,
-   -0.0894
+   0.5068,
+   0.4932,
+   0.2067
   ],
   "Dallas Cowboys|New York Jets": [
    0.5055,
@@ -6543,9 +6520,9 @@
    8.9378
   ],
   "Denver Broncos|Detroit Lions": [
-   0.4985,
-   0.5015,
-   -0.046
+   0.4887,
+   0.5113,
+   -0.3421
   ],
   "Denver Broncos|Green Bay Packers": [
    0.6489,
@@ -6608,9 +6585,9 @@
    9.6123
   ],
   "Denver Broncos|New York Giants": [
-   0.7076,
-   0.2924,
-   6.6745
+   0.7156,
+   0.2844,
+   6.9706
   ],
   "Denver Broncos|New York Jets": [
    0.7146,
@@ -6653,159 +6630,159 @@
    7.0081
   ],
   "Detroit Lions|Arizona Cardinals": [
-   0.9105,
-   0.0895,
-   17.5186
+   0.9136,
+   0.0864,
+   17.8147
   ],
   "Detroit Lions|Atlanta Falcons": [
-   0.8675,
-   0.1325,
-   14.1892
+   0.8719,
+   0.1281,
+   14.4852
   ],
   "Detroit Lions|Baltimore Ravens": [
-   0.81,
-   0.19,
-   10.9522
+   0.816,
+   0.184,
+   11.2483
   ],
   "Detroit Lions|Buffalo Bills": [
-   0.473,
-   0.527,
-   -0.8153
+   0.4828,
+   0.5172,
+   -0.5192
   ],
   "Detroit Lions|Carolina Panthers": [
-   0.6806,
-   0.3194,
-   5.7139
+   0.6891,
+   0.3109,
+   6.01
   ],
   "Detroit Lions|Chicago Bears": [
-   0.5471,
-   0.4529,
-   1.4281
+   0.5568,
+   0.4432,
+   1.7241
   ],
   "Detroit Lions|Cincinnati Bengals": [
-   0.6773,
-   0.3227,
-   5.6008
+   0.6858,
+   0.3142,
+   5.8968
   ],
   "Detroit Lions|Cleveland Browns": [
-   0.7869,
-   0.2131,
-   9.8659
+   0.7934,
+   0.2066,
+   10.162
   ],
   "Detroit Lions|Dallas Cowboys": [
-   0.8142,
-   0.1858,
-   11.1577
+   0.82,
+   0.18,
+   11.4538
   ],
   "Detroit Lions|Denver Broncos": [
-   0.6415,
-   0.3585,
-   4.3938
+   0.6504,
+   0.3496,
+   4.6899
   ],
   "Detroit Lions|Green Bay Packers": [
-   0.7126,
-   0.2874,
-   6.8586
+   0.7206,
+   0.2794,
+   7.1547
   ],
   "Detroit Lions|Houston Texans": [
-   0.7187,
-   0.2813,
-   7.0862
+   0.7266,
+   0.2734,
+   7.3823
   ],
   "Detroit Lions|Indianapolis Colts": [
-   0.8489,
-   0.1511,
-   13.0388
+   0.8539,
+   0.1461,
+   13.3348
   ],
   "Detroit Lions|Jacksonville Jaguars": [
-   0.5458,
-   0.4542,
-   1.3865
+   0.5555,
+   0.4445,
+   1.6825
   ],
   "Detroit Lions|Kansas City Chiefs": [
-   0.6175,
-   0.3825,
-   3.6183
+   0.6267,
+   0.3733,
+   3.9144
   ],
   "Detroit Lions|Las Vegas Raiders": [
-   0.8701,
-   0.1299,
-   14.3638
+   0.8745,
+   0.1255,
+   14.6599
   ],
   "Detroit Lions|Los Angeles Chargers": [
-   0.8427,
-   0.1573,
-   12.6799
+   0.8479,
+   0.1521,
+   12.976
   ],
   "Detroit Lions|Los Angeles Rams": [
-   0.6464,
-   0.3536,
-   4.5555
+   0.6553,
+   0.3447,
+   4.8516
   ],
   "Detroit Lions|Miami Dolphins": [
-   0.9061,
-   0.0939,
-   17.1205
+   0.9094,
+   0.0906,
+   17.4166
   ],
   "Detroit Lions|Minnesota Vikings": [
-   0.6744,
-   0.3256,
-   5.4989
+   0.6829,
+   0.3171,
+   5.795
   ],
   "Detroit Lions|New England Patriots": [
-   0.7571,
-   0.2429,
-   8.5877
+   0.7643,
+   0.2357,
+   8.8838
   ],
   "Detroit Lions|New Orleans Saints": [
-   0.8273,
-   0.1727,
-   11.8322
+   0.8328,
+   0.1672,
+   12.1283
   ],
   "Detroit Lions|New York Giants": [
-   0.7645,
-   0.2355,
-   8.8944
+   0.7783,
+   0.2217,
+   9.4866
   ],
   "Detroit Lions|New York Jets": [
-   0.7706,
-   0.2294,
-   9.1505
+   0.7774,
+   0.2226,
+   9.4466
   ],
   "Detroit Lions|Philadelphia Eagles": [
-   0.8761,
-   0.1239,
-   14.7737
+   0.8803,
+   0.1197,
+   15.0698
   ],
   "Detroit Lions|Pittsburgh Steelers": [
-   0.7276,
-   0.2724,
-   7.4204
+   0.7353,
+   0.2647,
+   7.7164
   ],
   "Detroit Lions|San Francisco 49ers": [
-   0.5148,
-   0.4852,
-   0.4462
+   0.5246,
+   0.4754,
+   0.7423
   ],
   "Detroit Lions|Seattle Seahawks": [
-   0.5308,
-   0.4692,
-   0.9329
+   0.5406,
+   0.4594,
+   1.229
   ],
   "Detroit Lions|Tampa Bay Buccaneers": [
-   0.7817,
-   0.2183,
-   9.6362
+   0.7884,
+   0.2116,
+   9.9322
   ],
   "Detroit Lions|Tennessee Titans": [
-   0.8888,
-   0.1112,
-   15.6995
+   0.8926,
+   0.1074,
+   15.9956
   ],
   "Detroit Lions|Washington Commanders": [
-   0.7724,
-   0.2276,
-   9.228
+   0.7792,
+   0.2208,
+   9.524
   ],
   "Green Bay Packers|Arizona Cardinals": [
    0.8454,
@@ -6858,9 +6835,9 @@
    -0.2909
   ],
   "Green Bay Packers|Detroit Lions": [
-   0.4177,
-   0.5823,
-   -2.5108
+   0.4081,
+   0.5919,
+   -2.8068
   ],
   "Green Bay Packers|Houston Texans": [
    0.5788,
@@ -6918,9 +6895,9 @@
    7.1476
   ],
   "Green Bay Packers|New York Giants": [
-   0.6358,
-   0.3642,
-   4.2097
+   0.6449,
+   0.3551,
+   4.5058
   ],
   "Green Bay Packers|New York Jets": [
    0.6437,
@@ -7013,9 +6990,9 @@
    -0.5185
   ],
   "Houston Texans|Detroit Lions": [
-   0.4103,
-   0.5897,
-   -2.7384
+   0.4009,
+   0.5991,
+   -3.0344
   ],
   "Houston Texans|Green Bay Packers": [
    0.5641,
@@ -7073,9 +7050,9 @@
    6.92
   ],
   "Houston Texans|New York Giants": [
-   0.6288,
-   0.3712,
-   3.9821
+   0.6379,
+   0.3621,
+   4.2782
   ],
   "Houston Texans|New York Jets": [
    0.6367,
@@ -7168,9 +7145,9 @@
    -6.471
   ],
   "Indianapolis Colts|Detroit Lions": [
-   0.2404,
-   0.7596,
-   -8.6909
+   0.2333,
+   0.7667,
+   -8.987
   ],
   "Indianapolis Colts|Green Bay Packers": [
    0.3704,
@@ -7228,9 +7205,9 @@
    0.9674
   ],
   "Indianapolis Colts|New York Giants": [
-   0.4351,
-   0.5649,
-   -1.9704
+   0.4448,
+   0.5552,
+   -1.6744
   ],
   "Indianapolis Colts|New York Jets": [
    0.4435,
@@ -7323,9 +7300,9 @@
    5.1813
   ],
   "Jacksonville Jaguars|Detroit Lions": [
-   0.5968,
-   0.4032,
-   2.9614
+   0.5873,
+   0.4127,
+   2.6653
   ],
   "Jacksonville Jaguars|Green Bay Packers": [
    0.7335,
@@ -7383,9 +7360,9 @@
    12.6197
   ],
   "Jacksonville Jaguars|New York Giants": [
-   0.7828,
-   0.2172,
-   9.6819
+   0.7894,
+   0.2106,
+   9.9779
   ],
   "Jacksonville Jaguars|New York Jets": [
    0.7885,
@@ -7478,9 +7455,9 @@
    2.9494
   ],
   "Kansas City Chiefs|Detroit Lions": [
-   0.5241,
-   0.4759,
-   0.7295
+   0.5143,
+   0.4857,
+   0.4334
   ],
   "Kansas City Chiefs|Green Bay Packers": [
    0.6719,
@@ -7538,9 +7515,9 @@
    10.3878
   ],
   "Kansas City Chiefs|New York Giants": [
-   0.7284,
-   0.2716,
-   7.45
+   0.7361,
+   0.2639,
+   7.7461
   ],
   "Kansas City Chiefs|New York Jets": [
    0.735,
@@ -7633,9 +7610,9 @@
    -7.7961
   ],
   "Las Vegas Raiders|Detroit Lions": [
-   0.2098,
-   0.7902,
-   -10.016
+   0.2034,
+   0.7966,
+   -10.3121
   ],
   "Las Vegas Raiders|Green Bay Packers": [
    0.3305,
@@ -7693,9 +7670,9 @@
    -0.3576
   ],
   "Las Vegas Raiders|New York Giants": [
-   0.3926,
-   0.6074,
-   -3.2955
+   0.402,
+   0.598,
+   -2.9994
   ],
   "Las Vegas Raiders|New York Jets": [
    0.4007,
@@ -7788,9 +7765,9 @@
    -6.1122
   ],
   "Los Angeles Chargers|Detroit Lions": [
-   0.2491,
-   0.7509,
-   -8.3321
+   0.2419,
+   0.7581,
+   -8.6282
   ],
   "Los Angeles Chargers|Green Bay Packers": [
    0.3816,
@@ -7848,9 +7825,9 @@
    1.3262
   ],
   "Los Angeles Chargers|New York Giants": [
-   0.4469,
-   0.5531,
-   -1.6116
+   0.4566,
+   0.5434,
+   -1.3155
   ],
   "Los Angeles Chargers|New York Jets": [
    0.4553,
@@ -7943,9 +7920,9 @@
    2.0122
   ],
   "Los Angeles Rams|Detroit Lions": [
-   0.4931,
-   0.5069,
-   -0.2077
+   0.4833,
+   0.5167,
+   -0.5038
   ],
   "Los Angeles Rams|Green Bay Packers": [
    0.644,
@@ -8003,9 +7980,9 @@
    9.4506
   ],
   "Los Angeles Rams|New York Giants": [
-   0.7031,
-   0.2969,
-   6.5128
+   0.7113,
+   0.2887,
+   6.8089
   ],
   "Los Angeles Rams|New York Jets": [
    0.7102,
@@ -8098,9 +8075,9 @@
    -10.5528
   ],
   "Miami Dolphins|Detroit Lions": [
-   0.1556,
-   0.8444,
-   -12.7727
+   0.1506,
+   0.8494,
+   -13.0687
   ],
   "Miami Dolphins|Green Bay Packers": [
    0.2552,
@@ -8158,9 +8135,9 @@
    -3.1143
   ],
   "Miami Dolphins|New York Giants": [
-   0.3097,
-   0.6903,
-   -6.0522
+   0.3182,
+   0.6818,
+   -5.7561
   ],
   "Miami Dolphins|New York Jets": [
    0.317,
@@ -8253,9 +8230,9 @@
    1.0688
   ],
   "Minnesota Vikings|Detroit Lions": [
-   0.462,
-   0.538,
-   -1.1511
+   0.4522,
+   0.5478,
+   -1.4472
   ],
   "Minnesota Vikings|Green Bay Packers": [
    0.6149,
@@ -8313,9 +8290,9 @@
    8.5072
   ],
   "Minnesota Vikings|New York Giants": [
-   0.6764,
-   0.3236,
-   5.5694
+   0.6849,
+   0.3151,
+   5.8655
   ],
   "Minnesota Vikings|New York Jets": [
    0.6838,
@@ -8408,9 +8385,9 @@
    -2.02
   ],
   "New England Patriots|Detroit Lions": [
-   0.3632,
-   0.6368,
-   -4.2399
+   0.3542,
+   0.6458,
+   -4.536
   ],
   "New England Patriots|Green Bay Packers": [
    0.5147,
@@ -8468,9 +8445,9 @@
    5.4184
   ],
   "New England Patriots|New York Giants": [
-   0.5814,
-   0.4186,
-   2.4806
+   0.5909,
+   0.4091,
+   2.7767
   ],
   "New England Patriots|New York Jets": [
    0.5896,
@@ -8563,9 +8540,9 @@
    -5.2645
   ],
   "New Orleans Saints|Detroit Lions": [
-   0.2707,
-   0.7293,
-   -7.4844
+   0.2631,
+   0.7369,
+   -7.7805
   ],
   "New Orleans Saints|Green Bay Packers": [
    0.4084,
@@ -8623,9 +8600,9 @@
    -1.0706
   ],
   "New Orleans Saints|New York Giants": [
-   0.4747,
-   0.5253,
-   -0.7639
+   0.4845,
+   0.5155,
+   -0.4678
   ],
   "New Orleans Saints|New York Jets": [
    0.4832,
@@ -8668,159 +8645,159 @@
    -0.4304
   ],
   "New York Giants|Arizona Cardinals": [
-   0.8068,
-   0.1932,
-   10.7981
+   0.8007,
+   0.1993,
+   10.502
   ],
   "New York Giants|Atlanta Falcons": [
-   0.7289,
-   0.2711,
-   7.4687
+   0.721,
+   0.279,
+   7.1726
   ],
   "New York Giants|Baltimore Ravens": [
-   0.6365,
-   0.3635,
-   4.2317
+   0.6274,
+   0.3726,
+   3.9357
   ],
   "New York Giants|Buffalo Bills": [
-   0.2694,
-   0.7306,
-   -7.5358
+   0.2617,
+   0.7383,
+   -7.8319
   ],
   "New York Giants|Carolina Panthers": [
-   0.4667,
-   0.5333,
-   -1.0066
+   0.457,
+   0.543,
+   -1.3027
   ],
   "New York Giants|Chicago Bears": [
-   0.3317,
-   0.6683,
-   -5.2924
+   0.323,
+   0.677,
+   -5.5885
   ],
   "New York Giants|Cincinnati Bengals": [
-   0.463,
-   0.537,
-   -1.1197
+   0.4533,
+   0.5467,
+   -1.4158
   ],
   "New York Giants|Cleveland Browns": [
-   0.6026,
-   0.3974,
-   3.1454
+   0.5932,
+   0.4068,
+   2.8493
   ],
   "New York Giants|Dallas Cowboys": [
-   0.6428,
-   0.3572,
-   4.4372
+   0.6337,
+   0.3663,
+   4.1411
   ],
   "New York Giants|Denver Broncos": [
-   0.4236,
-   0.5764,
-   -2.3267
+   0.414,
+   0.586,
+   -2.6228
   ],
   "New York Giants|Detroit Lions": [
-   0.3539,
-   0.6461,
-   -4.5466
+   0.3362,
+   0.6638,
+   -5.1387
   ],
   "New York Giants|Green Bay Packers": [
-   0.5046,
-   0.4954,
-   0.1381
+   0.4948,
+   0.5052,
+   -0.158
   ],
   "New York Giants|Houston Texans": [
-   0.5121,
-   0.4879,
-   0.3657
+   0.5023,
+   0.4977,
+   0.0696
   ],
   "New York Giants|Indianapolis Colts": [
-   0.6977,
-   0.3023,
-   6.3183
+   0.6894,
+   0.3106,
+   6.0222
   ],
   "New York Giants|Jacksonville Jaguars": [
-   0.3304,
-   0.6696,
-   -5.334
+   0.3218,
+   0.6782,
+   -5.6301
   ],
   "New York Giants|Kansas City Chiefs": [
-   0.3987,
-   0.6013,
-   -3.1022
+   0.3894,
+   0.6106,
+   -3.3982
   ],
   "New York Giants|Las Vegas Raiders": [
-   0.7334,
-   0.2666,
-   7.6433
+   0.7257,
+   0.2743,
+   7.3472
   ],
   "New York Giants|Los Angeles Chargers": [
-   0.6876,
-   0.3124,
-   5.9594
+   0.6791,
+   0.3209,
+   5.6634
   ],
   "New York Giants|Los Angeles Rams": [
-   0.4288,
-   0.5712,
-   -2.165
+   0.4193,
+   0.5807,
+   -2.4611
   ],
   "New York Giants|Miami Dolphins": [
-   0.7985,
-   0.2015,
-   10.4
+   0.7921,
+   0.2079,
+   10.1039
   ],
   "New York Giants|Minnesota Vikings": [
-   0.4597,
-   0.5403,
-   -1.2216
+   0.4499,
+   0.5501,
+   -1.5177
   ],
   "New York Giants|New England Patriots": [
-   0.5615,
-   0.4385,
-   1.8672
+   0.5518,
+   0.4482,
+   1.5712
   ],
   "New York Giants|New Orleans Saints": [
-   0.663,
-   0.337,
-   5.1117
+   0.6542,
+   0.3458,
+   4.8157
   ],
   "New York Giants|New York Jets": [
-   0.5797,
-   0.4203,
-   2.43
+   0.5702,
+   0.4298,
+   2.134
   ],
   "New York Giants|Philadelphia Eagles": [
-   0.7439,
-   0.2561,
-   8.0532
+   0.7363,
+   0.2637,
+   7.7572
   ],
   "New York Giants|Pittsburgh Steelers": [
-   0.5231,
-   0.4769,
-   0.6999
+   0.5134,
+   0.4866,
+   0.4038
   ],
   "New York Giants|San Francisco 49ers": [
-   0.3035,
-   0.6965,
-   -6.2743
+   0.2953,
+   0.7047,
+   -6.5703
   ],
   "New York Giants|Seattle Seahawks": [
-   0.3173,
-   0.6827,
-   -5.7876
+   0.3089,
+   0.6911,
+   -6.0837
   ],
   "New York Giants|Tampa Bay Buccaneers": [
-   0.5953,
-   0.4047,
-   2.9157
+   0.5858,
+   0.4142,
+   2.6196
   ],
   "New York Giants|Tennessee Titans": [
-   0.7665,
-   0.2335,
-   8.979
+   0.7594,
+   0.2406,
+   8.683
   ],
   "New York Giants|Washington Commanders": [
-   0.5822,
-   0.4178,
-   2.5075
+   0.5727,
+   0.4273,
+   2.2114
   ],
   "New York Jets|Arizona Cardinals": [
    0.8015,
@@ -8873,9 +8850,9 @@
    -2.5828
   ],
   "New York Jets|Detroit Lions": [
-   0.3462,
-   0.6538,
-   -4.8027
+   0.3374,
+   0.6626,
+   -5.0988
   ],
   "New York Jets|Green Bay Packers": [
    0.4961,
@@ -8938,9 +8915,9 @@
    4.8556
   ],
   "New York Jets|New York Giants": [
-   0.5631,
-   0.4369,
-   1.9178
+   0.5728,
+   0.4272,
+   2.2139
   ],
   "New York Jets|Philadelphia Eagles": [
    0.7374,
@@ -9028,9 +9005,9 @@
    -8.206
   ],
   "Philadelphia Eagles|Detroit Lions": [
-   0.2009,
-   0.7991,
-   -10.4259
+   0.1947,
+   0.8053,
+   -10.722
   ],
   "Philadelphia Eagles|Green Bay Packers": [
    0.3186,
@@ -9093,9 +9070,9 @@
    -0.7676
   ],
   "Philadelphia Eagles|New York Giants": [
-   0.3798,
-   0.6202,
-   -3.7054
+   0.389,
+   0.611,
+   -3.4093
   ],
   "Philadelphia Eagles|New York Jets": [
    0.3878,
@@ -9183,9 +9160,9 @@
    -0.8526
   ],
   "Pittsburgh Steelers|Detroit Lions": [
-   0.3997,
-   0.6003,
-   -3.0725
+   0.3903,
+   0.6097,
+   -3.3686
   ],
   "Pittsburgh Steelers|Green Bay Packers": [
    0.5532,
@@ -9248,9 +9225,9 @@
    6.5858
   ],
   "Pittsburgh Steelers|New York Giants": [
-   0.6185,
-   0.3815,
-   3.648
+   0.6277,
+   0.3723,
+   3.944
   ],
   "Pittsburgh Steelers|New York Jets": [
    0.6264,
@@ -9338,9 +9315,9 @@
    6.1215
   ],
   "San Francisco 49ers|Detroit Lions": [
-   0.6263,
-   0.3737,
-   3.9016
+   0.6171,
+   0.3829,
+   3.6055
   ],
   "San Francisco 49ers|Green Bay Packers": [
    0.7571,
@@ -9403,9 +9380,9 @@
    13.5599
   ],
   "San Francisco 49ers|New York Giants": [
-   0.8032,
-   0.1968,
-   10.6221
+   0.8093,
+   0.1907,
+   10.9182
   ],
   "San Francisco 49ers|New York Jets": [
    0.8085,
@@ -9493,9 +9470,9 @@
    5.6348
   ],
   "Seattle Seahawks|Detroit Lions": [
-   0.6111,
-   0.3889,
-   3.4149
+   0.6018,
+   0.3982,
+   3.1189
   ],
   "Seattle Seahawks|Green Bay Packers": [
    0.745,
@@ -9558,9 +9535,9 @@
    13.0733
   ],
   "Seattle Seahawks|New York Giants": [
-   0.7928,
-   0.2072,
-   10.1354
+   0.7992,
+   0.2008,
+   10.4315
   ],
   "Seattle Seahawks|New York Jets": [
    0.7983,
@@ -9648,9 +9625,9 @@
    -3.0684
   ],
   "Tampa Bay Buccaneers|Detroit Lions": [
-   0.3318,
-   0.6682,
-   -5.2883
+   0.3231,
+   0.6769,
+   -5.5844
   ],
   "Tampa Bay Buccaneers|Green Bay Packers": [
    0.48,
@@ -9713,9 +9690,9 @@
    4.37
   ],
   "Tampa Bay Buccaneers|New York Giants": [
-   0.5473,
-   0.4527,
-   1.4322
+   0.557,
+   0.443,
+   1.7282
   ],
   "Tampa Bay Buccaneers|New York Jets": [
    0.5557,
@@ -9803,9 +9780,9 @@
    -9.1318
   ],
   "Tennessee Titans|Detroit Lions": [
-   0.182,
-   0.818,
-   -11.3517
+   0.1762,
+   0.8238,
+   -11.6478
   ],
   "Tennessee Titans|Green Bay Packers": [
    0.2926,
@@ -9868,9 +9845,9 @@
    -1.6934
   ],
   "Tennessee Titans|New York Giants": [
-   0.3513,
-   0.6487,
-   -4.6312
+   0.3603,
+   0.6397,
+   -4.3351
   ],
   "Tennessee Titans|New York Jets": [
    0.3591,
@@ -9958,9 +9935,9 @@
    -2.6602
   ],
   "Washington Commanders|Detroit Lions": [
-   0.3439,
-   0.6561,
-   -4.8801
+   0.3351,
+   0.6649,
+   -5.1762
   ],
   "Washington Commanders|Green Bay Packers": [
    0.4935,
@@ -10023,9 +10000,9 @@
    4.7782
   ],
   "Washington Commanders|New York Giants": [
-   0.5606,
-   0.4394,
-   1.8404
+   0.5702,
+   0.4298,
+   2.1364
   ],
   "Washington Commanders|New York Jets": [
    0.569,
@@ -17720,6 +17697,13 @@
    "Las Vegas Raiders",
    "Tennessee Titans",
    16,
+   10
+  ],
+  [
+   "2026-12-28",
+   "Detroit Lions",
+   "New York Giants",
+   17,
    10
   ]
  ]

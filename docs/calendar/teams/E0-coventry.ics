@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:E0-2026-12-27-coventry-chelsea@predictor-deportivo
-DTSTAMP:20261229T042604Z
+DTSTAMP:20261229T134044Z
 DTSTART:20261227T140000Z
 DTEND:20261227T155000Z
 SUMMARY:Coventry – Chelsea (Premier League)
@@ -18,6 +18,19 @@ DESCRIPTION:Resultado: Coventry 1-3 Chelsea\nModelo: 1 17 % · X 21 % · 2
  e: 1-2 · Más de 2\,5 goles: 66 %\nProyecto estadístico\, no es asesoram
  iento de apuestas.\nhttps://franciscovasquez.github.io/predictor-deportivo
  /#E0
+URL:https://franciscovasquez.github.io/predictor-deportivo/#E0
+END:VEVENT
+BEGIN:VEVENT
+UID:E0-2026-12-30-coventry-brentford@predictor-deportivo
+DTSTAMP:20261229T134044Z
+DTSTART:20261230T193000Z
+DTEND:20261230T212000Z
+SUMMARY:Coventry – Brentford (Premier League)
+DESCRIPTION:Modelo: 1 17 % · X 22 % · 2 61 %\nBet365 sin margen: 1 22 % 
+ · X 23 % · 2 55 %\nMarcador más probable: 1-1 · Más de 2\,5 goles: 61
+  %\nMarcado como «valor» (diferencia del modelo con la casa por encima d
+ el umbral).\nProyecto estadístico\, no es asesoramiento de apuestas.\nhtt
+ ps://franciscovasquez.github.io/predictor-deportivo/#E0
 URL:https://franciscovasquez.github.io/predictor-deportivo/#E0
 END:VEVENT
 END:VCALENDAR

@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2026-12-28T22:20:51Z",
+ "generated_at": "2026-12-29T13:40:44Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -25,6 +25,1000 @@
  },
  "source": "nflverse",
  "matches": [
+  {
+   "date": "2026-12-31",
+   "tipoff": "2027-01-01T01:15:00Z",
+   "home": "Cincinnati Bengals",
+   "away": "Baltimore Ravens",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.7303,
+    "away": 0.2697,
+    "spread": 7.5254,
+    "elo_home": 1566.642,
+    "elo_away": 1443.5585,
+    "cover": {
+     "home": 0.4697,
+     "away": 0.5303,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 28.5,
+    "away": 21.0,
+    "total": 49.5,
+    "sd": 13.4,
+    "line": 51.5,
+    "over": 0.4417
+   },
+   "market": {
+    "odds": {
+     "home": 1.2151,
+     "away": 4.6
+    },
+    "fair_prob": {
+     "home": 0.8093,
+     "away": 0.1907
+    }
+   },
+   "market_total": {
+    "line": 51.5,
+    "fair_prob": {
+     "over": 0.5128,
+     "under": 0.4872
+    }
+   },
+   "market_spread": {
+    "line": -8.5,
+    "fair_prob": {
+     "home": 0.4884,
+     "away": 0.5116
+    }
+   },
+   "value": {
+    "home": -0.079,
+    "away": 0.079
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-02",
+   "tipoff": "2027-01-02T21:30:00Z",
+   "home": "Jacksonville Jaguars",
+   "away": "Washington Commanders",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.7902,
+    "away": 0.2098,
+    "spread": 10.0154,
+    "elo_home": 1663.5711,
+    "elo_away": 1483.2166,
+    "cover": {
+     "home": 0.596,
+     "away": 0.404,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 27.4,
+    "away": 17.4,
+    "total": 44.8,
+    "sd": 13.4,
+    "line": 45.5,
+    "over": 0.4803
+   },
+   "market": {
+    "odds": {
+     "home": 1.3289,
+     "away": 3.48
+    },
+    "fair_prob": {
+     "home": 0.7373,
+     "away": 0.2627
+    }
+   },
+   "market_total": {
+    "line": 45.5,
+    "fair_prob": {
+     "over": 0.5058,
+     "under": 0.4942
+    }
+   },
+   "market_spread": {
+    "line": -7.0,
+    "fair_prob": {
+     "home": 0.4872,
+     "away": 0.5128
+    }
+   },
+   "value": {
+    "home": 0.0529,
+    "away": -0.0529
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-02",
+   "tipoff": "2027-01-03T01:00:00Z",
+   "home": "Los Angeles Chargers",
+   "away": "Kansas City Chiefs",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.2866,
+    "away": 0.7134,
+    "spread": -6.8877,
+    "elo_home": 1403.8212,
+    "elo_away": 1612.238,
+    "cover": {
+     "home": 0.5036,
+     "away": 0.4964,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 17.6,
+    "away": 24.4,
+    "total": 42.0,
+    "sd": 13.4,
+    "line": 43.5,
+    "over": 0.4555
+   },
+   "market": {
+    "odds": {
+     "home": 3.71,
+     "away": 1.2967
+    },
+    "fair_prob": {
+     "home": 0.2439,
+     "away": 0.7561
+    }
+   },
+   "market_total": {
+    "line": 43.5,
+    "fair_prob": {
+     "over": 0.493,
+     "under": 0.507
+    }
+   },
+   "market_spread": {
+    "line": 7.0,
+    "fair_prob": {
+     "home": 0.507,
+     "away": 0.493
+    }
+   },
+   "value": {
+    "home": 0.0427,
+    "away": -0.0427
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Miami Dolphins",
+   "away": "Buffalo Bills",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.1104,
+    "away": 0.8896,
+    "spread": -15.7619,
+    "elo_home": 1301.6888,
+    "elo_away": 1714.212,
+    "cover": {
+     "home": 0.554,
+     "away": 0.446,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 15.5,
+    "away": 31.3,
+    "total": 46.8,
+    "sd": 13.4,
+    "line": 43.5,
+    "over": 0.5981
+   },
+   "market": {
+    "odds": {
+     "home": 10.0,
+     "away": 1.0625
+    },
+    "fair_prob": {
+     "home": 0.0682,
+     "away": 0.9318
+    }
+   },
+   "market_total": {
+    "line": 43.5,
+    "fair_prob": {
+     "over": 0.5035,
+     "under": 0.4965
+    }
+   },
+   "market_spread": {
+    "line": 17.5,
+    "fair_prob": {
+     "home": 0.5198,
+     "away": 0.4802
+    }
+   },
+   "value": {
+    "home": 0.0421,
+    "away": -0.0421
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Cleveland Browns",
+   "away": "Indianapolis Colts",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.6699,
+    "away": 0.3301,
+    "spread": 5.3468,
+    "elo_home": 1468.5444,
+    "elo_away": 1395.5682,
+    "cover": {
+     "home": 0.5264,
+     "away": 0.4736,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 24.5,
+    "away": 19.1,
+    "total": 43.6,
+    "sd": 13.4,
+    "line": 40.5,
+    "over": 0.5911
+   },
+   "market": {
+    "odds": {
+     "home": 1.4405,
+     "away": 2.89
+    },
+    "fair_prob": {
+     "home": 0.6775,
+     "away": 0.3225
+    }
+   },
+   "market_total": {
+    "line": 40.5,
+    "fair_prob": {
+     "over": 0.4942,
+     "under": 0.5058
+    }
+   },
+   "market_spread": {
+    "line": -4.5,
+    "fair_prob": {
+     "home": 0.5035,
+     "away": 0.4965
+    }
+   },
+   "value": {
+    "home": -0.0076,
+    "away": 0.0076
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Tampa Bay Buccaneers",
+   "away": "Los Angeles Rams",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.405,
+    "away": 0.595,
+    "spread": -2.9067,
+    "elo_home": 1473.828,
+    "elo_away": 1590.683,
+    "cover": {
+     "home": 0.5185,
+     "away": 0.4815,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 20.7,
+    "away": 23.6,
+    "total": 44.3,
+    "sd": 13.4,
+    "line": 40.5,
+    "over": 0.6126
+   },
+   "market": {
+    "odds": {
+     "home": 2.59,
+     "away": 1.5291
+    },
+    "fair_prob": {
+     "home": 0.3634,
+     "away": 0.6366
+    }
+   },
+   "market_total": {
+    "line": 40.5,
+    "fair_prob": {
+     "over": 0.4884,
+     "under": 0.5116
+    }
+   },
+   "market_spread": {
+    "line": 3.5,
+    "fair_prob": {
+     "home": 0.4837,
+     "away": 0.5163
+    }
+   },
+   "value": {
+    "home": 0.0415,
+    "away": -0.0415
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "New York Jets",
+   "away": "Minnesota Vikings",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.4512,
+    "away": 0.5488,
+    "spread": -1.4777,
+    "elo_home": 1484.9974,
+    "elo_away": 1568.9847,
+    "cover": {
+     "home": 0.5933,
+     "away": 0.4067,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 19.6,
+    "away": 21.1,
+    "total": 40.8,
+    "sd": 13.4,
+    "line": 37.5,
+    "over": 0.5956
+   },
+   "market": {
+    "odds": {
+     "home": 2.75,
+     "away": 1.4762
+    },
+    "fair_prob": {
+     "home": 0.3399,
+     "away": 0.6601
+    }
+   },
+   "market_total": {
+    "line": 37.5,
+    "fair_prob": {
+     "over": 0.5058,
+     "under": 0.4942
+    }
+   },
+   "market_spread": {
+    "line": 4.5,
+    "fair_prob": {
+     "home": 0.4965,
+     "away": 0.5035
+    }
+   },
+   "value": {
+    "home": 0.1113,
+    "away": -0.1113
+   },
+   "flag": "home"
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Atlanta Falcons",
+   "away": "New Orleans Saints",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.4939,
+    "away": 0.5061,
+    "spread": -0.183,
+    "elo_home": 1369.109,
+    "elo_away": 1423.3182,
+    "cover": {
+     "home": 0.5898,
+     "away": 0.4102,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 22.8,
+    "away": 22.9,
+    "total": 45.7,
+    "sd": 13.4,
+    "line": 44.5,
+    "over": 0.5351
+   },
+   "market": {
+    "odds": {
+     "home": 2.34,
+     "away": 1.6289
+    },
+    "fair_prob": {
+     "home": 0.4049,
+     "away": 0.5951
+    }
+   },
+   "market_total": {
+    "line": 44.5,
+    "fair_prob": {
+     "over": 0.5105,
+     "under": 0.4895
+    }
+   },
+   "market_spread": {
+    "line": 3.0,
+    "fair_prob": {
+     "home": 0.5012,
+     "away": 0.4988
+    }
+   },
+   "value": {
+    "home": 0.0891,
+    "away": -0.0891
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Dallas Cowboys",
+   "away": "New York Giants",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.5068,
+    "away": 0.4932,
+    "spread": 0.2067,
+    "elo_home": 1438.8326,
+    "elo_away": 1484.0786,
+    "cover": {
+     "home": 0.411,
+     "away": 0.589,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 25.8,
+    "away": 25.6,
+    "total": 51.4,
+    "sd": 13.4,
+    "line": 53.5,
+    "over": 0.4367
+   },
+   "market": {
+    "odds": {
+     "home": 1.625,
+     "away": 2.35
+    },
+    "fair_prob": {
+     "home": 0.5968,
+     "away": 0.4032
+    }
+   },
+   "market_total": {
+    "line": 53.5,
+    "fair_prob": {
+     "over": 0.5058,
+     "under": 0.4942
+    }
+   },
+   "market_spread": {
+    "line": -3.0,
+    "fair_prob": {
+     "home": 0.5,
+     "away": 0.5
+    }
+   },
+   "value": {
+    "home": -0.09,
+    "away": 0.09
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Tennessee Titans",
+   "away": "Pittsburgh Steelers",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.3082,
+    "away": 0.6918,
+    "spread": -6.1053,
+    "elo_home": 1334.3702,
+    "elo_away": 1524.7914,
+    "cover": {
+     "home": 0.3595,
+     "away": 0.6405,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 18.3,
+    "away": 24.4,
+    "total": 42.6,
+    "sd": 13.4,
+    "line": 37.5,
+    "over": 0.6485
+   },
+   "market": {
+    "odds": {
+     "home": 2.05,
+     "away": 1.8065
+    },
+    "fair_prob": {
+     "home": 0.4665,
+     "away": 0.5335
+    }
+   },
+   "market_total": {
+    "line": 37.5,
+    "fair_prob": {
+     "over": 0.5105,
+     "under": 0.4895
+    }
+   },
+   "market_spread": {
+    "line": 1.5,
+    "fair_prob": {
+     "home": 0.5058,
+     "away": 0.4942
+    }
+   },
+   "value": {
+    "home": -0.1582,
+    "away": 0.1582
+   },
+   "flag": "away"
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T18:00:00Z",
+   "home": "Carolina Panthers",
+   "away": "Seattle Seahawks",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.4146,
+    "away": 0.5854,
+    "spread": -2.6071,
+    "elo_home": 1564.0405,
+    "elo_away": 1674.0034,
+    "cover": {
+     "home": 0.5126,
+     "away": 0.4874,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 21.8,
+    "away": 24.4,
+    "total": 46.1,
+    "sd": 13.4,
+    "line": 45.5,
+    "over": 0.519
+   },
+   "market": {
+    "odds": {
+     "home": 2.45,
+     "away": 1.5814
+    },
+    "fair_prob": {
+     "home": 0.3857,
+     "away": 0.6143
+    }
+   },
+   "market_total": {
+    "line": 45.5,
+    "fair_prob": {
+     "over": 0.4988,
+     "under": 0.5012
+    }
+   },
+   "market_spread": {
+    "line": 3.0,
+    "fair_prob": {
+     "home": 0.4802,
+     "away": 0.5198
+    }
+   },
+   "value": {
+    "home": 0.0289,
+    "away": -0.0289
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T21:05:00Z",
+   "home": "Arizona Cardinals",
+   "away": "Las Vegas Raiders",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.4676,
+    "away": 0.5324,
+    "spread": -0.9809,
+    "elo_home": 1292.5319,
+    "elo_away": 1365.0923,
+    "cover": {
+     "home": 0.638,
+     "away": 0.362,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 24.2,
+    "away": 25.2,
+    "total": 49.3,
+    "sd": 13.4,
+    "line": 46.5,
+    "over": 0.5832
+   },
+   "market": {
+    "odds": {
+     "home": 3.23,
+     "away": 1.3676
+    },
+    "fair_prob": {
+     "home": 0.2849,
+     "away": 0.7151
+    }
+   },
+   "market_total": {
+    "line": 46.5,
+    "fair_prob": {
+     "over": 0.5,
+     "under": 0.5
+    }
+   },
+   "market_spread": {
+    "line": 5.5,
+    "fair_prob": {
+     "home": 0.4942,
+     "away": 0.5058
+    }
+   },
+   "value": {
+    "home": 0.1827,
+    "away": -0.1827
+   },
+   "flag": "home"
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T21:25:00Z",
+   "home": "Chicago Bears",
+   "away": "Detroit Lions",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.586,
+    "away": 0.414,
+    "spread": 2.6237,
+    "elo_home": 1662.6145,
+    "elo_away": 1652.2695,
+    "cover": {
+     "home": 0.4417,
+     "away": 0.5583,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 25.9,
+    "away": 23.3,
+    "total": 49.2,
+    "sd": 13.4,
+    "line": 51.5,
+    "over": 0.4315
+   },
+   "market": {
+    "odds": {
+     "home": 1.4717,
+     "away": 2.77
+    },
+    "fair_prob": {
+     "home": 0.6624,
+     "away": 0.3376
+    }
+   },
+   "market_total": {
+    "line": 51.5,
+    "fair_prob": {
+     "over": 0.4837,
+     "under": 0.5163
+    }
+   },
+   "market_spread": {
+    "line": -4.5,
+    "fair_prob": {
+     "home": 0.5058,
+     "away": 0.4942
+    }
+   },
+   "value": {
+    "home": -0.0764,
+    "away": 0.0764
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-03T21:25:00Z",
+   "home": "San Francisco 49ers",
+   "away": "Philadelphia Eagles",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.8989,
+    "away": 0.1011,
+    "spread": 16.5014,
+    "elo_home": 1685.1964,
+    "elo_away": 1355.664,
+    "cover": {
+     "home": 0.4689,
+     "away": 0.5311,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 31.2,
+    "away": 14.7,
+    "total": 46.0,
+    "sd": 13.4,
+    "line": 41.5,
+    "over": 0.6304
+   },
+   "market": {
+    "odds": {
+     "home": 1.0633,
+     "away": 10.0
+    },
+    "fair_prob": {
+     "home": 0.9312,
+     "away": 0.0688
+    }
+   },
+   "market_total": {
+    "line": 41.5,
+    "fair_prob": {
+     "over": 0.4825,
+     "under": 0.5175
+    }
+   },
+   "market_spread": {
+    "line": -17.5,
+    "fair_prob": {
+     "home": 0.4849,
+     "away": 0.5151
+    }
+   },
+   "value": {
+    "home": -0.0323,
+    "away": 0.0323
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-03",
+   "tipoff": "2027-01-04T01:20:00Z",
+   "home": "New England Patriots",
+   "away": "Denver Broncos",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.4335,
+    "away": 0.5665,
+    "spread": -2.02,
+    "elo_home": 1497.9418,
+    "elo_away": 1594.4022,
+    "cover": {
+     "home": 0.5315,
+     "away": 0.4685,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 21.2,
+    "away": 23.2,
+    "total": 44.5,
+    "sd": 13.4,
+    "line": 38.5,
+    "over": 0.6713
+   },
+   "market": {
+    "odds": {
+     "home": 2.29,
+     "away": 1.6536
+    },
+    "fair_prob": {
+     "home": 0.4143,
+     "away": 0.5857
+    }
+   },
+   "market_total": {
+    "line": 38.5,
+    "fair_prob": {
+     "over": 0.5,
+     "under": 0.5
+    }
+   },
+   "market_spread": {
+    "line": 3.0,
+    "fair_prob": {
+     "home": 0.5012,
+     "away": 0.4988
+    }
+   },
+   "value": {
+    "home": 0.0193,
+    "away": -0.0193
+   },
+   "flag": null
+  },
+  {
+   "date": "2027-01-04",
+   "tipoff": "2027-01-05T01:15:00Z",
+   "home": "Green Bay Packers",
+   "away": "Houston Texans",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "model": {
+    "home": 0.5788,
+    "away": 0.4212,
+    "spread": 2.4015,
+    "elo_home": 1537.7122,
+    "elo_away": 1532.4774,
+    "cover": {
+     "home": 0.4658,
+     "away": 0.5342,
+     "sd": 12.7997
+    }
+   },
+   "points": {
+    "home": 23.2,
+    "away": 20.8,
+    "total": 44.1,
+    "sd": 13.4,
+    "line": 42.5,
+    "over": 0.5468
+   },
+   "market": {
+    "odds": {
+     "home": 1.5556,
+     "away": 2.51
+    },
+    "fair_prob": {
+     "home": 0.6247,
+     "away": 0.3753
+    }
+   },
+   "market_total": {
+    "line": 42.5,
+    "fair_prob": {
+     "over": 0.493,
+     "under": 0.507
+    }
+   },
+   "market_spread": {
+    "line": -3.5,
+    "fair_prob": {
+     "home": 0.5035,
+     "away": 0.4965
+    }
+   },
+   "value": {
+    "home": -0.0459,
+    "away": 0.0459
+   },
+   "flag": null
+  }
+ ],
+ "recent": [
   {
    "date": "2026-12-28",
    "tipoff": "2026-12-29T01:15:00Z",
@@ -59,1028 +1053,39 @@
    },
    "market": {
     "odds": {
-     "home": 1.3115,
-     "away": 3.6
+     "home": 1.2786,
+     "away": 3.87
     },
     "fair_prob": {
-     "home": 0.7473,
-     "away": 0.2527
+     "home": 0.7674,
+     "away": 0.2326
     }
    },
    "market_total": {
     "line": 50.5,
     "fair_prob": {
-     "over": 0.5035,
-     "under": 0.4965
+     "over": 0.507,
+     "under": 0.493
     }
    },
    "market_spread": {
     "line": -7.0,
     "fair_prob": {
-     "home": 0.5082,
-     "away": 0.4918
+     "home": 0.5186,
+     "away": 0.4814
     }
    },
    "value": {
-    "home": 0.0172,
-    "away": -0.0172
+    "home": -0.0028,
+    "away": 0.0028
    },
-   "flag": null
+   "flag": null,
+   "result": {
+    "home_score": 17,
+    "away_score": 10,
+    "outcome": "home"
+   }
   },
-  {
-   "date": "2026-12-31",
-   "tipoff": "2027-01-01T01:15:00Z",
-   "home": "Cincinnati Bengals",
-   "away": "Baltimore Ravens",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.7303,
-    "away": 0.2697,
-    "spread": 7.5254,
-    "elo_home": 1566.642,
-    "elo_away": 1443.5585,
-    "cover": {
-     "home": 0.5008,
-     "away": 0.4992,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 28.5,
-    "away": 21.0,
-    "total": 49.6,
-    "sd": 13.4,
-    "line": 51.5,
-    "over": 0.4429
-   },
-   "market": {
-    "odds": {
-     "home": 1.2387,
-     "away": 4.29
-    },
-    "fair_prob": {
-     "home": 0.7932,
-     "away": 0.2068
-    }
-   },
-   "market_total": {
-    "line": 51.5,
-    "fair_prob": {
-     "over": 0.5128,
-     "under": 0.4872
-    }
-   },
-   "market_spread": {
-    "line": -7.5,
-    "fair_prob": {
-     "home": 0.5128,
-     "away": 0.4872
-    }
-   },
-   "value": {
-    "home": -0.0629,
-    "away": 0.0629
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-02",
-   "tipoff": "2027-01-02T21:30:00Z",
-   "home": "Jacksonville Jaguars",
-   "away": "Washington Commanders",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.7902,
-    "away": 0.2098,
-    "spread": 10.0154,
-    "elo_home": 1663.5711,
-    "elo_away": 1483.2166,
-    "cover": {
-     "home": 0.5959,
-     "away": 0.4041,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 27.4,
-    "away": 17.4,
-    "total": 44.8,
-    "sd": 13.4,
-    "line": 45.5,
-    "over": 0.4799
-   },
-   "market": {
-    "odds": {
-     "home": 1.3185,
-     "away": 3.54
-    },
-    "fair_prob": {
-     "home": 0.743,
-     "away": 0.257
-    }
-   },
-   "market_total": {
-    "line": 45.5,
-    "fair_prob": {
-     "over": 0.5058,
-     "under": 0.4942
-    }
-   },
-   "market_spread": {
-    "line": -7.0,
-    "fair_prob": {
-     "home": 0.4872,
-     "away": 0.5128
-    }
-   },
-   "value": {
-    "home": 0.0472,
-    "away": -0.0472
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-02",
-   "tipoff": "2027-01-03T01:00:00Z",
-   "home": "Los Angeles Chargers",
-   "away": "Kansas City Chiefs",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.2866,
-    "away": 0.7134,
-    "spread": -6.8877,
-    "elo_home": 1403.8212,
-    "elo_away": 1612.238,
-    "cover": {
-     "home": 0.5036,
-     "away": 0.4964,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 17.6,
-    "away": 24.5,
-    "total": 42.0,
-    "sd": 13.4,
-    "line": 43.5,
-    "over": 0.4562
-   },
-   "market": {
-    "odds": {
-     "home": 3.78,
-     "away": 1.289
-    },
-    "fair_prob": {
-     "home": 0.2391,
-     "away": 0.7609
-    }
-   },
-   "market_total": {
-    "line": 43.5,
-    "fair_prob": {
-     "over": 0.493,
-     "under": 0.507
-    }
-   },
-   "market_spread": {
-    "line": 7.0,
-    "fair_prob": {
-     "home": 0.5012,
-     "away": 0.4988
-    }
-   },
-   "value": {
-    "home": 0.0475,
-    "away": -0.0475
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Miami Dolphins",
-   "away": "Buffalo Bills",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.1104,
-    "away": 0.8896,
-    "spread": -15.7619,
-    "elo_home": 1301.6888,
-    "elo_away": 1714.212,
-    "cover": {
-     "home": 0.523,
-     "away": 0.477,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 15.5,
-    "away": 31.3,
-    "total": 46.9,
-    "sd": 13.4,
-    "line": 43.5,
-    "over": 0.5986
-   },
-   "market": {
-    "odds": {
-     "home": 9.4,
-     "away": 1.0704
-    },
-    "fair_prob": {
-     "home": 0.0755,
-     "away": 0.9245
-    }
-   },
-   "market_total": {
-    "line": 43.5,
-    "fair_prob": {
-     "over": 0.5151,
-     "under": 0.4849
-    }
-   },
-   "market_spread": {
-    "line": 16.5,
-    "fair_prob": {
-     "home": 0.4918,
-     "away": 0.5082
-    }
-   },
-   "value": {
-    "home": 0.0349,
-    "away": -0.0349
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Cleveland Browns",
-   "away": "Indianapolis Colts",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.6699,
-    "away": 0.3301,
-    "spread": 5.3468,
-    "elo_home": 1468.5444,
-    "elo_away": 1395.5682,
-    "cover": {
-     "home": 0.5264,
-     "away": 0.4736,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 24.5,
-    "away": 19.1,
-    "total": 43.6,
-    "sd": 13.4,
-    "line": 39.5,
-    "over": 0.6199
-   },
-   "market": {
-    "odds": {
-     "home": 1.4367,
-     "away": 2.91
-    },
-    "fair_prob": {
-     "home": 0.6797,
-     "away": 0.3203
-    }
-   },
-   "market_total": {
-    "line": 39.5,
-    "fair_prob": {
-     "over": 0.5082,
-     "under": 0.4918
-    }
-   },
-   "market_spread": {
-    "line": -4.5,
-    "fair_prob": {
-     "home": 0.5035,
-     "away": 0.4965
-    }
-   },
-   "value": {
-    "home": -0.0097,
-    "away": 0.0097
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Tampa Bay Buccaneers",
-   "away": "Los Angeles Rams",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.405,
-    "away": 0.595,
-    "spread": -2.9067,
-    "elo_home": 1473.828,
-    "elo_away": 1590.683,
-    "cover": {
-     "home": 0.5185,
-     "away": 0.4815,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 20.7,
-    "away": 23.6,
-    "total": 44.3,
-    "sd": 13.4,
-    "line": 40.5,
-    "over": 0.6129
-   },
-   "market": {
-    "odds": {
-     "home": 2.59,
-     "away": 1.5263
-    },
-    "fair_prob": {
-     "home": 0.3627,
-     "away": 0.6373
-    }
-   },
-   "market_total": {
-    "line": 40.5,
-    "fair_prob": {
-     "over": 0.5012,
-     "under": 0.4988
-    }
-   },
-   "market_spread": {
-    "line": 3.5,
-    "fair_prob": {
-     "home": 0.4837,
-     "away": 0.5163
-    }
-   },
-   "value": {
-    "home": 0.0422,
-    "away": -0.0422
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "New York Jets",
-   "away": "Minnesota Vikings",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.4512,
-    "away": 0.5488,
-    "spread": -1.4777,
-    "elo_home": 1484.9974,
-    "elo_away": 1568.9847,
-    "cover": {
-     "home": 0.5933,
-     "away": 0.4067,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 19.6,
-    "away": 21.1,
-    "total": 40.7,
-    "sd": 13.4,
-    "line": 37.5,
-    "over": 0.595
-   },
-   "market": {
-    "odds": {
-     "home": 2.69,
-     "away": 1.495
-    },
-    "fair_prob": {
-     "home": 0.3485,
-     "away": 0.6515
-    }
-   },
-   "market_total": {
-    "line": 37.5,
-    "fair_prob": {
-     "over": 0.5058,
-     "under": 0.4942
-    }
-   },
-   "market_spread": {
-    "line": 4.5,
-    "fair_prob": {
-     "home": 0.5058,
-     "away": 0.4942
-    }
-   },
-   "value": {
-    "home": 0.1028,
-    "away": -0.1028
-   },
-   "flag": "home"
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Atlanta Falcons",
-   "away": "New Orleans Saints",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.4939,
-    "away": 0.5061,
-    "spread": -0.183,
-    "elo_home": 1369.109,
-    "elo_away": 1423.3182,
-    "cover": {
-     "home": 0.5897,
-     "away": 0.4103,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 22.7,
-    "away": 22.9,
-    "total": 45.7,
-    "sd": 13.4,
-    "line": 44.5,
-    "over": 0.5351
-   },
-   "market": {
-    "odds": {
-     "home": 2.34,
-     "away": 1.6329
-    },
-    "fair_prob": {
-     "home": 0.4057,
-     "away": 0.5943
-    }
-   },
-   "market_total": {
-    "line": 44.5,
-    "fair_prob": {
-     "over": 0.5105,
-     "under": 0.4895
-    }
-   },
-   "market_spread": {
-    "line": 3.0,
-    "fair_prob": {
-     "home": 0.5012,
-     "away": 0.4988
-    }
-   },
-   "value": {
-    "home": 0.0882,
-    "away": -0.0882
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Dallas Cowboys",
-   "away": "New York Giants",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.497,
-    "away": 0.503,
-    "spread": -0.0894,
-    "elo_home": 1438.8326,
-    "elo_away": 1490.8884,
-    "cover": {
-     "home": 0.4199,
-     "away": 0.5801,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 26.0,
-    "away": 26.1,
-    "total": 52.0,
-    "sd": 13.4,
-    "line": 53.5,
-    "over": 0.4559
-   },
-   "market": {
-    "odds": {
-     "home": 1.7246,
-     "away": 2.16
-    },
-    "fair_prob": {
-     "home": 0.5596,
-     "away": 0.4404
-    }
-   },
-   "market_total": {
-    "line": 53.5,
-    "fair_prob": {
-     "over": 0.5058,
-     "under": 0.4942
-    }
-   },
-   "market_spread": {
-    "line": -2.5,
-    "fair_prob": {
-     "home": 0.5,
-     "away": 0.5
-    }
-   },
-   "value": {
-    "home": -0.0626,
-    "away": 0.0626
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Tennessee Titans",
-   "away": "Pittsburgh Steelers",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.3082,
-    "away": 0.6918,
-    "spread": -6.1053,
-    "elo_home": 1334.3702,
-    "elo_away": 1524.7914,
-    "cover": {
-     "home": 0.3596,
-     "away": 0.6404,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 18.3,
-    "away": 24.4,
-    "total": 42.6,
-    "sd": 13.4,
-    "line": 37.5,
-    "over": 0.6488
-   },
-   "market": {
-    "odds": {
-     "home": 2.04,
-     "away": 1.813
-    },
-    "fair_prob": {
-     "home": 0.4687,
-     "away": 0.5313
-    }
-   },
-   "market_total": {
-    "line": 37.5,
-    "fair_prob": {
-     "over": 0.5105,
-     "under": 0.4895
-    }
-   },
-   "market_spread": {
-    "line": 1.5,
-    "fair_prob": {
-     "home": 0.5058,
-     "away": 0.4942
-    }
-   },
-   "value": {
-    "home": -0.1604,
-    "away": 0.1604
-   },
-   "flag": "away"
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T18:00:00Z",
-   "home": "Carolina Panthers",
-   "away": "Seattle Seahawks",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.4146,
-    "away": 0.5854,
-    "spread": -2.6071,
-    "elo_home": 1564.0405,
-    "elo_away": 1674.0034,
-    "cover": {
-     "home": 0.5126,
-     "away": 0.4874,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 21.8,
-    "away": 24.4,
-    "total": 46.2,
-    "sd": 13.4,
-    "line": 45.5,
-    "over": 0.5194
-   },
-   "market": {
-    "odds": {
-     "home": 2.45,
-     "away": 1.578
-    },
-    "fair_prob": {
-     "home": 0.3849,
-     "away": 0.6151
-    }
-   },
-   "market_total": {
-    "line": 45.5,
-    "fair_prob": {
-     "over": 0.4988,
-     "under": 0.5012
-    }
-   },
-   "market_spread": {
-    "line": 3.0,
-    "fair_prob": {
-     "home": 0.4825,
-     "away": 0.5175
-    }
-   },
-   "value": {
-    "home": 0.0296,
-    "away": -0.0296
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T21:05:00Z",
-   "home": "Arizona Cardinals",
-   "away": "Las Vegas Raiders",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.4676,
-    "away": 0.5324,
-    "spread": -0.9809,
-    "elo_home": 1292.5319,
-    "elo_away": 1365.0923,
-    "cover": {
-     "home": 0.6379,
-     "away": 0.3621,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 24.2,
-    "away": 25.2,
-    "total": 49.3,
-    "sd": 13.4,
-    "line": 46.5,
-    "over": 0.5838
-   },
-   "market": {
-    "odds": {
-     "home": 3.26,
-     "away": 1.3636
-    },
-    "fair_prob": {
-     "home": 0.2824,
-     "away": 0.7176
-    }
-   },
-   "market_total": {
-    "line": 46.5,
-    "fair_prob": {
-     "over": 0.5,
-     "under": 0.5
-    }
-   },
-   "market_spread": {
-    "line": 5.5,
-    "fair_prob": {
-     "home": 0.4942,
-     "away": 0.5058
-    }
-   },
-   "value": {
-    "home": 0.1852,
-    "away": -0.1852
-   },
-   "flag": "home"
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T21:25:00Z",
-   "home": "Chicago Bears",
-   "away": "Detroit Lions",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.5955,
-    "away": 0.4045,
-    "spread": 2.9198,
-    "elo_home": 1662.6145,
-    "elo_away": 1645.4597,
-    "cover": {
-     "home": 0.4509,
-     "away": 0.5491,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 26.4,
-    "away": 23.5,
-    "total": 49.8,
-    "sd": 13.4,
-    "line": 50.5,
-    "over": 0.48
-   },
-   "market": {
-    "odds": {
-     "home": 1.4902,
-     "away": 2.71
-    },
-    "fair_prob": {
-     "home": 0.654,
-     "away": 0.346
-    }
-   },
-   "market_total": {
-    "line": 50.5,
-    "fair_prob": {
-     "over": 0.5209,
-     "under": 0.4791
-    }
-   },
-   "market_spread": {
-    "line": -4.5,
-    "fair_prob": {
-     "home": 0.4942,
-     "away": 0.5058
-    }
-   },
-   "value": {
-    "home": -0.0585,
-    "away": 0.0585
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-03T21:25:00Z",
-   "home": "San Francisco 49ers",
-   "away": "Philadelphia Eagles",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.8989,
-    "away": 0.1011,
-    "spread": 16.5014,
-    "elo_home": 1685.1964,
-    "elo_away": 1355.664,
-    "cover": {
-     "home": 0.4689,
-     "away": 0.5311,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 31.2,
-    "away": 14.7,
-    "total": 46.0,
-    "sd": 13.4,
-    "line": 42.5,
-    "over": 0.602
-   },
-   "market": {
-    "odds": {
-     "home": 1.0581,
-     "away": 10.5
-    },
-    "fair_prob": {
-     "home": 0.9361,
-     "away": 0.0639
-    }
-   },
-   "market_total": {
-    "line": 42.5,
-    "fair_prob": {
-     "over": 0.5082,
-     "under": 0.4918
-    }
-   },
-   "market_spread": {
-    "line": -17.5,
-    "fair_prob": {
-     "home": 0.4849,
-     "away": 0.5151
-    }
-   },
-   "value": {
-    "home": -0.0372,
-    "away": 0.0372
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-03",
-   "tipoff": "2027-01-04T01:20:00Z",
-   "home": "New England Patriots",
-   "away": "Denver Broncos",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.4335,
-    "away": 0.5665,
-    "spread": -2.02,
-    "elo_home": 1497.9418,
-    "elo_away": 1594.4022,
-    "cover": {
-     "home": 0.5314,
-     "away": 0.4686,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 21.2,
-    "away": 23.2,
-    "total": 44.5,
-    "sd": 13.4,
-    "line": 38.5,
-    "over": 0.6719
-   },
-   "market": {
-    "odds": {
-     "home": 2.32,
-     "away": 1.641
-    },
-    "fair_prob": {
-     "home": 0.4091,
-     "away": 0.5909
-    }
-   },
-   "market_total": {
-    "line": 38.5,
-    "fair_prob": {
-     "over": 0.5,
-     "under": 0.5
-    }
-   },
-   "market_spread": {
-    "line": 3.0,
-    "fair_prob": {
-     "home": 0.5012,
-     "away": 0.4988
-    }
-   },
-   "value": {
-    "home": 0.0244,
-    "away": -0.0244
-   },
-   "flag": null
-  },
-  {
-   "date": "2027-01-04",
-   "tipoff": "2027-01-05T01:15:00Z",
-   "home": "Green Bay Packers",
-   "away": "Houston Texans",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.5788,
-    "away": 0.4212,
-    "spread": 2.4015,
-    "elo_home": 1537.7122,
-    "elo_away": 1532.4774,
-    "cover": {
-     "home": 0.4658,
-     "away": 0.5342,
-     "sd": 12.8075
-    }
-   },
-   "points": {
-    "home": 23.2,
-    "away": 20.8,
-    "total": 44.1,
-    "sd": 13.4,
-    "line": 42.5,
-    "over": 0.547
-   },
-   "market": {
-    "odds": {
-     "home": 1.5587,
-     "away": 2.51
-    },
-    "fair_prob": {
-     "home": 0.624,
-     "away": 0.376
-    }
-   },
-   "market_total": {
-    "line": 42.5,
-    "fair_prob": {
-     "over": 0.5186,
-     "under": 0.4814
-    }
-   },
-   "market_spread": {
-    "line": -3.5,
-    "fair_prob": {
-     "home": 0.5035,
-     "away": 0.4965
-    }
-   },
-   "value": {
-    "home": -0.0451,
-    "away": 0.0451
-   },
-   "flag": null
-  }
- ],
- "recent": [
   {
    "date": "2026-12-27",
    "tipoff": "2026-12-28T01:20:00Z",
@@ -1682,73 +1687,6 @@
     "home_score": 41,
     "away_score": 16,
     "outcome": "home"
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "tipoff": "2026-12-27T01:00:00Z",
-   "home": "Minnesota Vikings",
-   "away": "Washington Commanders",
-   "week": 16,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "model": {
-    "home": 0.7556,
-    "away": 0.2444,
-    "spread": 8.5254,
-    "elo_home": 1599.1425,
-    "elo_away": 1453.0588,
-    "cover": {
-     "home": 0.5492,
-     "away": 0.4508,
-     "sd": 12.7275
-    }
-   },
-   "points": {
-    "home": 24.9,
-    "away": 16.4,
-    "total": 41.3,
-    "sd": 13.4,
-    "line": 41.5,
-    "over": 0.4936
-   },
-   "market": {
-    "odds": {
-     "home": 1.3247,
-     "away": 3.5
-    },
-    "fair_prob": {
-     "home": 0.7394,
-     "away": 0.2606
-    }
-   },
-   "market_total": {
-    "line": 41.5,
-    "fair_prob": {
-     "over": 0.5035,
-     "under": 0.4965
-    }
-   },
-   "market_spread": {
-    "line": -7.0,
-    "fair_prob": {
-     "home": 0.5012,
-     "away": 0.4988
-    }
-   },
-   "value": {
-    "home": 0.0162,
-    "away": -0.0162
-   },
-   "flag": null,
-   "result": {
-    "home_score": 10,
-    "away_score": 17,
-    "outcome": "away"
    }
   }
  ]
