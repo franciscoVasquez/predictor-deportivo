@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T21:30:24Z",
+ "generated_at": "2026-12-30T03:02:41Z",
  "logged": 286,
- "played": 238,
+ "played": 242,
  "log_since": "2026-12-04T19:27:45Z",
- "pending": 48,
+ "pending": 44,
  "leagues": {
   "SP1": {
    "name": "LaLiga",
@@ -348,30 +348,30 @@
    "until": "2026-12-29",
    "book": "Bet365",
    "model": {
-    "matches": 42,
-    "log_loss": 1.0026,
-    "brier": 0.6053,
-    "accuracy": 0.5
+    "matches": 43,
+    "log_loss": 1.0111,
+    "brier": 0.6121,
+    "accuracy": 0.4884
    },
    "with_book": {
     "model": {
-     "matches": 42,
-     "log_loss": 1.0026,
-     "brier": 0.6053,
-     "accuracy": 0.5
+     "matches": 43,
+     "log_loss": 1.0111,
+     "brier": 0.6121,
+     "accuracy": 0.4884
     },
     "book": {
-     "matches": 42,
-     "log_loss": 1.0392,
-     "brier": 0.6284,
-     "accuracy": 0.4762
+     "matches": 43,
+     "log_loss": 1.0517,
+     "brier": 0.6379,
+     "accuracy": 0.4651
     },
     "diff": {
-     "matches": 42,
-     "log_loss": -0.0366,
-     "se": 0.0279,
-     "low": -0.0929,
-     "high": 0.0197,
+     "matches": 43,
+     "log_loss": -0.0406,
+     "se": 0.0275,
+     "low": -0.0961,
+     "high": 0.0149,
      "significant": false
     }
    },
@@ -422,30 +422,30 @@
     },
     {
      "week": "2026-12-28",
-     "matches": 2,
-     "model": 1.1308,
-     "book_matches": 2,
-     "model_with_book": 1.1308,
-     "book": 0.9485,
-     "cum_model": 1.0026,
-     "cum_model_with_book": 1.0026,
-     "cum_book": 1.0392
+     "matches": 3,
+     "model": 1.2099,
+     "book_matches": 3,
+     "model_with_book": 1.2099,
+     "book": 1.1575,
+     "cum_model": 1.0111,
+     "cum_model_with_book": 1.0111,
+     "cum_book": 1.0517
     }
    ],
    "recent": [
     {
      "date": "2026-12-29",
-     "kickoff": "2026-12-29T19:30:00Z",
-     "home": "Tottenham",
-     "away": "Brighton",
+     "kickoff": "2026-12-29T20:15:00Z",
+     "home": "Everton",
+     "away": "Man City",
      "pick": "away",
-     "p": 0.4302,
-     "p_outcome": 0.2775,
+     "p": 0.5519,
+     "p_outcome": 0.2546,
      "book_pick": "away",
-     "book_p": 0.4274,
-     "book_p_outcome": 0.2772,
+     "book_p": 0.6158,
+     "book_p_outcome": 0.2069,
      "outcome": "draw",
-     "score": "1-1",
+     "score": "0-0",
      "hit": false,
      "book_hit": false,
      "provisional": true
@@ -465,6 +465,23 @@
      "score": "0-5",
      "hit": true,
      "book_hit": true,
+     "provisional": true
+    },
+    {
+     "date": "2026-12-29",
+     "kickoff": "2026-12-29T19:30:00Z",
+     "home": "Tottenham",
+     "away": "Brighton",
+     "pick": "away",
+     "p": 0.4302,
+     "p_outcome": 0.2775,
+     "book_pick": "away",
+     "book_p": 0.4274,
+     "book_p_outcome": 0.2772,
+     "outcome": "draw",
+     "score": "1-1",
+     "hit": false,
+     "book_hit": false,
      "provisional": true
     },
     {
@@ -572,6 +589,23 @@
     {
      "date": "2026-12-26",
      "kickoff": "2026-12-26T15:00:00Z",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "pick": "away",
+     "p": 0.6217,
+     "p_outcome": 0.214,
+     "book_pick": "away",
+     "book_p": 0.5868,
+     "book_p_outcome": 0.2227,
+     "outcome": "draw",
+     "score": "0-0",
+     "hit": false,
+     "book_hit": false,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-26",
+     "kickoff": "2026-12-26T15:00:00Z",
      "home": "Fulham",
      "away": "Brighton",
      "pick": "away",
@@ -599,23 +633,6 @@
      "book_p_outcome": 0.2123,
      "outcome": "away",
      "score": "0-2",
-     "hit": false,
-     "book_hit": false,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-26",
-     "kickoff": "2026-12-26T15:00:00Z",
-     "home": "Ipswich",
-     "away": "Brentford",
-     "pick": "away",
-     "p": 0.6217,
-     "p_outcome": 0.214,
-     "book_pick": "away",
-     "book_p": 0.5868,
-     "book_p_outcome": 0.2227,
-     "outcome": "draw",
-     "score": "0-0",
      "hit": false,
      "book_hit": false,
      "provisional": false
@@ -667,23 +684,6 @@
      "book_p_outcome": 0.707,
      "outcome": "home",
      "score": "3-2",
-     "hit": true,
-     "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-20",
-     "kickoff": "2026-12-20T14:00:00Z",
-     "home": "Brighton",
-     "away": "Ipswich",
-     "pick": "home",
-     "p": 0.7949,
-     "p_outcome": 0.7949,
-     "book_pick": "home",
-     "book_p": 0.7522,
-     "book_p_outcome": 0.7522,
-     "outcome": "home",
-     "score": "4-0",
      "hit": true,
      "book_hit": true,
      "provisional": false
@@ -895,33 +895,33 @@
   "NBA": {
    "name": "NBA",
    "since": "2026-12-04",
-   "until": "2026-12-28",
+   "until": "2026-12-29",
    "book": "Pinnacle",
    "model": {
-    "matches": 157,
-    "log_loss": 0.6543,
-    "brier": 0.2289,
-    "accuracy": 0.6497
+    "matches": 160,
+    "log_loss": 0.6517,
+    "brier": 0.2276,
+    "accuracy": 0.6562
    },
    "with_book": {
     "model": {
-     "matches": 156,
-     "log_loss": 0.6571,
-     "brier": 0.2301,
-     "accuracy": 0.6474
+     "matches": 159,
+     "log_loss": 0.6544,
+     "brier": 0.2288,
+     "accuracy": 0.6541
     },
     "book": {
-     "matches": 156,
-     "log_loss": 0.6418,
-     "brier": 0.224,
-     "accuracy": 0.6282
+     "matches": 159,
+     "log_loss": 0.6383,
+     "brier": 0.2224,
+     "accuracy": 0.6352
     },
     "diff": {
-     "matches": 156,
-     "log_loss": 0.0153,
-     "se": 0.0129,
-     "low": -0.0103,
-     "high": 0.0409,
+     "matches": 159,
+     "log_loss": 0.0161,
+     "se": 0.0127,
+     "low": -0.009,
+     "high": 0.0412,
      "significant": false
     }
    },
@@ -972,17 +972,68 @@
     },
     {
      "week": "2026-12-28",
-     "matches": 4,
-     "model": 0.5146,
-     "book_matches": 4,
-     "model_with_book": 0.5146,
-     "book": 0.5433,
-     "cum_model": 0.6543,
-     "cum_model_with_book": 0.6571,
-     "cum_book": 0.6418
+     "matches": 7,
+     "model": 0.5144,
+     "book_matches": 7,
+     "model_with_book": 0.5144,
+     "book": 0.5061,
+     "cum_model": 0.6517,
+     "cum_model_with_book": 0.6544,
+     "cum_book": 0.6383
     }
    ],
    "recent": [
+    {
+     "date": "2026-12-29",
+     "kickoff": "2026-12-30T00:00:00Z",
+     "home": "Indiana Pacers",
+     "away": "LA Clippers",
+     "pick": "home",
+     "p": 0.7253,
+     "p_outcome": 0.7253,
+     "book_pick": "home",
+     "book_p": 0.7551,
+     "book_p_outcome": 0.7551,
+     "outcome": "home",
+     "score": "120-118",
+     "hit": true,
+     "book_hit": true,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-29",
+     "kickoff": "2026-12-30T00:00:00Z",
+     "home": "Atlanta Hawks",
+     "away": "Chicago Bulls",
+     "pick": "home",
+     "p": 0.5688,
+     "p_outcome": 0.5688,
+     "book_pick": "home",
+     "book_p": 0.6576,
+     "book_p_outcome": 0.6576,
+     "outcome": "home",
+     "score": "112-111",
+     "hit": true,
+     "book_hit": true,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-29",
+     "kickoff": "2026-12-30T00:00:00Z",
+     "home": "Charlotte Hornets",
+     "away": "Orlando Magic",
+     "pick": "home",
+     "p": 0.5183,
+     "p_outcome": 0.5183,
+     "book_pick": "home",
+     "book_p": 0.5118,
+     "book_p_outcome": 0.5118,
+     "outcome": "home",
+     "score": "102-79",
+     "hit": true,
+     "book_hit": true,
+     "provisional": false
+    },
     {
      "date": "2026-12-28",
      "kickoff": "2026-12-29T03:30:00Z",
@@ -1156,23 +1207,6 @@
     {
      "date": "2026-12-27",
      "kickoff": "2026-12-27T23:00:00Z",
-     "home": "New York Knicks",
-     "away": "Brooklyn Nets",
-     "pick": "home",
-     "p": 0.7895,
-     "p_outcome": 0.7895,
-     "book_pick": "home",
-     "book_p": 0.7947,
-     "book_p_outcome": 0.7947,
-     "outcome": "home",
-     "score": "115-106",
-     "hit": true,
-     "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-27",
-     "kickoff": "2026-12-27T23:00:00Z",
      "home": "Miami Heat",
      "away": "Charlotte Hornets",
      "pick": "home",
@@ -1203,40 +1237,6 @@
      "hit": true,
      "book_hit": true,
      "provisional": false
-    },
-    {
-     "date": "2026-12-27",
-     "kickoff": "2026-12-27T23:00:00Z",
-     "home": "Orlando Magic",
-     "away": "Milwaukee Bucks",
-     "pick": "home",
-     "p": 0.7242,
-     "p_outcome": 0.7242,
-     "book_pick": "home",
-     "book_p": 0.7467,
-     "book_p_outcome": 0.7467,
-     "outcome": "home",
-     "score": "113-92",
-     "hit": true,
-     "book_hit": true,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-27",
-     "kickoff": "2026-12-27T23:00:00Z",
-     "home": "Sacramento Kings",
-     "away": "Utah Jazz",
-     "pick": "home",
-     "p": 0.5344,
-     "p_outcome": 0.4656,
-     "book_pick": "away",
-     "book_p": 0.573,
-     "book_p_outcome": 0.573,
-     "outcome": "away",
-     "score": "117-122",
-     "hit": false,
-     "book_hit": true,
-     "provisional": false
     }
    ]
   },
@@ -1246,30 +1246,30 @@
    "until": "2026-12-29",
    "book": "Bet365",
    "model": {
-    "matches": 81,
-    "log_loss": 0.9399,
-    "brier": 0.5602,
-    "accuracy": 0.5556
+    "matches": 82,
+    "log_loss": 0.9452,
+    "brier": 0.5643,
+    "accuracy": 0.5488
    },
    "with_book": {
     "model": {
-     "matches": 81,
-     "log_loss": 0.9399,
-     "brier": 0.5602,
-     "accuracy": 0.5556
+     "matches": 82,
+     "log_loss": 0.9452,
+     "brier": 0.5643,
+     "accuracy": 0.5488
     },
     "book": {
-     "matches": 81,
-     "log_loss": 0.9395,
-     "brier": 0.5588,
-     "accuracy": 0.5556
+     "matches": 82,
+     "log_loss": 0.9473,
+     "brier": 0.5646,
+     "accuracy": 0.5488
     },
     "diff": {
-     "matches": 81,
-     "log_loss": 0.0004,
+     "matches": 82,
+     "log_loss": -0.0022,
      "se": 0.0176,
-     "low": -0.0347,
-     "high": 0.0354,
+     "low": -0.0371,
+     "high": 0.0328,
      "significant": false
     }
    },
@@ -1320,30 +1320,30 @@
     },
     {
      "week": "2026-12-28",
-     "matches": 2,
-     "model": 1.1308,
-     "book_matches": 2,
-     "model_with_book": 1.1308,
-     "book": 0.9485,
-     "cum_model": 0.9399,
-     "cum_model_with_book": 0.9399,
-     "cum_book": 0.9395
+     "matches": 3,
+     "model": 1.2099,
+     "book_matches": 3,
+     "model_with_book": 1.2099,
+     "book": 1.1575,
+     "cum_model": 0.9452,
+     "cum_model_with_book": 0.9452,
+     "cum_book": 0.9473
     }
    ],
    "recent": [
     {
      "date": "2026-12-29",
-     "kickoff": "2026-12-29T19:30:00Z",
-     "home": "Tottenham",
-     "away": "Brighton",
+     "kickoff": "2026-12-29T20:15:00Z",
+     "home": "Everton",
+     "away": "Man City",
      "pick": "away",
-     "p": 0.4302,
-     "p_outcome": 0.2775,
+     "p": 0.5519,
+     "p_outcome": 0.2546,
      "book_pick": "away",
-     "book_p": 0.4274,
-     "book_p_outcome": 0.2772,
+     "book_p": 0.6158,
+     "book_p_outcome": 0.2069,
      "outcome": "draw",
-     "score": "1-1",
+     "score": "0-0",
      "hit": false,
      "book_hit": false,
      "provisional": true
@@ -1363,6 +1363,23 @@
      "score": "0-5",
      "hit": true,
      "book_hit": true,
+     "provisional": true
+    },
+    {
+     "date": "2026-12-29",
+     "kickoff": "2026-12-29T19:30:00Z",
+     "home": "Tottenham",
+     "away": "Brighton",
+     "pick": "away",
+     "p": 0.4302,
+     "p_outcome": 0.2775,
+     "book_pick": "away",
+     "book_p": 0.4274,
+     "book_p_outcome": 0.2772,
+     "outcome": "draw",
+     "score": "1-1",
+     "hit": false,
+     "book_hit": false,
      "provisional": true
     },
     {
@@ -1470,6 +1487,23 @@
     {
      "date": "2026-12-26",
      "kickoff": "2026-12-26T15:00:00Z",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "pick": "away",
+     "p": 0.6217,
+     "p_outcome": 0.214,
+     "book_pick": "away",
+     "book_p": 0.5868,
+     "book_p_outcome": 0.2227,
+     "outcome": "draw",
+     "score": "0-0",
+     "hit": false,
+     "book_hit": false,
+     "provisional": false
+    },
+    {
+     "date": "2026-12-26",
+     "kickoff": "2026-12-26T15:00:00Z",
      "home": "Fulham",
      "away": "Brighton",
      "pick": "away",
@@ -1497,23 +1531,6 @@
      "book_p_outcome": 0.2123,
      "outcome": "away",
      "score": "0-2",
-     "hit": false,
-     "book_hit": false,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-26",
-     "kickoff": "2026-12-26T15:00:00Z",
-     "home": "Ipswich",
-     "away": "Brentford",
-     "pick": "away",
-     "p": 0.6217,
-     "p_outcome": 0.214,
-     "book_pick": "away",
-     "book_p": 0.5868,
-     "book_p_outcome": 0.2227,
-     "outcome": "draw",
-     "score": "0-0",
      "hit": false,
      "book_hit": false,
      "provisional": false
@@ -1567,23 +1584,6 @@
      "score": "0-2",
      "hit": false,
      "book_hit": false,
-     "provisional": false
-    },
-    {
-     "date": "2026-12-20",
-     "kickoff": "2026-12-20T20:00:00Z",
-     "home": "La Coruna",
-     "away": "Real Madrid",
-     "pick": "away",
-     "p": 0.7043,
-     "p_outcome": 0.7043,
-     "book_pick": "away",
-     "book_p": 0.8056,
-     "book_p_outcome": 0.8056,
-     "outcome": "away",
-     "score": "0-3",
-     "hit": true,
-     "book_hit": true,
      "provisional": false
     }
    ]
