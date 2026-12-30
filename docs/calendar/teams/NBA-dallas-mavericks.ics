@@ -9,16 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:NBA-2026-12-29-dallas-mavericks-miami-heat@predictor-deportivo
-DTSTAMP:20261230T030241Z
+DTSTAMP:20261230T125700Z
 DTSTART:20261230T010000Z
 DTEND:20261230T033000Z
 SUMMARY:Dallas Mavericks – Miami Heat (NBA)
-DESCRIPTION:Modelo: Dallas Mavericks 53 % · Miami Heat 47 %\nPinnacle sin 
- margen: 46 % · 54 %\nDiferencia esperada: 0.9 puntos a favor de Dallas Ma
- vericks\nPuntos esperados: 118-117 (total 235.2)\nMarcado como «valor» (
- diferencia del modelo con la casa por encima del umbral).\nProyecto estad
- ístico\, no es asesoramiento de apuestas.\nhttps://franciscovasquez.githu
- b.io/predictor-deportivo/#NBA
+DESCRIPTION:Resultado: Dallas Mavericks 115-99 Miami Heat\nModelo: Dallas M
+ avericks 63 % · Miami Heat 37 %\nPinnacle sin margen: 46 % · 54 %\nDifer
+ encia esperada: 3.9 puntos a favor de Dallas Mavericks\nPuntos esperados: 
+ 120-116 (total 236.7)\nMarcado como «valor» (diferencia del modelo con l
+ a casa por encima del umbral).\nProyecto estadístico\, no es asesoramient
+ o de apuestas.\nhttps://franciscovasquez.github.io/predictor-deportivo/#NB
+ A
+URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
+END:VEVENT
+BEGIN:VEVENT
+UID:NBA-2027-01-01-houston-rockets-dallas-mavericks@predictor-deportivo
+DTSTAMP:20261230T125700Z
+DTSTART:20270102T013000Z
+DTEND:20270102T040000Z
+SUMMARY:Houston Rockets – Dallas Mavericks (NBA)
+DESCRIPTION:Modelo: Houston Rockets 71 % · Dallas Mavericks 29 %\nDiferenc
+ ia esperada: 6.7 puntos a favor de Houston Rockets\nPuntos esperados: 117-
+ 110 (total 226.4)\nProyecto estadístico\, no es asesoramiento de apuestas
+ .\nhttps://franciscovasquez.github.io/predictor-deportivo/#NBA
 URL:https://franciscovasquez.github.io/predictor-deportivo/#NBA
 END:VEVENT
 END:VCALENDAR

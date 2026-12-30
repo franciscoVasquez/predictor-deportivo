@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T03:02:41Z",
+ "generated_at": "2026-12-30T12:57:00Z",
  "leagues": {
   "SP1": {
    "teams": {
@@ -1944,25 +1944,25 @@
   "NBA": {
    "teams": {
     "Atlanta Hawks": {
-     "attack": 0.0398,
-     "conceded": 0.0053,
-     "index": 0.0452,
+     "attack": 0.0391,
+     "conceded": 0.0066,
+     "index": 0.0457,
      "label": "attacking",
      "stats": {
       "fgm": [
-       41.5,
+       41.4,
        40.7
       ],
       "fga": [
-       92.7,
-       87.0
+       92.9,
+       87.3
       ]
      }
     },
     "Boston Celtics": {
-     "attack": 0.0161,
-     "conceded": -0.0524,
-     "index": -0.0363,
+     "attack": 0.0164,
+     "conceded": -0.052,
+     "index": -0.0356,
      "label": "defensive",
      "stats": {
       "fgm": [
@@ -1976,57 +1976,57 @@
      }
     },
     "Brooklyn Nets": {
-     "attack": -0.0451,
-     "conceded": -0.0244,
-     "index": -0.0695,
-     "label": "defensive",
+     "attack": -0.0407,
+     "conceded": -0.0194,
+     "index": -0.0601,
+     "label": "blunt",
      "stats": {
       "fgm": [
-       37.4,
-       39.6
+       37.5,
+       39.9
       ],
       "fga": [
-       83.9,
-       84.5
+       84.3,
+       84.6
       ]
      }
     },
     "Charlotte Hornets": {
-     "attack": -0.0325,
-     "conceded": -0.0299,
-     "index": -0.0624,
+     "attack": -0.0327,
+     "conceded": -0.033,
+     "index": -0.0657,
      "label": "defensive",
      "stats": {
       "fgm": [
-       37.0,
-       39.1
+       37.1,
+       38.8
       ],
       "fga": [
-       85.8,
+       85.6,
        83.2
       ]
      }
     },
     "Chicago Bulls": {
-     "attack": 0.0216,
-     "conceded": 0.0478,
-     "index": 0.0694,
+     "attack": 0.0228,
+     "conceded": 0.0472,
+     "index": 0.07,
      "label": "attacking",
      "stats": {
       "fgm": [
-       41.3,
-       43.2
+       41.2,
+       43.1
       ],
       "fga": [
-       88.7,
-       90.9
+       88.9,
+       91.2
       ]
      }
     },
     "Cleveland Cavaliers": {
-     "attack": 0.0065,
-     "conceded": 0.0189,
-     "index": 0.0254,
+     "attack": 0.0071,
+     "conceded": 0.0195,
+     "index": 0.0266,
      "label": "leaky",
      "stats": {
       "fgm": [
@@ -2040,25 +2040,25 @@
      }
     },
     "Dallas Mavericks": {
-     "attack": 0.0091,
-     "conceded": 0.0145,
-     "index": 0.0236,
-     "label": "leaky",
+     "attack": 0.0052,
+     "conceded": 0.0083,
+     "index": 0.0135,
+     "label": "balanced",
      "stats": {
       "fgm": [
-       41.4,
-       40.7
+       41.3,
+       40.5
       ],
       "fga": [
-       86.9,
-       87.8
+       86.7,
+       87.4
       ]
      }
     },
     "Denver Nuggets": {
-     "attack": 0.0191,
-     "conceded": 0.0247,
-     "index": 0.0438,
+     "attack": 0.019,
+     "conceded": 0.0245,
+     "index": 0.0435,
      "label": "leaky",
      "stats": {
       "fgm": [
@@ -2072,9 +2072,9 @@
      }
     },
     "Detroit Pistons": {
-     "attack": -0.0048,
-     "conceded": -0.0402,
-     "index": -0.045,
+     "attack": -0.0046,
+     "conceded": -0.04,
+     "index": -0.0447,
      "label": "defensive",
      "stats": {
       "fgm": [
@@ -2088,9 +2088,9 @@
      }
     },
     "Golden State Warriors": {
-     "attack": -0.0087,
-     "conceded": 0.0125,
-     "index": 0.0038,
+     "attack": -0.0084,
+     "conceded": 0.0128,
+     "index": 0.0045,
      "label": "balanced",
      "stats": {
       "fgm": [
@@ -2104,121 +2104,121 @@
      }
     },
     "Houston Rockets": {
-     "attack": 0.015,
-     "conceded": -0.0081,
-     "index": 0.0069,
+     "attack": 0.0127,
+     "conceded": -0.0051,
+     "index": 0.0076,
      "label": "balanced",
      "stats": {
       "fgm": [
-       42.5,
-       40.0
+       42.3,
+       40.2
       ],
       "fga": [
-       86.6,
-       87.8
+       86.4,
+       87.6
       ]
      }
     },
     "Indiana Pacers": {
-     "attack": 0.0061,
-     "conceded": 0.0174,
-     "index": 0.0235,
+     "attack": 0.0076,
+     "conceded": 0.0189,
+     "index": 0.0265,
      "label": "leaky",
      "stats": {
       "fgm": [
-       41.5,
+       41.6,
        40.9
       ],
       "fga": [
-       87.1,
+       87.2,
        88.8
       ]
      }
     },
     "LA Clippers": {
-     "attack": -0.0319,
-     "conceded": 0.0227,
-     "index": -0.0092,
+     "attack": -0.0297,
+     "conceded": 0.0244,
+     "index": -0.0053,
      "label": "dominated",
      "stats": {
       "fgm": [
-       38.2,
-       42.4
+       38.3,
+       42.5
       ],
       "fga": [
-       85.5,
+       85.6,
        88.4
       ]
      }
     },
     "Los Angeles Lakers": {
-     "attack": -0.0185,
-     "conceded": -0.0005,
-     "index": -0.019,
+     "attack": -0.0159,
+     "conceded": -0.003,
+     "index": -0.0189,
      "label": "balanced",
      "stats": {
       "fgm": [
-       40.4,
-       40.2
+       40.6,
+       40.1
       ],
       "fga": [
        84.8,
-       86.9
+       86.7
       ]
      }
     },
     "Memphis Grizzlies": {
-     "attack": 0.0017,
-     "conceded": -0.011,
-     "index": -0.0093,
+     "attack": 0.0004,
+     "conceded": -0.0101,
+     "index": -0.0097,
      "label": "balanced",
      "stats": {
       "fgm": [
-       41.0,
-       38.8
+       40.8,
+       38.9
       ],
       "fga": [
-       87.3,
+       87.5,
        86.7
       ]
      }
     },
     "Miami Heat": {
-     "attack": 0.0102,
-     "conceded": 0.0401,
-     "index": 0.0503,
+     "attack": 0.0047,
+     "conceded": 0.0368,
+     "index": 0.0415,
      "label": "leaky",
      "stats": {
       "fgm": [
-       41.2,
-       42.5
+       41.0,
+       42.4
       ],
       "fga": [
-       87.7,
-       90.1
+       87.3,
+       89.8
       ]
      }
     },
     "Milwaukee Bucks": {
-     "attack": -0.0001,
-     "conceded": 0.0326,
-     "index": 0.0325,
+     "attack": -0.0031,
+     "conceded": 0.0307,
+     "index": 0.0275,
      "label": "leaky",
      "stats": {
       "fgm": [
-       39.0,
+       38.9,
        42.6
       ],
       "fga": [
-       88.9,
-       90.2
+       88.6,
+       89.9
       ]
      }
     },
     "Minnesota Timberwolves": {
-     "attack": 0.0222,
-     "conceded": -0.0026,
-     "index": 0.0197,
+     "attack": 0.0223,
+     "conceded": -0.0025,
+     "index": 0.0198,
      "label": "balanced",
      "stats": {
       "fgm": [
@@ -2232,9 +2232,9 @@
      }
     },
     "New Orleans Pelicans": {
-     "attack": -0.011,
-     "conceded": 0.019,
-     "index": 0.0081,
+     "attack": -0.0114,
+     "conceded": 0.0187,
+     "index": 0.0073,
      "label": "balanced",
      "stats": {
       "fgm": [
@@ -2248,9 +2248,9 @@
      }
     },
     "New York Knicks": {
-     "attack": -0.0132,
-     "conceded": -0.0444,
-     "index": -0.0576,
+     "attack": -0.0131,
+     "conceded": -0.0443,
+     "index": -0.0574,
      "label": "defensive",
      "stats": {
       "fgm": [
@@ -2264,9 +2264,9 @@
      }
     },
     "Oklahoma City Thunder": {
-     "attack": 0.0351,
-     "conceded": -0.005,
-     "index": 0.0301,
+     "attack": 0.0327,
+     "conceded": -0.0081,
+     "index": 0.0246,
      "label": "attacking",
      "stats": {
       "fgm": [
@@ -2274,47 +2274,47 @@
        39.2
       ],
       "fga": [
-       90.2,
-       89.0
+       90.0,
+       88.6
       ]
      }
     },
     "Orlando Magic": {
-     "attack": -0.0286,
+     "attack": -0.0316,
      "conceded": -0.0361,
-     "index": -0.0647,
+     "index": -0.0676,
      "label": "defensive",
      "stats": {
       "fgm": [
-       38.6,
-       38.1
+       38.3,
+       38.2
       ],
       "fga": [
        84.6,
-       84.6
+       84.4
       ]
      }
     },
     "Philadelphia 76ers": {
-     "attack": -0.0044,
-     "conceded": 0.0113,
-     "index": 0.0069,
+     "attack": -0.0022,
+     "conceded": 0.0106,
+     "index": 0.0085,
      "label": "balanced",
      "stats": {
       "fgm": [
-       39.8,
-       41.0
+       39.9,
+       40.8
       ],
       "fga": [
-       86.4,
-       87.2
+       86.6,
+       87.6
       ]
      }
     },
     "Phoenix Suns": {
-     "attack": 0.0059,
-     "conceded": -0.004,
-     "index": 0.0019,
+     "attack": 0.0062,
+     "conceded": -0.0034,
+     "index": 0.0028,
      "label": "balanced",
      "stats": {
       "fgm": [
@@ -2328,57 +2328,57 @@
      }
     },
     "Portland Trail Blazers": {
-     "attack": -0.0069,
-     "conceded": -0.0202,
-     "index": -0.0271,
-     "label": "defensive",
-     "stats": {
-      "fgm": [
-       38.9,
-       38.2
-      ],
-      "fga": [
-       88.5,
-       87.6
-      ]
-     }
-    },
-    "Sacramento Kings": {
-     "attack": -0.0079,
-     "conceded": 0.0163,
-     "index": 0.0084,
+     "attack": -0.0021,
+     "conceded": -0.0165,
+     "index": -0.0186,
      "label": "balanced",
      "stats": {
       "fgm": [
        39.2,
-       42.0
+       38.2
       ],
       "fga": [
-       87.3,
-       86.9
+       88.4,
+       87.8
+      ]
+     }
+    },
+    "Sacramento Kings": {
+     "attack": -0.0083,
+     "conceded": 0.0192,
+     "index": 0.0109,
+     "label": "balanced",
+     "stats": {
+      "fgm": [
+       39.0,
+       42.1
+      ],
+      "fga": [
+       87.7,
+       87.1
       ]
      }
     },
     "San Antonio Spurs": {
-     "attack": 0.0108,
-     "conceded": -0.014,
-     "index": -0.0032,
+     "attack": 0.0119,
+     "conceded": -0.015,
+     "index": -0.0031,
      "label": "balanced",
      "stats": {
       "fgm": [
-       40.8,
-       38.5
+       40.9,
+       38.3
       ],
       "fga": [
-       89.0,
-       88.8
+       88.9,
+       88.9
       ]
      }
     },
     "Toronto Raptors": {
-     "attack": 0.0039,
-     "conceded": -0.0441,
-     "index": -0.0403,
+     "attack": 0.0042,
+     "conceded": -0.0435,
+     "index": -0.0392,
      "label": "defensive",
      "stats": {
       "fgm": [
@@ -2392,9 +2392,9 @@
      }
     },
     "Utah Jazz": {
-     "attack": -0.0033,
-     "conceded": 0.0141,
-     "index": 0.0108,
+     "attack": -0.0028,
+     "conceded": 0.0142,
+     "index": 0.0113,
      "label": "balanced",
      "stats": {
       "fgm": [
@@ -2408,9 +2408,9 @@
      }
     },
     "Washington Wizards": {
-     "attack": -0.0059,
-     "conceded": 0.0394,
-     "index": 0.0335,
+     "attack": -0.0058,
+     "conceded": 0.0396,
+     "index": 0.0338,
      "label": "leaky",
      "stats": {
       "fgm": [
@@ -2474,27 +2474,27 @@
    ],
    "history": {
     "closed": {
-     "matches": 816,
+     "matches": 818,
      "stats": {
-      "fgm": 79.1422,
-      "fga": 171.2721,
-      "points": 219.8542
+      "fgm": 79.143,
+      "fga": 171.2714,
+      "points": 219.8435
      }
     },
     "normal": {
-     "matches": 1496,
+     "matches": 1500,
      "stats": {
-      "fgm": 82.9472,
-      "fga": 177.7206,
-      "points": 228.2881
+      "fgm": 82.942,
+      "fga": 177.7227,
+      "points": 228.294
      }
     },
     "open": {
-     "matches": 813,
+     "matches": 816,
      "stats": {
-      "fgm": 86.2091,
-      "fga": 182.7552,
-      "points": 235.6642
+      "fgm": 86.1777,
+      "fga": 182.7059,
+      "points": 235.6029
      }
     }
    }
