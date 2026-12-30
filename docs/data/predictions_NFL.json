@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2026-12-30T03:02:41Z",
+ "generated_at": "2026-12-30T11:52:02Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -10,6 +10,7 @@
   "carryover": 0.6,
   "points_per_elo": 23.0,
   "bye_bonus": 20.0,
+  "qb_penalty": 90.0,
   "points": {
    "time_decay_xi": 0.004,
    "ridge": 40.0,
@@ -24,6 +25,8 @@
   "first_season": 2006
  },
  "source": "nflverse",
+ "season_active": true,
+ "injuries_source": "ESPN",
  "matches": [
   {
    "date": "2026-12-31",
@@ -37,21 +40,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Joe Burrow",
+     "backup": false,
+     "usual": "Joe Burrow"
+    },
+    "away": {
+     "name": "Jacoby Brissett",
+     "backup": false,
+     "usual": "Lamar Jackson"
+    }
+   },
    "model": {
-    "home": 0.7303,
-    "away": 0.2697,
-    "spread": 7.5254,
-    "elo_home": 1566.642,
-    "elo_away": 1443.5585,
+    "home": 0.6703,
+    "away": 0.3297,
+    "spread": 5.3603,
+    "elo_home": 1547.7724,
+    "elo_away": 1474.485,
     "cover": {
-     "home": 0.4081,
-     "away": 0.5919,
-     "sd": 12.7997
+     "home": 0.3421,
+     "away": 0.6579,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 28.5,
-    "away": 21.0,
+    "home": 27.4,
+    "away": 22.1,
     "total": 49.5,
     "sd": 13.4,
     "line": 51.5,
@@ -59,12 +74,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.1908,
-     "away": 4.99
+     "home": 1.1938,
+     "away": 4.94
     },
     "fair_prob": {
-     "home": 0.8266,
-     "away": 0.1734
+     "home": 0.8245,
+     "away": 0.1755
     }
    },
    "market_total": {
@@ -82,10 +97,79 @@
     }
    },
    "value": {
-    "home": -0.0963,
-    "away": 0.0963
+    "home": -0.1542,
+    "away": 0.1542
    },
-   "flag": null
+   "flag": "away",
+   "injuries": {
+    "home": [
+     {
+      "player": "Dalton Risner",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Illness",
+      "return_date": "2026-12-31",
+      "comment": "questionable",
+      "share": 0.9392
+     }
+    ],
+    "away": [
+     {
+      "player": "Jaylinn Hawkins",
+      "position": "S",
+      "status": "Injured Reserve",
+      "injury": "Back",
+      "return_date": "2027-02-15",
+      "comment": "The Ravens placed Hawkins (back) on injured reserve Tuesday.",
+      "share": 0.7975
+     },
+     {
+      "player": "Mike Green",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Foot",
+      "return_date": "2027-02-15",
+      "comment": "Coach Jesse Minter said Tuesday that Green (foot) will undergo surgery and should have an \"easy recovery\" during the offseason, Jamison Hensley of ESPN.com reports.",
+      "share": 0.5614
+     },
+     {
+      "player": "Ronnie Stanley",
+      "position": "OT",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "Stanley (ankle) was listed as a non-participant at the Ravens' walkthrough practice Tuesday.",
+      "share": 0.9307
+     },
+     {
+      "player": "Nate Wiggins",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2026-12-31",
+      "comment": "questionable",
+      "share": 0.9175
+     },
+     {
+      "player": "Kyle Hamilton",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Groin",
+      "return_date": "2026-12-31",
+      "comment": "Hamilton (groin) was listed as a DNP on Monday's injury report.",
+      "share": 0.9147
+     },
+     {
+      "player": "Marlon Humphrey",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Neck",
+      "return_date": "2026-12-31",
+      "comment": "Humphrey (neck) did not participate in Monday's walkthrough practice.",
+      "share": 0.7471
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-02",
@@ -99,21 +183,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Trevor Lawrence",
+     "backup": false,
+     "usual": "Trevor Lawrence"
+    },
+    "away": {
+     "name": "Jayden Daniels",
+     "backup": false,
+     "usual": "Jayden Daniels"
+    }
+   },
    "model": {
-    "home": 0.7902,
-    "away": 0.2098,
-    "spread": 10.0154,
-    "elo_home": 1663.5711,
-    "elo_away": 1483.2166,
+    "home": 0.7714,
+    "away": 0.2286,
+    "spread": 9.1874,
+    "elo_home": 1645.0281,
+    "elo_away": 1483.7176,
     "cover": {
-     "home": 0.6082,
-     "away": 0.3918,
-     "sd": 12.7997
+     "home": 0.5842,
+     "away": 0.4158,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 27.4,
-    "away": 17.4,
+    "home": 27.0,
+    "away": 17.8,
     "total": 44.8,
     "sd": 13.4,
     "line": 43.5,
@@ -121,12 +217,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.3425,
+     "home": 1.3413,
      "away": 3.39
     },
     "fair_prob": {
-     "home": 0.7295,
-     "away": 0.2705
+     "home": 0.7299,
+     "away": 0.2701
     }
    },
    "market_total": {
@@ -144,10 +240,115 @@
     }
    },
    "value": {
-    "home": 0.0607,
-    "away": -0.0607
+    "home": 0.0415,
+    "away": -0.0415
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Antonio Johnson",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.925
+     },
+     {
+      "player": "Jessie Bates III",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-02",
+      "comment": "Bates (concussion) did not participate at the Jaguars' walkthrough practice Tuesday.",
+      "share": 0.9183
+     },
+     {
+      "player": "Travis Hunter",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Thumb",
+      "return_date": "2027-01-02",
+      "comment": "Hunter (thumb) was estimated as limited on Tuesday's practice report.",
+      "share": 0.8757
+     },
+     {
+      "player": "Ventrell Miller",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.7573
+     },
+     {
+      "player": "Daniel Faalele",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.596
+     }
+    ],
+    "away": [
+     {
+      "player": "Brandon Coleman",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.9827
+     },
+     {
+      "player": "Amik Robertson",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-02",
+      "comment": "Robertson (ankle) was limited in Tuesday's practice.",
+      "share": 0.9675
+     },
+     {
+      "player": "Lucas Patrick",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Elbow",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.94
+     },
+     {
+      "player": "K'Lavon Chaisson",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.6627
+     },
+     {
+      "player": "Treylon Burks",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "return_date": "2027-01-02",
+      "comment": "Burks (quadriceps) did not practice Tuesday.",
+      "share": 0.625
+     },
+     {
+      "player": "Stefon Diggs",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Illness",
+      "return_date": "2027-01-02",
+      "comment": "Diggs (illness) was listed as a non-participant on Tuesday's injury report.",
+      "share": 0.6214
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-02",
@@ -161,16 +362,28 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Justin Herbert",
+     "backup": false,
+     "usual": "Justin Herbert"
+    },
+    "away": {
+     "name": "Patrick Mahomes",
+     "backup": false,
+     "usual": "Patrick Mahomes"
+    }
+   },
    "model": {
-    "home": 0.2866,
-    "away": 0.7134,
-    "spread": -6.8877,
-    "elo_home": 1403.8212,
-    "elo_away": 1612.238,
+    "home": 0.2892,
+    "away": 0.7108,
+    "spread": -6.7932,
+    "elo_home": 1393.5766,
+    "elo_away": 1599.8208,
     "cover": {
-     "home": 0.5191,
-     "away": 0.4809,
-     "sd": 12.7997
+     "home": 0.5223,
+     "away": 0.4777,
+     "sd": 12.6396
     }
    },
    "points": {
@@ -183,33 +396,84 @@
    },
    "market": {
     "odds": {
-     "home": 4.09,
-     "away": 1.2564
+     "home": 4.1,
+     "away": 1.2558
     },
     "fair_prob": {
-     "home": 0.2185,
-     "away": 0.7815
+     "home": 0.218,
+     "away": 0.782
     }
    },
    "market_total": {
     "line": 43.5,
     "fair_prob": {
-     "over": 0.493,
-     "under": 0.507
+     "over": 0.4907,
+     "under": 0.5093
     }
    },
    "market_spread": {
     "line": 7.5,
     "fair_prob": {
-     "home": 0.5163,
-     "away": 0.4837
+     "home": 0.5082,
+     "away": 0.4918
     }
    },
    "value": {
-    "home": 0.0681,
-    "away": -0.0681
+    "home": 0.0712,
+    "away": -0.0712
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Teair Tart",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "return_date": "2027-02-15",
+      "comment": "The Chargers placed Tart (hamstring) on injured reserve Tuesday.",
+      "share": 0.5353
+     },
+     {
+      "player": "Tre' Harris",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Back",
+      "return_date": "2027-01-02",
+      "comment": "Harris (back) was limited in Tuesday's practice.",
+      "share": 0.7073
+     }
+    ],
+    "away": [
+     {
+      "player": "Xavier Worthy",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "return_date": "2027-01-02",
+      "comment": "Chiefs head coach Andy Reid said that Worthy won't practice Wednesday due to a left shoulder injury, Nate Taylor of ESPN.com reports.",
+      "share": 0.7447
+     },
+     {
+      "player": "L'Jarius Sneed",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.5188
+     },
+     {
+      "player": "Felix Anudike-Uzomah",
+      "position": "DE",
+      "status": "Questionable",
+      "injury": "Elbow",
+      "return_date": "2027-01-02",
+      "comment": "questionable",
+      "share": 0.5086
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -223,21 +487,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Kyle McCord",
+     "backup": true,
+     "usual": "Malik Willis"
+    },
+    "away": {
+     "name": "Josh Allen",
+     "backup": false,
+     "usual": "Josh Allen"
+    }
+   },
    "model": {
-    "home": 0.1104,
-    "away": 0.8896,
-    "spread": -15.7619,
-    "elo_home": 1301.6888,
-    "elo_away": 1714.212,
+    "home": 0.0835,
+    "away": 0.9165,
+    "spread": -18.0933,
+    "elo_home": 1321.2097,
+    "elo_away": 1697.3561,
     "cover": {
-     "home": 0.554,
-     "away": 0.446,
-     "sd": 12.7997
+     "home": 0.4813,
+     "away": 0.5187,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 15.5,
-    "away": 31.3,
+    "home": 14.4,
+    "away": 32.5,
     "total": 46.8,
     "sd": 13.4,
     "line": 43.5,
@@ -245,12 +521,12 @@
    },
    "market": {
     "odds": {
-     "home": 9.3,
-     "away": 1.0714
+     "home": 8.7,
+     "away": 1.0794
     },
     "fair_prob": {
-     "home": 0.0765,
-     "away": 0.9235
+     "home": 0.0838,
+     "away": 0.9162
     }
    },
    "market_total": {
@@ -263,15 +539,66 @@
    "market_spread": {
     "line": 17.5,
     "fair_prob": {
-     "home": 0.5209,
-     "away": 0.4791
+     "home": 0.5186,
+     "away": 0.4814
     }
    },
    "value": {
-    "home": 0.0339,
-    "away": -0.0339
+    "home": -0.0003,
+    "away": 0.0003
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Malik Willis",
+      "position": "QB",
+      "status": "Injured Reserve",
+      "injury": "Abdomen",
+      "return_date": "2027-02-15",
+      "comment": "The Dolphins placed Willis (core) on injured reserve Tuesday.",
+      "impact": 3.913
+     },
+     {
+      "player": "Jacob Rodriguez",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "return_date": "2027-01-03",
+      "comment": "Rodriguez (quadriceps) is questionable to return to Sunday's game against the Chargers.",
+      "share": 0.956
+     },
+     {
+      "player": "Jonah Savaiinaea",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9129
+     }
+    ],
+    "away": [
+     {
+      "player": "DJ Moore",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "Moore (knee) received positive news after further evaluation of his knee injury, Jay Skurski of The Buffalo News reports.",
+      "share": 0.6208
+     },
+     {
+      "player": "Dalton Kincaid",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Hip",
+      "return_date": "2027-01-03",
+      "comment": "Coach Joe Brady said Monday that the Bills got good news in terms of the injury evaluations of both Kincaid (hip) and WR DJ Moore (knee), Jay Skurski of The Buffalo News reports.",
+      "share": 0.5979
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -285,21 +612,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Shedeur Sanders",
+     "backup": true,
+     "usual": "Deshaun Watson"
+    },
+    "away": {
+     "name": "Anthony Richardson",
+     "backup": true,
+     "usual": "Daniel Jones"
+    }
+   },
    "model": {
-    "home": 0.6699,
-    "away": 0.3301,
-    "spread": 5.3468,
-    "elo_home": 1468.5444,
-    "elo_away": 1395.5682,
+    "home": 0.6819,
+    "away": 0.3181,
+    "spread": 5.7587,
+    "elo_home": 1489.4619,
+    "elo_away": 1407.0121,
     "cover": {
-     "home": 0.5264,
-     "away": 0.4736,
-     "sd": 12.7997
+     "home": 0.5397,
+     "away": 0.4603,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 24.5,
-    "away": 19.1,
+    "home": 24.7,
+    "away": 18.9,
     "total": 43.6,
     "sd": 13.4,
     "line": 40.5,
@@ -307,12 +646,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.4292,
-     "away": 2.93
+     "home": 1.4386,
+     "away": 2.89
     },
     "fair_prob": {
-     "home": 0.6829,
-     "away": 0.3171
+     "home": 0.6781,
+     "away": 0.3219
     }
    },
    "market_total": {
@@ -330,10 +669,70 @@
     }
    },
    "value": {
-    "home": -0.0129,
-    "away": 0.0129
+    "home": 0.0038,
+    "away": -0.0038
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Maliek Collins",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Achilles",
+      "return_date": "2027-02-15",
+      "comment": "The Browns placed Collins (Achilles) on injured reserve Tuesday.",
+      "share": 0.6336
+     },
+     {
+      "player": "Tyson Campbell",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9192
+     }
+    ],
+    "away": [
+     {
+      "player": "CJ Allen",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "return_date": "2027-02-15",
+      "comment": "The Colts placed Allen (hamstring) on injured reserve Tuesday.",
+      "share": 0.6427
+     },
+     {
+      "player": "Grover Stewart",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Calf",
+      "return_date": "2027-02-15",
+      "comment": "The Colts placed Stewart (calf) on injured reserve Tuesday.",
+      "share": 0.5943
+     },
+     {
+      "player": "Bernhard Raimann",
+      "position": "OT",
+      "status": "Questionable",
+      "injury": "Hip",
+      "return_date": "2027-01-03",
+      "comment": "Raimann (hip) is questionable to return to Saturday's game against the Bengals.",
+      "share": 0.8943
+     },
+     {
+      "player": "Justin Walley",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.7492
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -347,21 +746,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Baker Mayfield",
+     "backup": false,
+     "usual": "Baker Mayfield"
+    },
+    "away": {
+     "name": "Matthew Stafford",
+     "backup": false,
+     "usual": "Matthew Stafford"
+    }
+   },
    "model": {
-    "home": 0.405,
-    "away": 0.595,
-    "spread": -2.9067,
-    "elo_home": 1473.828,
-    "elo_away": 1590.683,
+    "home": 0.3973,
+    "away": 0.6027,
+    "spread": -3.1464,
+    "elo_home": 1458.8907,
+    "elo_away": 1581.2583,
     "cover": {
-     "home": 0.5185,
-     "away": 0.4815,
-     "sd": 12.7997
+     "home": 0.5112,
+     "away": 0.4888,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 20.7,
-    "away": 23.6,
+    "home": 20.6,
+    "away": 23.7,
     "total": 44.3,
     "sd": 13.4,
     "line": 40.5,
@@ -370,11 +781,11 @@
    "market": {
     "odds": {
      "home": 2.63,
-     "away": 1.5128
+     "away": 1.5155
     },
     "fair_prob": {
-     "home": 0.3568,
-     "away": 0.6432
+     "home": 0.3574,
+     "away": 0.6426
     }
    },
    "market_total": {
@@ -392,10 +803,79 @@
     }
    },
    "value": {
-    "home": 0.0482,
-    "away": -0.0482
+    "home": 0.0399,
+    "away": -0.0399
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Tristan Wirfs",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "return_date": "2027-02-15",
+      "comment": "The Buccaneers placed Wirfs (knee) on injured reserve Wednesday.",
+      "share": 0.9857
+     },
+     {
+      "player": "Josiah Trotter",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Knee - ACL",
+      "return_date": "2027-02-15",
+      "comment": "Trotter was diagnosed with a torn ACL in his left knee after he was forced out of Sunday's 26-9 win over the Falcons, Adam Schefter of ESPN reports.",
+      "share": 0.9
+     },
+     {
+      "player": "Bucky Irving",
+      "position": "RB",
+      "status": "Out",
+      "injury": "Personal",
+      "return_date": "2027-02-15",
+      "comment": "Head coach Todd Bowles said Monday that the Buccaneers are keeping Irving (personal) on the 53-man roster for now and that it's \"possible\" the running back could return before the end of the season, River Wells of SI.com reports.",
+      "share": 0.6623
+     },
+     {
+      "player": "Jacob Parrish",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Parrish (concussion) has been ruled out for the rest of Sunday's game against the Falcons.",
+      "share": 0.8357
+     }
+    ],
+    "away": [
+     {
+      "player": "Warren McClendon Jr.",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "Triceps",
+      "return_date": "2027-02-15",
+      "comment": "The Rams placed McClendon (triceps) on injured reserve Wednesday.",
+      "share": 0.9962
+     },
+     {
+      "player": "Colby Parkinson",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Hip",
+      "return_date": "2027-01-03",
+      "comment": "Head coach Sean McVay said Monday that Parkinson sustained a hip injury during the Rams' 20-13 loss to the Seahawks on Friday, Cameron DaSilva of USA Today reports.",
+      "share": 0.7085
+     },
+     {
+      "player": "Emmanuel Forbes Jr.",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Elbow",
+      "return_date": "2027-01-03",
+      "comment": "Forbes sustained a dislocated elbow in Friday's 20-13 loss to the Seahawks, Cameron DaSilva of Rams Wire reports.",
+      "share": 0.5485
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -409,21 +889,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Geno Smith",
+     "backup": false,
+     "usual": "Geno Smith"
+    },
+    "away": {
+     "name": "Kirk Cousins",
+     "backup": false,
+     "usual": "Kirk Cousins"
+    }
+   },
    "model": {
-    "home": 0.4512,
-    "away": 0.5488,
-    "spread": -1.4777,
-    "elo_home": 1484.9974,
-    "elo_away": 1568.9847,
+    "home": 0.3643,
+    "away": 0.6357,
+    "spread": -4.206,
+    "elo_home": 1454.754,
+    "elo_away": 1601.4921,
     "cover": {
-     "home": 0.5933,
-     "away": 0.4067,
-     "sd": 12.7997
+     "home": 0.5093,
+     "away": 0.4907,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 19.6,
-    "away": 21.1,
+    "home": 18.3,
+    "away": 22.5,
     "total": 40.8,
     "sd": 13.4,
     "line": 37.5,
@@ -432,11 +924,11 @@
    "market": {
     "odds": {
      "home": 2.71,
-     "away": 1.4878
+     "away": 1.4902
     },
     "fair_prob": {
-     "home": 0.3454,
-     "away": 0.6546
+     "home": 0.346,
+     "away": 0.654
     }
    },
    "market_total": {
@@ -454,10 +946,52 @@
     }
    },
    "value": {
-    "home": 0.1059,
-    "away": -0.1059
+    "home": 0.0183,
+    "away": -0.0183
    },
-   "flag": "home"
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Jordan Meredith",
+      "position": "C",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "return_date": "2027-02-15",
+      "comment": "Meredith (knee) was placed on injured reserve by the Jets on Monday.",
+      "share": 0.8113
+     },
+     {
+      "player": "Geno Smith",
+      "position": "QB",
+      "status": "Questionable",
+      "injury": "Knee - MCL",
+      "return_date": "2027-01-03",
+      "comment": "Smith suffered a low-grade MCL sprain in Week 16, and his status for Sunday's game against the Vikings will be determined later this week, Ian Rapoport of NFL Network reports.",
+      "share": 0.9027
+     },
+     {
+      "player": "Dylan Parham",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.783
+     }
+    ],
+    "away": [
+     {
+      "player": "James Pierre",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.5886
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -471,21 +1005,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Daniel Jones",
+     "backup": true,
+     "usual": "Michael Penix Jr."
+    },
+    "away": {
+     "name": "Spencer Rattler",
+     "backup": true,
+     "usual": "Tyler Shough"
+    }
+   },
    "model": {
-    "home": 0.4939,
-    "away": 0.5061,
-    "spread": -0.183,
-    "elo_home": 1369.109,
-    "elo_away": 1423.3182,
+    "home": 0.4772,
+    "away": 0.5228,
+    "spread": -0.6904,
+    "elo_home": 1379.5874,
+    "elo_away": 1445.4659,
     "cover": {
-     "home": 0.5898,
-     "away": 0.4102,
-     "sd": 12.7997
+     "home": 0.5748,
+     "away": 0.4252,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 22.8,
-    "away": 22.9,
+    "home": 22.5,
+    "away": 23.2,
     "total": 45.7,
     "sd": 13.4,
     "line": 44.5,
@@ -516,10 +1062,70 @@
     }
    },
    "value": {
-    "home": 0.0814,
-    "away": -0.0814
+    "home": 0.0646,
+    "away": -0.0646
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Michael Penix Jr.",
+      "position": "QB",
+      "status": "Injured Reserve",
+      "injury": "Shoulder - AC Joint",
+      "return_date": "2027-01-10",
+      "comment": "Penix (shoulder) is not expected to start again this season, Tori McElhaney of the Falcons' official site reports.",
+      "impact": 3.913
+     },
+     {
+      "player": "Drake London",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Coach Kevin Stefanski said Monday that London (concussion) is considered day-to-day as this coming Sunday's game against the Saints approaches, Marc Raimondi of ESPN.com reports.",
+      "share": 0.8543
+     },
+     {
+      "player": "C.J. Henderson",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.7769
+     },
+     {
+      "player": "Bijan Robinson",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "Robinson (knee) remains day-to-day, with head coach Kevin Stefanski saying Monday that a \"better update\" is expected Wednesday, Marc Raimondi of ESPN.com reports.",
+      "share": 0.735
+     }
+    ],
+    "away": [
+     {
+      "player": "Tyler Shough",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Shoulder - AC Joint",
+      "return_date": "2027-01-10",
+      "comment": "Head coach Kellen Moore said Monday that Shough (shoulder) won't play in Sunday's game in Atlanta, Katherine Terrell of ESPN.com reports.",
+      "impact": 3.913
+     },
+     {
+      "player": "Martin Emerson Jr.",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Shin",
+      "return_date": "2027-02-15",
+      "comment": "The Saints placed Emerson (shin) on injured reserve Saturday, Katherine Terrell of ESPN.com reports.",
+      "share": 0.57
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -533,21 +1139,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Dak Prescott",
+     "backup": false,
+     "usual": "Dak Prescott"
+    },
+    "away": {
+     "name": null,
+     "backup": true,
+     "usual": "J.J. McCarthy"
+    }
+   },
    "model": {
-    "home": 0.5068,
-    "away": 0.4932,
-    "spread": 0.2067,
-    "elo_home": 1438.8326,
-    "elo_away": 1484.0786,
+    "home": 0.5966,
+    "away": 0.4034,
+    "spread": 2.9564,
+    "elo_home": 1423.9381,
+    "elo_away": 1495.9409,
     "cover": {
-     "home": 0.3985,
-     "away": 0.6015,
-     "sd": 12.7997
+     "home": 0.4828,
+     "away": 0.5172,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 25.8,
-    "away": 25.6,
+    "home": 27.2,
+    "away": 24.2,
     "total": 51.4,
     "sd": 13.4,
     "line": 53.5,
@@ -555,12 +1173,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.5464,
-     "away": 2.54
+     "home": 1.5435,
+     "away": 2.55
     },
     "fair_prob": {
-     "home": 0.629,
-     "away": 0.371
+     "home": 0.6304,
+     "away": 0.3696
     }
    },
    "market_total": {
@@ -578,10 +1196,79 @@
     }
    },
    "value": {
-    "home": -0.1221,
-    "away": 0.1221
+    "home": -0.0337,
+    "away": 0.0337
    },
-   "flag": "away"
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "CeeDee Lamb",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Lamb has been diagnosed with a concussion and placed in the protocol for head injuries following Sunday's 30-24 loss to the Jaguars, per head coach Brian Schottenheimer, Tommy Yarrish of the Cowboys' official site reports.",
+      "share": 0.8227
+     },
+     {
+      "player": "Malik Hooker",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Back",
+      "return_date": "2027-01-03",
+      "comment": "Hooker (back) is inactive for Sunday night's game against the Jaguars, Todd Archer of ESPN.com reports.",
+      "share": 0.6283
+     }
+    ],
+    "away": [
+     {
+      "player": "J.J. McCarthy",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Thumb",
+      "return_date": "2027-01-16",
+      "comment": "Head coach John Harbaugh confirmed Tuesday that McCarthy fractured his right thumb in Monday's 17-10 loss to the Lions, but the Giants expect him to avoid surgery and potentially return in \"a couple weeks,\" Ryan Dunleavy of the New York Post reports.",
+      "impact": 3.913
+     },
+     {
+      "player": "Jon Runyan",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9893
+     },
+     {
+      "player": "Deonte Banks",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.93
+     },
+     {
+      "player": "Paulson Adebo",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.8629
+     },
+     {
+      "player": "Darnell Mooney",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.5662
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -595,21 +1282,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Cam Ward",
+     "backup": false,
+     "usual": "Cam Ward"
+    },
+    "away": {
+     "name": "Will Howard",
+     "backup": true,
+     "usual": "Aaron Rodgers"
+    }
+   },
    "model": {
-    "home": 0.3082,
-    "away": 0.6918,
-    "spread": -6.1053,
-    "elo_home": 1334.3702,
-    "elo_away": 1524.7914,
+    "home": 0.3808,
+    "away": 0.6192,
+    "spread": -3.6723,
+    "elo_home": 1318.7473,
+    "elo_away": 1543.211,
     "cover": {
-     "home": 0.3891,
-     "away": 0.6109,
-     "sd": 12.7997
+     "home": 0.4631,
+     "away": 0.5369,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 18.3,
-    "away": 24.4,
+    "home": 19.5,
+    "away": 23.1,
     "total": 42.6,
     "sd": 13.4,
     "line": 37.5,
@@ -617,12 +1316,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.15,
-     "away": 1.7353
+     "home": 2.16,
+     "away": 1.7299
     },
     "fair_prob": {
-     "home": 0.4433,
-     "away": 0.5567
+     "home": 0.4413,
+     "away": 0.5587
     }
    },
    "market_total": {
@@ -635,15 +1334,84 @@
    "market_spread": {
     "line": 2.5,
     "fair_prob": {
-     "home": 0.5082,
-     "away": 0.4918
+     "home": 0.4988,
+     "away": 0.5012
     }
    },
    "value": {
-    "home": -0.1351,
-    "away": 0.1351
+    "home": -0.0605,
+    "away": 0.0605
    },
-   "flag": "away"
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Alontae Taylor",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Concussion",
+      "return_date": "2027-02-15",
+      "comment": "The Titans placed Taylor (concussion) on injured reserve Tuesday.",
+      "share": 0.8344
+     },
+     {
+      "player": "Cor'Dale Flott",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Flott (concussion) has been ruled out for the remainder of Sunday's game against the Raiders, Jim Wyatt of the Titans' official site reports.",
+      "share": 0.8608
+     },
+     {
+      "player": "Carnell Tate",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.7808
+     }
+    ],
+    "away": [
+     {
+      "player": "Keeanu Benton",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Lower Leg",
+      "return_date": "2027-01-23",
+      "comment": "The Steelers placed Benton (lower leg) on injured reserve Wednesday, Teresa Varley of the Steelers' official site reports.",
+      "share": 0.6107
+     },
+     {
+      "player": "Mason Rudolph",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "return_date": "2027-01-16",
+      "comment": "Steelers head coach Mike McCarthy said Monday he expects Rudolph (hamstring) to return this season, Alan Saunders of SteelersNow.com reports.",
+      "share": 0.5375
+     },
+     {
+      "player": "Jamel Dean",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "return_date": "2027-01-03",
+      "comment": "Dean (quadriceps) has been ruled out for the remainder of Sunday's game against the Panthers, Alan Saunders of SteelersNow.com reports.",
+      "share": 0.87
+     },
+     {
+      "player": "Pat Freiermuth",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "Freiermuth said Monday that he aggravated his knee and hamstring injuries during the Steelers' Week 15 tie with Baltimore, Brooke Pryor of ESPN.com reports.",
+      "share": 0.6643
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -657,21 +1425,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Bryce Young",
+     "backup": false,
+     "usual": "Bryce Young"
+    },
+    "away": {
+     "name": "Sam Darnold",
+     "backup": false,
+     "usual": "Sam Darnold"
+    }
+   },
    "model": {
-    "home": 0.4146,
-    "away": 0.5854,
-    "spread": -2.6071,
-    "elo_home": 1564.0405,
-    "elo_away": 1674.0034,
+    "home": 0.369,
+    "away": 0.631,
+    "spread": -4.0512,
+    "elo_home": 1544.6324,
+    "elo_away": 1687.8107,
     "cover": {
-     "home": 0.5278,
-     "away": 0.4722,
-     "sd": 12.7997
+     "home": 0.4826,
+     "away": 0.5174,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 21.8,
-    "away": 24.4,
+    "home": 21.0,
+    "away": 25.1,
     "total": 46.1,
     "sd": 13.4,
     "line": 45.5,
@@ -702,10 +1482,61 @@
     }
    },
    "value": {
-    "home": 0.0435,
-    "away": -0.0435
+    "home": -0.002,
+    "away": 0.002
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Damien Lewis",
+      "position": "G",
+      "status": "Doubtful",
+      "injury": "Knee - MCL",
+      "return_date": "2027-01-03",
+      "comment": "Lewis is week-to-week with a Grade 2 MCL sprain, Ian Rapoport of NFL Network reports.",
+      "share": 0.8792
+     },
+     {
+      "player": "Patrick Jones II",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.67
+     },
+     {
+      "player": "Darren Waller",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.5058
+     }
+    ],
+    "away": [
+     {
+      "player": "Josh Jobe",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Knee - MCL",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.95
+     },
+     {
+      "player": "Zach Charbonnet",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Seahawks head coach Mike Macdonald said Monday that he is \"optimistic\" Charbonnet (concussion) can play Sunday against the Panthers, Gregg Bell of The Tacoma News Tribune reports.",
+      "share": 0.5757
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -719,16 +1550,28 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Kedon Slovis",
+     "backup": true,
+     "usual": "Jacoby Brissett"
+    },
+    "away": {
+     "name": "Fernando Mendoza",
+     "backup": true,
+     "usual": "Kirk Cousins"
+    }
+   },
    "model": {
-    "home": 0.4676,
-    "away": 0.5324,
-    "spread": -0.9809,
-    "elo_home": 1292.5319,
-    "elo_away": 1365.0923,
+    "home": 0.4665,
+    "away": 0.5335,
+    "spread": -1.014,
+    "elo_home": 1316.4577,
+    "elo_away": 1389.779,
     "cover": {
-     "home": 0.6569,
-     "away": 0.3431,
-     "sd": 12.7997
+     "home": 0.6579,
+     "away": 0.3421,
+     "sd": 12.6396
     }
    },
    "points": {
@@ -741,12 +1584,12 @@
    },
    "market": {
     "odds": {
-     "home": 3.3,
-     "away": 1.3559
+     "home": 3.21,
+     "away": 1.3717
     },
     "fair_prob": {
-     "home": 0.2783,
-     "away": 0.7217
+     "home": 0.287,
+     "away": 0.713
     }
    },
    "market_total": {
@@ -764,10 +1607,106 @@
     }
    },
    "value": {
-    "home": 0.1893,
-    "away": -0.1893
+    "home": 0.1795,
+    "away": -0.1795
    },
-   "flag": "home"
+   "flag": "home",
+   "injuries": {
+    "home": [
+     {
+      "player": "Jon Gaines II",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2027-02-15",
+      "comment": "Gaines (ankle) is expected to be placed on injured reserve by the Cardinals, Darren Urban of the team's official site reports.",
+      "share": 0.7717
+     },
+     {
+      "player": "Jayden Williams",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "return_date": "2027-02-15",
+      "comment": "The Cardinals placed Williams (knee) on injured reserve Wednesday, Darren Urban of the team's official site reports.",
+      "share": 0.6042
+     },
+     {
+      "player": "Wydett Williams Jr.",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.64
+     },
+     {
+      "player": "Josh Sweat",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Foot",
+      "return_date": "2027-01-03",
+      "comment": "Sweat (foot) has been ruled out for the remainder of Sunday's game against the Saints.",
+      "share": 0.5873
+     },
+     {
+      "player": "Kedon Slovis",
+      "position": "QB",
+      "status": "Questionable",
+      "injury": "Abdomen",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.5733
+     }
+    ],
+    "away": [
+     {
+      "player": "Tyler Linderbaum",
+      "position": "C",
+      "status": "Injured Reserve",
+      "injury": "Biceps",
+      "return_date": "2027-02-15",
+      "comment": "Linderbaum (biceps) was placed on injured reserve by the Raiders on Tuesday.",
+      "share": 0.972
+     },
+     {
+      "player": "Michael Mayer",
+      "position": "TE",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "return_date": "2027-02-15",
+      "comment": "The Raiders placed Mayer (knee) on injured reserve Tuesday, Ryan McFadden of ESPN.com reports.",
+      "share": 0.7879
+     },
+     {
+      "player": "Jeremy Chinn",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Back",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9686
+     },
+     {
+      "player": "Maxx Crosby",
+      "position": "DE",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.8843
+     },
+     {
+      "player": "Taron Johnson",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Johnson (concussion) has been ruled out for the remainder of Sunday's game against the Titans, Sam Warren of The Athletic reports.",
+      "share": 0.712
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -781,21 +1720,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Caleb Williams",
+     "backup": false,
+     "usual": "Caleb Williams"
+    },
+    "away": {
+     "name": "Jared Goff",
+     "backup": false,
+     "usual": "Jared Goff"
+    }
+   },
    "model": {
-    "home": 0.586,
-    "away": 0.414,
-    "spread": 2.6237,
-    "elo_home": 1662.6145,
-    "elo_away": 1652.2695,
+    "home": 0.5887,
+    "away": 0.4113,
+    "spread": 2.7093,
+    "elo_home": 1656.0028,
+    "elo_away": 1643.69,
     "cover": {
-     "home": 0.4111,
-     "away": 0.5889,
-     "sd": 12.7997
+     "home": 0.4126,
+     "away": 0.5874,
+     "sd": 12.6396
     }
    },
    "points": {
     "home": 25.9,
-    "away": 23.3,
+    "away": 23.2,
     "total": 49.2,
     "sd": 13.4,
     "line": 49.5,
@@ -826,10 +1777,88 @@
     }
    },
    "value": {
-    "home": -0.0905,
-    "away": 0.0905
+    "home": -0.0878,
+    "away": 0.0878
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Kyler Gordon",
+      "position": "CB",
+      "status": "Doubtful",
+      "injury": "Hamstring",
+      "return_date": "2027-01-03",
+      "comment": "doubtful",
+      "share": 0.518
+     },
+     {
+      "player": "Jonah Jackson",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Back",
+      "return_date": "2027-01-03",
+      "comment": "Jackson (back) is questionable to return to Friday's game against the Packers.",
+      "share": 0.9553
+     }
+    ],
+    "away": [
+     {
+      "player": "Penei Sewell",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "Knee - MCL",
+      "return_date": "2027-01-16",
+      "comment": "Sewell's right knee injury is more significant than an MCL sprain and will require surgery at some point, but the left tackle is hoping to return this season before undergoing the procedure, Mike Garafolo and Ian Rapoport of NFL Network report.",
+      "share": 0.9125
+     },
+     {
+      "player": "Chris Hubbard",
+      "position": "G",
+      "status": "Out",
+      "injury": "Knee - MCL",
+      "return_date": "2027-02-15",
+      "comment": "Lions head coach Dan Campbell said Tuesday that Hubbard will miss the remainder of the season after sustaining a knee injury in Monday's 17-10 win over the Giants, Tim Twentyman of the Lions' official site reports.",
+      "share": 0.65
+     },
+     {
+      "player": "Blake Miller",
+      "position": "OT",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "Coach Dan Campbell said Tuesday that Miller (knee) has an \"outside shot\" at returning for Sunday's game against the Bears, Justin Rogers of Detroit Football Network reports.",
+      "share": 0.9233
+     },
+     {
+      "player": "Devin Cochran",
+      "position": "OT",
+      "status": "Questionable",
+      "injury": "Knee - Meniscus",
+      "return_date": "2027-01-03",
+      "comment": "Cochran (knee) is inactive for Monday's game against the Giants.",
+      "share": 0.92
+     },
+     {
+      "player": "Brian Branch",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "return_date": "2027-01-03",
+      "comment": "Branch (head/back) is questionable to return to Monday night's game against the Giants.",
+      "share": 0.86
+     },
+     {
+      "player": "Jahmyr Gibbs",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Hip",
+      "return_date": "2027-01-03",
+      "comment": "Lions head coach Dan Campbell said after Monday's 17-10 win against the Giants that Gibbs is dealing with \"a little bit of a hip contusion,\" Jeremy Reisman of PrideOfDetroit.com reports.",
+      "share": 0.7493
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -843,21 +1872,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Brock Purdy",
+     "backup": false,
+     "usual": "Brock Purdy"
+    },
+    "away": {
+     "name": "Joe Milton III",
+     "backup": false,
+     "usual": "Joe Milton III"
+    }
+   },
    "model": {
-    "home": 0.8989,
-    "away": 0.1011,
-    "spread": 16.5014,
-    "elo_home": 1685.1964,
-    "elo_away": 1355.664,
+    "home": 0.8876,
+    "away": 0.1124,
+    "spread": 15.6093,
+    "elo_home": 1679.3827,
+    "elo_away": 1370.3683,
     "cover": {
-     "home": 0.5,
-     "away": 0.5,
-     "sd": 12.7997
+     "home": 0.4719,
+     "away": 0.5281,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 31.2,
-    "away": 14.7,
+    "home": 30.8,
+    "away": 15.2,
     "total": 46.0,
     "sd": 13.4,
     "line": 40.5,
@@ -865,12 +1906,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.0549,
-     "away": 10.8
+     "home": 1.0658,
+     "away": 9.8
     },
     "fair_prob": {
-     "home": 0.939,
-     "away": 0.061
+     "home": 0.9289,
+     "away": 0.0711
     }
    },
    "market_total": {
@@ -888,10 +1929,97 @@
     }
    },
    "value": {
-    "home": -0.0402,
-    "away": 0.0402
+    "home": -0.0412,
+    "away": 0.0412
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Romello Height",
+      "position": "DE",
+      "status": "Out",
+      "injury": "Knee - MCL",
+      "return_date": "2027-01-16",
+      "comment": "Head coach Kyle Shanahan said Monday that Height has an MCL sprain that will prevent him from playing in the final two games of the regular season, Nick Wagoner of ESPN.com reports.",
+      "share": 0.505
+     },
+     {
+      "player": "Dominick Puni",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9623
+     },
+     {
+      "player": "Deommodore Lenoir",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Knee - MCL",
+      "return_date": "2027-01-03",
+      "comment": "Coach Kyle Shanahan said Monday that Lenoir (knee) has a chance to practice this week and could play Sunday against the Eagles, Nick Wagoner of ESPN.com reports.",
+      "share": 0.9346
+     },
+     {
+      "player": "Ji'Ayir Brown",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Groin",
+      "return_date": "2027-01-03",
+      "comment": "Head coach Kyle Shanahan said Monday that Brown is considered \"day-to-day\" due to a groin injury that he picked up during Sunday's 20-9 loss to the Chiefs, Nick Wagoner of ESPN.com reports.",
+      "share": 0.862
+     },
+     {
+      "player": "Deebo Samuel Sr.",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "return_date": "2027-01-03",
+      "comment": "Head coach Kyle Shanahan said Monday that he won't rule out Samuel (shoulder) or Mike Evans (Achilles) for the 49ers' Week 17 contest against the Eagles, Nick Wagoner of ESPN.com reports.",
+      "share": 0.562
+     },
+     {
+      "player": "Mike Evans",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Achilles",
+      "return_date": "2027-01-03",
+      "comment": "Head coach Kyle Shanahan said Monday that he won't rule out Evans (Achilles) or Deebo Samuel (shoulder) for the 49ers' Week 17 game against the Eagles, Nick Wagoner of ESPN.com reports.",
+      "share": 0.5618
+     }
+    ],
+    "away": [
+     {
+      "player": "Jeremiah Trotter Jr.",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Knee - ACL",
+      "return_date": "2027-02-15",
+      "comment": "The Eagles placed Trotter (Knee) on injured reserve Tuesday.",
+      "share": 0.6573
+     },
+     {
+      "player": "Riq Woolen",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9436
+     },
+     {
+      "player": "Darius Cooper",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.6838
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-03",
@@ -905,21 +2033,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Tommy DeVito",
+     "backup": true,
+     "usual": "Drake Maye"
+    },
+    "away": {
+     "name": "Bo Nix",
+     "backup": false,
+     "usual": "Bo Nix"
+    }
+   },
    "model": {
-    "home": 0.4335,
-    "away": 0.5665,
-    "spread": -2.02,
-    "elo_home": 1497.9418,
-    "elo_away": 1594.4022,
+    "home": 0.3583,
+    "away": 0.6417,
+    "spread": -4.4011,
+    "elo_home": 1507.7718,
+    "elo_away": 1568.998,
     "cover": {
-     "home": 0.5315,
-     "away": 0.4685,
-     "sd": 12.7997
+     "home": 0.4402,
+     "away": 0.5598,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 21.2,
-    "away": 23.2,
+    "home": 20.0,
+    "away": 24.4,
     "total": 44.5,
     "sd": 13.4,
     "line": 38.5,
@@ -927,12 +2067,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.23,
-     "away": 1.6897
+     "home": 2.2,
+     "away": 1.7042
     },
     "fair_prob": {
-     "home": 0.4269,
-     "away": 0.5731
+     "home": 0.4326,
+     "away": 0.5674
     }
    },
    "market_total": {
@@ -943,17 +2083,68 @@
     }
    },
    "market_spread": {
-    "line": 3.0,
+    "line": 2.5,
     "fair_prob": {
-     "home": 0.5151,
-     "away": 0.4849
+     "home": 0.4861,
+     "away": 0.5139
     }
    },
    "value": {
-    "home": 0.0066,
-    "away": -0.0066
+    "home": -0.0743,
+    "away": 0.0743
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Drake Maye",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Lower Leg",
+      "return_date": "2027-01-10",
+      "comment": "Patriots head coach Mike Vrabel said Monday that Maye (fibula) won't practice this week, Doug Kyed of the Boston Herald reports.",
+      "impact": 3.913
+     },
+     {
+      "player": "Christian Elliss",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Head",
+      "return_date": "2027-01-03",
+      "comment": "Elliss (head) has been ruled out for the rest of Sunday's game against the Jets.",
+      "share": 0.928
+     }
+    ],
+    "away": [
+     {
+      "player": "Alex Singleton",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2027-01-10",
+      "comment": "out",
+      "share": 0.9371
+     },
+     {
+      "player": "Riley Moss",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Migraine",
+      "return_date": "2027-01-03",
+      "comment": "Moss (migraine) is questionable to return to Friday's game against the Bills, Zac Stevens of TheDNVR.com reports.",
+      "share": 0.8129
+     },
+     {
+      "player": "Jonathon Cooper",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.5514
+     }
+    ]
+   }
   },
   {
    "date": "2027-01-04",
@@ -967,21 +2158,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Jordan Love",
+     "backup": false,
+     "usual": "Jordan Love"
+    },
+    "away": {
+     "name": "C.J. Stroud",
+     "backup": false,
+     "usual": "C.J. Stroud"
+    }
+   },
    "model": {
-    "home": 0.5788,
-    "away": 0.4212,
-    "spread": 2.4015,
-    "elo_home": 1537.7122,
-    "elo_away": 1532.4774,
+    "home": 0.5531,
+    "away": 0.4469,
+    "spread": 1.6107,
+    "elo_home": 1509.7132,
+    "elo_away": 1522.6673,
     "cover": {
-     "home": 0.4658,
-     "away": 0.5342,
-     "sd": 12.7997
+     "home": 0.4406,
+     "away": 0.5594,
+     "sd": 12.6396
     }
    },
    "points": {
-    "home": 23.2,
-    "away": 20.8,
+    "home": 22.8,
+    "away": 21.2,
     "total": 44.1,
     "sd": 13.4,
     "line": 41.5,
@@ -989,12 +2192,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.5682,
-     "away": 2.48
+     "home": 1.565,
+     "away": 2.49
     },
     "fair_prob": {
-     "home": 0.6196,
-     "away": 0.3804
+     "home": 0.621,
+     "away": 0.379
     }
    },
    "market_total": {
@@ -1012,10 +2215,70 @@
     }
    },
    "value": {
-    "home": -0.0407,
-    "away": 0.0407
+    "home": -0.0679,
+    "away": 0.0679
    },
-   "flag": null
+   "flag": null,
+   "injuries": {
+    "home": [
+     {
+      "player": "Karl Brooks",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "return_date": "2027-01-16",
+      "comment": "The Packers placed Brooks (knee) on injured reserve Saturday.",
+      "share": 0.5738
+     },
+     {
+      "player": "Brandon Cisse",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-04",
+      "comment": "questionable",
+      "share": 0.7923
+     },
+     {
+      "player": "Kevin Zeitler",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "return_date": "2027-01-04",
+      "comment": "Zeitler (quadriceps) is questionable to return to Friday's game against the Bears.",
+      "share": 0.704
+     }
+    ],
+    "away": [
+     {
+      "player": "Tommy Togiai",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Hip",
+      "return_date": "2027-01-10",
+      "comment": "Coach DeMeco Ryans said Tuesday that Togiai (hip) will not play Monday night against the Packers, Aaron Wilson of KPRC 2 Houston reports.",
+      "share": 0.6643
+     },
+     {
+      "player": "Henry To'oTo'o",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Hand",
+      "return_date": "2027-01-04",
+      "comment": "questionable",
+      "share": 0.947
+     },
+     {
+      "player": "Ed Ingram",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "return_date": "2027-01-04",
+      "comment": "questionable",
+      "share": 0.9027
+     }
+    ]
+   }
   }
  ],
  "recent": [
@@ -1031,21 +2294,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Jared Goff",
+     "backup": false,
+     "usual": "Jared Goff"
+    },
+    "away": {
+     "name": "J.J. McCarthy",
+     "backup": false,
+     "usual": "J.J. McCarthy"
+    }
+   },
    "model": {
-    "home": 0.7645,
-    "away": 0.2355,
-    "spread": 8.8944,
-    "elo_home": 1645.4597,
-    "elo_away": 1490.8884,
+    "home": 0.7409,
+    "away": 0.2591,
+    "spread": 7.9363,
+    "elo_home": 1636.0826,
+    "elo_away": 1503.5484,
     "cover": {
-     "home": 0.5606,
-     "away": 0.4394,
-     "sd": 12.8075
+     "home": 0.5304,
+     "away": 0.4696,
+     "sd": 12.647
     }
    },
    "points": {
-    "home": 28.9,
-    "away": 20.0,
+    "home": 28.4,
+    "away": 20.5,
     "total": 48.9,
     "sd": 13.4,
     "line": 50.5,
@@ -1076,8 +2351,8 @@
     }
    },
    "value": {
-    "home": -0.0028,
-    "away": 0.0028
+    "home": -0.0264,
+    "away": 0.0264
    },
    "flag": null,
    "result": {
@@ -1098,21 +2373,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Dak Prescott",
+     "backup": false,
+     "usual": "Dak Prescott"
+    },
+    "away": {
+     "name": "Trevor Lawrence",
+     "backup": false,
+     "usual": "Trevor Lawrence"
+    }
+   },
    "model": {
-    "home": 0.2859,
-    "away": 0.7141,
-    "spread": -6.9152,
-    "elo_home": 1446.6765,
-    "elo_away": 1655.7272,
+    "home": 0.2905,
+    "away": 0.7095,
+    "spread": -6.7435,
+    "elo_home": 1431.9324,
+    "elo_away": 1637.0339,
     "cover": {
-     "home": 0.3757,
-     "away": 0.6243,
-     "sd": 12.7408
+     "home": 0.3796,
+     "away": 0.6204,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 22.2,
-    "away": 29.1,
+    "home": 22.3,
+    "away": 29.0,
     "total": 51.3,
     "sd": 13.4,
     "line": 57.5,
@@ -1143,8 +2430,8 @@
     }
    },
    "value": {
-    "home": -0.1124,
-    "away": 0.1124
+    "home": -0.1077,
+    "away": 0.1077
    },
    "flag": "away",
    "result": {
@@ -1165,21 +2452,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Patrick Mahomes",
+     "backup": false,
+     "usual": "Patrick Mahomes"
+    },
+    "away": {
+     "name": "Brock Purdy",
+     "backup": false,
+     "usual": "Brock Purdy"
+    }
+   },
    "model": {
-    "home": 0.3858,
-    "away": 0.6142,
-    "spread": -3.5133,
-    "elo_home": 1583.3138,
-    "elo_away": 1714.1206,
+    "home": 0.3749,
+    "away": 0.6251,
+    "spread": -3.8628,
+    "elo_home": 1570.1793,
+    "elo_away": 1709.0241,
     "cover": {
-     "home": 0.4372,
-     "away": 0.5628,
-     "sd": 12.7408
+     "home": 0.4256,
+     "away": 0.5744,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 21.1,
-    "away": 24.6,
+    "home": 20.9,
+    "away": 24.7,
     "total": 45.6,
     "sd": 13.4,
     "line": 47.5,
@@ -1210,8 +2509,8 @@
     }
    },
    "value": {
-    "home": -0.0829,
-    "away": 0.0829
+    "home": -0.0938,
+    "away": 0.0938
    },
    "flag": null,
    "result": {
@@ -1232,21 +2531,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Fernando Mendoza",
+     "backup": true,
+     "usual": "Kirk Cousins"
+    },
+    "away": {
+     "name": "Cam Ward",
+     "backup": false,
+     "usual": "Cam Ward"
+    }
+   },
    "model": {
-    "home": 0.5797,
-    "away": 0.4203,
-    "spread": 2.4274,
-    "elo_home": 1352.6468,
-    "elo_away": 1346.8158,
+    "home": 0.5002,
+    "away": 0.4998,
+    "spread": 0.0049,
+    "elo_home": 1374.3201,
+    "elo_away": 1334.2062,
     "cover": {
-     "home": 0.4977,
-     "away": 0.5023,
-     "sd": 12.7408
+     "home": 0.4215,
+     "away": 0.5785,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 25.9,
-    "away": 23.5,
+    "home": 24.7,
+    "away": 24.7,
     "total": 49.4,
     "sd": 13.4,
     "line": 52.5,
@@ -1277,8 +2588,8 @@
     }
    },
    "value": {
-    "home": 0.0132,
-    "away": -0.0132
+    "home": -0.0663,
+    "away": 0.0663
    },
    "flag": null,
    "result": {
@@ -1299,21 +2610,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Daniel Jones",
+     "backup": true,
+     "usual": "Michael Penix Jr."
+    },
+    "away": {
+     "name": "Baker Mayfield",
+     "backup": false,
+     "usual": "Baker Mayfield"
+    }
+   },
    "model": {
-    "home": 0.5071,
-    "away": 0.4929,
-    "spread": 0.2148,
-    "elo_home": 1398.9383,
-    "elo_away": 1443.9987,
+    "home": 0.3924,
+    "away": 0.6076,
+    "spread": -3.3024,
+    "elo_home": 1401.2611,
+    "elo_away": 1437.2171,
     "cover": {
-     "home": 0.6026,
-     "away": 0.3974,
-     "sd": 12.7408
+     "home": 0.4901,
+     "away": 0.5099,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 22.6,
-    "away": 22.4,
+    "home": 20.9,
+    "away": 24.2,
     "total": 45.0,
     "sd": 13.4,
     "line": 40.5,
@@ -1344,10 +2667,10 @@
     }
    },
    "value": {
-    "home": 0.1267,
-    "away": -0.1267
+    "home": 0.012,
+    "away": -0.012
    },
-   "flag": "home",
+   "flag": null,
    "result": {
     "home_score": 9,
     "away_score": 26,
@@ -1366,21 +2689,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Geno Smith",
+     "backup": false,
+     "usual": "Geno Smith"
+    },
+    "away": {
+     "name": "Tommy DeVito",
+     "backup": true,
+     "usual": "Drake Maye"
+    }
+   },
    "model": {
-    "home": 0.368,
-    "away": 0.632,
-    "spread": -4.0838,
-    "elo_home": 1419.5062,
-    "elo_away": 1563.433,
+    "home": 0.4802,
+    "away": 0.5198,
+    "spread": -0.5985,
+    "elo_home": 1404.3802,
+    "elo_away": 1558.1457,
     "cover": {
-     "home": 0.3027,
-     "away": 0.6973,
-     "sd": 12.7408
+     "home": 0.4029,
+     "away": 0.5971,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 20.6,
-    "away": 24.6,
+    "home": 22.3,
+    "away": 22.9,
     "total": 45.2,
     "sd": 13.4,
     "line": 41.5,
@@ -1411,10 +2746,10 @@
     }
    },
    "value": {
-    "home": -0.1753,
-    "away": 0.1753
+    "home": -0.0631,
+    "away": 0.0631
    },
-   "flag": "away",
+   "flag": null,
    "result": {
     "home_score": 34,
     "away_score": 0,
@@ -1433,21 +2768,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Kyle McCord",
+     "backup": true,
+     "usual": "Malik Willis"
+    },
+    "away": {
+     "name": "Justin Herbert",
+     "backup": false,
+     "usual": "Justin Herbert"
+    }
+   },
    "model": {
-    "home": 0.4495,
-    "away": 0.5505,
-    "spread": -1.5319,
-    "elo_home": 1310.1377,
-    "elo_away": 1395.3724,
+    "home": 0.3607,
+    "away": 0.6393,
+    "spread": -4.324,
+    "elo_home": 1327.6667,
+    "elo_away": 1387.1197,
     "cover": {
-     "home": 0.5921,
-     "away": 0.4079,
-     "sd": 12.7408
+     "home": 0.5056,
+     "away": 0.4944,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 20.8,
-    "away": 22.3,
+    "home": 19.4,
+    "away": 23.7,
     "total": 43.1,
     "sd": 13.4,
     "line": 42.5,
@@ -1478,10 +2825,10 @@
     }
    },
    "value": {
-    "home": 0.1249,
-    "away": -0.1249
+    "home": 0.0361,
+    "away": -0.0361
    },
-   "flag": "home",
+   "flag": null,
    "result": {
     "home_score": 20,
     "away_score": 22,
@@ -1500,21 +2847,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Jacoby Brissett",
+     "backup": true,
+     "usual": "Lamar Jackson"
+    },
+    "away": {
+     "name": "Shedeur Sanders",
+     "backup": true,
+     "usual": "Deshaun Watson"
+    }
+   },
    "model": {
-    "home": 0.5042,
-    "away": 0.4958,
-    "spread": 0.1256,
-    "elo_home": 1432.4958,
-    "elo_away": 1479.6071,
+    "home": 0.5198,
+    "away": 0.4802,
+    "spread": 0.5992,
+    "elo_home": 1463.8642,
+    "elo_away": 1500.0828,
     "cover": {
-     "home": 0.408,
-     "away": 0.592,
-     "sd": 12.7408
+     "home": 0.4221,
+     "away": 0.5779,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 21.8,
-    "away": 21.7,
+    "home": 22.1,
+    "away": 21.5,
     "total": 43.6,
     "sd": 13.4,
     "line": 42.5,
@@ -1545,8 +2904,8 @@
     }
    },
    "value": {
-    "home": -0.0798,
-    "away": 0.0798
+    "home": -0.0641,
+    "away": 0.0641
    },
    "flag": null,
    "result": {
@@ -1567,21 +2926,33 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Will Howard",
+     "backup": true,
+     "usual": "Aaron Rodgers"
+    },
+    "away": {
+     "name": "Bryce Young",
+     "backup": false,
+     "usual": "Bryce Young"
+    }
+   },
    "model": {
-    "home": 0.5885,
-    "away": 0.4115,
-    "spread": 2.7029,
-    "elo_home": 1550.4996,
-    "elo_away": 1538.3323,
+    "home": 0.5002,
+    "away": 0.4998,
+    "spread": 0.0045,
+    "elo_home": 1563.974,
+    "elo_away": 1523.8693,
     "cover": {
-     "home": 0.6777,
-     "away": 0.3223,
-     "sd": 12.7408
+     "home": 0.5971,
+     "away": 0.4029,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 24.5,
-    "away": 21.8,
+    "home": 23.2,
+    "away": 23.2,
     "total": 46.4,
     "sd": 13.4,
     "line": 42.5,
@@ -1612,8 +2983,8 @@
     }
    },
    "value": {
-    "home": 0.2081,
-    "away": -0.2081
+    "home": 0.1197,
+    "away": -0.1197
    },
    "flag": "home",
    "result": {
@@ -1634,20 +3005,32 @@
     "home": false,
     "away": false
    },
+   "qb": {
+    "home": {
+     "name": "Spencer Rattler",
+     "backup": true,
+     "usual": "Tyler Shough"
+    },
+    "away": {
+     "name": "Kedon Slovis",
+     "backup": true,
+     "usual": "Jacoby Brissett"
+    }
+   },
    "model": {
-    "home": 0.6885,
-    "away": 0.3115,
-    "spread": 5.989,
-    "elo_home": 1401.7984,
-    "elo_away": 1314.0517,
+    "home": 0.6857,
+    "away": 0.3143,
+    "spread": 5.8921,
+    "elo_home": 1423.7207,
+    "elo_away": 1338.2029,
     "cover": {
-     "home": 0.4528,
-     "away": 0.5472,
-     "sd": 12.7408
+     "home": 0.4492,
+     "away": 0.5508,
+     "sd": 12.6004
     }
    },
    "points": {
-    "home": 27.0,
+    "home": 26.9,
     "away": 21.0,
     "total": 48.0,
     "sd": 13.4,
@@ -1679,8 +3062,8 @@
     }
    },
    "value": {
-    "home": -0.0828,
-    "away": 0.0828
+    "home": -0.0856,
+    "away": 0.0856
    },
    "flag": null,
    "result": {

@@ -1,4 +1,4 @@
-"""Bajas NBA desde el JSON de lesiones de ESPN.
+"""Bajas NBA (y NFL, mismo formato) desde el JSON de lesiones de ESPN.
 
 balldontlie solo da lesiones en sus planes de pago, así que se usa el endpoint de ESPN,
 que no pide clave. No es una API oficial ni documentada: puede cambiar sin aviso. Por
@@ -45,12 +45,12 @@ class InjurySettings:
     team_aliases: Mapping[str, str] | None = None
 
     @classmethod
-    def from_config(cls, cfg: Mapping[str, Any]) -> "InjurySettings":
-        i = cfg["nba"]["injuries"]
+    def from_config(cls, cfg: Mapping[str, Any], sport: str = "nba") -> "InjurySettings":
+        i = cfg[sport]["injuries"]
         # Mismos alias que las cuotas: ESPN coincide hoy con balldontlie, pero si algún
         # día devuelve "Los Angeles Clippers" se traduce igual.
         return cls(url=i["url"], timeout=float(i.get("timeout", 30)),
-                   team_aliases=cfg["nba"].get("team_aliases") or {})
+                   team_aliases=cfg[sport].get("team_aliases") or {})
 
 
 def fetch_injuries(settings: InjurySettings, *, http_get: HttpGet = requests.get) -> dict[str, Any]:

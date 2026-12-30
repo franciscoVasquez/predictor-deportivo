@@ -25,6 +25,7 @@ from predictor.backtest import BacktestSettings, evaluate, walk_forward
 from predictor.config import load_config
 from predictor.data import nba as nba_data
 from predictor.data import nfl as nfl_data
+from predictor.data import nfl_snaps
 from predictor.data import espn_form, espn_injuries, espn_players, fpl_injuries, nba_boxscores, odds_api
 from predictor.data.football_data import (FootballDataError, FootballDataSettings, cached_fixtures,
                                           load_fixtures, load_history)
@@ -41,6 +42,7 @@ from predictor.models.nba_win import WinModel
 from predictor.nba_backtest import evaluate_clv, evaluate_nba, evaluate_points, evaluate_spreads
 from predictor.nba_forecast import SpreadSettings, nba_payload, odds_since, predict_nba
 from predictor import nfl_forecast as nfl
+from predictor.nfl_standings import nfl_standings_payload
 from predictor import nba_injuries as nba_inj
 from predictor import football_injuries as fb_inj
 from predictor import live_tracking as live
@@ -485,7 +487,7 @@ class NflRun(NamedTuple):
 
 def run_nfl(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTracker, *,
             refresh: bool) -> NflRun | None:
-    """Actualiza la NFL (predicciones, fichas de equipo y backtest). None si falla su fuente."""
+    """Actualiza la NFL (predicciones, fichas de equipo, clasificación y backtest). None si falla su fuente."""
     n = cfg["nfl"]
     try:
         games = nfl_data.load_games(nfl_data.NflSettings.from_config(cfg, root=ROOT), refresh=refresh)
@@ -494,20 +496,74 @@ def run_nfl(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
         status.fail("nflverse", exc)
         return None
     status.ok("nflverse", games=len(games))
+    active = nfl.season_active(games, pd.Timestamp(now), show_before_days=int(n["tab"]["show_before_days"]),
+                               stale_days=int(n["tab"]["stale_days"]))
+    if not active:
+        log.info("NFL: temporada terminada o sin empezar; la web no enseña la pestaña")
     threshold, margin = float(n["value_threshold"]), cfg["odds"]["margin_method"]
     models = nfl.NflModels.from_config(cfg)
-    preds = nfl.predict_all(games, models, threshold=threshold, margin_method=margin)
+    inj = n["injuries"]
+    injuries, relevant = load_nfl_injuries(cfg, int(games["season"].max()), status)
+    preds = nfl.predict_all(games, models, threshold=threshold, margin_method=margin,
+                            qb_out=nfl.outs(injuries or {}, inj["out_statuses"]))
     upcoming, recent = nfl.split_upcoming(preds, pd.Timestamp(now), int(n["upcoming_days"]),
                                           int(cfg["output"]["recent_matches"]))
+    if relevant is not None:
+        relevant = nfl.add_qb_impact(relevant, injuries, upcoming, models.qb_penalty / models.elo.points_per_elo,
+                                     inj["out_statuses"])
     info = nfl.model_info(cfg, models, threshold, margin)
-    write_json(out_dir / "predictions_NFL.json", nfl.nfl_payload(info, upcoming, recent, now, models.bye_days))
-    write_json(out_dir / "teams_NFL.json", nfl.nfl_teams(preds, models, now, TeamSettings.from_config(cfg)))
+    write_json(out_dir / "predictions_NFL.json", nfl.nfl_payload(info, upcoming, recent, now, models.bye_days,
+                                                                 active=active, injuries=relevant))
+
+    def teams_json() -> None:
+        data = nfl.nfl_teams(preds, models, now, TeamSettings.from_config(cfg))
+        write_json(out_dir / "teams_NFL.json", attach_injuries(data, relevant))
+
+    def standings_json() -> None:
+        path = out_dir / "standings_NFL.json"
+        write_json(path, nfl_standings_payload(preds, n["divisions"], StandingsSettings.from_config(cfg, "NFL"), now,
+                                               read_previous(path)))
+
+    if active:
+        optional_step("Fichas de equipo NFL", "NFL", teams_json)
+        optional_step("Clasificación NFL", "NFL", standings_json)
     log.info("NFL: %d próximos partidos exportados", len(upcoming))
     bt = n["backtest"]
     res = nfl.evaluate_nfl(preds, bt["seasons"], bins=int(bt["calibration_bins"]), threshold=threshold,
                            early_games=int(bt["early_games"]))
     res.update(name="NFL", seasons=list(bt["seasons"]), tune_seasons=list(bt["tune_seasons"]), params=info)
     return NflRun(res, games)
+
+
+Injuries = dict[str, list[dict[str, Any]]]
+
+
+def load_nfl_injuries(cfg: dict[str, Any], season: int, status: StatusTracker) -> tuple[Injuries | None, Injuries | None]:
+    """Bajas de la NFL: todas las de ESPN y, de ellas, las de jugadores habituales (las que se enseñan).
+    (None, None) si falla ESPN; (todas, None) si falla la participación de nflverse."""
+    n, i = cfg["nfl"], cfg["nfl"]["injuries"]
+    settings = espn_injuries.InjurySettings.from_config(cfg, "nfl")
+    try:
+        df = espn_injuries.parse_injuries(espn_injuries.fetch_injuries(settings), settings.team_aliases)
+    except espn_injuries.InjuryDataError as exc:
+        warn(f"NFL sin bajas: fallo en el JSON de lesiones de ESPN: {exc}", title="NFL")
+        status.fail("espn_nfl_injuries", exc)
+        return None, None
+    df = df[df["status"] != "Active"]
+    status.ok("espn_nfl_injuries", injuries=len(df))
+    unknown = set(df["team"]) - set(n["teams"].values())
+    if unknown:
+        warn(f"Equipos de ESPN que no coinciden con nflverse: {sorted(unknown)}", title="NFL")
+    by_team = espn_injuries.injuries_by_team(df)
+    try:
+        snaps = nfl_snaps.load_snaps(i["snaps_url"], season, n["teams"], timeout=float(i["timeout"]))
+    except nfl_data.NflDataError as exc:
+        warn(f"NFL sin bajas en las tarjetas: {exc}", title="NFL")
+        return by_team, None
+    relevant = nfl_snaps.relevant_injuries(by_team, snaps, min_share=float(i["min_share"]),
+                                           max_missed=int(i["max_missed"]), max_players=int(i["max_players"]))
+    log.info("NFL: %d bajas en ESPN, %d de jugadores habituales", len(df), sum(map(len, relevant.values())))
+    return by_team, relevant
 
 
 def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, games: pd.DataFrame,

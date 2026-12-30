@@ -1,12 +1,12 @@
-import { t, LOCALE } from "../i18n.js?v=19";
-import { favFirst, hasFav, star } from "./favorites.js?v=19";
-import { teamLink } from "./team.js?v=19";
-import { calendarBlock } from "./calendar.js?v=19";
-import { bar, formPill } from "./football.js?v=19";
-import { bar2 } from "./nba.js?v=19";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=19";
-import { matchTypeTag } from "./style.js?v=19";
-import { statusBadge } from "./vm.js?v=19";
+import { t, LOCALE } from "../i18n.js?v=20";
+import { favFirst, hasFav, star } from "./favorites.js?v=20";
+import { teamLink } from "./team.js?v=20";
+import { calendarBlock } from "./calendar.js?v=20";
+import { bar, formPill } from "./football.js?v=20";
+import { bar2 } from "./nba.js?v=20";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=20";
+import { matchTypeTag } from "./style.js?v=20";
+import { statusBadge } from "./vm.js?v=20";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -73,7 +73,7 @@ export const matchKey = (m) => `${m.date}/${m.home}`;
 export const nick = (code, team) => (isUS(code) ? team.split(" ").slice(-1)[0] : team);
 
 export function injuryCount(list) {
-  const out = (list || []).filter((p) => p.status === "Out" || p.status === "Suspended").length;
+  const out = (list || []).filter((p) => ["Out", "Suspended", "Injured Reserve"].includes(p.status)).length;
   return { out, doubt: (list || []).length - out };
 }
 

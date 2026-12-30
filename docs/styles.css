@@ -144,6 +144,7 @@ h1 {
   cursor: pointer;
   white-space: nowrap;
 }
+.tabs button[hidden] { display: none; }  /* la NFL, fuera de temporada */
 .tabs button:hover { color: var(--linea); background: var(--cesped-2); }
 .tabs button[aria-selected="true"] { color: var(--cesped); background: var(--linea); }
 @media (prefers-color-scheme: dark) {

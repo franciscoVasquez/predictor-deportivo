@@ -52,6 +52,7 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 ### NFL
 - `https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv` (nflverse, sin clave): resultados,
   calendario y cuotas en un solo CSV. No indica la casa: en la web es «Mercado», nunca Bet365 ni Pinnacle.
+- Bajas: JSON de ESPN sin clave, filtradas por el % de jugadas (`snap_counts_{año}.csv` de nflverse).
 - No gastar créditos de The Odds API en la NFL.
 
 ---
@@ -70,8 +71,9 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 
 ### NFL
 - Las mismas clases que la NBA (`EloModel`, `PointsModel`) con los parámetros de `config.yaml` → `nfl`. Sede neutral
-  sin ventaja de campo, extra por semana libre, empate = medio punto en el Elo y fuera de las métricas.
+  sin ventaja de campo, extra por semana libre, resta por quarterback suplente, empate = medio punto en el Elo y fuera de las métricas.
 - Parámetros: elegir con 2012-2019, medir en 2020-2026; un cambio se queda solo si mejora en los dos.
+- La pestaña se oculta al acabar la Super Bowl (`season_active` en `predictions_NFL.json`) y vuelve con la temporada siguiente.
 
 ### Estilo de los equipos (`style.py` → `styles.json`)
 - Ofensivo o defensivo por volumen de ataque, no por goles: remates, tiros a puerta y córners en fútbol; tiros de campo y

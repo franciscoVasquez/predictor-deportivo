@@ -30,7 +30,8 @@ HttpGet = Callable[..., requests.Response]
 NFL_TZ = "America/New_York"
 REQUIRED = ["game_id", "season", "game_type", "week", "gameday", "gametime", "away_team", "away_score",
             "home_team", "home_score", "location", "away_rest", "home_rest", "away_moneyline", "home_moneyline",
-            "spread_line", "away_spread_odds", "home_spread_odds", "total_line", "under_odds", "over_odds"]
+            "spread_line", "away_spread_odds", "home_spread_odds", "total_line", "under_odds", "over_odds",
+            "away_qb_name", "home_qb_name"]
 ODDS = {"home_moneyline": "odds_home", "away_moneyline": "odds_away", "over_odds": "odds_over",
         "under_odds": "odds_under", "home_spread_odds": "odds_spread_home", "away_spread_odds": "odds_spread_away"}
 
@@ -86,9 +87,12 @@ def parse_games(text: str, settings: NflSettings) -> pd.DataFrame:
         "home": raw["home_team"].map(settings.teams), "away": raw["away_team"].map(settings.teams),
         "home_score": raw["home_score"].astype(float), "away_score": raw["away_score"].astype(float),
         "status": np.where(final, "Final", "Scheduled"),
-        "postseason": raw["game_type"] != "REG",
+        "postseason": raw["game_type"] != "REG", "round": raw["game_type"],
         "neutral": raw["location"] != "Home",
         "home_rest": raw["home_rest"].astype(float), "away_rest": raw["away_rest"].astype(float),
+        # El titular de los jugados y el previsto en la jornada siguiente
+        "home_qb": raw["home_qb_name"].where(raw["home_qb_name"].notna(), None),
+        "away_qb": raw["away_qb_name"].where(raw["away_qb_name"].notna(), None),
         "spread_line": -pd.to_numeric(raw["spread_line"], errors="coerce"),
         "total_line": pd.to_numeric(raw["total_line"], errors="coerce"),
     })
