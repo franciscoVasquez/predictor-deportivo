@@ -1,12 +1,12 @@
-import { t } from "../i18n.js?v=20";
-import { hasFav, star } from "./favorites.js?v=20";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=20";
-import { teamLink } from "./team.js?v=20";
-import { calendarBlock } from "./calendar.js?v=20";
-import { standingsBlock } from "./standings.js?v=20";
-import { bar2, injuriesBlock, spreadText } from "./nba.js?v=20";
-import { kickoff, matchKey, nick } from "./today.js?v=20";
-import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=20";
+import { t } from "../i18n.js?v=21";
+import { hasFav, star } from "./favorites.js?v=21";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=21";
+import { teamLink } from "./team.js?v=21";
+import { calendarBlock } from "./calendar.js?v=21";
+import { standingsBlock } from "./standings.js?v=21";
+import { bar2, injuriesBlock, spreadText } from "./nba.js?v=21";
+import { kickoff, matchKey, nick } from "./today.js?v=21";
+import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=21";
 
 // ------------------------------------------------------------------ NFL
 
@@ -27,7 +27,7 @@ function nflCard(m) {
   const fair = m.market?.fair_prob;
   const when = m.tipoff ? formatTipoff(m.tipoff) : formatDate(m.date);
   const badge = m.flag
-    ? `<span class="badge" title="${esc(t("nfl.badgeTitle", pp(m.value[m.flag])))}">${t("nba.badge", sideText(m.flag), pp(m.value[m.flag]))}</span>` : "";
+    ? `<span class="badge" title="${esc(t("nfl.badgeTitle", pp(m.value[m.flag])))}">${t("nba.badge", sideText(m.flag), pp(m.value[m.flag]), pct(m.model[m.flag]))}</span>` : "";
   const values = m.value
     ? `<div class="values">${t("nfl.diff")} ${["home", "away"].map((k) =>
       `${sideText(k)} <span class="${m.value[k] > 0 ? "pos" : ""}">${pp(m.value[k])}</span>`).join(" · ")}
@@ -109,7 +109,7 @@ export function renderNFL() {
     </div>
     ${d.matches.length ? `${toolbar("NFL", { sorts })}<div class="cards" data-list="NFL"></div>`
       : `<p class="empty">${t("nfl.noMatches")}</p>`}
-    <p class="muted small">${t("nfl.note", { threshold: Math.round(p.value_threshold * 100), bye: p.bye_bonus, homeAdv: p.home_adv, qb: p.qb_penalty,
+    <p class="muted small">${t("nfl.note", { threshold: Math.round(p.value_threshold * 100), min: p.min_prob ? pct(p.min_prob) : null, bye: p.bye_bonus, homeAdv: p.home_adv, qb: p.qb_penalty,
       qbPoints: dec(p.qb_penalty / p.points_per_elo, 1) })}</p>
     ${standingsBlock("NFL")}
     ${calendarBlock("NFL")}

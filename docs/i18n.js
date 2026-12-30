@@ -67,13 +67,13 @@ export const I18N = {
     "seasonsRange": (a, b) => `Temporadas ${a} a ${b} (la última, en curso).`,
     "oddsSince": (date) => `desde el ${date}`,
     "oddsFromNow": "a partir de ahora",
-    "unitBets": (n, profit) => `${n} apuestas de 1 unidad · ${profit} u.`,
+    "unitBets": (n, profit, hits) => `${n} apuestas de 1 unidad · ${hits ? `${hits} de aciertos · ` : ""}${profit} u.`,
     "lowerBetter": "(menor es mejor)",
     "random": "azar",
 
     // ---------------------------------------------------------------- fútbol: tarjetas
     "card.badgeTitle": (v) => `El modelo da ${v} más que Bet365 sin margen`,
-    "card.badge": (o, v) => `Diferencia en ${o}: ${v}`,
+    "card.badge": (o, v, p) => `Valor en ${o}: ${p} (${v})`,
     "card.diff": "Modelo − Bet365:",
     "card.noOdds": "Sin cuotas de Bet365 para este partido.",
     "card.xg": "Goles esp.",
@@ -127,11 +127,12 @@ export const I18N = {
     "league.noMatches": `No hay próximos partidos publicados todavía. football-data.co.uk publica cada jornada
       con unos días de antelación; la web se actualiza automáticamente.`,
     "legend.bet365": "* Bet365 sin margen",
-    "league.flagged": (thr, fav) => fav
-      ? `Se marcan los partidos en los que el modelo da al favorito de Bet365 más de ${thr} puntos por
-        encima de la casa. Es la regla que menos perdía en las temporadas de prueba del backtest: marcar
-        cualquier resultado con más de 5 puntos perdía bastante más, sobre todo con los no favoritos. Aun así,
-        ninguna regla ha ganado dinero con claridad: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).`
+    "league.flagged": (thr, fav, min, usesStyle, hasInjuries) => fav
+      ? `<b>Valor</b>: el modelo da al favorito de Bet365 más de ${thr} puntos por encima de la casa${min
+          ? ` y, además, al menos un ${min} de probabilidad: no basta con que la cuota sea buena` : ""}.
+        ${usesStyle ? `Esa probabilidad ya cuenta el juego ofensivo de los dos equipos (remates, tiros a puerta y
+        córners, a favor y en contra)${hasInjuries ? " y las bajas" : ""}. El árbitro no cuenta: no se ha encontrado efecto en los goles.` : ""}
+        Ninguna regla ha ganado dinero con claridad en el backtest (ver <a href="#perf">Rendimiento</a>).`
       : `Se marcan los partidos en los que el modelo da a un resultado más de
         ${thr} puntos por encima de Bet365. En el backtest, apostar a esas diferencias
         ha dado pérdidas: casi siempre acierta la casa (ver <a href="#perf">Rendimiento</a>).`,
@@ -167,7 +168,7 @@ export const I18N = {
     // ---------------------------------------------------------------- NBA
     "nba.barLabel": (h, a) => `Local ${h}, visitante ${a}`,
     "nba.badgeTitle": (v) => `El modelo da ${v} más que Pinnacle sin margen`,
-    "nba.badge": (side, v) => `Diferencia ${side}: ${v}`,
+    "nba.badge": (side, v, p) => `Valor en ${side}: ${p} (${v})`,
     "nba.diff": (model) => `${model} − Pinnacle:`,
     "nba.odds": (h, a) => `(cuotas ${h} / ${a})`,
     "nba.noOdds": "Sin cuotas de Pinnacle para este partido todavía.",
@@ -218,8 +219,8 @@ export const I18N = {
       The Odds API. No hay cuotas históricas gratuitas, así que la comparación con Pinnacle solo cubre los
       partidos con cuotas guardadas ${since}.`,
     "legend.pinnacle": "* Pinnacle sin margen",
-    "nba.flagged": (thr, b2b) => `Se marcan los partidos en los que el modelo da a un equipo más de
-      ${thr} puntos por encima de Pinnacle. Pinnacle es de las casas más afinadas: lo
+    "nba.flagged": (thr, b2b, min) => `<b>Valor</b>: el modelo da a un equipo más de
+      ${thr} puntos por encima de Pinnacle${min ? ` y al menos un ${min} de probabilidad de ganar` : ""}. Pinnacle es de las casas más afinadas: lo
       normal es que la diferencia sea un error del modelo (lesiones, descansos, rotaciones), no una oportunidad.
       También se resaltan los que la <a href="#vm">matriz de valor</a> marca como VALOR o REVISAR.
       <b>Dif. esperada</b>: puntos por los que se espera que gane el favorito. <b>Back-to-back</b>: equipo que jugó
@@ -230,7 +231,7 @@ export const I18N = {
     "nba.injuriesFailed": "No se han podido descargar las bajas en esta actualización.",
 
     // ---------------------------------------------------------------- matriz de valor
-    "status": { "VALOR": "VALOR", "REVISAR": "REVISAR", "SIN VALOR": "SIN VALOR", "SIN DATOS": "SIN DATOS", "SIN CUOTA": "SIN CUOTA" },
+    "status": { "VALOR": "VALOR", "REVISAR": "REVISAR", "SIN VALOR": "SIN VALOR", "POCO PROBABLE": "POCO PROBABLE", "SIN DATOS": "SIN DATOS", "SIN CUOTA": "SIN CUOTA" },
     "vm.side": { over: "Más de", under: "Menos de" },
     "vm.overUnder": "Más/menos",
     "vm.over": "más",
@@ -271,16 +272,16 @@ export const I18N = {
     "vm.historyEmpty": "Todavía no hay historial calculado.",
     "vm.historyBacktest": (range) => `Historial (backtest ${range})`,
     "vm.range": (a, b) => `${a} a ${b}`,
-    "vm.historyText1": (lossValue, review) => `Cada partido del backtest de fútbol con cuotas de más/menos 2,5 se ha clasificado con las mismas
+    "vm.historyText1": (v, u, review) => `Cada partido del backtest de fútbol con cuotas de más/menos 2,5 se ha clasificado con las mismas
       reglas que la tabla, con predicciones hechas solo con datos anteriores a cada jornada y apostando 1 unidad al
-      lado elegido. Ningún grupo da beneficios fiables: los picks VALOR pierden un ${lossValue}
-      por apuesta, prácticamente lo mismo que los SIN VALOR, es decir, aproximadamente el margen de la casa.
+      lado elegido. Los picks VALOR aciertan un ${v.hits} (ROI ${v.roi})${u ? ` y los POCO PROBABLE, un ${u.hits} (ROI ${u.roi})` : ""}.
+      Exigir probabilidad sube los aciertos, pero no demuestra beneficios: con esta muestra, un ROI de unos pocos puntos es azar.
       ${review != null ? `Los REVISAR salen en positivo, pero son solo ${review} picks: con esa muestra el resultado es
       compatible con el azar y no conviene leer nada en él.` : ""}`,
     "vm.historyText2": (llModel, llB365, roi, bets) => `En el backtest el modelo queda algo por detrás de Bet365 en más/menos 2,5 (log loss ${llModel} frente a
       ${llB365}; más bajo es mejor), y las "valuebets" de 1X2 dieron un ROI de
-      ${roi}${bets != null ? ` en ${bets} apuestas` : ""}. Que el modelo vea "valor" casi
-      siempre significa que el modelo se equivoca, no la casa.`,
+      ${roi}${bets != null ? ` en ${bets} apuestas` : ""}. Cuando el modelo se separa mucho de la casa,
+      casi siempre se equivoca el modelo.`,
     "vm.cornersTitle": "¿Funciona la proyección de córners?",
     "vm.th.league": "Liga",
     "vm.th.llNB": "Log loss BN",
@@ -311,8 +312,8 @@ export const I18N = {
     "vm.goalsTitle": (name, line) => `${name} · más/menos ${line} goles`,
     "vm.cornersSub": (name) => `${name} · córners (sin cuotas)`,
     "vm.intro": (r) => `Matriz calculada de forma automática y determinista a partir de los modelos y las cuotas sin
-      margen de Bet365 (fútbol)${r.nbaBook ? ` y ${r.nbaBook} (NBA)` : ""}. <b>VALOR</b>: EV &gt; ${r.evMin} y el modelo entre ${r.edgeMin} y
-      ${r.edgeMax} puntos por encima del mercado. <b>REVISAR</b>: diferencia &gt; ${r.edgeMax}
+      margen de Bet365 (fútbol)${r.nbaBook ? ` y ${r.nbaBook} (NBA)` : ""}. <b>VALOR</b>: EV &gt; ${r.evMin}, el modelo entre ${r.edgeMin} y
+      ${r.edgeMax} puntos por encima del mercado${r.minProb ? ` y una probabilidad de acierto de al menos el ${r.minProb}. <b>POCO PROBABLE</b>: la cuota es buena, pero no llega a esa probabilidad` : ""}. <b>REVISAR</b>: diferencia &gt; ${r.edgeMax}
       puntos, o modelo &gt; ${r.reviewModel} con mercado &lt; ${r.reviewMarket}.
       <b>Stake</b>: 1/4 de Kelly con tope del ${r.cap} del bankroll. No es asesoramiento de apuestas: en el
       backtest estas señales no han ganado dinero (ver el historial más abajo).`,
@@ -396,12 +397,12 @@ export const I18N = {
         mucha más información. El objetivo es acercarse, no superarla.`,
       p.fav
         ? `El <b>ROI</b> apuesta 1 unidad al favorito de Bet365 cuando el modelo le da más de ${p.threshold} puntos
-          por encima de la casa. La regla se eligió con 2023-24 y 2024-25 y en las temporadas siguientes perdía un
-          poco: esas diferencias suelen ser errores del modelo, no oportunidades.`
+          por encima de la casa${p.min ? ` y al menos un ${p.min} de probabilidad` : ""}. La regla se eligió con 2023-24 y 2024-25. En las marcadas el
+          modelo suele pasarse de optimista, y un ROI de unos pocos puntos con esta muestra es azar.`
         : `El <b>ROI</b> apuesta 1 unidad a cada resultado en el que el modelo supera a Bet365 en más de
           ${p.threshold} puntos. Es negativo: esas diferencias suelen ser errores del modelo.`,
       `Parámetros: ${p.type}, decaimiento ξ = ${p.xi}/día, ventana de ${p.window} días${p.shots
-        ? `, tiros a puerta con un peso del ${p.shots} % y confianza en los favoritos ×${p.sharpen}` : ""}.
+        ? `, tiros a puerta con un peso del ${p.shots} % y confianza en los favoritos ×${p.sharpen}` : ""}${p.style ? ", más el juego ofensivo de cada equipo" : ""}.
         Se eligieron con las temporadas 2023-24 y 2024-25 de este mismo backtest, así que en ellas las cifras
         son algo optimistas.`,
     ],
@@ -488,8 +489,8 @@ export const I18N = {
     "today.title": "Lo que se juega",
     "today.days7": "7 días",
     "today.hours": (h) => `${h} horas`,
-    "today.badgeTitle": "El modelo se separa de la casa sin margen",
-    "today.badge": (v, side) => `Modelo ${v} en ${side}`,
+    "today.badgeTitle": "Probabilidad según el modelo y, entre paréntesis, cuánto supera a la casa sin margen",
+    "today.badge": (v, side, p) => `Valor en ${side}: ${p} (${v})`,
     "today.wins": (team) => `gana ${team}`,
     "today.over": (side, line) => `${side} ${line}`,
     "today.injTitle": (home, h, away, a) => `${home}: ${h.out} bajas, ${h.doubt} en duda · ${away}: ${a.out} bajas, ${a.doubt} en duda`,
@@ -514,9 +515,9 @@ export const I18N = {
     "today.highlights": "Destacados",
     "legend.house": "* Casa sin margen",
     "today.note": `<b>Destacados</b>: la <a href="#vm">matriz de valor</a> marca VALOR o REVISAR, o en fútbol
-      un equipo tiene 3 o más bajas. La etiqueta amarilla «Modelo +x pp» indica que el modelo se separa de la casa más
-      del umbral. Recuerda que en el backtest esas diferencias casi siempre son
-      errores del modelo, no oportunidades (ver <a href="#perf">Rendimiento</a>). <b>Forma</b>: últimos partidos de
+      un equipo tiene 3 o más bajas. La etiqueta amarilla «Valor en…» da la probabilidad del modelo
+      y, entre paréntesis, cuánto supera a la casa: solo sale si la cuota es buena y además es probable acertar.
+      En el backtest eso sube los aciertos, pero no demuestra que se gane dinero (ver <a href="#perf">Rendimiento</a>). <b>Forma</b>: últimos partidos de
       cada equipo, el más reciente a la izquierda.`,
     "filter.search": "Buscar equipo",
     "filter.sort": "Ordenar:",
@@ -646,7 +647,7 @@ export const I18N = {
     "style.allows": "Permite",
     "style.axisDef": "← Defensivo",
     "style.axisAtt": "Ofensivo →",
-    "style.note": (nba) => `Se mide por ${nba ? "tiros de campo y canastas, no por puntos" : "remates, tiros a puerta y córners, no por goles"}. «Ataca» y «Permite» comparan lo que genera cada equipo y lo que deja generar con la media de la liga, teniendo en cuenta a sus rivales. Las demás columnas son la media por partido de esta temporada, a favor / en contra. «Concede mucho» y «Ataca poco» son los que están a un lado por su punto débil. «Domina» y «Le dominan», los que atacan mucho más o mucho menos de lo que les atacan. Es informativo: no cambia los pronósticos.${nba ? ` Datos: <a href="https://github.com/sportsdataverse/hoopR-nba-data" rel="noopener">hoopR</a> (ESPN), CC BY 4.0.` : ""}`,
+    "style.note": (nba) => `Se mide por ${nba ? "tiros de campo y canastas, no por puntos" : "remates, tiros a puerta y córners, no por goles"}. «Ataca» y «Permite» comparan lo que genera cada equipo y lo que deja generar con la media de la liga, teniendo en cuenta a sus rivales. Las demás columnas son la media por partido de esta temporada, a favor / en contra. «Concede mucho» y «Ataca poco» son los que están a un lado por su punto débil. «Domina» y «Le dominan», los que atacan mucho más o mucho menos de lo que les atacan. ${nba ? "Es informativo: no cambia los pronósticos." : "La diferencia entre lo que ataca y lo que le atacan a cada equipo cuenta en el 1X2; que el partido sea abierto o cerrado es informativo."}${nba ? ` Datos: <a href="https://github.com/sportsdataverse/hoopR-nba-data" rel="noopener">hoopR</a> (ESPN), CC BY 4.0.` : ""}`,
     "style.noteHistory": (o, no, c, nc, nba) => `En las temporadas del backtest, los partidos abiertos tuvieron de media ${o} (${no} partidos) y los cerrados, ${c} (${nc})${nba ? "" : ", sumando todas las ligas"}.`,
     "compare.title": "Comparar dos equipos",
     "compare.comp": "Competición:",
@@ -725,8 +726,8 @@ export const I18N = {
     "nfl.reference": `La referencia es la <b>línea del mercado</b> sin margen que publica nflverse junto a los resultados.
       No indica de qué casa es, así que no es Bet365 ni Pinnacle.`,
     "nfl.note": (p) => `Se marcan los partidos en los que el modelo da a un equipo más de ${p.threshold} puntos por encima del
-      mercado. Lo normal es que la diferencia sea un error del modelo: solo ve resultados y quién juega de
-      quarterback, no las demás lesiones ni el tiempo; en el backtest, apostar a esos partidos pierde dinero
+      mercado${p.min ? ` y al menos un ${p.min} de probabilidad de ganar` : ""}. Lo normal es que la diferencia sea un error del modelo: solo ve resultados y quién juega de
+      quarterback, no las demás lesiones ni el tiempo; en el backtest esa ventaja no está demostrada
       (<a href="#perf">Rendimiento</a>). El Elo suma ${p.homeAdv} puntos al local (0 en campo neutral) y ${p.bye} al
       equipo que llega de su semana libre si el rival no, y resta ${p.qb} (unos ${p.qbPoints} puntos de marcador) al que juega
       con un quarterback suplente. Las bajas son de ESPN y solo incluyen a jugadores habituales. El <b>total</b> de puntos sale de un modelo de ataque y defensa por
@@ -736,8 +737,8 @@ export const I18N = {
     "perf.nflTitle": "Rendimiento del modelo NFL",
     "perf.nflIntro": (n, ties) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados
       anteriores. ${n} partidos evaluados, todos con cuotas; los ${ties} empates no cuentan.`,
-    "perf.nflText": (thr) => `El mercado de referencia es el de cierre (la última línea antes del partido), el más difícil de
-      igualar. ROI: apuesta de 1 unidad a esas cuotas cuando el modelo da más de ${thr} puntos por encima del mercado.`,
+    "perf.nflText": (thr, min) => `El mercado de referencia es el de cierre (la última línea antes del partido), el más difícil de
+      igualar. ROI: apuesta de 1 unidad a esas cuotas cuando el modelo da más de ${thr} puntos por encima del mercado${min ? ` y al menos un ${min} de probabilidad` : ""}.`,
     "perf.nflSpread": "Error medio de la diferencia (puntos)",
     "perf.llMarket": "Log loss mercado",
     "perf.nflHowItems": (p) => [
@@ -810,13 +811,13 @@ export const I18N = {
     "seasonsRange": (a, b) => `Seasons ${a} to ${b} (the last one in progress).`,
     "oddsSince": (date) => `since ${date}`,
     "oddsFromNow": "from now on",
-    "unitBets": (n, profit) => `${n} bets of 1 unit · ${profit} u.`,
+    "unitBets": (n, profit, hits) => `${n} bets of 1 unit · ${hits ? `${hits} hit rate · ` : ""}${profit} u.`,
     "lowerBetter": "(lower is better)",
     "random": "random",
 
     // ---------------------------------------------------------------- football: cards
     "card.badgeTitle": (v) => `The model gives ${v} more than margin-free Bet365`,
-    "card.badge": (o, v) => `Gap on ${o}: ${v}`,
+    "card.badge": (o, v, p) => `Value on ${o}: ${p} (${v})`,
     "card.diff": "Model − Bet365:",
     "card.noOdds": "No Bet365 odds for this match.",
     "card.xg": "Exp. goals",
@@ -870,11 +871,12 @@ export const I18N = {
     "league.noMatches": `No upcoming matches published yet. football-data.co.uk publishes each matchday
       a few days in advance; the site updates automatically.`,
     "legend.bet365": "* Bet365 without margin",
-    "league.flagged": (thr, fav) => fav
-      ? `Matches are flagged when the model gives the Bet365 favourite more than ${thr} points above the
-        bookmaker. It is the rule that lost least in the test seasons of the backtest: flagging any outcome more
-        than 5 points above lost much more, especially on the underdogs. Even so, no rule has clearly made
-        money: the bookmaker is almost always right (see <a href="#perf">Performance</a>).`
+    "league.flagged": (thr, fav, min, usesStyle, hasInjuries) => fav
+      ? `<b>Value</b>: the model gives the Bet365 favourite more than ${thr} points above the bookmaker${min
+          ? ` and also a probability of at least ${min}: a good price is not enough` : ""}.
+        ${usesStyle ? `That probability already counts both teams' attacking play (shots, shots on target and corners,
+        for and against)${hasInjuries ? " and the absences" : ""}. The referee does not count: no effect on goals has been found.` : ""}
+        No rule has clearly made money in the backtest (see <a href="#perf">Performance</a>).`
       : `Matches are flagged when the model gives an outcome more than
         ${thr} points above Bet365. In the backtest, betting on those gaps has lost money:
         the bookmaker is almost always right (see <a href="#perf">Performance</a>).`,
@@ -910,7 +912,7 @@ export const I18N = {
     // ---------------------------------------------------------------- NBA
     "nba.barLabel": (h, a) => `Home ${h}, away ${a}`,
     "nba.badgeTitle": (v) => `The model gives ${v} more than margin-free Pinnacle`,
-    "nba.badge": (side, v) => `Gap ${side}: ${v}`,
+    "nba.badge": (side, v, p) => `Value on ${side}: ${p} (${v})`,
     "nba.diff": (model) => `${model} − Pinnacle:`,
     "nba.odds": (h, a) => `(odds ${h} / ${a})`,
     "nba.noOdds": "No Pinnacle odds for this game yet.",
@@ -960,8 +962,8 @@ export const I18N = {
       The Odds API. There are no free historical odds, so the comparison with Pinnacle only covers games with
       odds saved ${since}.`,
     "legend.pinnacle": "* Pinnacle without margin",
-    "nba.flagged": (thr, b2b) => `Games are flagged when the model gives a team more than
-      ${thr} points above Pinnacle. Pinnacle is one of the sharpest bookmakers: the gap is
+    "nba.flagged": (thr, b2b, min) => `<b>Value</b>: the model gives a team more than
+      ${thr} points above Pinnacle${min ? ` and at least a ${min} chance of winning` : ""}. Pinnacle is one of the sharpest bookmakers: the gap is
       usually a model error (injuries, rest, rotation), not an opportunity.
       Games that the <a href="#vm">value matrix</a> marks as VALUE or REVIEW are highlighted too.
       <b>Exp. margin</b>: points by which the favourite is expected to win. <b>Back-to-back</b>: a team that played
@@ -971,7 +973,7 @@ export const I18N = {
     "nba.injuriesFailed": "Absences could not be downloaded in this update.",
 
     // ---------------------------------------------------------------- value matrix
-    "status": { "VALOR": "VALUE", "REVISAR": "REVIEW", "SIN VALOR": "NO VALUE", "SIN DATOS": "NO DATA", "SIN CUOTA": "NO ODDS" },
+    "status": { "VALOR": "VALUE", "REVISAR": "REVIEW", "SIN VALOR": "NO VALUE", "POCO PROBABLE": "UNLIKELY", "SIN DATOS": "NO DATA", "SIN CUOTA": "NO ODDS" },
     "vm.side": { over: "Over", under: "Under" },
     "vm.overUnder": "Over/under",
     "vm.over": "over",
@@ -1012,16 +1014,16 @@ export const I18N = {
     "vm.historyEmpty": "No track record computed yet.",
     "vm.historyBacktest": (range) => `Track record (backtest ${range})`,
     "vm.range": (a, b) => `${a} to ${b}`,
-    "vm.historyText1": (lossValue, review) => `Every football backtest match with over/under 2.5 odds has been
+    "vm.historyText1": (v, u, review) => `Every football backtest match with over/under 2.5 odds has been
       classified with the same rules as the table, with predictions made only with data from before each matchday
-      and betting 1 unit on the chosen side. No group makes a reliable profit: VALUE picks lose ${lossValue}
-      per bet, practically the same as NO VALUE ones, i.e. roughly the bookmaker's margin.
+      and betting 1 unit on the chosen side. VALUE picks hit ${v.hits} (ROI ${v.roi})${u ? ` and UNLIKELY ones ${u.hits} (ROI ${u.roi})` : ""}.
+      Requiring a high probability raises the hit rate but does not prove a profit: with this sample, a ROI of a few points is chance.
       ${review != null ? `REVIEW picks come out positive, but there are only ${review} of them: with that sample the result
       is compatible with chance and should not be read into.` : ""}`,
     "vm.historyText2": (llModel, llB365, roi, bets) => `In the backtest the model is somewhat behind Bet365 on over/under 2.5 (log loss
       ${llModel} against ${llB365}; lower is better), and 1X2 "value bets" gave an ROI of
-      ${roi}${bets != null ? ` over ${bets} bets` : ""}. When the model sees "value" it almost always means the model
-      is wrong, not the bookmaker.`,
+      ${roi}${bets != null ? ` over ${bets} bets` : ""}. When the model is far from the bookmaker,
+      it is almost always the model that is wrong.`,
     "vm.cornersTitle": "Does the corners projection work?",
     "vm.th.league": "League",
     "vm.th.llNB": "Log loss NB",
@@ -1052,8 +1054,8 @@ export const I18N = {
     "vm.goalsTitle": (name, line) => `${name} · over/under ${line} goals`,
     "vm.cornersSub": (name) => `${name} · corners (no odds)`,
     "vm.intro": (r) => `Matrix computed automatically and deterministically from the models and the margin-free
-      odds of Bet365 (football)${r.nbaBook ? ` and ${r.nbaBook} (NBA)` : ""}. <b>VALUE</b>: EV &gt; ${r.evMin} and the model between
-      ${r.edgeMin} and ${r.edgeMax} points above the market. <b>REVIEW</b>: gap &gt; ${r.edgeMax}
+      odds of Bet365 (football)${r.nbaBook ? ` and ${r.nbaBook} (NBA)` : ""}. <b>VALUE</b>: EV &gt; ${r.evMin}, the model between
+      ${r.edgeMin} and ${r.edgeMax} points above the market${r.minProb ? ` and a probability of at least ${r.minProb}. <b>UNLIKELY</b>: the price is good but the probability falls short of that` : ""}. <b>REVIEW</b>: gap &gt; ${r.edgeMax}
       points, or model &gt; ${r.reviewModel} with market &lt; ${r.reviewMarket}.
       <b>Stake</b>: quarter Kelly capped at ${r.cap} of the bankroll. This is not betting advice: in the
       backtest these signals have not made money (see the track record below).`,
@@ -1137,12 +1139,12 @@ export const I18N = {
         much more information. The goal is to get close, not to beat it.`,
       p.fav
         ? `The <b>ROI</b> bets 1 unit on the Bet365 favourite when the model gives it more than ${p.threshold}
-          points above the bookmaker. The rule was chosen with 2023-24 and 2024-25 and lost a little in the
-          following seasons: those gaps are usually model errors, not opportunities.`
+          points above the bookmaker${p.min ? ` and at least a ${p.min} probability` : ""}. The rule was chosen with 2023-24 and 2024-25. On flagged matches the
+          model tends to be too optimistic, and with this sample a ROI of a few points is chance.`
         : `The <b>ROI</b> bets 1 unit on every outcome where the model beats Bet365 by more than
           ${p.threshold} points. It is negative: those gaps are usually model errors.`,
       `Parameters: ${p.type}, decay ξ = ${p.xi}/day, ${p.window}-day window${p.shots
-        ? `, shots on target weighted at ${p.shots}% and confidence in favourites ×${p.sharpen}` : ""}.
+        ? `, shots on target weighted at ${p.shots}% and confidence in favourites ×${p.sharpen}` : ""}${p.style ? ", plus each team's attacking play" : ""}.
         They were chosen with the 2023-24 and 2024-25 seasons of this same backtest, so the figures for those
         seasons are somewhat optimistic.`,
     ],
@@ -1228,8 +1230,8 @@ export const I18N = {
     "today.title": "What's on",
     "today.days7": "7 days",
     "today.hours": (h) => `${h} hours`,
-    "today.badgeTitle": "The model departs from the margin-free bookmaker",
-    "today.badge": (v, side) => `Model ${v} on ${side}`,
+    "today.badgeTitle": "Model probability and, in brackets, how far it is above the margin-free bookmaker",
+    "today.badge": (v, side, p) => `Value on ${side}: ${p} (${v})`,
     "today.wins": (team) => `${team} to win`,
     "today.over": (side, line) => `${side} ${line}`,
     "today.injTitle": (home, h, away, a) => `${home}: ${h.out} out, ${h.doubt} doubtful · ${away}: ${a.out} out, ${a.doubt} doubtful`,
@@ -1254,9 +1256,9 @@ export const I18N = {
     "today.highlights": "Highlights",
     "legend.house": "* Bookmaker without margin",
     "today.note": `<b>Highlights</b>: the <a href="#vm">value matrix</a> flags VALUE or REVIEW, or in football
-      a team has 3 or more players out. The yellow «Model +x pp» tag means the model departs from the bookmaker by
-      more than the threshold. Remember that in the backtest those gaps are almost always
-      model errors, not opportunities (see <a href="#perf">Performance</a>). <b>Form</b>: each team's latest
+      a team has 3 or more players out. The yellow «Value on…» tag gives the model probability and, in
+      brackets, how far it is above the bookmaker: it only shows when the price is good and the pick is likely.
+      In the backtest that raises the hit rate but does not prove a profit (see <a href="#perf">Performance</a>). <b>Form</b>: each team's latest
       matches, most recent on the left.`,
     "filter.search": "Search team",
     "filter.sort": "Sort:",
@@ -1385,7 +1387,7 @@ export const I18N = {
     "style.allows": "Allows",
     "style.axisDef": "← Defensive",
     "style.axisAtt": "Attacking →",
-    "style.note": (nba) => `Measured by ${nba ? "field goal attempts and made baskets, not points" : "shots, shots on target and corners, not goals"}. “Attacks” and “Allows” compare what each team creates and gives up with the league average, allowing for its opponents. The other columns are this season's average per game, for / against. “Allows a lot” and “Attacks little” are teams on one side because of their weak point. “Dominates” and “Gets dominated” attack far more or far less than they are attacked. For information only: it does not change the predictions.${nba ? ` Data: <a href="https://github.com/sportsdataverse/hoopR-nba-data" rel="noopener">hoopR</a> (ESPN), CC BY 4.0.` : ""}`,
+    "style.note": (nba) => `Measured by ${nba ? "field goal attempts and made baskets, not points" : "shots, shots on target and corners, not goals"}. “Attacks” and “Allows” compare what each team creates and gives up with the league average, allowing for its opponents. The other columns are this season's average per game, for / against. “Allows a lot” and “Attacks little” are teams on one side because of their weak point. “Dominates” and “Gets dominated” attack far more or far less than they are attacked. ${nba ? "For information only: it does not change the predictions." : "The gap between how much each team attacks and is attacked counts in the 1X2; whether a game is open or tight is for information only."}${nba ? ` Data: <a href="https://github.com/sportsdataverse/hoopR-nba-data" rel="noopener">hoopR</a> (ESPN), CC BY 4.0.` : ""}`,
     "style.noteHistory": (o, no, c, nc, nba) => `In the backtest seasons, open games averaged ${o} (${no} games) and tight ones ${c} (${nc})${nba ? "" : ", all leagues combined"}.`,
     "compare.title": "Compare two teams",
     "compare.comp": "Competition:",
@@ -1463,9 +1465,9 @@ export const I18N = {
     "nfl.spreadMarket": "Market margin",
     "nfl.reference": `The reference is the margin-free <b>market line</b> that nflverse publishes with the results.
       It does not say which bookmaker it comes from, so it is neither Bet365 nor Pinnacle.`,
-    "nfl.note": (p) => `Games are flagged when the model gives a team more than ${p.threshold} points above the market. The gap
+    "nfl.note": (p) => `Games are flagged when the model gives a team more than ${p.threshold} points above the market${p.min ? ` and at least a ${p.min} chance of winning` : ""}. The gap
       is usually a model error: it only sees results and who plays quarterback, not the other injuries or
-      the weather; in the backtest, betting on those games loses money
+      the weather; in the backtest that edge is not proven
       (<a href="#perf">Performance</a>). Elo adds ${p.homeAdv} points to the home team (0 at a neutral site) and ${p.bye} to a
       team coming off its bye if the opponent is not, and takes ${p.qb} (about ${p.qbPoints} points on the scoreboard) off a team
       playing a backup quarterback. Absences come from ESPN and only include regular players. The <b>total</b> comes from an attack and defence model per
@@ -1475,8 +1477,8 @@ export const I18N = {
     "perf.nflTitle": "NFL model performance",
     "perf.nflIntro": (n, ties) => `Elo is updated game by game, so each prediction only uses earlier results.
       ${n} games evaluated, all with odds; the ${ties} ties do not count.`,
-    "perf.nflText": (thr) => `The reference is the closing market (the last line before the game), the hardest one to match.
-      ROI: 1-unit bets at those odds when the model is more than ${thr} points above the market.`,
+    "perf.nflText": (thr, min) => `The reference is the closing market (the last line before the game), the hardest one to match.
+      ROI: 1-unit bets at those odds when the model is more than ${thr} points above the market${min ? ` with at least a ${min} probability` : ""}.`,
     "perf.nflSpread": "Mean margin error (points)",
     "perf.llMarket": "Market log loss",
     "perf.nflHowItems": (p) => [

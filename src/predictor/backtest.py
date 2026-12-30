@@ -132,17 +132,18 @@ def calibration(probs: np.ndarray, outcomes: np.ndarray, bins: int = 10) -> list
 
 def flat_stake_roi(model_p: np.ndarray, fair_p: np.ndarray, odds: np.ndarray,
                    outcomes: np.ndarray, threshold: float,
-                   market_favorite_only: bool = False) -> dict[str, float]:
+                   market_favorite_only: bool = False, min_prob: float = 0.0) -> dict[str, float]:
     """Apuesta plana de 1 unidad a cada resultado marcado como «valor» (ver ``odds.value_mask``)."""
-    bets = value_mask(model_p, fair_p, threshold, market_favorite_only)
+    bets = value_mask(model_p, fair_p, threshold, market_favorite_only, min_prob)
     profit = np.where(outcomes == 1, odds - 1.0, -1.0)
     n = int(bets.sum())
     total = float(profit[bets].sum())
-    return {"bets": n, "profit": total, "roi": total / n if n else float("nan")}
+    hits = int((bets & (outcomes == 1)).sum())
+    return {"bets": n, "hits": hits, "hit_rate": hits / n if n else float("nan"), "profit": total, "roi": total / n if n else float("nan")}
 
 
 def evaluate(preds: pd.DataFrame, *, value_threshold: float = 0.05, market_favorite_only: bool = False,
-             margin_method: str = "proportional", bins: int = 10) -> dict[str, Any]:
+             min_prob: float = 0.0, margin_method: str = "proportional", bins: int = 10) -> dict[str, Any]:
     """Métricas del modelo y de Bet365 (apertura y cierre) sobre los mismos partidos."""
     open_odds = preds[["b365_home", "b365_draw", "b365_away"]].to_numpy(float)
     close_odds = preds[["b365c_home", "b365c_draw", "b365c_away"]].to_numpy(float)
@@ -170,7 +171,7 @@ def evaluate(preds: pd.DataFrame, *, value_threshold: float = 0.05, market_favor
                   "log_loss_over25": ou_ll(df["p_over25"].to_numpy()),
                   "calibration": calibration(model, outcomes, bins),
                   "roi_value_bets": flat_stake_roi(model, fo, open_odds[ok], outcomes, value_threshold,
-                                                   market_favorite_only)},
+                                                   market_favorite_only, min_prob)},
         "bet365_open": {"log_loss": log_loss(fo, outcomes), "brier": brier(fo, outcomes),
                         "log_loss_over25": ou_ll(fair_ou[:, 0]),
                         "calibration": calibration(fo, outcomes, bins)},

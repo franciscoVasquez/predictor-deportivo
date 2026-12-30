@@ -105,7 +105,7 @@ def elo_extra(games: pd.DataFrame, home_adv: float, bye_bonus: float, bye_days: 
     return extra.to_numpy(float)
 
 
-def predict_all(games: pd.DataFrame, models: NflModels, *, threshold: float, margin_method: str,
+def predict_all(games: pd.DataFrame, models: NflModels, *, threshold: float, margin_method: str, min_prob: float = 0.0,
                 qb_out: Iterable[tuple[str, str]] = ()) -> pd.DataFrame:
     """Predicción previa a cada partido (el Elo y el modelo de puntos solo ven resultados anteriores),
     con las probabilidades del mercado sin margen y el valor."""
@@ -115,7 +115,7 @@ def predict_all(games: pd.DataFrame, models: NflModels, *, threshold: float, mar
     preds = models.win.combine(models.points.run(elo.run(g)))
     for odds, fair in FAIR.items():
         preds[list(fair)] = fair_probs(preds[list(odds)].to_numpy(float), margin_method)
-    return add_value(add_spreads(add_totals(add_spread_sd(preds, models.spread))), threshold)
+    return add_value(add_spreads(add_totals(add_spread_sd(preds, models.spread))), threshold, min_prob)
 
 
 def split_upcoming(preds: pd.DataFrame, now: pd.Timestamp, days_ahead: int,
@@ -178,13 +178,14 @@ def add_qb_impact(relevant: Mapping[str, list[dict[str, Any]]], injuries: Mappin
 
 
 def evaluate_nfl(preds: pd.DataFrame, seasons: Iterable[int], *, bins: int, threshold: float,
-                 early_games: int) -> dict[str, Any]:
+                 early_games: int, min_prob: float = 0.0) -> dict[str, Any]:
     """Métricas de victoria, puntos y hándicap del modelo y del mercado en ``seasons`` (sin empates en las
     de victoria)."""
     seasons = list(seasons)
     tie = preds["final"] & (preds["home_score"] == preds["away_score"])
     decided = preds[~tie]
-    res = _rename(evaluate_nba(decided, seasons, bins=bins, value_threshold=threshold, early_games=early_games))
+    res = _rename(evaluate_nba(decided, seasons, bins=bins, value_threshold=threshold, early_games=early_games,
+                               min_prob=min_prob))
     res["ties"] = int((tie & preds["season"].isin(seasons)).sum())
     for row in res["by_season"]:
         s = decided[decided["final"] & (decided["season"] == row["season"]) & decided["fair_home"].notna()]
@@ -266,7 +267,7 @@ def model_info(cfg: Mapping[str, Any], models: NflModels, threshold: float, marg
             "qb_penalty": models.qb_penalty,
             "points": {"time_decay_xi": p.time_decay_xi, "ridge": p.ridge, "window_days": p.window_days},
             "win": {"elo_weight": models.win.elo_weight, "prob_scale": models.win.prob_scale},
-            "value_threshold": threshold, "margin_method": margin_method, "first_season": cfg["nfl"]["first_season"]}
+            "value_threshold": threshold, "min_prob": float(cfg["odds"]["min_prob"]), "margin_method": margin_method, "first_season": cfg["nfl"]["first_season"]}
 
 
 def nfl_payload(info: Mapping[str, Any], upcoming: pd.DataFrame, recent: pd.DataFrame, now: datetime,

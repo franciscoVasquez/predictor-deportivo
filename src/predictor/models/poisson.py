@@ -16,6 +16,11 @@ sigue usando los goles reales.
 Con ``sharpen`` ≠ 1 la diferencia entre los goles esperados de los dos equipos se estira (> 1) o
 se encoge (< 1) en escala log, conservando su media geométrica: es la recalibración de la confianza
 del modelo (con la penalización hacia el prior, el modelo infravaloraba a los favoritos claros).
+
+Con ``style_weight`` > 0 cuenta también el juego ofensivo: ``dominance`` de cada equipo es lo que ataca menos lo
+que le atacan (remates, tiros a puerta y córners frente a la media de la liga, descontando a los rivales;
+``style.fit_volume``). La ventaja de un equipo sobre otro pasa a ser ``style_scale`` · (la de goles) +
+``style_weight`` · (diferencia de dominio), en escala log; el total de goles esperados no cambia.
 """
 
 from __future__ import annotations
@@ -27,6 +32,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 from scipy.stats import poisson
+
+from predictor.style import StyleSettings, fit_volume
 
 Prior = tuple[float, float]  # (ataque, defensa)
 
@@ -48,6 +55,10 @@ class PoissonModel:
     max_goals: int = 10
     shots_weight: float = 0.0   # peso de los tiros a puerta en el objetivo (0 = solo goles)
     sharpen: float = 1.0        # factor sobre log(λ_local / λ_visitante) al predecir
+    style: StyleSettings | None = None  # cómo se mide el volumen de ataque
+    style_weight: float = 0.0   # peso de la diferencia de dominio (0 = no se usa)
+    style_scale: float = 1.0    # parte de la ventaja por goles que se conserva al usar el dominio
+    dominance: dict[str, float] = field(default_factory=dict)
     conversion: float = float("nan")  # goles por tiro a puerta en el entrenamiento
     mu: float = 0.0
     home_adv: float = 0.0
@@ -98,7 +109,17 @@ class PoissonModel:
         self.defense = dict(zip(names, x[2 + n:2 + 2 * n].tolist()))
         self._set_extra(x[2 + 2 * n:])
         self.priors = priors
+        self.dominance = self._fit_dominance(matches, names)
         return self
+
+    def _fit_dominance(self, matches: pd.DataFrame, teams: Sequence[str]) -> dict[str, float]:
+        """Ataque − concedido de cada equipo con los partidos del entrenamiento; vacío si no se usa o faltan datos."""
+        if self.style is None or self.style_weight <= 0 or matches.empty:
+            return {}
+        if not {f"{side}_{x}" for side in ("home", "away") for x in self.style.stats} <= set(matches.columns):
+            return {}
+        volume = fit_volume(matches, matches["date"].max() + pd.Timedelta(days=1), teams, self.style)
+        return {t: attack - conceded for t, (attack, conceded) in (volume or {}).items()}
 
     def _targets(self, matches: pd.DataFrame, yh: np.ndarray, ya: np.ndarray,
                  w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -179,7 +200,16 @@ class PoissonModel:
         if self.sharpen != 1.0:
             mid, half = (log_lh + log_la) / 2, self.sharpen * (log_lh - log_la) / 2
             log_lh, log_la = mid + half, mid - half
-        return float(np.exp(log_lh)), float(np.exp(log_la))
+        lh, la = float(np.exp(log_lh)), float(np.exp(log_la))
+        return self._apply_dominance(home, away, lh, la) if self.dominance else (lh, la)
+
+    def _apply_dominance(self, home: str, away: str, lh: float, la: float) -> tuple[float, float]:
+        """Reparte los mismos goles esperados según la ventaja por goles y la diferencia de dominio."""
+        base = self.sharpen * self.home_adv     # la ventaja de campo no se encoge
+        gap = self.dominance.get(home, 0.0) - self.dominance.get(away, 0.0)
+        ratio = np.exp(base + self.style_scale * (np.log(lh / la) - base) + self.style_weight * gap)
+        total = lh + la
+        return float(total * ratio / (1 + ratio)), float(total / (1 + ratio))
 
     def score_matrix(self, home: str, away: str) -> np.ndarray:
         """Matriz P[i, j] = P(local marca i, visitante marca j), i, j ∈ 0..max_goals."""

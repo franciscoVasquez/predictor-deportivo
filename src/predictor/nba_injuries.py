@@ -109,7 +109,7 @@ def team_impacts(injuries: Mapping[str, list[dict[str, Any]]], players: pd.DataF
 
 
 def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, Any]], model: EloModel | WinModel,
-                   threshold: float, total_factor: float = 0.5) -> pd.DataFrame:
+                   threshold: float, total_factor: float = 0.5, min_prob: float = 0.0) -> pd.DataFrame:
     """Recalcula probabilidad, diferencia esperada, puntos totales y valor de los próximos partidos.
 
     Conserva la predicción del Elo solo en ``p_home_elo`` / ``elo_diff_raw`` y el total sin
@@ -130,7 +130,7 @@ def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, An
         out["total_pred"] = out["total_raw"] - total_factor * (out["injury_home"] + out["injury_away"])
         out = add_totals(out)
     out = add_spreads(out)  # la diferencia esperada ha cambiado: P(cubre el hándicap) también
-    return add_value(out, threshold) if "fair_home" in out else out
+    return add_value(out, threshold, min_prob) if "fair_home" in out else out
 
 
 def market_gap(df: pd.DataFrame) -> dict[str, Any] | None:

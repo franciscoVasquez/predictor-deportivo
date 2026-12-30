@@ -77,12 +77,13 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 
 ### Estilo de los equipos (`style.py` → `styles.json`)
 - Ofensivo o defensivo por volumen de ataque, no por goles: remates, tiros a puerta y córners en fútbol; tiros de campo y
-  canastas en la NBA (CSV diario de hoopR, `data/nba_boxscores.py`, sin clave). **Solo informativo**:
-  no entra en ningún pronóstico. Umbrales en `config.yaml` → `style`; la web lo pinta en `js/style.js`.
+  canastas en la NBA (CSV diario de hoopR, `data/nba_boxscores.py`, sin clave). El dominio (ataque − concedido) **entra en el 1X2 del
+  fútbol** (`model.style_weight`); en los goles y en la NBA es solo informativo. Umbrales en `config.yaml` → `style`; la web lo pinta en `js/style.js`.
 
 ### Probabilidades de la casa
 - Probabilidad implícita = 1 / cuota; **eliminar el margen** (normalización proporcional como mínimo; opcionalmente el método de Shin).
-- "Valor" = P_modelo − P_casa_sin_margen. Marcar partidos con diferencia > umbral configurable (p. ej. 5 pp).
+- "Valor" = P_modelo − P_casa_sin_margen. Marcar partidos con diferencia > umbral configurable (p. ej. 5 pp) **y**
+  P_modelo ≥ `odds.min_prob` (65 %): buena cuota y acierto probable, en todos los deportes y en la matriz.
 
 ---
 

@@ -119,3 +119,23 @@ def test_sharpen_stretches_goal_ratio_keeping_geometric_mean() -> None:
     assert sh * sa == pytest.approx(lh * la)
     assert np.log(sh / sa) == pytest.approx(1.5 * np.log(lh / la))
     assert m.predict("T7", "T0").home > PoissonModel.predict_from_goals(m, lh, la).home
+
+
+def test_attacking_dominance_shifts_the_advantage_but_not_the_total_goals() -> None:
+    from predictor.style import StyleSettings
+
+    df, _, _ = simulate(6)
+    df["date"] = pd.date_range("2026-01-01", periods=len(df), freq="6h")
+    # T0 remata mucho más de lo que le rematan, aunque por goles sea el peor.
+    df["home_shots"] = np.where(df.home == "T0", 20.0, 10.0)
+    df["away_shots"] = np.where(df.away == "T0", 20.0, 10.0)
+    style = StyleSettings(stats=("shots",), shown=("shots",), team=0.06, match=0.1, dominance=0.2, xi=0.0, ridge=1.0)
+    base = PoissonModel().fit(df)
+    m = PoissonModel(style=style, style_weight=1.0, style_scale=1.0).fit(df)
+    assert m.dominance["T0"] == max(m.dominance.values())
+    before, after = base.expected_goals("T0", "T3"), m.expected_goals("T0", "T3")
+    assert after[0] > before[0] and after[1] < before[1]
+    assert sum(after) == pytest.approx(sum(before))
+    # Sin estadísticas de tiros, el modelo se queda solo con los goles.
+    plain = PoissonModel(style=style, style_weight=1.0).fit(df.drop(columns=["home_shots"]))
+    assert plain.dominance == {} and plain.expected_goals("T0", "T3") == pytest.approx(before)

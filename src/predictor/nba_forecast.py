@@ -29,14 +29,16 @@ def nba_today(now: pd.Timestamp) -> pd.Timestamp:
     return ts.tz_convert(NBA_TZ).tz_localize(None).normalize()
 
 
-def add_value(preds: pd.DataFrame, threshold: float) -> pd.DataFrame:
-    """Valor = P_modelo − P_Pinnacle sin margen, y el lado marcado si supera ``threshold``."""
+def add_value(preds: pd.DataFrame, threshold: float, min_prob: float = 0.0) -> pd.DataFrame:
+    """Valor = P_modelo − P_Pinnacle sin margen, y el lado marcado si supera ``threshold``
+    y el modelo le da al menos ``min_prob``."""
     out = preds.copy()
     out["value_home"] = out["p_home"] - out["fair_home"]
     out["value_away"] = out["p_away"] - out["fair_away"]
     best = np.where(out["value_home"] >= out["value_away"], "home", "away")
     best_val = out[["value_home", "value_away"]].max(axis=1)
-    out["flag"] = np.where(best_val > threshold, best, None)
+    p_best = np.where(best == "home", out["p_home"], out["p_away"])
+    out["flag"] = np.where((best_val > threshold) & (p_best >= min_prob), best, None)
     return out
 
 
@@ -101,7 +103,7 @@ def add_spreads(preds: pd.DataFrame) -> pd.DataFrame:
 
 
 def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel, now: pd.Timestamp,
-                *, days_ahead: int, n_recent: int, threshold: float,
+                *, days_ahead: int, n_recent: int, threshold: float, min_prob: float = 0.0,
                 margin_method: str = "proportional", points: PointsModel | None = None,
                 win: WinModel | None = None, spread: SpreadSettings | None = None
                 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -120,7 +122,7 @@ def predict_nba(games: pd.DataFrame, odds_history: pd.DataFrame, model: EloModel
         preds = win.combine(preds)
     preds = add_spread_sd(preds, spread or SpreadSettings())
     preds = add_spreads(add_totals(attach_odds(preds, odds_history, margin_method)))
-    preds = add_value(preds, threshold)
+    preds = add_value(preds, threshold, min_prob)
     today = nba_today(now)
     pending = preds[~preds["final"]]
     upcoming = pending[(pending["date"] >= today)

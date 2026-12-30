@@ -3,8 +3,8 @@
 Todo es determinista y sale de los mismos datos que el resto del proyecto:
 
 - **Goles (más/menos 2.5)**: P(más de 2.5) del Dixon-Coles frente a la probabilidad justa de
-  Bet365 (sin margen). EV = P_modelo × cuota − 1. Estado VALOR / REVISAR / SIN VALOR / SIN DATOS
-  según las reglas de ``config.yaml`` (``value_matrix``) y stake de 1/4 de Kelly con tope.
+  Bet365 (sin margen). EV = P_modelo × cuota − 1. Estado VALOR / POCO PROBABLE / REVISAR / SIN VALOR /
+  SIN DATOS según las reglas de ``config.yaml`` (``value_matrix``) y stake de 1/4 de Kelly con tope.
 - **Proyección multiplicativa** (xG y córners): ataque y defensa de cada equipo respecto a la
   media de la liga, el local con sus partidos en casa y el visitante con los de fuera.
 - **Córners**: total esperado → binomial negativa con dispersión estimada por máxima verosimilitud
@@ -34,7 +34,8 @@ NO_VALUE = "SIN VALOR"
 REVIEW = "REVISAR"
 NO_DATA = "SIN DATOS"
 NO_ODDS = "SIN CUOTA"
-STATUSES = (VALUE, NO_VALUE, REVIEW)
+UNLIKELY = "POCO PROBABLE"      # buena cuota, pero el modelo no llega a la probabilidad mínima
+STATUSES = (VALUE, UNLIKELY, NO_VALUE, REVIEW)
 SIDE_TEXT = {"over": "Más de", "under": "Menos de"}
 
 
@@ -50,11 +51,13 @@ class ValueRules:
     review_market_max: float = 0.65
     kelly_fraction: float = 0.25
     stake_cap: float = 0.02
+    min_prob: float = 0.0          # odds.min_prob: probabilidad mínima para VALOR
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any]) -> "ValueRules":
         v = cfg["value_matrix"]
-        return cls(**{k: float(v[k]) for k in cls.__dataclass_fields__})
+        return cls(**{k: float(v[k]) for k in cls.__dataclass_fields__ if k != "min_prob"},
+                   min_prob=float(cfg["odds"].get("min_prob", 0.0)))
 
 
 def expected_value(p: float, odds: float) -> float:
@@ -77,7 +80,7 @@ def classify(p_model: float, p_fair: float, ev: float, rules: ValueRules) -> str
     if edge > rules.edge_max or (p_model > rules.review_model_min and p_fair < rules.review_market_max):
         return REVIEW
     if ev > rules.ev_min and rules.edge_min <= edge <= rules.edge_max:
-        return VALUE
+        return VALUE if p_model >= rules.min_prob else UNLIKELY
     return NO_VALUE
 
 

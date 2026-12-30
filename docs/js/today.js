@@ -1,12 +1,12 @@
-import { t, LOCALE } from "../i18n.js?v=20";
-import { favFirst, hasFav, star } from "./favorites.js?v=20";
-import { teamLink } from "./team.js?v=20";
-import { calendarBlock } from "./calendar.js?v=20";
-import { bar, formPill } from "./football.js?v=20";
-import { bar2 } from "./nba.js?v=20";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=20";
-import { matchTypeTag } from "./style.js?v=20";
-import { statusBadge } from "./vm.js?v=20";
+import { t, LOCALE } from "../i18n.js?v=21";
+import { favFirst, hasFav, star } from "./favorites.js?v=21";
+import { teamLink } from "./team.js?v=21";
+import { calendarBlock } from "./calendar.js?v=21";
+import { bar, formPill } from "./football.js?v=21";
+import { bar2 } from "./nba.js?v=21";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=21";
+import { matchTypeTag } from "./style.js?v=21";
+import { statusBadge } from "./vm.js?v=21";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -63,7 +63,7 @@ export function vmHot(code, m) {
 export function vmTag(code, m, vm) {
   const what = vm.market === "moneyline" || code === "NBA"
     ? t("today.wins", nick(code, m[vm.pick])) : t("today.over", t("vm.side")[vm.pick].toLowerCase(), LINE25());
-  return `${statusBadge(vm.status)} <span class="small">${esc(what)}</span>`;
+  return `${statusBadge(vm.status)} <span class="small">${esc(what)}${vm.p_model?.[vm.pick] != null ? ` · ${pct(vm.p_model[vm.pick])}` : ""}</span>`;
 }
 
 // Enlace «Detalle»: #<competición>/<fecha>/<local> abre la pestaña en la tarjeta de ese partido (app.js).
@@ -84,7 +84,7 @@ export function todayTags(it) {
   const tags = [];
   if (m.flag) {
     const side = isUS(code) ? nick(code, m[m.flag]) : OUTCOME_LABEL[m.flag];
-    tags.push({ hot: false, html: `<span class="badge" title="${esc(t("today.badgeTitle"))}">${esc(t("today.badge", pp(m.value[m.flag]), side))}</span>` });
+    tags.push({ hot: false, html: `<span class="badge" title="${esc(t("today.badgeTitle"))}">${esc(t("today.badge", pp(m.value[m.flag]), side, pct(m.model[m.flag])))}</span>` });
   }
   if (vm) tags.push({ hot: true, html: vmTag(code, m, vm) });
   if (m.injuries) {

@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=20";
-import { oddsSinceText } from "./nba.js?v=20";
-import { COMP_SHORT, nick } from "./today.js?v=20";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=20";
+import { t, LOCALE } from "../i18n.js?v=21";
+import { oddsSinceText } from "./nba.js?v=21";
+import { COMP_SHORT, nick } from "./today.js?v=21";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=21";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -35,7 +35,7 @@ export function renderPerf() {
       ${kpi(t("perf.ll1x2"), num(m.log_loss), `Bet365 ${num(bo.log_loss)} · ${close} ${num(bc.log_loss)} · ${rnd} ${num(u.log_loss)}`)}
       ${kpi(t("perf.brier1x2"), num(m.brier), `Bet365 ${num(bo.brier)} · ${close} ${num(bc.brier)} · ${rnd} ${num(u.brier)}`)}
       ${kpi(t("perf.llOu", LINE25()), num(m.log_loss_over25), `Bet365 ${num(bo.log_loss_over25)}`)}
-      ${kpi(t("perf.roi"), pct(roi.roi, 1), t("unitBets", roi.bets, num(roi.profit, 1)))}
+      ${kpi(t("perf.roi"), pct(roi.roi, 1), t("unitBets", roi.bets, num(roi.profit, 1), roi.hit_rate != null ? pct(roi.hit_rate) : null))}
     </div>
 
     ${state.perfScope === "E0" ? footballInjuryPerfBlock(scope) : ""}
@@ -57,7 +57,7 @@ export function renderPerf() {
     <ul class="prose">${t("perf.howItems", {
       uniform: num(u.log_loss), threshold: Math.round(s.model.value_threshold * 100), type: esc(s.model.type),
       xi: decSep(String(s.model.time_decay_xi)), window: s.model.train_window_days,
-      fav: s.model.market_favorite_only, shots: s.model.shots_weight ? Math.round(s.model.shots_weight * 100) : 0,
+      fav: s.model.market_favorite_only, min: s.model.min_prob ? pct(s.model.min_prob) : null, style: s.model.style_weight > 0, shots: s.model.shots_weight ? Math.round(s.model.shots_weight * 100) : 0,
       sharpen: decSep(String(s.model.sharpen ?? 1)), margin: s.model.margin_method,
     }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
 
@@ -105,7 +105,7 @@ export function renderPerfNBA(el, n) {
     ? `<div class="kpis">
         ${kpi(t("perf.llWithOdds"), num(vp.model.log_loss), `Pinnacle ${num(vp.pinnacle.log_loss)} · ${t("perf.nGames", vp.games)}`)}
         ${kpi(t("perf.brierWithOdds"), num(vp.model.brier), `Pinnacle ${num(vp.pinnacle.brier)}`)}
-        ${kpi(t("perf.roi"), pct(vp.roi_value_bets.roi, 1), t("unitBets", vp.roi_value_bets.bets, num(vp.roi_value_bets.profit, 1)))}
+        ${kpi(t("perf.roi"), pct(vp.roi_value_bets.roi, 1), t("unitBets", vp.roi_value_bets.bets, num(vp.roi_value_bets.profit, 1), vp.roi_value_bets.hit_rate != null ? pct(vp.roi_value_bets.hit_rate) : null))}
       </div>
       <p class="muted small prose">${t("perf.smallSample")}</p>`
     : `<p class="empty">${t("perf.noPinnacle", oddsSinceText(n.odds_since))}</p>`;
@@ -186,11 +186,11 @@ export function renderPerfNFL(el, n) {
       ${kpi(t("perf.ll"), num(m.log_loss), `${mk} ${num(k.log_loss)} · ${home} ${num(base.log_loss)} · ${t("random")} ${num(coin.log_loss)}`)}
       ${kpi(t("perf.brier"), num(m.brier), `${mk} ${num(k.brier)} · ${home} ${num(base.brier)}`)}
       ${kpi(t("perf.favHits"), pct(m.accuracy, 1), `${mk} ${pct(k.accuracy, 1)} · ${t("perf.alwaysHome")} ${pct(base.accuracy, 1)}`)}
-      ${kpi(t("perf.roi"), pct(roi.roi, 1), t("unitBets", roi.bets, num(roi.profit, 1)))}
+      ${kpi(t("perf.roi"), pct(roi.roi, 1), t("unitBets", roi.bets, num(roi.profit, 1), roi.hit_rate != null ? pct(roi.hit_rate) : null))}
       ${kpi(t("perf.nflSpread"), dec(sp.mae.model, 1), `${mk} ${dec(sp.mae.market, 1)}`)}
       ${kpi(t("perf.ptsMae"), dec(pts.vs_market.mae_model, 1), `${mk} ${dec(pts.vs_market.mae_line, 1)} · ${t("perf.ptsBase")} ${dec(pts.baseline_total.mae, 1)}`)}
     </div>
-    <p class="muted small prose">${t("perf.nflText", Math.round(p.value_threshold * 100))}</p>
+    <p class="muted small prose">${t("perf.nflText", Math.round(p.value_threshold * 100), p.min_prob ? pct(p.min_prob) : null)}</p>
 
     <h2>${t("perf.calibTitle")}</h2>
     <p class="muted small prose">${t("perf.nbaCalibText")}</p>

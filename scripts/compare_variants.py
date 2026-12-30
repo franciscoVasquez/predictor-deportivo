@@ -32,11 +32,12 @@ TEST = ("2526", "2627")
 
 # nombre → cambios sobre los parámetros de config.yaml (None = los de cada liga tal cual)
 VARIANTS: dict[str, dict[str, Any] | None] = {
-    "Poisson simple, sin decaimiento": {"kind": "poisson", "xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0},
-    "Dixon-Coles, sin decaimiento": {"xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0},
-    "Dixon-Coles + decaimiento (ξ 0,002)": {"shots_weight": 0.0, "sharpen": 1.0},
-    "  + tiros a puerta (30 %)": {"sharpen": 1.0},
-    "  + favoritos ×1,25 (sharpen)": {"sharpen": 1.25},
+    "Poisson simple, sin decaimiento": {"kind": "poisson", "xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
+    "Dixon-Coles, sin decaimiento": {"xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
+    "Dixon-Coles + decaimiento (ξ 0,002)": {"shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
+    "  + tiros a puerta (30 %)": {"sharpen": 1.0, "style_weight": 0.0},
+    "  + favoritos ×1,25 (sharpen)": {"sharpen": 1.25, "style_weight": 0.0},
+    "Sin juego ofensivo (con ajustes por liga)": {"style_weight": 0.0},
     "Actual (config.yaml, con ajustes por liga)": None,
 }
 BLEND_GRID = np.round(np.arange(0.0, 1.01, 0.1), 2)
@@ -68,7 +69,8 @@ def metrics(df: pd.DataFrame, probs: np.ndarray, cfg: dict[str, Any]) -> dict[st
     odds = df[["b365_home", "b365_draw", "b365_away"]].to_numpy(float)
     fair = fair_probs(odds, cfg["odds"]["margin_method"])
     y = outcome_matrix(df["result"])
-    mask = value_mask(probs, fair, float(fv["threshold"]), bool(fv["market_favorite_only"]))
+    mask = value_mask(probs, fair, float(fv["threshold"]), bool(fv["market_favorite_only"]),
+                      float(cfg["odds"]["min_prob"]))
     profit = np.where(mask & (y == 1), odds - 1, 0.0).sum() - (mask & (y == 0)).sum()
     return {"ll": log_loss(probs, y), "bets": int(mask.sum()), "roi": profit / mask.sum() if mask.sum() else np.nan}
 

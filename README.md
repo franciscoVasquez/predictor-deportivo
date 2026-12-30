@@ -25,9 +25,19 @@ un aviso y actualiza solo el fútbol.
 El Dixon-Coles del fútbol no se ajusta solo a los goles: el objetivo de la parte de Poisson es un 70 % goles
 y un 30 % tiros a puerta por la conversión media (football-data trae `HST`/`AST`), y al predecir se estira
 un 25 % la diferencia entre los goles esperados de los dos equipos, porque el modelo se quedaba corto con
-los favoritos. Un partido se marca como «valor» si el modelo da al favorito de Bet365 más de 3 puntos que la
-casa sin margen. Los tres parámetros se eligieron con las temporadas 2023-24 y 2024-25 y se midieron en
-2025-26 y 2026-27 (detalle en `config.yaml` → `model` y `odds.football_value`).
+los favoritos. Los tres parámetros se eligieron con las temporadas 2023-24 y 2024-25 y se midieron en
+2025-26 y 2026-27 (detalle en `config.yaml` → `model`).
+
+El 1X2 cuenta también el **juego ofensivo** (`model.style_weight`): lo que ataca cada equipo menos lo que le atacan en
+remates, tiros a puerta y córners, descontando a los rivales (`src/predictor/style.py`). Elegido con 2023-25 y medido en
+2025-27, el log loss 1X2 baja de 0,9871 a 0,9831 (Bet365 0,9742). El más/menos 2,5 y la NBA no mejoran con él.
+
+Un partido se marca como **«valor»** si se cumplen las dos cosas: la cuota es mejor de lo que le corresponde (en fútbol, el
+modelo da al favorito de Bet365 más de 3 puntos que la casa sin margen; 5 en la NBA y 10 en la NFL) y es probable
+acertar (el modelo le da al menos un 65 %, `odds.min_prob`). En el backtest de fútbol 2023-27, las 621 marcadas en
+1X2 aciertan el 70 % (ROI +0,6 %, dentro del ruido); con la regla y el modelo anteriores acertaban el 50 % (−5,9 %). La
+probabilidad ya incluye las bajas donde hay fuente (Premier, NBA y el quarterback en la NFL). El árbitro no cuenta: no se
+ha encontrado efecto en los goles.
 
 El Elo de los próximos partidos NBA se ajusta por las bajas (`src/predictor/nba_injuries.py`): con las
 bajas y las estadísticas de la temporada de cada jugador de ESPN (JSON sin clave, no oficial), cada baja
@@ -85,7 +95,7 @@ Se genera en el navegador a partir de los mismos JSON; no hay fichero nuevo.
 
 La pestaña **Matriz de valor** (`docs/data/value_matrix.json`, `src/predictor/value_matrix.py`) se calcula
 de forma determinista en el pipeline: más/menos 2,5 goles del Dixon-Coles frente a Bet365 sin margen (EV,
-estado VALOR / REVISAR / SIN VALOR y stake de 1/4 de Kelly con tope, reglas en `config.yaml` →
+estado VALOR / POCO PROBABLE / REVISAR / SIN VALOR y stake de 1/4 de Kelly con tope, reglas en `config.yaml` →
 `value_matrix`), una segunda proyección por xG, córners esperados con binomial negativa (sin cuotas) y el
 ganador de cada partido NBA (Elo frente a Pinnacle sin margen, con las mismas reglas; SIN CUOTA hasta que
 Pinnacle publica, ~1 día antes). Debajo muestra el historial de cada estado en el backtest (en la NBA, solo
@@ -143,26 +153,27 @@ Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldo
 
 `python scripts/compare_variants.py` (unos 8 minutos) prueba cada variante con el backtest walk-forward de las
 cinco ligas. Se elige con 2023-24 y 2024-25 y se mide en 2025-26 y 2026-27, que no se usan para elegir nada
-(2 457 partidos de prueba). Log loss 1X2 (más bajo es mejor); «valor» = regla de la web (favorito de Bet365,
-más de 5 pp), apuesta plana de 1 unidad. Resultados del 20-dic-2026:
+(2 506 partidos de prueba). Log loss 1X2 (más bajo es mejor); «valor» = regla de la web (favorito de Bet365,
+más de 3 pp y al menos un 65 % de probabilidad), apuesta plana de 1 unidad. Resultados del 30-dic-2026:
 
 | Variante | Log loss 2023-25 (elección) | Log loss 2025-27 (prueba) | Apuestas «valor» 2025-27 | ROI 2025-27 |
 |---|---|---|---|---|
-| Poisson simple, sin decaimiento | 0,9859 | 0,9918 | 592 | −9,8 % |
-| Dixon-Coles, sin decaimiento | 0,9845 | 0,9915 | 553 | −11,2 % |
-| Dixon-Coles + decaimiento (ξ 0,002) | 0,9793 | 0,9920 | 455 | −8,9 % |
-| + tiros a puerta (30 %) | 0,9803 | 0,9910 | 356 | −11,1 % |
-| + favoritos ×1,25 (sharpen) | 0,9780 | 0,9892 | 724 | −6,9 % |
-| **Actual** (`config.yaml`, con ajustes por liga) | 0,9769 | 0,9891 | 653 | −7,9 % |
-| Actual mezclada con Bet365 | 0,9584 | 0,9763 | – | – |
-| Bet365 sin margen (referencia) | 0,9584 | 0,9763 | – | – |
+| Poisson simple, sin decaimiento | 0,9859 | 0,9898 | 104 | −4,3 % |
+| Dixon-Coles, sin decaimiento | 0,9845 | 0,9895 | 96 | −4,6 % |
+| Dixon-Coles + decaimiento (ξ 0,002) | 0,9793 | 0,9903 | 61 | −15,4 % |
+| + tiros a puerta (30 %) | 0,9803 | 0,9892 | 26 | −18,7 % |
+| + favoritos ×1,25 (sharpen) | 0,9780 | 0,9871 | 198 | −1,8 % |
+| Sin juego ofensivo (con ajustes por liga) | 0,9769 | 0,9871 | 162 | −4,3 % |
+| **Actual** (`config.yaml`, con juego ofensivo) | 0,9747 | 0,9831 | 247 | +4,1 % |
+| Actual mezclada con Bet365 | 0,9584 | 0,9742 | – | – |
+| Bet365 sin margen (referencia) | 0,9584 | 0,9742 | – | – |
 
 Qué se saca:
-- Cada mejora del modelo resta poco (≈ 0,003 de log loss en la prueba) y la distancia a Bet365 sigue en
-  ≈ 1,3 pp. Ninguna variante gana dinero con la regla de «valor».
+- La mayor mejora en la prueba es la del juego ofensivo (0,0040 de log loss); la distancia a Bet365 baja de ≈ 1,3 a
+  ≈ 0,9 pp. El +4,1 % de ROI tiene un error de ± 4,3 puntos: no demuestra que se gane dinero.
 - La sobreconfianza con los favoritos se corrige con el `sharpen` (cuando el modelo dice 75 %, ganan el 73 %),
   salvo en la Bundesliga, que va sin él.
 - **Mezcla con el mercado**: con las temporadas de elección, el mejor peso del modelo es 0 (todo Bet365); cualquier
-  peso del modelo empeora el log loss (0,9592 con un 10 %). El modelo no aporta información que las cuotas no
+  peso del modelo empeora el log loss (0,9591 con un 10 %). El modelo no aporta información que las cuotas no
   tengan ya, así que mezclar solo serviría para copiar a la casa y el «valor» dejaría de tener sentido.
-  **No se cambia el modelo.**
+  Por eso no se mezcla.
