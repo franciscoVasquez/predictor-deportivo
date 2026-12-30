@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2026-12-30T15:51:04Z",
+ "generated_at": "2026-12-30T20:53:07Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -75,12 +75,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.1873,
-     "away": 5.05
+     "home": 1.1901,
+     "away": 5.0
     },
     "fair_prob": {
-     "home": 0.8292,
-     "away": 0.1708
+     "home": 0.8271,
+     "away": 0.1729
     }
    },
    "market_total": {
@@ -98,8 +98,8 @@
     }
    },
    "value": {
-    "home": -0.1588,
-    "away": 0.1588
+    "home": -0.1568,
+    "away": 0.1568
    },
    "flag": null,
    "injuries": {
@@ -107,14 +107,32 @@
      {
       "player": "Dalton Risner",
       "position": "G",
-      "status": "Questionable",
-      "injury": "Illness",
-      "return_date": "2026-12-31",
-      "comment": "questionable",
+      "status": "Out",
+      "injury": "Knee",
+      "return_date": "2027-01-10",
+      "comment": "out",
       "share": 0.9392
      }
     ],
     "away": [
+     {
+      "player": "Ronnie Stanley",
+      "position": "OT",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2027-01-10",
+      "comment": "Stanley (ankle) was listed as a non-participant at the Ravens' walkthrough practice Tuesday.",
+      "share": 0.9307
+     },
+     {
+      "player": "Kyle Hamilton",
+      "position": "S",
+      "status": "Out",
+      "injury": "Groin",
+      "return_date": "2027-01-10",
+      "comment": "The Ravens ruled out Hamilton (groin) for Thursday night's matchup versus the Bengals.",
+      "share": 0.9147
+     },
      {
       "player": "Jaylinn Hawkins",
       "position": "S",
@@ -125,6 +143,15 @@
       "share": 0.7975
      },
      {
+      "player": "Marlon Humphrey",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Neck",
+      "return_date": "2027-01-10",
+      "comment": "Humphrey (neck) has been ruled out for Thursday's matchup against Cincinnati.",
+      "share": 0.7471
+     },
+     {
       "player": "Mike Green",
       "position": "LB",
       "status": "Injured Reserve",
@@ -132,42 +159,6 @@
       "return_date": "2027-02-15",
       "comment": "Coach Jesse Minter said Tuesday that Green (foot) will undergo surgery and should have an \"easy recovery\" during the offseason, Jamison Hensley of ESPN.com reports.",
       "share": 0.5614
-     },
-     {
-      "player": "Ronnie Stanley",
-      "position": "OT",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "return_date": "2027-01-03",
-      "comment": "Stanley (ankle) was listed as a non-participant at the Ravens' walkthrough practice Tuesday.",
-      "share": 0.9307
-     },
-     {
-      "player": "Nate Wiggins",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "return_date": "2026-12-31",
-      "comment": "questionable",
-      "share": 0.9175
-     },
-     {
-      "player": "Kyle Hamilton",
-      "position": "S",
-      "status": "Questionable",
-      "injury": "Groin",
-      "return_date": "2026-12-31",
-      "comment": "Hamilton (groin) was listed as a DNP on Monday's injury report.",
-      "share": 0.9147
-     },
-     {
-      "player": "Marlon Humphrey",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Neck",
-      "return_date": "2026-12-31",
-      "comment": "Humphrey (neck) did not participate in Monday's walkthrough practice.",
-      "share": 0.7471
      }
     ]
    }
@@ -218,12 +209,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.3401,
-     "away": 3.4
+     "home": 1.3289,
+     "away": 3.48
     },
     "fair_prob": {
-     "home": 0.7307,
-     "away": 0.2693
+     "home": 0.7373,
+     "away": 0.2627
     }
    },
    "market_total": {
@@ -241,8 +232,8 @@
     }
    },
    "value": {
-    "home": 0.0408,
-    "away": -0.0408
+    "home": 0.0342,
+    "away": -0.0342
    },
    "flag": null,
    "injuries": {
@@ -336,7 +327,7 @@
       "status": "Questionable",
       "injury": "Quadriceps",
       "return_date": "2027-01-02",
-      "comment": "Burks (quadriceps) did not practice Tuesday.",
+      "comment": "Burks (quadriceps) isn't participating in Wednesday's practice, Martenzie Johnson of WashingtonSun.com reports.",
       "share": 0.625
      },
      {
@@ -345,7 +336,7 @@
       "status": "Questionable",
       "injury": "Illness",
       "return_date": "2027-01-02",
-      "comment": "Diggs (illness) was listed as a non-participant on Tuesday's injury report.",
+      "comment": "Diggs (illness) wasn't on the field for the open portion of Wednesday's practice, Ben Standig of The Team 980 Washington D.C. reports.",
       "share": 0.6214
      }
     ]
@@ -397,12 +388,12 @@
    },
    "market": {
     "odds": {
-     "home": 4.0,
-     "away": 1.2653
+     "home": 4.19,
+     "away": 1.2469
     },
     "fair_prob": {
-     "home": 0.2241,
-     "away": 0.7759
+     "home": 0.2123,
+     "away": 0.7877
     }
    },
    "market_total": {
@@ -420,8 +411,8 @@
     }
    },
    "value": {
-    "home": 0.065,
-    "away": -0.065
+    "home": 0.0768,
+    "away": -0.0768
    },
    "flag": null,
    "injuries": {
@@ -452,7 +443,7 @@
       "status": "Questionable",
       "injury": "Shoulder",
       "return_date": "2027-01-02",
-      "comment": "Chiefs head coach Andy Reid said that Worthy won't practice Wednesday due to a left shoulder injury, Nate Taylor of ESPN.com reports.",
+      "comment": "Worthy (shoulder) wasn't participating in Wednesday's practice, Pete Sweeney of The Kansas City Star reports.",
       "share": 0.7447
      },
      {
@@ -507,8 +498,8 @@
     "elo_home": 1321.2097,
     "elo_away": 1697.3561,
     "cover": {
-     "home": 0.4498,
-     "away": 0.5502,
+     "home": 0.4187,
+     "away": 0.5813,
      "sd": 12.6396
     }
    },
@@ -522,12 +513,12 @@
    },
    "market": {
     "odds": {
-     "home": 8.9,
-     "away": 1.0781
+     "home": 9.3,
+     "away": 1.0725
     },
     "fair_prob": {
-     "home": 0.0823,
-     "away": 0.9177
+     "home": 0.0772,
+     "away": 0.9228
     }
    },
    "market_total": {
@@ -538,15 +529,15 @@
     }
    },
    "market_spread": {
-    "line": 16.5,
+    "line": 15.5,
     "fair_prob": {
-     "home": 0.4814,
-     "away": 0.5186
+     "home": 0.4918,
+     "away": 0.5082
     }
    },
    "value": {
-    "home": 0.0012,
-    "away": -0.0012
+    "home": 0.0063,
+    "away": -0.0063
    },
    "flag": null,
    "injuries": {
@@ -557,7 +548,7 @@
       "status": "Injured Reserve",
       "injury": "Abdomen",
       "return_date": "2027-02-15",
-      "comment": "The Dolphins placed Willis (core) on injured reserve Tuesday.",
+      "comment": "According to coach Jeff Hafley, Willis will probably have surgery some time next week to address an issue that he previously described as \"all encompassing\" between the core and the groin, Travis Wingfield of the Dolphins' official site reports.",
       "impact": 3.913
      },
      {
@@ -566,7 +557,7 @@
       "status": "Questionable",
       "injury": "Quadriceps",
       "return_date": "2027-01-03",
-      "comment": "Rodriguez (quadriceps) is questionable to return to Sunday's game against the Chargers.",
+      "comment": "Dolphins head coach Jeff Hafley said that Rodriguez (quadriceps) is \"feeling good\" and will be a limited participant in Wednesday's practice, C. Isaiah Smalls II of the Miami Herald reports.",
       "share": 0.956
      },
      {
@@ -586,7 +577,7 @@
       "status": "Questionable",
       "injury": "Knee",
       "return_date": "2027-01-03",
-      "comment": "Moore (knee) received positive news after further evaluation of his knee injury, Jay Skurski of The Buffalo News reports.",
+      "comment": "Moore (knee) will be deemed non-participant in Wednesday's walk-through, per Bills head coach Joe Brady, Sal Capaccio of WGR Sports Radio 550 Buffalo reports.",
       "share": 0.6208
      },
      {
@@ -632,8 +623,8 @@
     "elo_home": 1489.4619,
     "elo_away": 1407.0121,
     "cover": {
-     "home": 0.5397,
-     "away": 0.4603,
+     "home": 0.5082,
+     "away": 0.4918,
      "sd": 12.6396
     }
    },
@@ -647,12 +638,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.4237,
-     "away": 2.96
+     "home": 1.3774,
+     "away": 3.18
     },
     "fair_prob": {
-     "home": 0.6859,
-     "away": 0.3141
+     "home": 0.71,
+     "away": 0.29
     }
    },
    "market_total": {
@@ -663,19 +654,28 @@
     }
    },
    "market_spread": {
-    "line": -4.5,
+    "line": -5.5,
     "fair_prob": {
-     "home": 0.5035,
-     "away": 0.4965
+     "home": 0.5058,
+     "away": 0.4942
     }
    },
    "value": {
-    "home": -0.004,
-    "away": 0.004
+    "home": -0.0281,
+    "away": 0.0281
    },
    "flag": null,
    "injuries": {
     "home": [
+     {
+      "player": "Tyson Campbell",
+      "position": "CB",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "Browns head coach Todd Monken said that Campbell (knee) will not practice Wednesday, and he doesn't expect him to play Sunday versus the Colts, Chris Easterling of the Akron Beacon Journal reports.",
+      "share": 0.9192
+     },
      {
       "player": "Maliek Collins",
       "position": "DT",
@@ -686,16 +686,25 @@
       "share": 0.6336
      },
      {
-      "player": "Tyson Campbell",
-      "position": "CB",
+      "player": "Grant Delpit",
+      "position": "S",
       "status": "Questionable",
-      "injury": "Knee",
+      "injury": "Ribs",
       "return_date": "2027-01-03",
       "comment": "questionable",
-      "share": 0.9192
+      "share": 0.9213
      }
     ],
     "away": [
+     {
+      "player": "Bernhard Raimann",
+      "position": "OT",
+      "status": "Out",
+      "injury": "Hip - Labrum",
+      "return_date": "2027-05-01",
+      "comment": "out",
+      "share": 0.8943
+     },
      {
       "player": "CJ Allen",
       "position": "LB",
@@ -715,13 +724,13 @@
       "share": 0.5943
      },
      {
-      "player": "Bernhard Raimann",
-      "position": "OT",
+      "player": "Tanor Bortolini",
+      "position": "C",
       "status": "Questionable",
-      "injury": "Hip",
+      "injury": "Ankle",
       "return_date": "2027-01-03",
-      "comment": "Raimann (hip) is questionable to return to Saturday's game against the Bengals.",
-      "share": 0.8943
+      "comment": "questionable",
+      "share": 0.9753
      },
      {
       "player": "Justin Walley",
@@ -822,10 +831,10 @@
      {
       "player": "Josiah Trotter",
       "position": "LB",
-      "status": "Out",
+      "status": "Injured Reserve",
       "injury": "Knee - ACL",
       "return_date": "2027-02-15",
-      "comment": "Trotter was diagnosed with a torn ACL in his left knee after he was forced out of Sunday's 26-9 win over the Falcons, Adam Schefter of ESPN reports.",
+      "comment": "The Buccaneers placed Trotter (knee - ACL) on injured reserve Wednesday, Scott Smith of the team's official site reports.",
       "share": 0.9
      },
      {
@@ -848,15 +857,6 @@
      }
     ],
     "away": [
-     {
-      "player": "Warren McClendon Jr.",
-      "position": "OT",
-      "status": "Injured Reserve",
-      "injury": "Triceps",
-      "return_date": "2027-02-15",
-      "comment": "The Rams placed McClendon (triceps) on injured reserve Wednesday.",
-      "share": 0.9962
-     },
      {
       "player": "Colby Parkinson",
       "position": "TE",
@@ -919,36 +919,36 @@
     "away": 22.5,
     "total": 40.8,
     "sd": 13.4,
-    "line": 37.5,
-    "over": 0.5956
+    "line": 38.5,
+    "over": 0.5665
    },
    "market": {
     "odds": {
-     "home": 2.69,
-     "away": 1.495
+     "home": 2.68,
+     "away": 1.4975
     },
     "fair_prob": {
-     "home": 0.3485,
-     "away": 0.6515
+     "home": 0.3497,
+     "away": 0.6503
     }
    },
    "market_total": {
-    "line": 37.5,
+    "line": 38.5,
     "fair_prob": {
-     "over": 0.4988,
-     "under": 0.5012
+     "over": 0.4918,
+     "under": 0.5082
     }
    },
    "market_spread": {
     "line": 4.5,
     "fair_prob": {
-     "home": 0.5012,
-     "away": 0.4988
+     "home": 0.5232,
+     "away": 0.4768
     }
    },
    "value": {
-    "home": 0.0158,
-    "away": -0.0158
+    "home": 0.0146,
+    "away": -0.0146
    },
    "flag": null,
    "injuries": {
@@ -968,7 +968,7 @@
       "status": "Questionable",
       "injury": "Knee - MCL",
       "return_date": "2027-01-03",
-      "comment": "Smith suffered a low-grade MCL sprain in Week 16, and his status for Sunday's game against the Vikings will be determined later this week, Ian Rapoport of NFL Network reports.",
+      "comment": "Smith (knee) will be listed as limited in Wednesday's walkthrough, according to Jets coach Aaron Glenn.",
       "share": 0.9027
      },
      {
@@ -982,6 +982,15 @@
      }
     ],
     "away": [
+     {
+      "player": "Jalen Redmond",
+      "position": "DT",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.828
+     },
      {
       "player": "James Pierre",
       "position": "CB",
@@ -1025,8 +1034,8 @@
     "elo_home": 1379.5874,
     "elo_away": 1445.4659,
     "cover": {
-     "home": 0.5748,
-     "away": 0.4252,
+     "home": 0.5569,
+     "away": 0.4431,
      "sd": 12.6396
     }
    },
@@ -1040,12 +1049,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.36,
-     "away": 1.6211
+     "home": 2.21,
+     "away": 1.6993
     },
     "fair_prob": {
-     "home": 0.4015,
-     "away": 0.5985
+     "home": 0.4307,
+     "away": 0.5693
     }
    },
    "market_total": {
@@ -1056,15 +1065,15 @@
     }
    },
    "market_spread": {
-    "line": 3.0,
+    "line": 2.5,
     "fair_prob": {
-     "home": 0.5058,
-     "away": 0.4942
+     "home": 0.4918,
+     "away": 0.5082
     }
    },
    "value": {
-    "home": 0.0756,
-    "away": -0.0756
+    "home": 0.0465,
+    "away": -0.0465
    },
    "flag": null,
    "injuries": {
@@ -1075,7 +1084,7 @@
       "status": "Injured Reserve",
       "injury": "Shoulder - AC Joint",
       "return_date": "2027-01-10",
-      "comment": "Penix (shoulder) is not expected to start again this season, Tori McElhaney of the Falcons' official site reports.",
+      "comment": "Head coach Kevin Stefanski said Wednesday that it's \"hard to say\" whether Penix will be reinstated from injured reserve ahead of the Falcons' Week 18 game versus the Panthers, Marc Raimondi of ESPN.com reports.",
       "impact": 3.913
      },
      {
@@ -1084,7 +1093,7 @@
       "status": "Questionable",
       "injury": "Concussion",
       "return_date": "2027-01-03",
-      "comment": "Coach Kevin Stefanski said Monday that London (concussion) is considered day-to-day as this coming Sunday's game against the Saints approaches, Marc Raimondi of ESPN.com reports.",
+      "comment": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\" Marc Raimondi of ESPN.com reports.",
       "share": 0.8543
      },
      {
@@ -1102,7 +1111,7 @@
       "status": "Questionable",
       "injury": "Knee",
       "return_date": "2027-01-03",
-      "comment": "Robinson (knee) remains day-to-day, with head coach Kevin Stefanski saying Monday that a \"better update\" is expected Wednesday, Marc Raimondi of ESPN.com reports.",
+      "comment": "Robinson (knee) said Wednesday that he feels \"ready to go\" for Sunday's game versus the Saints, Daniel Flick of The Atlanta Journal-Constitution reports.",
       "share": 0.735
      }
     ],
@@ -1185,15 +1194,15 @@
    "market_total": {
     "line": 53.5,
     "fair_prob": {
-     "over": 0.4988,
-     "under": 0.5012
+     "over": 0.4942,
+     "under": 0.5058
     }
    },
    "market_spread": {
     "line": -3.0,
     "fair_prob": {
-     "home": 0.5058,
-     "away": 0.4942
+     "home": 0.4849,
+     "away": 0.5151
     }
    },
    "value": {
@@ -1209,7 +1218,7 @@
       "status": "Questionable",
       "injury": "Concussion",
       "return_date": "2027-01-03",
-      "comment": "Lamb has been diagnosed with a concussion and placed in the protocol for head injuries following Sunday's 30-24 loss to the Jaguars, per head coach Brian Schottenheimer, Tommy Yarrish of the Cowboys' official site reports.",
+      "comment": "Lamb (concussion) didn't take part in Wednesday's walkthrough, Todd Archer of ESPN.com reports.",
       "share": 0.8227
      },
      {
@@ -1312,24 +1321,24 @@
     "away": 23.1,
     "total": 42.6,
     "sd": 13.4,
-    "line": 37.5,
-    "over": 0.6485
+    "line": 38.5,
+    "over": 0.6206
    },
    "market": {
     "odds": {
-     "home": 2.15,
-     "away": 1.7353
+     "home": 2.17,
+     "away": 1.7246
     },
     "fair_prob": {
-     "home": 0.4433,
-     "away": 0.5567
+     "home": 0.4393,
+     "away": 0.5607
     }
    },
    "market_total": {
-    "line": 37.5,
+    "line": 38.5,
     "fair_prob": {
-     "over": 0.5105,
-     "under": 0.4895
+     "over": 0.4918,
+     "under": 0.5082
     }
    },
    "market_spread": {
@@ -1340,8 +1349,8 @@
     }
    },
    "value": {
-    "home": -0.0625,
-    "away": 0.0625
+    "home": -0.0585,
+    "away": 0.0585
    },
    "flag": null,
    "injuries": {
@@ -1350,7 +1359,7 @@
       "player": "Alontae Taylor",
       "position": "CB",
       "status": "Injured Reserve",
-      "injury": "Concussion",
+      "injury": "Knee",
       "return_date": "2027-02-15",
       "comment": "The Titans placed Taylor (concussion) on injured reserve Tuesday.",
       "share": 0.8344
@@ -1370,7 +1379,7 @@
       "status": "Questionable",
       "injury": "Ankle",
       "return_date": "2027-01-03",
-      "comment": "questionable",
+      "comment": "Tate (ankle) won't practice Wednesday, Jim Wyatt of the Titans&#39; official site reports.",
       "share": 0.7808
      }
     ],
@@ -1478,8 +1487,8 @@
    "market_spread": {
     "line": 3.5,
     "fair_prob": {
-     "home": 0.5105,
-     "away": 0.4895
+     "home": 0.5163,
+     "away": 0.4837
     }
    },
    "value": {
@@ -1533,7 +1542,7 @@
       "status": "Questionable",
       "injury": "Concussion",
       "return_date": "2027-01-03",
-      "comment": "Seahawks head coach Mike Macdonald said Monday that he is \"optimistic\" Charbonnet (concussion) can play Sunday against the Panthers, Gregg Bell of The Tacoma News Tribune reports.",
+      "comment": "Seahawks head coach Mike Macdonald said that Charbonnet (concussion) is expected to practice in some capacity Wednesday, Brady Henderson of ESPN.com reports.",
       "share": 0.5757
      }
     ]
@@ -1570,8 +1579,8 @@
     "elo_home": 1316.4577,
     "elo_away": 1389.779,
     "cover": {
-     "home": 0.6579,
-     "away": 0.3421,
+     "home": 0.6387,
+     "away": 0.3613,
      "sd": 12.6396
     }
    },
@@ -1585,12 +1594,12 @@
    },
    "market": {
     "odds": {
-     "home": 3.2,
-     "away": 1.3745
+     "home": 3.18,
+     "away": 1.3774
     },
     "fair_prob": {
-     "home": 0.2883,
-     "away": 0.7117
+     "home": 0.29,
+     "away": 0.71
     }
    },
    "market_total": {
@@ -1601,15 +1610,15 @@
     }
    },
    "market_spread": {
-    "line": 6.0,
+    "line": 5.5,
     "fair_prob": {
-     "home": 0.5082,
-     "away": 0.4918
+     "home": 0.4942,
+     "away": 0.5058
     }
    },
    "value": {
-    "home": 0.1782,
-    "away": -0.1782
+    "home": 0.1764,
+    "away": -0.1764
    },
    "flag": null,
    "injuries": {
@@ -1617,10 +1626,10 @@
      {
       "player": "Jon Gaines II",
       "position": "G",
-      "status": "Out",
+      "status": "Injured Reserve",
       "injury": "Ankle",
       "return_date": "2027-02-15",
-      "comment": "Gaines (ankle) is expected to be placed on injured reserve by the Cardinals, Darren Urban of the team's official site reports.",
+      "comment": "ir",
       "share": 0.7717
      },
      {
@@ -1694,7 +1703,7 @@
       "status": "Questionable",
       "injury": "Shoulder",
       "return_date": "2027-01-03",
-      "comment": "questionable",
+      "comment": "Raiders head coach Klint Kubiak said that Crosby (shoulder) will not practice Wednesday, but added he is nearing a return, Levi Edwards of the Raiders' official site reports.",
       "share": 0.8843
      },
      {
@@ -1755,31 +1764,31 @@
    },
    "market": {
     "odds": {
-     "home": 1.4367,
+     "home": 1.4386,
      "away": 2.9
     },
     "fair_prob": {
-     "home": 0.6792,
-     "away": 0.3208
+     "home": 0.6786,
+     "away": 0.3214
     }
    },
    "market_total": {
     "line": 49.5,
     "fair_prob": {
-     "over": 0.5012,
-     "under": 0.4988
+     "over": 0.4942,
+     "under": 0.5058
     }
    },
    "market_spread": {
     "line": -5.5,
     "fair_prob": {
-     "home": 0.5012,
-     "away": 0.4988
+     "home": 0.5035,
+     "away": 0.4965
     }
    },
    "value": {
-    "home": -0.0904,
-    "away": 0.0904
+    "home": -0.0899,
+    "away": 0.0899
    },
    "flag": null,
    "injuries": {
@@ -1790,8 +1799,26 @@
       "status": "Doubtful",
       "injury": "Hamstring",
       "return_date": "2027-01-03",
-      "comment": "doubtful",
+      "comment": "Bears head coach Ben Johnson said Gordon (hamstring) won't practice Wednesday and \"is going to be a little bit longer\" than fellow defensive backs Coby Bryant (knee) and Clark Phillips (knee) in returning to game action, Chris Emma of 104.3 The Score Chicago reports.",
       "share": 0.518
+     },
+     {
+      "player": "Darnell Wright",
+      "position": "OT",
+      "status": "Questionable",
+      "injury": "Back",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9967
+     },
+     {
+      "player": "Jaylon Johnson",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Illness",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.98
      },
      {
       "player": "Jonah Jackson",
@@ -1801,6 +1828,15 @@
       "return_date": "2027-01-03",
       "comment": "Jackson (back) is questionable to return to Friday's game against the Packers.",
       "share": 0.9553
+     },
+     {
+      "player": "Dillon Thieneman",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Hamstring",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9467
      }
     ],
     "away": [
@@ -1902,36 +1938,36 @@
     "away": 15.2,
     "total": 46.0,
     "sd": 13.4,
-    "line": 40.5,
-    "over": 0.6581
+    "line": 41.5,
+    "over": 0.6304
    },
    "market": {
     "odds": {
-     "home": 1.0595,
-     "away": 10.4
+     "home": 1.0575,
+     "away": 10.6
     },
     "fair_prob": {
-     "home": 0.9348,
-     "away": 0.0652
+     "home": 0.9367,
+     "away": 0.0633
     }
    },
    "market_total": {
-    "line": 40.5,
+    "line": 41.5,
     "fair_prob": {
-     "over": 0.5012,
-     "under": 0.4988
+     "over": 0.4942,
+     "under": 0.5058
     }
    },
    "market_spread": {
     "line": -16.5,
     "fair_prob": {
-     "home": 0.5198,
-     "away": 0.4802
+     "home": 0.5093,
+     "away": 0.4907
     }
    },
    "value": {
-    "home": -0.0472,
-    "away": 0.0472
+    "home": -0.0491,
+    "away": 0.0491
    },
    "flag": null,
    "injuries": {
@@ -1978,7 +2014,7 @@
       "status": "Questionable",
       "injury": "Shoulder",
       "return_date": "2027-01-03",
-      "comment": "Head coach Kyle Shanahan said Monday that he won't rule out Samuel (shoulder) or Mike Evans (Achilles) for the 49ers' Week 17 contest against the Eagles, Nick Wagoner of ESPN.com reports.",
+      "comment": "San Francisco head coach Kyle Shanahan said that Samuel (shoulder) won't practice Wednesday, Matt Barrows of The Athletic reports.",
       "share": 0.562
      },
      {
@@ -1987,7 +2023,7 @@
       "status": "Questionable",
       "injury": "Achilles",
       "return_date": "2027-01-03",
-      "comment": "Head coach Kyle Shanahan said Monday that he won't rule out Evans (Achilles) or Deebo Samuel (shoulder) for the 49ers' Week 17 game against the Eagles, Nick Wagoner of ESPN.com reports.",
+      "comment": "Evans (Achilles) won't practice Wednesday, Matt Barrows of The Athletic reports.",
       "share": 0.5618
      }
     ],
@@ -2016,7 +2052,7 @@
       "status": "Questionable",
       "injury": "Knee",
       "return_date": "2027-01-03",
-      "comment": "questionable",
+      "comment": "Cooper (knee) wasn't spotted on the field for Wednesday's practice, Olivia Reiner of The Philadelphia Inquirer reports.",
       "share": 0.6838
      }
     ]
@@ -2068,19 +2104,19 @@
    },
    "market": {
     "odds": {
-     "home": 2.21,
-     "away": 1.6944
+     "home": 2.22,
+     "away": 1.6897
     },
     "fair_prob": {
-     "home": 0.4297,
-     "away": 0.5703
+     "home": 0.4279,
+     "away": 0.5721
     }
    },
    "market_total": {
     "line": 38.5,
     "fair_prob": {
-     "over": 0.5,
-     "under": 0.5
+     "over": 0.5105,
+     "under": 0.4895
     }
    },
    "market_spread": {
@@ -2091,8 +2127,8 @@
     }
    },
    "value": {
-    "home": -0.0714,
-    "away": 0.0714
+    "home": -0.0695,
+    "away": 0.0695
    },
    "flag": null,
    "injuries": {
@@ -2112,8 +2148,17 @@
       "status": "Questionable",
       "injury": "Head",
       "return_date": "2027-01-03",
-      "comment": "Elliss (head) has been ruled out for the rest of Sunday's game against the Jets.",
+      "comment": "Elliss (head) will not practice Wednesday, Andrew Callahan of the Boston Herald reports.",
       "share": 0.928
+     },
+     {
+      "player": "Rhamondre Stevenson",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "Stevenson (knee) wasn't present for Wednesday's practice, Evan Lazar of the Patriots' official site reports.",
+      "share": 0.6647
      }
     ],
     "away": [
@@ -2204,8 +2249,8 @@
    "market_total": {
     "line": 41.5,
     "fair_prob": {
-     "over": 0.5093,
-     "under": 0.4907
+     "over": 0.4988,
+     "under": 0.5012
     }
    },
    "market_spread": {
@@ -2257,7 +2302,7 @@
       "status": "Out",
       "injury": "Hip",
       "return_date": "2027-01-10",
-      "comment": "Coach DeMeco Ryans said Tuesday that Togiai (hip) will not play Monday night against the Packers, Aaron Wilson of KPRC 2 Houston reports.",
+      "comment": "Texans head coach DeMeco Ryans said Tuesday that Togiai (hip) won't play Week 17 versus the Packers, Aaron Wilson of KPRC 2 Houston reports.",
       "share": 0.6643
      },
      {

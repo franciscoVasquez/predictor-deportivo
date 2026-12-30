@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-30T15:51:04Z",
+ "generated_at": "2026-12-30T20:53:07Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -27,7 +27,7 @@
   "market_gap": {
    "matches": 7,
    "model": 0.0268,
-   "model_injuries": 0.0263
+   "model_injuries": 0.026
   }
  },
  "form_source": "ESPN",
@@ -42,11 +42,11 @@
    "home": "Coventry",
    "away": "Brentford",
    "model": {
-    "home": 0.2197,
+    "home": 0.2196,
     "draw": 0.2384,
     "away": 0.5419,
     "over25": 0.6104,
-    "xg_home": 1.194,
+    "xg_home": 1.1939,
     "xg_away": 1.9601,
     "top_score": "1-1"
    },
@@ -82,8 +82,8 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.0534,
-    "away": 0.0385
+    "home": 0.0516,
+    "away": 0.0366
    },
    "injuries": {
     "home": [
@@ -94,7 +94,7 @@
       "injury": "Ankle injury",
       "comment": "Ankle injury - Unknown return date",
       "chance": null,
-      "impact": 0.0477
+      "impact": 0.0461
      },
      {
       "player": "Eccles",
@@ -127,7 +127,7 @@
       "injury": null,
       "comment": "Suspended until 2 Jan",
       "chance": null,
-      "impact": 0.0057
+      "impact": 0.0055
      }
     ],
     "away": [
@@ -138,7 +138,7 @@
       "injury": "Knee injury",
       "comment": "Knee injury - Unknown return date",
       "chance": null,
-      "impact": 0.006
+      "impact": 0.0057
      },
      {
       "player": "Henry",
@@ -155,7 +155,7 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null,
-      "impact": 0.0017
+      "impact": 0.0016
      },
      {
       "player": "Jensen",
@@ -164,7 +164,7 @@
       "injury": "Knock",
       "comment": "Knock - Unknown return date",
       "chance": null,
-      "impact": 0.0121
+      "impact": 0.0116
      },
      {
       "player": "Schuster",
@@ -173,7 +173,7 @@
       "injury": "Ankle injury",
       "comment": "Ankle injury - Unknown return date",
       "chance": null,
-      "impact": 0.0069
+      "impact": 0.0065
      },
      {
       "player": "Wilson",
@@ -182,15 +182,7 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null,
-      "impact": 0.0118
-     },
-     {
-      "player": "Furo",
-      "position": "DEL",
-      "status": "Doubtful",
-      "injury": "Foot injury",
-      "comment": "Foot injury - 75% chance of playing",
-      "chance": 75.0
+      "impact": 0.0112
      }
     ]
    },
@@ -386,12 +378,12 @@
    "home": "Crystal Palace",
    "away": "Bournemouth",
    "model": {
-    "home": 0.2061,
-    "draw": 0.2482,
-    "away": 0.5457,
+    "home": 0.2037,
+    "draw": 0.2475,
+    "away": 0.5488,
     "over25": 0.5566,
-    "xg_home": 1.0654,
-    "xg_away": 1.8457,
+    "xg_home": 1.0586,
+    "xg_away": 1.8525,
     "top_score": "1-1"
    },
    "bet365": {
@@ -410,9 +402,9 @@
     }
    },
    "value": {
-    "home": -0.0567,
-    "draw": -0.0036,
-    "away": 0.0604,
+    "home": -0.0592,
+    "draw": -0.0044,
+    "away": 0.0636,
     "over25": -0.0174
    },
    "flag": null,
@@ -426,8 +418,8 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.0889,
-    "away": 0.0219
+    "home": 0.1269,
+    "away": 0.0532
    },
    "injuries": {
     "home": [
@@ -450,13 +442,22 @@
       "impact": 0.0001
      },
      {
+      "player": "Kamada",
+      "position": "MED",
+      "status": "Suspended",
+      "injury": null,
+      "comment": "Suspended until 6 Jan",
+      "chance": null,
+      "impact": 0.0397
+     },
+     {
       "player": "Mateta",
       "position": "DEL",
       "status": "Out",
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null,
-      "impact": 0.0728
+      "impact": 0.0714
      },
      {
       "player": "Sarr",
@@ -474,7 +475,7 @@
       "injury": "Ankle injury",
       "comment": "Ankle injury - Expected back 2 Jan",
       "chance": null,
-      "impact": 0.013
+      "impact": 0.0128
      },
      {
       "player": "Chilwell",
@@ -483,7 +484,7 @@
       "injury": "Calf injury",
       "comment": "Calf injury - 50% chance of playing",
       "chance": 50.0,
-      "impact": 0.0028
+      "impact": 0.0027
      },
      {
       "player": "Doucouré",
@@ -495,6 +496,15 @@
      }
     ],
     "away": [
+     {
+      "player": "Christie",
+      "position": "MED",
+      "status": "Suspended",
+      "injury": null,
+      "comment": "Suspended until 5 Jan",
+      "chance": null,
+      "impact": 0.0264
+     },
      {
       "player": "Sanchez",
       "position": "DEF",
@@ -510,7 +520,7 @@
       "injury": null,
       "comment": "Suspended until 2 Jan",
       "chance": null,
-      "impact": 0.0219
+      "impact": 0.021
      },
      {
       "player": "Tóth.A",
@@ -519,6 +529,15 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null
+     },
+     {
+      "player": "Hill",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Head injury",
+      "comment": "Head injury - 75% chance of playing",
+      "chance": 75.0,
+      "impact": 0.0058
      }
     ]
    },
@@ -714,12 +733,12 @@
    "home": "Fulham",
    "away": "Arsenal",
    "model": {
-    "home": 0.1461,
-    "draw": 0.2522,
-    "away": 0.6018,
+    "home": 0.1463,
+    "draw": 0.2523,
+    "away": 0.6014,
     "over25": 0.4566,
-    "xg_home": 0.7515,
-    "xg_away": 1.7502,
+    "xg_home": 0.7523,
+    "xg_away": 1.7494,
     "top_score": "0-1"
    },
    "bet365": {
@@ -738,9 +757,9 @@
     }
    },
    "value": {
-    "home": 0.0084,
-    "draw": 0.0405,
-    "away": -0.049,
+    "home": 0.0087,
+    "draw": 0.0406,
+    "away": -0.0493,
     "over25": -0.0957
    },
    "flag": null,
@@ -754,8 +773,8 @@
     "top_score": "0-1"
    },
    "injury_adjustment": {
-    "home": 0.1144,
-    "away": 0.046
+    "home": 0.11,
+    "away": 0.0426
    },
    "injuries": {
     "home": [
@@ -766,7 +785,7 @@
       "injury": "Groin injury",
       "comment": "Groin injury - Expected back 16 Jan",
       "chance": null,
-      "impact": 0.0515
+      "impact": 0.0495
      },
      {
       "player": "King",
@@ -775,7 +794,7 @@
       "injury": "Ankle injury",
       "comment": "Ankle injury - Expected back 16 Jan",
       "chance": null,
-      "impact": 0.0499
+      "impact": 0.048
      },
      {
       "player": "Lecomte",
@@ -792,7 +811,7 @@
       "injury": "Thigh injury",
       "comment": "Thigh injury - Unknown return date",
       "chance": null,
-      "impact": 0.013
+      "impact": 0.0125
      }
     ],
     "away": [
@@ -803,7 +822,7 @@
       "injury": "Thigh injury",
       "comment": "Thigh injury - Expected back 2 Jan",
       "chance": null,
-      "impact": 0.046
+      "impact": 0.0426
      }
     ]
    },
@@ -999,12 +1018,12 @@
    "home": "Man United",
    "away": "Sunderland",
    "model": {
-    "home": 0.6442,
-    "draw": 0.2262,
-    "away": 0.1295,
+    "home": 0.6303,
+    "draw": 0.2311,
+    "away": 0.1386,
     "over25": 0.5184,
-    "xg_home": 1.9711,
-    "xg_away": 0.7781,
+    "xg_home": 1.9414,
+    "xg_away": 0.8079,
     "top_score": "2-0"
    },
    "bet365": {
@@ -1023,9 +1042,9 @@
     }
    },
    "value": {
-    "home": 0.0229,
-    "draw": 0.0131,
-    "away": -0.036,
+    "home": 0.009,
+    "draw": 0.018,
+    "away": -0.027,
     "over25": -0.0557
    },
    "flag": null,
@@ -1039,8 +1058,8 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.0527,
-    "away": 0.1857
+    "home": 0.0571,
+    "away": 0.1456
    },
    "injuries": {
     "home": [
@@ -1051,7 +1070,16 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Expected back 1 Feb",
       "chance": null,
-      "impact": 0.0019
+      "impact": 0.0018
+     },
+     {
+      "player": "Mount",
+      "position": "MED",
+      "status": "Out",
+      "injury": "Unspecified injury",
+      "comment": "Unspecified injury - Unknown return date",
+      "chance": null,
+      "impact": 0.0224
      },
      {
       "player": "Ugarte",
@@ -1068,7 +1096,7 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null,
-      "impact": 0.0056
+      "impact": 0.0054
      },
      {
       "player": "Šeško",
@@ -1077,7 +1105,7 @@
       "injury": "Shin injury",
       "comment": "Shin injury - Unknown return date",
       "chance": null,
-      "impact": 0.0039
+      "impact": 0.0038
      },
      {
       "player": "Cunha",
@@ -1086,7 +1114,7 @@
       "injury": "Unspecified injury",
       "comment": "Unspecified injury - 50% chance of playing",
       "chance": 50.0,
-      "impact": 0.0197
+      "impact": 0.019
      },
      {
       "player": "De Ligt",
@@ -1095,16 +1123,7 @@
       "injury": "Unspecified injury",
       "comment": "Unspecified injury - 25% chance of playing",
       "chance": 25.0,
-      "impact": 0.002
-     },
-     {
-      "player": "Dorgu",
-      "position": "MED",
-      "status": "Doubtful",
-      "injury": "Knock",
-      "comment": "Knock - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.006
+      "impact": 0.0019
      },
      {
       "player": "Martinez",
@@ -1113,25 +1132,7 @@
       "injury": "Unspecified injury",
       "comment": "Unspecified injury - 75% chance of playing",
       "chance": 75.0,
-      "impact": 0.0029
-     },
-     {
-      "player": "Mount",
-      "position": "MED",
-      "status": "Doubtful",
-      "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0058
-     },
-     {
-      "player": "Zirkzee",
-      "position": "DEL",
-      "status": "Doubtful",
-      "injury": "Illness",
-      "comment": "Illness - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0049
+      "impact": 0.0028
      }
     ],
     "away": [
@@ -1142,7 +1143,7 @@
       "injury": "Unspecified injury",
       "comment": "Unspecified injury - Unknown return date",
       "chance": null,
-      "impact": 0.0615
+      "impact": 0.061
      },
      {
       "player": "Browne",
@@ -1168,7 +1169,7 @@
       "injury": null,
       "comment": "Suspended until 2 Jan",
       "chance": null,
-      "impact": 0.0201
+      "impact": 0.0199
      },
      {
       "player": "Talbi",
@@ -1177,7 +1178,7 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Expected back 16 Jan",
       "chance": null,
-      "impact": 0.0146
+      "impact": 0.0145
      },
      {
       "player": "Xhaka",
@@ -1186,7 +1187,7 @@
       "injury": "Calf injury",
       "comment": "Calf injury - Unknown return date",
       "chance": null,
-      "impact": 0.0279
+      "impact": 0.0276
      },
      {
       "player": "Alderete",
@@ -1198,13 +1199,13 @@
       "impact": 0.0001
      },
      {
-      "player": "E.Le Fée",
+      "player": "Diarra",
       "position": "MED",
       "status": "Doubtful",
-      "injury": "Knee injury",
-      "comment": "Knee injury - 50% chance of playing",
-      "chance": 50.0,
-      "impact": 0.042
+      "injury": "Unspecified injury",
+      "comment": "Unspecified injury - 75% chance of playing",
+      "chance": 75.0,
+      "impact": 0.0031
      },
      {
       "player": "Meunier",
@@ -1213,7 +1214,7 @@
       "injury": "Muscular injury",
       "comment": "Muscular injury - 25% chance of playing",
       "chance": 25.0,
-      "impact": 0.0124
+      "impact": 0.0123
      },
      {
       "player": "Rigg",
@@ -1418,12 +1419,12 @@
    "home": "Newcastle",
    "away": "Nott'm Forest",
    "model": {
-    "home": 0.4785,
-    "draw": 0.268,
-    "away": 0.2535,
+    "home": 0.4765,
+    "draw": 0.2684,
+    "away": 0.2551,
     "over25": 0.5252,
-    "xg_home": 1.6385,
-    "xg_away": 1.1392,
+    "xg_home": 1.6345,
+    "xg_away": 1.1433,
     "top_score": "1-1"
    },
    "bet365": {
@@ -1442,9 +1443,9 @@
     }
    },
    "value": {
-    "home": 0.0209,
-    "draw": 0.001,
-    "away": -0.0219,
+    "home": 0.019,
+    "draw": 0.0013,
+    "away": -0.0202,
     "over25": -0.0033
    },
    "flag": null,
@@ -1458,8 +1459,8 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.0067,
-    "away": 0.035
+    "home": 0.0004,
+    "away": 0.023
    },
    "injuries": {
     "home": [
@@ -1479,15 +1480,6 @@
       "comment": "Hamstring injury - Unknown return date",
       "chance": null,
       "impact": 0.0004
-     },
-     {
-      "player": "Thiaw",
-      "position": "DEF",
-      "status": "Doubtful",
-      "injury": "Head injury",
-      "comment": "Head injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0063
      }
     ],
     "away": [
@@ -1500,40 +1492,22 @@
       "chance": null
      },
      {
-      "player": "Wood",
-      "position": "DEL",
-      "status": "Out",
-      "injury": "Hamstring injury",
-      "comment": "Hamstring injury - Expected back 5 Jan",
-      "chance": null,
-      "impact": 0.0194
-     },
-     {
-      "player": "Jair Cunha",
-      "position": "DEF",
-      "status": "Doubtful",
-      "injury": "Knee injury",
-      "comment": "Knee injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0029
-     },
-     {
       "player": "Muñoz",
       "position": "DEF",
       "status": "Doubtful",
       "injury": "Knee injury",
       "comment": "Knee injury - 75% chance of playing",
       "chance": 75.0,
-      "impact": 0.0066
+      "impact": 0.0064
      },
      {
-      "player": "Schlager",
+      "player": "Ndoye",
       "position": "MED",
       "status": "Doubtful",
-      "injury": "Knee injury",
-      "comment": "Knee injury - 75% chance of playing",
+      "injury": "Thigh injury",
+      "comment": "Thigh injury - 75% chance of playing",
       "chance": 75.0,
-      "impact": 0.0061
+      "impact": 0.0166
      }
     ]
    },
@@ -1729,12 +1703,12 @@
    "home": "Aston Villa",
    "away": "Liverpool",
    "model": {
-    "home": 0.3145,
-    "draw": 0.2596,
-    "away": 0.4259,
+    "home": 0.3162,
+    "draw": 0.2598,
+    "away": 0.4241,
     "over25": 0.5908,
-    "xg_home": 1.4034,
-    "xg_away": 1.6598,
+    "xg_home": 1.4075,
+    "xg_away": 1.6557,
     "top_score": "1-1"
    },
    "bet365": {
@@ -1753,9 +1727,9 @@
     }
    },
    "value": {
-    "home": -0.0589,
-    "draw": 0.0142,
-    "away": 0.0447,
+    "home": -0.0572,
+    "draw": 0.0144,
+    "away": 0.0428,
     "over25": -0.0795
    },
    "flag": null,
@@ -1769,8 +1743,8 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.0405,
-    "away": 0.0395
+    "home": 0.0304,
+    "away": 0.0346
    },
    "injuries": {
     "home": [
@@ -1781,7 +1755,7 @@
       "injury": null,
       "comment": "Suspended until 2 Jan",
       "chance": null,
-      "impact": 0.0138
+      "impact": 0.0131
      },
      {
       "player": "Goretzka",
@@ -1790,7 +1764,7 @@
       "injury": "Unspecified injury",
       "comment": "Unspecified injury - Expected back 16 Jan",
       "chance": null,
-      "impact": 0.0132
+      "impact": 0.0125
      },
      {
       "player": "Onana",
@@ -1801,22 +1775,13 @@
       "chance": null
      },
      {
-      "player": "Alysson",
-      "position": "MED",
-      "status": "Doubtful",
-      "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0084
-     },
-     {
       "player": "Lindelöf",
       "position": "DEF",
       "status": "Doubtful",
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - 50% chance of playing",
       "chance": 50.0,
-      "impact": 0.0051
+      "impact": 0.0048
      }
     ],
     "away": [
@@ -1851,7 +1816,7 @@
       "injury": "Foot injury",
       "comment": "Foot injury - Unknown return date",
       "chance": null,
-      "impact": 0.0032
+      "impact": 0.0031
      },
      {
       "player": "Jaros",
@@ -1868,16 +1833,7 @@
       "injury": null,
       "comment": "Suspended until 2 Jan",
       "chance": null,
-      "impact": 0.0089
-     },
-     {
-      "player": "Barcola",
-      "position": "MED",
-      "status": "Doubtful",
-      "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0111
+      "impact": 0.0088
      },
      {
       "player": "Gakpo",
@@ -1887,6 +1843,15 @@
       "comment": "Unspecified injury - 75% chance of playing",
       "chance": 75.0,
       "impact": 0.0104
+     },
+     {
+      "player": "Munoz",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0,
+      "impact": 0.0064
      },
      {
       "player": "Virgil",
@@ -2091,12 +2056,12 @@
    "home": "Ipswich",
    "away": "Chelsea",
    "model": {
-    "home": 0.1491,
-    "draw": 0.2027,
-    "away": 0.6482,
+    "home": 0.1456,
+    "draw": 0.2011,
+    "away": 0.6533,
     "over25": 0.6514,
-    "xg_home": 1.0453,
-    "xg_away": 2.3092,
+    "xg_home": 1.0331,
+    "xg_away": 2.3214,
     "top_score": "1-2"
    },
    "bet365": {
@@ -2115,12 +2080,12 @@
     }
    },
    "value": {
-    "home": -0.0261,
-    "draw": -0.0117,
-    "away": 0.0379,
+    "home": -0.0296,
+    "draw": -0.0134,
+    "away": 0.0429,
     "over25": 0.0578
    },
-   "flag": null,
+   "flag": "away",
    "model_raw": {
     "home": 0.1365,
     "draw": 0.1966,
@@ -2132,7 +2097,7 @@
    },
    "injury_adjustment": {
     "home": 0.0076,
-    "away": 0.0688
+    "away": 0.0528
    },
    "injuries": {
     "home": [
@@ -2170,7 +2135,7 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null,
-      "impact": 0.0393
+      "impact": 0.0388
      },
      {
       "player": "Hato",
@@ -2188,7 +2153,7 @@
       "injury": "Knee injury",
       "comment": "Knee injury - Unknown return date",
       "chance": null,
-      "impact": 0.0074
+      "impact": 0.0073
      },
      {
       "player": "Palestra",
@@ -2197,16 +2162,7 @@
       "injury": "Unspecified injury",
       "comment": "Unspecified injury - Unknown return date",
       "chance": null,
-      "impact": 0.0038
-     },
-     {
-      "player": "João Pedro",
-      "position": "DEL",
-      "status": "Doubtful",
-      "injury": "Knee injury",
-      "comment": "Knee injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0153
+      "impact": 0.0037
      }
     ]
    },
