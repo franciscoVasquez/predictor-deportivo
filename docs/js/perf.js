@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=19";
-import { oddsSinceText } from "./nba.js?v=19";
-import { COMP_SHORT, nick } from "./today.js?v=19";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=19";
+import { t, LOCALE } from "../i18n.js?v=20";
+import { oddsSinceText } from "./nba.js?v=20";
+import { COMP_SHORT, nick } from "./today.js?v=20";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=20";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -207,7 +207,7 @@ export function renderPerfNFL(el, n) {
 
     <h2>${t("perf.howTo")}</h2>
     <ul class="prose">${t("perf.nflHowItems", { coin: num(coin.log_loss), k: p.k, homeAdv: p.home_adv, carry: pct(p.carryover),
-      bye: p.bye_bonus, ppe: p.points_per_elo }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
+      bye: p.bye_bonus, qb: p.qb_penalty, ppe: p.points_per_elo }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
   bindScopes(el);
   drawCalibration([[t("model"), m.calibration, "--home"], [mk, k.calibration, "--away"]]);
   drawLive();

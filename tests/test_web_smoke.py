@@ -27,6 +27,8 @@ _LEAGUES = DOCS / "data" / "leagues.json"
 FOOTBALL = ([lg["code"] for lg in json.loads(_LEAGUES.read_text(encoding="utf-8"))["football"]]
             if _LEAGUES.is_file() else ["SP1", "E0", "D1"])
 VIEWS = ["hoy", *FOOTBALL, "NBA", "NFL", "vm", "compare", "perf"]
+if json.loads((DOCS / "data" / "predictions_NFL.json").read_text(encoding="utf-8")).get("season_active") is False:
+    VIEWS.remove("NFL")          # fuera de temporada la web no enseña la pestaña
 CHART_STUB = ("window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } destroy() {} update() {} };"
               "window.Chart.defaults = { font: {}, plugins: {} };")
 
@@ -121,6 +123,26 @@ def test_mobile_width_renders(browser, server):
     page, problems = open_page(browser, server, width=390)
     page.click("[role=tab][data-view='SP1']")
     assert page.inner_html("#view-SP1")
+    assert problems == []
+    page.context.close()
+
+
+@pytest.mark.parametrize("active", [True, False])
+def test_nfl_tab_only_in_season(browser, server, active):
+    nfl = json.loads((DOCS / "data" / "predictions_NFL.json").read_text(encoding="utf-8"))
+    nfl["season_active"] = active
+    page, problems = open_page(browser, server)
+    page.route("**/data/predictions_NFL.json", lambda r: r.fulfill(json=nfl))
+    page.goto(f"{server}/index.html#NFL")
+    page.reload()
+    page.wait_for_function("document.querySelector('#view-NBA').children.length > 0")
+    assert page.is_visible("#tab-NFL") is active
+    assert page.is_visible("#view-NFL") is active
+    assert page.is_visible("#view-hoy") is not active            # un enlace antiguo a #NFL lleva a Hoy
+    page.click("[role=tab][data-view='compare']")
+    assert ("NFL" in page.inner_text("[data-c='code']")) is active
+    page.click("[role=tab][data-view='perf']")                   # el backtest sigue disponible
+    page.wait_for_selector("[data-scope='NFL']")
     assert problems == []
     page.context.close()
 

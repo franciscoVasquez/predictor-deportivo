@@ -24,7 +24,7 @@ from predictor.config import load_config
 from predictor.data import nba as nba_data
 from predictor.data import nfl as nfl_data
 from predictor import nfl_tuning
-from predictor.nfl_forecast import NflModels
+from predictor.nfl_forecast import NflModels, add_quarterbacks
 from predictor.models.elo import EloModel
 from predictor.nba_tuning import keep_if_better, score
 from predictor.data.football_data import FootballDataSettings, load_history
@@ -116,6 +116,7 @@ def nfl_grid(cfg: dict, refresh: bool) -> None:
     tune, ev = list(bt["tune_seasons"]), list(bt["seasons"])
     games = nfl_data.load_games(nfl_data.NflSettings.from_config(cfg, root=ROOT), refresh=refresh)
     models = NflModels.from_config(cfg)
+    games = add_quarterbacks(games, models.qb_min_starts)
     print(f"NFL: ajuste {tune[0]}-{tune[-1]}, evaluación {ev[0]}-{ev[-1]}")
 
     def show(name: str, table: pd.DataFrame) -> dict:
@@ -129,6 +130,8 @@ def nfl_grid(cfg: dict, refresh: bool) -> None:
         best = elo("Elo base (log loss)", off, {"k": [20, 30, 35, 40, 50], "home_adv": [40, 50, 60],
                                                 "carryover": [0.5, 0.6, 0.7]})
         elo("descanso (bye)", best, {"bye_bonus": [0.0, 10.0, 20.0, 30.0]})
+        bye = {**best, "bye_bonus": models.bye_bonus}
+        elo("quarterback suplente", bye, {"qb_penalty": [0.0, 40.0, 60.0, 80.0, 90.0, 100.0, 110.0, 130.0]})
         elo("arranque de temporada", best, {"early_games": [2, 4, 6], "early_k_mult": [1.0, 1.25, 1.5, 2.0]})
         elo("playoffs", best, {"playoff_k_mult": [0.75, 1.0, 1.25], "playoff_home_adv": [None, 30, 60, 80]})
         preds = nfl_tuning.run_elo(games, models.elo, models.bye_days, best)

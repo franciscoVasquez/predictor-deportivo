@@ -1,13 +1,13 @@
-import { t } from "../i18n.js?v=19";
-import { hasFav, star } from "./favorites.js?v=19";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=19";
-import { teamLink } from "./team.js?v=19";
-import { standingsBlock } from "./standings.js?v=19";
-import { styleLine, stylesBlock } from "./style.js?v=19";
-import { calendarBlock } from "./calendar.js?v=19";
-import { bar } from "./football.js?v=19";
-import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=19";
-import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=19";
+import { t } from "../i18n.js?v=20";
+import { hasFav, star } from "./favorites.js?v=20";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=20";
+import { teamLink } from "./team.js?v=20";
+import { standingsBlock } from "./standings.js?v=20";
+import { styleLine, stylesBlock } from "./style.js?v=20";
+import { calendarBlock } from "./calendar.js?v=20";
+import { bar } from "./football.js?v=20";
+import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=20";
+import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=20";
 
 // ------------------------------------------------------------------ NBA
 
@@ -34,7 +34,7 @@ export function injuryItem(p, fmtImpact = pointsImpact) {
   const extra = [p.position, p.injury].filter(Boolean).join(", ");
   const title = [p.comment, p.return_date && t("inj.return", formatDate(p.return_date))].filter(Boolean).join(" · ");
   const impact = p.impact != null ? fmtImpact(p.impact) : "";
-  return `<li class="${p.status === "Out" || p.status === "Suspended" ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
+  return `<li class="${["Out", "Suspended", "Injured Reserve"].includes(p.status) ? "out" : "doubt"}"${title ? ` title="${esc(title)}"` : ""}>` +
     `${esc(p.player)}${extra ? ` <span class="muted">(${esc(extra)})</span>` : ""} · ${esc(st)}${impact}</li>`;
 }
 

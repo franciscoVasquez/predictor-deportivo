@@ -354,6 +354,7 @@ status:
     espn_injuries: "ESPN (bajas NBA)"
     espn_players: "ESPN (jugadores NBA)"
     nflverse: "nflverse (NFL)"
+    espn_nfl_injuries: "ESPN (bajas NFL)"
     hoopr: "hoopR (tiros de la NBA)"
 
 nba:
@@ -558,6 +559,20 @@ nfl:
   timeout: 60
   first_season: 2006          # 2006-2009 solo calientan el Elo
   upcoming_days: 7            # una jornada (jueves a lunes)
+  # La pestaña se enseña desde estos días antes del primer partido hasta que la Super Bowl tiene resultado.
+  # stale_days: por si la Super Bowl no llegara a publicarse, días sin partidos tras los que se da por acabada.
+  tab: {show_before_days: 7, stale_days: 21}
+  # Bajas: JSON de ESPN sin clave (como el de la NBA). ESPN lista también a los suplentes: solo se muestran los
+  # que juegan al menos min_share de las jugadas y no llevan más de max_missed partidos fuera. Los estados de
+  # out_statuses se dan por ausentes; solo el quarterback cambia el modelo. Formato verificado el 30-dic-2026.
+  injuries:
+    url: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
+    timeout: 30
+    snaps_url: "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_{season}.csv"
+    min_share: 0.5
+    max_missed: 4
+    max_players: 6
+    out_statuses: ["Out", "Doubtful", "Injured Reserve", "Suspended"]
   # Elegido el 28-dic-2026 con `python scripts/run_backtest.py --nfl`, ESCOGIENDO CON 2012-2019 Y MIDIENDO EN
   # 2020-2026 (log loss sin empates). Un ajuste se queda solo si mejora en las dos muestras.
   elo:
@@ -572,6 +587,10 @@ nfl:
     # Semana libre (bye): el equipo que llega con 13 días o más de descanso, si el rival no: 20 puntos Elo
     # (≈ 1 punto): 0,6237 → 0,6234 y 0,6344 → 0,6338. Se queda.
     rest: {bye_bonus: 20, bye_days: 13}
+    # Quarterback suplente: puntos Elo que pierde el equipo si no juega el que más partidos ha empezado esta
+    # temporada (con 3 o más jugados). Rejilla 0–130: 0,6234 → 0,6186
+    # en ajuste y 0,6338 → 0,6286 en evaluación, la mayor mejora de todas. Se queda.
+    backup_qb: {penalty: 90, min_starts: 3}
     # Probados y descartados: K mayor en las primeras jornadas (no mejora en ajuste) y K 0,75 en playoffs
     # (0,6237 → 0,6234, pero 0,6344 → 0,6346).
   # Total de puntos (ataque y defensa por equipo). ξ 0,002–0,006 × ridge 20–90: error cuadrático medio del
@@ -636,6 +655,18 @@ nfl:
     OAK: "Las Vegas Raiders"
     SD: "Los Angeles Chargers"
     STL: "Los Angeles Rams"
+  # Conferencias y divisiones (vigentes desde 2002), para la clasificación
+  divisions:
+    AFC:
+      East: ["Buffalo Bills", "Miami Dolphins", "New England Patriots", "New York Jets"]
+      North: ["Baltimore Ravens", "Cincinnati Bengals", "Cleveland Browns", "Pittsburgh Steelers"]
+      South: ["Houston Texans", "Indianapolis Colts", "Jacksonville Jaguars", "Tennessee Titans"]
+      West: ["Denver Broncos", "Kansas City Chiefs", "Los Angeles Chargers", "Las Vegas Raiders"]
+    NFC:
+      East: ["Dallas Cowboys", "New York Giants", "Philadelphia Eagles", "Washington Commanders"]
+      North: ["Chicago Bears", "Detroit Lions", "Green Bay Packers", "Minnesota Vikings"]
+      South: ["Atlanta Falcons", "Carolina Panthers", "New Orleans Saints", "Tampa Bay Buccaneers"]
+      West: ["Arizona Cardinals", "Los Angeles Rams", "Seattle Seahawks", "San Francisco 49ers"]
 
 # Calendarios .ics suscribibles (src/predictor/calendar.py → docs/calendar/): uno por competición,
 # uno con todo y uno por equipo. Se suscriben por URL desde Google Calendar o el móvil.
@@ -703,6 +734,8 @@ standings:
       zones: {title: [1, 1], ucl: [1, 3], europe: [4, 6], relegation_playoff: [16, 16], relegation: [17, 18]}
     NBA:
       zones: {best: [1, 1], playoffs: [1, 6], playin: [7, 10]}
+    NFL:                      # orden de playoffs: 1–4 campeones de división, 5–7 wild cards; el 1.º descansa
+      zones: {first_seed: [1, 1], division: [1, 4], playoffs: [1, 7]}
 
 # Seguimiento en vivo (src/predictor/live_tracking.py): la última predicción publicada antes de cada
 # partido (modelo y casa) se guarda en log_path, versionado, y se cruza con los resultados oficiales
@@ -729,6 +762,7 @@ telegram:
   max_injuries: 8
   min_injury_impact:          # bajas nuevas que se mencionan (impact del JSON de cada liga)
     NBA: 0.5                  # puntos de diferencia que resta la baja al Elo
+    NFL: 0.5                  # solo el quarterback titular tiene impacto en el modelo
     E0: 0.02                  # parte de los goles esperados que resta la baja
-  leagues: ["SP1", "E0", "D1", "I1", "F1", "NBA"]
+  leagues: ["SP1", "E0", "D1", "I1", "F1", "NBA", "NFL"]
   marker_path: "data/telegram/last_sent.txt"

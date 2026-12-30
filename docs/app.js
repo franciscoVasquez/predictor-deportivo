@@ -1,20 +1,20 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=19";
-import { clearFilter } from "./js/filters.js?v=19";
-import { toggleFav } from "./js/favorites.js?v=19";
-import { renderCompare } from "./js/compare.js?v=19";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=19";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=19";
-import { renderLeague } from "./js/football.js?v=19";
-import { renderNBA } from "./js/nba.js?v=19";
-import { renderNFL } from "./js/nfl.js?v=19";
-import { renderPerf } from "./js/perf.js?v=19";
-import { renderStatus } from "./js/status.js?v=19";
-import { renderSummary, renderToday } from "./js/today.js?v=19";
-import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=19";
-import { renderVM } from "./js/vm.js?v=19";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=20";
+import { clearFilter } from "./js/filters.js?v=20";
+import { toggleFav } from "./js/favorites.js?v=20";
+import { renderCompare } from "./js/compare.js?v=20";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=20";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=20";
+import { renderLeague } from "./js/football.js?v=20";
+import { renderNBA } from "./js/nba.js?v=20";
+import { renderNFL } from "./js/nfl.js?v=20";
+import { renderPerf } from "./js/perf.js?v=20";
+import { renderStatus } from "./js/status.js?v=20";
+import { renderSummary, renderToday } from "./js/today.js?v=20";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=20";
+import { renderVM } from "./js/vm.js?v=20";
 
 // ------------------------------------------------------------------ navegación e idioma
 
@@ -36,6 +36,13 @@ function buildLeagueTabs() {
     sec.setAttribute("aria-labelledby", `tab-${code}`);
     nbaView.before(sec);
   }
+}
+
+function hideCompetition(code) {
+  document.getElementById(`tab-${code}`).hidden = true;
+  for (const list of [SOURCES, VIEWS]) if (list.includes(code)) list.splice(list.indexOf(code), 1);
+  delete state.data[code];
+  delete state.standings[code];
 }
 
 // Ruta a un partido: #NBA/2026-12-22/Golden%20State%20Warriors → ["NBA", "2026-12-22/Golden State Warriors"]
@@ -83,7 +90,7 @@ function renderAll(scroll = false) {
   applyStaticTexts();
   Object.keys(LEAGUES).forEach(renderLeague);
   renderNBA();
-  renderNFL();
+  if (SOURCES.includes("NFL")) renderNFL();
   renderVM();
   renderSummary();
   renderStatus();
@@ -130,8 +137,7 @@ async function init() {
   // Clasificaciones y estilo de los equipos: opcionales (si aún no existen, las pestañas se pintan sin ellas)
   const [cals, styles, ...standings] = await Promise.allSettled([fetchJSON("data/calendars.json"),
     fetchJSON("data/styles.json"),
-    // La NFL no tiene clasificación proyectada: no se pide.
-    ...SOURCES.map((c) => (c === "NFL" ? Promise.reject() : fetchJSON(`data/standings_${c}.json`)))]);
+    ...SOURCES.map((c) => fetchJSON(`data/standings_${c}.json`))]);
   if (cals.status === "fulfilled") state.calendars = cals.value;
   if (styles.status === "fulfilled") state.styles = styles.value;
   state.standings = {};
@@ -141,6 +147,9 @@ async function init() {
     else console.error(results[i].reason);
   });
   const [sum, vmRes, stRes, liveRes] = results.slice(SOURCES.length);
+  // Fuera de temporada (tras la Super Bowl) la NFL no se enseña; vuelve sola con la siguiente. Su backtest
+  // sigue en Rendimiento.
+  if (state.data.NFL?.season_active === false) hideCompetition("NFL");
   if (liveRes.status === "fulfilled") state.live = liveRes.value; else console.error(liveRes.reason);
   if (stRes.status === "fulfilled") state.status = stRes.value; else console.error(stRes.reason);
   if (sum.status === "fulfilled") state.summary = sum.value; else console.error(sum.reason);

@@ -101,7 +101,7 @@ def header_date(now: datetime) -> str:
 
 
 def _reference(m: Mapping[str, Any]) -> tuple[str, Mapping[str, float] | None]:
-    for key, name in (("bet365", "Bet365"), ("pinnacle", "Pinnacle")):
+    for key, name in (("bet365", "Bet365"), ("pinnacle", "Pinnacle"), ("market", "mercado")):
         if isinstance(m.get(key), Mapping) and m[key].get("fair_prob"):
             return name, m[key]["fair_prob"]
     return "", None

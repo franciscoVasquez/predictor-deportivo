@@ -143,6 +143,8 @@ _SIDES = {"home": NUM, "away": NUM}
 _NFL_MATCH = {
     "date": str, "tipoff": Opt(str), "home": str, "away": str, "week": int, "postseason": bool, "neutral": bool,
     "bye": {"home": bool, "away": bool},
+    "qb?": {s: {"name": Opt(str), "usual": Opt(str), "backup": bool} for s in ("home", "away")},
+    "injuries?": {"home": [{"player": str}], "away": [{"player": str}]},
     "model": {**_SIDES, "spread": NUM, "elo_home": NUM, "elo_away": NUM, "cover?": {**_SIDES, "sd": NUM}},
     "points": Opt({**_SIDES, "total": NUM, "sd": NUM, "line": Opt(NUM), "over": Opt(NUM)}),
     "market": Opt({"odds": _SIDES, "fair_prob": _SIDES}),
@@ -152,7 +154,7 @@ _NFL_MATCH = {
     "result?": {"home_score": int, "away_score": int, "outcome": str},
 }
 NFL = {"league": str, "name": str, "generated_at": str, "model": str, "model_params": dict, "source": str,
-       "matches": [_NFL_MATCH], "recent": [_NFL_MATCH]}
+       "season_active?": bool, "injuries_source?": Opt(str), "matches": [_NFL_MATCH], "recent": [_NFL_MATCH]}
 
 # ------------------------------------------------------------------ resto
 

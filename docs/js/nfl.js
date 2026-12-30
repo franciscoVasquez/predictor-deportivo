@@ -1,15 +1,27 @@
-import { t } from "../i18n.js?v=19";
-import { hasFav, star } from "./favorites.js?v=19";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=19";
-import { teamLink } from "./team.js?v=19";
-import { calendarBlock } from "./calendar.js?v=19";
-import { bar2, spreadText } from "./nba.js?v=19";
-import { kickoff, matchKey, nick } from "./today.js?v=19";
-import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=19";
+import { t } from "../i18n.js?v=20";
+import { hasFav, star } from "./favorites.js?v=20";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=20";
+import { teamLink } from "./team.js?v=20";
+import { calendarBlock } from "./calendar.js?v=20";
+import { standingsBlock } from "./standings.js?v=20";
+import { bar2, injuriesBlock, spreadText } from "./nba.js?v=20";
+import { kickoff, matchKey, nick } from "./today.js?v=20";
+import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=20";
 
 // ------------------------------------------------------------------ NFL
 
 const roundText = (m) => (m.postseason ? t("nba.playoffs") : t("nfl.week", m.week));
+
+// Quarterback previsto de cada equipo; se avisa si no es el que más partidos ha empezado esta temporada.
+function qbLine(m) {
+  if (!m.qb || !(m.qb.home.name || m.qb.away.name || m.qb.home.backup || m.qb.away.backup)) return "";
+  const one = (k) => {
+    const q = m.qb[k];
+    const name = esc(q.name ?? t("nfl.qbUnknown"));
+    return q.backup ? `<b title="${esc(t("nfl.qbBackupTitle", q.usual))}">${name} (${t("nfl.qbBackup")})</b>` : name;
+  };
+  return `<div class="values">${t("nfl.qb")} ${one("home")} · ${one("away")}</div>`;
+}
 
 function nflCard(m) {
   const fair = m.market?.fair_prob;
@@ -40,6 +52,8 @@ function nflCard(m) {
         ${spread ? `<div title="${esc(t("nfl.coverTitle", dec(m.model.cover.sd, 1)))}">${t("nba.cover", esc(nick("NFL", m.home)), line(spread.line))}<b>${pct(m.model.cover.home)}</b><span class="muted">${t("market")} ${pct(spread.fair_prob.home)}</span></div>` : ""}
       </div>
       ${values}
+      ${qbLine(m)}
+      ${injuriesBlock(m)}
     </article>`;
 }
 
@@ -95,7 +109,9 @@ export function renderNFL() {
     </div>
     ${d.matches.length ? `${toolbar("NFL", { sorts })}<div class="cards" data-list="NFL"></div>`
       : `<p class="empty">${t("nfl.noMatches")}</p>`}
-    <p class="muted small">${t("nfl.note", { threshold: Math.round(p.value_threshold * 100), bye: p.bye_bonus, homeAdv: p.home_adv })}</p>
+    <p class="muted small">${t("nfl.note", { threshold: Math.round(p.value_threshold * 100), bye: p.bye_bonus, homeAdv: p.home_adv, qb: p.qb_penalty,
+      qbPoints: dec(p.qb_penalty / p.points_per_elo, 1) })}</p>
+    ${standingsBlock("NFL")}
     ${calendarBlock("NFL")}
     <h2>${t("lastResults")}</h2>
     ${recentTable(d.recent)}`;

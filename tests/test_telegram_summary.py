@@ -211,3 +211,17 @@ def test_script_marks_day_and_hides_token_on_error(monkeypatch, tmp_path, caplog
         assert mod.main(["--force"]) == 0
     assert "SECRETO" not in caplog.text and "***" in caplog.text
     assert not (tmp_path / "data" / "telegram" / "last_sent.txt").exists()
+
+
+def test_nfl_games_use_the_market_as_reference():
+    game = _nba("Detroit Lions", "New York Giants", "2026-12-16T18:00:00Z", 0.76, 0.75,
+                injuries={"home": [{"player": "Titular", "status": "Out", "impact": 3.9},
+                                   {"player": "Receptor", "status": "Out"}], "away": []})
+    game["market"] = game.pop("pinnacle")
+    data = {"predictions": {"NFL": {"name": "NFL", "matches": [game], "recent": []}}, "value_matrix": None}
+    empty = {"predictions": {"NFL": {"name": "NFL", "matches": [], "recent": []}}, "value_matrix": None}
+    s = SummarySettings.from_config(load_config())
+    text = build_message(data, empty, s, NOW)
+    assert "<b>NFL</b> (1)" in text and "Detroit Lions 76 %  <i>(mercado 75 %)</i>" in text
+    assert "Titular" in text and "Receptor" not in text          # solo la baja que cambia el modelo
+    assert "NFL" not in build_message(empty, empty, s, NOW)      # fuera de temporada no aparece

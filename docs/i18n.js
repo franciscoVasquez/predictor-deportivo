@@ -159,7 +159,7 @@ export const I18N = {
     // ---------------------------------------------------------------- bajas
     "inj.title": "Bajas",
     "inj.none": "sin bajas",
-    "inj.status": { "Out": "baja", "Suspended": "sancionado", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" },
+    "inj.status": { "Out": "baja", "Suspended": "sancionado", "Injured Reserve": "lesionado (IR)", "Day-To-Day": "en duda", "Doubtful": "dudoso", "Questionable": "en duda" },
     "inj.return": (d) => `Vuelta estimada: ${d}`,
     "inj.pointsTitle": "Puntos que el modelo resta al equipo por esta baja",
     "inj.points": (v) => `−${v} pts`,
@@ -567,6 +567,21 @@ export const I18N = {
     "st.zone.playin": "Play-in (7–10)",
     "st.conf.East": "Conferencia Este",
     "st.conf.West": "Conferencia Oeste",
+    "st.zone.nfl.first_seed": "1.º (descansa)",
+    "st.zone.nfl.division": "División",
+    "st.zone.nfl.playoffs": "Playoffs",
+    "st.division": "División",
+    "st.div.East": "Este",
+    "st.div.North": "Norte",
+    "st.div.South": "Sur",
+    "st.div.West": "Oeste",
+    "st.pd": "DP",
+    "st.pdTitle": "Diferencia de puntos",
+    "st.expWinsNFL": "Vict. final",
+    "st.noteNFL": (n, sims) => `Orden de playoffs si la temporada acabara hoy: del 1 al 4, los campeones de división; del 5 al 7,
+      las wild cards; el 1.º descansa la primera ronda. Los empates se deshacen con las reglas de la NFL (enfrentamientos
+      directos, división, rivales comunes, conferencia...). Proyección: los ${n} partidos que quedan de temporada regular se simulan ${sims}
+      veces con la probabilidad del modelo.`,
     "st.note": (n, sims, tb) => `Clasificación con los resultados publicados (y los provisionales de ESPN). Proyección: los ${n} partidos que quedan se simulan ${sims} veces con el modelo (marcadores de Dixon-Coles). Desempate de la tabla actual: ${tb === "head_to_head" ? "enfrentamientos directos, como en LaLiga" : "diferencia de goles"}; en las simulaciones, puntos, diferencia de goles y goles a favor. Las plazas europeas son las habituales: no se modelan las extra por coeficiente ni por las copas.`,
     "st.noteNBA": (n, sims) => `Récord de la temporada regular (sin la final de la NBA Cup ni el play-in). Proyección: los ${n} partidos que quedan se simulan ${sims} veces con la probabilidad del modelo; los empates de la clasificación se sortean.`,
     "team.loading": "Cargando…",
@@ -701,17 +716,22 @@ export const I18N = {
     "nfl.noOdds": "Sin cuotas para este partido todavía.",
     "nfl.overTitle": "Probabilidad del modelo de que se supere la línea de puntos totales (y la del mercado sin margen)",
     "nfl.coverTitle": (sd) => `Hándicap del local y probabilidad de que lo cubra: la diferencia real se reparte como una normal alrededor de la esperada, con desviación típica ≈ ${sd} puntos`,
+    "nfl.qb": "Quarterbacks:",
+    "nfl.qbBackup": "suplente",
+    "nfl.qbUnknown": "sin confirmar",
+    "nfl.qbBackupTitle": (q) => `No es el habitual esta temporada (${q}): el modelo resta puntos a su equipo`,
     "nfl.pMarket": "P. mercado*",
     "nfl.spreadMarket": "Dif. mercado",
     "nfl.reference": `La referencia es la <b>línea del mercado</b> sin margen que publica nflverse junto a los resultados.
       No indica de qué casa es, así que no es Bet365 ni Pinnacle.`,
     "nfl.note": (p) => `Se marcan los partidos en los que el modelo da a un equipo más de ${p.threshold} puntos por encima del
-      mercado. Lo normal es que la diferencia sea un error del modelo: el Elo solo ve resultados y no sabe quién juega de
-      quarterback, ni las lesiones, ni el tiempo; en el backtest, apostar a esos partidos pierde dinero
+      mercado. Lo normal es que la diferencia sea un error del modelo: solo ve resultados y quién juega de
+      quarterback, no las demás lesiones ni el tiempo; en el backtest, apostar a esos partidos pierde dinero
       (<a href="#perf">Rendimiento</a>). El Elo suma ${p.homeAdv} puntos al local (0 en campo neutral) y ${p.bye} al
-      equipo que llega de su semana libre si el rival no. El <b>total</b> de puntos sale de un modelo de ataque y defensa por
+      equipo que llega de su semana libre si el rival no, y resta ${p.qb} (unos ${p.qbPoints} puntos de marcador) al que juega
+      con un quarterback suplente. Las bajas son de ESPN y solo incluyen a jugadores habituales. El <b>total</b> de puntos sale de un modelo de ataque y defensa por
       equipo, y se reparte con la diferencia esperada del Elo.`,
-    "team.noteNFL": "Datos: nflverse (resultados y calendario). El modelo no tiene en cuenta las bajas.",
+    "team.noteNFL": "Datos: nflverse (resultados y calendario) y ESPN (bajas de jugadores habituales). De las bajas, el modelo solo cuenta la del quarterback titular.",
     "team.noUpcomingNFL": "Sin partidos pendientes en el calendario publicado.",
     "perf.nflTitle": "Rendimiento del modelo NFL",
     "perf.nflIntro": (n, ties) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados
@@ -723,9 +743,9 @@ export const I18N = {
     "perf.nflHowItems": (p) => [
       `La <b>tasa local histórica</b> da a cada local la proporción de victorias locales de las temporadas
         anteriores: es lo mínimo que hay que mejorar. El <b>azar</b> (50 %) da ${p.coin} de log loss.`,
-      `Parámetros: K = ${p.k}, ventaja de campo ${p.homeAdv} puntos Elo, ${p.bye} por llegar de la semana libre, se conserva
+      `Parámetros: K = ${p.k}, ventaja de campo ${p.homeAdv} puntos Elo, ${p.bye} por llegar de la semana libre, −${p.qb} por jugar con un quarterback suplente, se conserva
         el ${p.carry} del Elo entre temporadas y ${p.ppe} puntos Elo ≈ 1 punto de diferencia.`,
-      "El modelo solo sabe de resultados: no conoce lesiones, cambios de quarterback ni el tiempo. Las casas sí.",
+      "El modelo sabe de resultados y de quién juega de quarterback, pero no conoce las demás lesiones ni el tiempo. Las casas sí.",
     ],
   },
 
@@ -882,7 +902,7 @@ export const I18N = {
     // ---------------------------------------------------------------- absences
     "inj.title": "Absences",
     "inj.none": "no absences",
-    "inj.status": { "Out": "out", "Suspended": "suspended", "Day-To-Day": "day-to-day", "Doubtful": "doubtful", "Questionable": "questionable" },
+    "inj.status": { "Out": "out", "Suspended": "suspended", "Injured Reserve": "injured (IR)", "Day-To-Day": "day-to-day", "Doubtful": "doubtful", "Questionable": "questionable" },
     "inj.return": (d) => `Expected return: ${d}`,
     "inj.pointsTitle": "Points the model takes off the team for this absence",
     "inj.points": (v) => `−${v} pts`,
@@ -1287,6 +1307,20 @@ export const I18N = {
     "st.zone.playin": "Play-in (7–10)",
     "st.conf.East": "Eastern Conference",
     "st.conf.West": "Western Conference",
+    "st.zone.nfl.first_seed": "1st (bye)",
+    "st.zone.nfl.division": "Division",
+    "st.zone.nfl.playoffs": "Playoffs",
+    "st.division": "Division",
+    "st.div.East": "East",
+    "st.div.North": "North",
+    "st.div.South": "South",
+    "st.div.West": "West",
+    "st.pd": "PD",
+    "st.pdTitle": "Point difference",
+    "st.expWinsNFL": "Final wins",
+    "st.noteNFL": (n, sims) => `Playoff order if the season ended today: 1 to 4 are the division winners and 5 to 7 the wild cards;
+      the 1st skips the first round. Ties are broken with the NFL rules (head-to-head, division, common opponents,
+      conference...). Projection: the ${n} remaining regular-season games are simulated ${sims} times with the model probability.`,
     "st.note": (n, sims, tb) => `Table from the published results (and ESPN provisional scores). Projection: the ${n} remaining matches are simulated ${sims} times with the model (Dixon-Coles scorelines). Current table tiebreak: ${tb === "head_to_head" ? "head-to-head, as in LaLiga" : "goal difference"}; in the simulations, points, goal difference and goals scored. European places are the usual ones: extra spots from coefficients or cups are not modelled.`,
     "st.noteNBA": (n, sims) => `Regular-season record (without the NBA Cup final or the play-in). Projection: the ${n} remaining games are simulated ${sims} times with the model probability; ties are drawn at random.`,
     "team.loading": "Loading…",
@@ -1421,17 +1455,22 @@ export const I18N = {
     "nfl.noOdds": "No odds for this game yet.",
     "nfl.overTitle": "Model probability of going over the total points line (and the margin-free market's)",
     "nfl.coverTitle": (sd) => `Handicap for the home team and the probability that it covers: the real margin is spread as a normal around the expected one, with standard deviation ≈ ${sd} points`,
+    "nfl.qb": "Quarterbacks:",
+    "nfl.qbBackup": "backup",
+    "nfl.qbUnknown": "unconfirmed",
+    "nfl.qbBackupTitle": (q) => `Not this season's regular starter (${q}): the model takes points off the team`,
     "nfl.pMarket": "P. market*",
     "nfl.spreadMarket": "Market margin",
     "nfl.reference": `The reference is the margin-free <b>market line</b> that nflverse publishes with the results.
       It does not say which bookmaker it comes from, so it is neither Bet365 nor Pinnacle.`,
     "nfl.note": (p) => `Games are flagged when the model gives a team more than ${p.threshold} points above the market. The gap
-      is usually a model error: Elo only sees results and does not know who plays quarterback, who is injured or
-      what the weather is like; in the backtest, betting on those games loses money
+      is usually a model error: it only sees results and who plays quarterback, not the other injuries or
+      the weather; in the backtest, betting on those games loses money
       (<a href="#perf">Performance</a>). Elo adds ${p.homeAdv} points to the home team (0 at a neutral site) and ${p.bye} to a
-      team coming off its bye if the opponent is not. The <b>total</b> comes from an attack and defence model per
+      team coming off its bye if the opponent is not, and takes ${p.qb} (about ${p.qbPoints} points on the scoreboard) off a team
+      playing a backup quarterback. Absences come from ESPN and only include regular players. The <b>total</b> comes from an attack and defence model per
       team, split with Elo's expected margin.`,
-    "team.noteNFL": "Data: nflverse (results and schedule). The model does not account for absences.",
+    "team.noteNFL": "Data: nflverse (results and schedule) and ESPN (absences of regular players). Of the absences, the model only counts the starting quarterback.",
     "team.noUpcomingNFL": "No games left in the published schedule.",
     "perf.nflTitle": "NFL model performance",
     "perf.nflIntro": (n, ties) => `Elo is updated game by game, so each prediction only uses earlier results.
@@ -1443,9 +1482,9 @@ export const I18N = {
     "perf.nflHowItems": (p) => [
       `The <b>historical home rate</b> gives every home team the share of home wins in previous seasons:
         it is the minimum to beat. <b>Random</b> (50%) scores ${p.coin} log loss.`,
-      `Parameters: K = ${p.k}, home advantage ${p.homeAdv} Elo points, ${p.bye} for coming off a bye, ${p.carry} of Elo carried
+      `Parameters: K = ${p.k}, home advantage ${p.homeAdv} Elo points, ${p.bye} for coming off a bye, −${p.qb} for playing a backup quarterback, ${p.carry} of Elo carried
         over between seasons, and ${p.ppe} Elo points ≈ 1 point of margin.`,
-      "The model only knows results: it knows nothing of injuries, quarterback changes or the weather. The bookmakers do.",
+      "The model knows results and who plays quarterback, but nothing of other injuries or the weather. The bookmakers do.",
     ],
   },
 };

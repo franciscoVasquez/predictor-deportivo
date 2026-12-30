@@ -1,0 +1,2635 @@
+{
+ "league": "NFL",
+ "name": "NFL",
+ "kind": "nfl",
+ "generated_at": "2026-12-30T11:52:02Z",
+ "season": "2026",
+ "simulations": 10000,
+ "seed": 2026,
+ "remaining": 32,
+ "zones": [
+  {
+   "key": "first_seed",
+   "first": 1,
+   "last": 1
+  },
+  {
+   "key": "division",
+   "first": 1,
+   "last": 4
+  },
+  {
+   "key": "playoffs",
+   "first": 1,
+   "last": 7
+  }
+ ],
+ "conferences": {
+  "AFC": [
+   {
+    "team": "Buffalo Bills",
+    "division": "East",
+    "position": 1,
+    "won": 13,
+    "tied": 0,
+    "lost": 2,
+    "pct": 0.8667,
+    "point_diff": 119,
+    "exp_wins": 14.7662,
+    "exp_losses": 2.2338,
+    "exp_position": 1.0095,
+    "positions": [
+     0.9905,
+     0.0095,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.9905,
+     "division": 1.0,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "Denver Broncos",
+    "division": "West",
+    "position": 2,
+    "won": 11,
+    "tied": 0,
+    "lost": 4,
+    "pct": 0.7333,
+    "point_diff": 34,
+    "exp_wins": 12.4294,
+    "exp_losses": 4.5706,
+    "exp_position": 2.8971,
+    "positions": [
+     0.0,
+     0.5582,
+     0.1191,
+     0.1901,
+     0.1326,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.8674,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "Jacksonville Jaguars",
+    "division": "South",
+    "position": 3,
+    "won": 11,
+    "tied": 0,
+    "lost": 4,
+    "pct": 0.7333,
+    "point_diff": 149,
+    "exp_wins": 12.6081,
+    "exp_losses": 4.3919,
+    "exp_position": 2.5801,
+    "positions": [
+     0.0095,
+     0.4195,
+     0.5524,
+     0.0186,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0095,
+     "division": 1.0,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "Cincinnati Bengals",
+    "division": "North",
+    "position": 4,
+    "won": 10,
+    "tied": 0,
+    "lost": 5,
+    "pct": 0.6667,
+    "point_diff": 79,
+    "exp_wins": 11.43,
+    "exp_losses": 5.57,
+    "exp_position": 3.862,
+    "positions": [
+     0.0,
+     0.0097,
+     0.2632,
+     0.6692,
+     0.0009,
+     0.0305,
+     0.0233,
+     0.0032,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.9421,
+     "playoffs": 0.9968
+    }
+   },
+   {
+    "team": "Kansas City Chiefs",
+    "division": "West",
+    "position": 5,
+    "won": 10,
+    "tied": 0,
+    "lost": 5,
+    "pct": 0.6667,
+    "point_diff": 110,
+    "exp_wins": 11.5975,
+    "exp_losses": 5.4025,
+    "exp_position": 4.818,
+    "positions": [
+     0.0,
+     0.0031,
+     0.0653,
+     0.0642,
+     0.8505,
+     0.0124,
+     0.0038,
+     0.0007,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.1326,
+     "playoffs": 0.9993
+    }
+   },
+   {
+    "team": "Pittsburgh Steelers",
+    "division": "North",
+    "position": 6,
+    "won": 8,
+    "tied": 1,
+    "lost": 6,
+    "pct": 0.5667,
+    "point_diff": 10,
+    "exp_wins": 9.0201,
+    "exp_losses": 6.9799,
+    "exp_position": 6.5552,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0205,
+     0.0074,
+     0.5423,
+     0.256,
+     0.1738,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0205,
+     "playoffs": 0.8262
+    }
+   },
+   {
+    "team": "New England Patriots",
+    "division": "East",
+    "position": 7,
+    "won": 8,
+    "tied": 0,
+    "lost": 7,
+    "pct": 0.5333,
+    "point_diff": -26,
+    "exp_wins": 9.157,
+    "exp_losses": 7.843,
+    "exp_position": 6.8314,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0058,
+     0.3272,
+     0.4968,
+     0.1702,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.8298
+    }
+   },
+   {
+    "team": "Cleveland Browns",
+    "division": "North",
+    "position": 8,
+    "won": 8,
+    "tied": 0,
+    "lost": 7,
+    "pct": 0.5333,
+    "point_diff": -15,
+    "exp_wins": 8.9182,
+    "exp_losses": 8.0818,
+    "exp_position": 7.4823,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0374,
+     0.0028,
+     0.0876,
+     0.2201,
+     0.6235,
+     0.022,
+     0.0062,
+     0.0004,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0374,
+     "playoffs": 0.3479
+    }
+   },
+   {
+    "team": "New York Jets",
+    "division": "East",
+    "position": 9,
+    "won": 6,
+    "tied": 0,
+    "lost": 9,
+    "pct": 0.4,
+    "point_diff": 7,
+    "exp_wins": 6.5217,
+    "exp_losses": 10.4783,
+    "exp_position": 10.9998,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0136,
+     0.0963,
+     0.1582,
+     0.3405,
+     0.3914,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Las Vegas Raiders",
+    "division": "West",
+    "position": 10,
+    "won": 6,
+    "tied": 0,
+    "lost": 9,
+    "pct": 0.4,
+    "point_diff": -67,
+    "exp_wins": 6.6456,
+    "exp_losses": 10.3544,
+    "exp_position": 10.4472,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0091,
+     0.1299,
+     0.4039,
+     0.3189,
+     0.1382,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Houston Texans",
+    "division": "South",
+    "position": 11,
+    "won": 6,
+    "tied": 0,
+    "lost": 9,
+    "pct": 0.4,
+    "point_diff": 32,
+    "exp_wins": 7.2556,
+    "exp_losses": 9.7444,
+    "exp_position": 9.5857,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0059,
+     0.6268,
+     0.2195,
+     0.0713,
+     0.0765,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Baltimore Ravens",
+    "division": "North",
+    "position": 12,
+    "won": 5,
+    "tied": 1,
+    "lost": 9,
+    "pct": 0.3667,
+    "point_diff": -53,
+    "exp_wins": 5.9351,
+    "exp_losses": 10.0649,
+    "exp_position": 10.9457,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.125,
+     0.2122,
+     0.2689,
+     0.3799,
+     0.014,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Indianapolis Colts",
+    "division": "South",
+    "position": 13,
+    "won": 4,
+    "tied": 0,
+    "lost": 11,
+    "pct": 0.2667,
+    "point_diff": -87,
+    "exp_wins": 4.4885,
+    "exp_losses": 12.5115,
+    "exp_position": 13.5565,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.014,
+     0.5417,
+     0.3181,
+     0.1262,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Los Angeles Chargers",
+    "division": "West",
+    "position": 14,
+    "won": 3,
+    "tied": 0,
+    "lost": 12,
+    "pct": 0.2,
+    "point_diff": -116,
+    "exp_wins": 3.494,
+    "exp_losses": 13.506,
+    "exp_position": 14.0323,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2494,
+     0.4689,
+     0.2817,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Tennessee Titans",
+    "division": "South",
+    "position": 15,
+    "won": 3,
+    "tied": 0,
+    "lost": 12,
+    "pct": 0.2,
+    "point_diff": -110,
+    "exp_wins": 3.5577,
+    "exp_losses": 13.4423,
+    "exp_position": 14.4058,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1949,
+     0.213,
+     0.5835,
+     0.0086
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Miami Dolphins",
+    "division": "East",
+    "position": 16,
+    "won": 1,
+    "tied": 0,
+    "lost": 14,
+    "pct": 0.0667,
+    "point_diff": -164,
+    "exp_wins": 1.2853,
+    "exp_losses": 15.7147,
+    "exp_position": 15.9914,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0086,
+     0.9914
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   }
+  ],
+  "NFC": [
+   {
+    "team": "San Francisco 49ers",
+    "division": "West",
+    "position": 1,
+    "won": 13,
+    "tied": 0,
+    "lost": 2,
+    "pct": 0.8667,
+    "point_diff": 137,
+    "exp_wins": 14.8026,
+    "exp_losses": 2.1974,
+    "exp_position": 1.1121,
+    "positions": [
+     0.8879,
+     0.1121,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.8879,
+     "division": 1.0,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "Chicago Bears",
+    "division": "North",
+    "position": 2,
+    "won": 12,
+    "tied": 0,
+    "lost": 3,
+    "pct": 0.8,
+    "point_diff": 89,
+    "exp_wins": 13.0967,
+    "exp_losses": 3.9033,
+    "exp_position": 3.303,
+    "positions": [
+     0.0601,
+     0.5286,
+     0.0,
+     0.0,
+     0.2821,
+     0.1292,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0601,
+     "division": 0.5887,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "Carolina Panthers",
+    "division": "South",
+    "position": 3,
+    "won": 9,
+    "tied": 0,
+    "lost": 6,
+    "pct": 0.6,
+    "point_diff": 42,
+    "exp_wins": 10.2415,
+    "exp_losses": 6.7585,
+    "exp_position": 3.2211,
+    "positions": [
+     0.0,
+     0.0,
+     0.7789,
+     0.2211,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 1.0,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "New York Giants",
+    "division": "East",
+    "position": 4,
+    "won": 8,
+    "tied": 1,
+    "lost": 6,
+    "pct": 0.5667,
+    "point_diff": -21,
+    "exp_wins": 9.0391,
+    "exp_losses": 6.9609,
+    "exp_position": 5.0175,
+    "positions": [
+     0.0,
+     0.0,
+     0.2116,
+     0.5507,
+     0.0,
+     0.0,
+     0.0,
+     0.0562,
+     0.0847,
+     0.0968,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.7623,
+     "playoffs": 0.7623
+    }
+   },
+   {
+    "team": "Detroit Lions",
+    "division": "North",
+    "position": 5,
+    "won": 12,
+    "tied": 0,
+    "lost": 3,
+    "pct": 0.8,
+    "point_diff": 89,
+    "exp_wins": 13.0234,
+    "exp_losses": 3.9766,
+    "exp_position": 3.7985,
+    "positions": [
+     0.052,
+     0.3593,
+     0.0,
+     0.0,
+     0.5043,
+     0.0844,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.052,
+     "division": 0.4113,
+     "playoffs": 1.0
+    }
+   },
+   {
+    "team": "Minnesota Vikings",
+    "division": "North",
+    "position": 6,
+    "won": 10,
+    "tied": 0,
+    "lost": 5,
+    "pct": 0.6667,
+    "point_diff": 43,
+    "exp_wins": 11.1243,
+    "exp_losses": 5.8757,
+    "exp_position": 6.267,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1292,
+     0.5028,
+     0.3398,
+     0.0282,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.9718
+    }
+   },
+   {
+    "team": "Seattle Seahawks",
+    "division": "West",
+    "position": 7,
+    "won": 10,
+    "tied": 0,
+    "lost": 5,
+    "pct": 0.6667,
+    "point_diff": 114,
+    "exp_wins": 11.2104,
+    "exp_losses": 5.7896,
+    "exp_position": 6.5822,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0844,
+     0.2836,
+     0.5974,
+     0.0346,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.9654
+    }
+   },
+   {
+    "team": "Los Angeles Rams",
+    "division": "West",
+    "position": 8,
+    "won": 8,
+    "tied": 0,
+    "lost": 7,
+    "pct": 0.5333,
+    "point_diff": 52,
+    "exp_wins": 9.0101,
+    "exp_losses": 7.9899,
+    "exp_position": 8.6467,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0282,
+     0.5582,
+     0.224,
+     0.1179,
+     0.0717,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0282
+    }
+   },
+   {
+    "team": "Green Bay Packers",
+    "division": "North",
+    "position": 9,
+    "won": 8,
+    "tied": 0,
+    "lost": 7,
+    "pct": 0.5333,
+    "point_diff": 21,
+    "exp_wins": 8.9491,
+    "exp_losses": 8.0509,
+    "exp_position": 8.9499,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0346,
+     0.2605,
+     0.4502,
+     0.2298,
+     0.0249,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0346
+    }
+   },
+   {
+    "team": "Washington Commanders",
+    "division": "East",
+    "position": 10,
+    "won": 7,
+    "tied": 1,
+    "lost": 7,
+    "pct": 0.5,
+    "point_diff": -13,
+    "exp_wins": 7.8778,
+    "exp_losses": 8.1222,
+    "exp_position": 8.3319,
+    "positions": [
+     0.0,
+     0.0,
+     0.0095,
+     0.2282,
+     0.0,
+     0.0,
+     0.0,
+     0.0523,
+     0.1896,
+     0.4586,
+     0.0618,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.2377,
+     "playoffs": 0.2377
+    }
+   },
+   {
+    "team": "Tampa Bay Buccaneers",
+    "division": "South",
+    "position": 11,
+    "won": 6,
+    "tied": 0,
+    "lost": 9,
+    "pct": 0.4,
+    "point_diff": 10,
+    "exp_wins": 6.9803,
+    "exp_losses": 10.0197,
+    "exp_position": 11.164,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.01,
+     0.0515,
+     0.0969,
+     0.5109,
+     0.2715,
+     0.0552,
+     0.004,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "New Orleans Saints",
+    "division": "South",
+    "position": 12,
+    "won": 5,
+    "tied": 0,
+    "lost": 10,
+    "pct": 0.3333,
+    "point_diff": -45,
+    "exp_wins": 5.9458,
+    "exp_losses": 11.0542,
+    "exp_position": 12.3745,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3051,
+     0.3098,
+     0.1545,
+     0.1693,
+     0.0587,
+     0.0026
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Dallas Cowboys",
+    "division": "East",
+    "position": 13,
+    "won": 5,
+    "tied": 0,
+    "lost": 10,
+    "pct": 0.3333,
+    "point_diff": -15,
+    "exp_wins": 5.9422,
+    "exp_losses": 11.0578,
+    "exp_position": 13.0784,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0243,
+     0.2853,
+     0.4289,
+     0.138,
+     0.0962,
+     0.0273
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Atlanta Falcons",
+    "division": "South",
+    "position": 14,
+    "won": 4,
+    "tied": 0,
+    "lost": 11,
+    "pct": 0.2667,
+    "point_diff": -109,
+    "exp_wins": 4.6119,
+    "exp_losses": 12.3881,
+    "exp_position": 13.9943,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1076,
+     0.2412,
+     0.3053,
+     0.2411,
+     0.1048
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Arizona Cardinals",
+    "division": "West",
+    "position": 15,
+    "won": 4,
+    "tied": 0,
+    "lost": 11,
+    "pct": 0.2667,
+    "point_diff": -187,
+    "exp_wins": 4.5632,
+    "exp_losses": 12.4368,
+    "exp_position": 14.8004,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0006,
+     0.0164,
+     0.0796,
+     0.2229,
+     0.4464,
+     0.2341
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   },
+   {
+    "team": "Philadelphia Eagles",
+    "division": "East",
+    "position": 16,
+    "won": 4,
+    "tied": 0,
+    "lost": 11,
+    "pct": 0.2667,
+    "point_diff": -109,
+    "exp_wins": 4.4716,
+    "exp_losses": 12.5284,
+    "exp_position": 15.3585,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0007,
+     0.0094,
+     0.0406,
+     0.1605,
+     0.1576,
+     0.6312
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.0
+    }
+   }
+  ]
+ },
+ "table": [
+  {
+   "team": "Buffalo Bills",
+   "division": "East",
+   "position": 1,
+   "won": 13,
+   "tied": 0,
+   "lost": 2,
+   "pct": 0.8667,
+   "point_diff": 119,
+   "exp_wins": 14.7662,
+   "exp_losses": 2.2338,
+   "exp_position": 1.0095,
+   "positions": [
+    0.9905,
+    0.0095,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.9905,
+    "division": 1.0,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "Denver Broncos",
+   "division": "West",
+   "position": 2,
+   "won": 11,
+   "tied": 0,
+   "lost": 4,
+   "pct": 0.7333,
+   "point_diff": 34,
+   "exp_wins": 12.4294,
+   "exp_losses": 4.5706,
+   "exp_position": 2.8971,
+   "positions": [
+    0.0,
+    0.5582,
+    0.1191,
+    0.1901,
+    0.1326,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.8674,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "Jacksonville Jaguars",
+   "division": "South",
+   "position": 3,
+   "won": 11,
+   "tied": 0,
+   "lost": 4,
+   "pct": 0.7333,
+   "point_diff": 149,
+   "exp_wins": 12.6081,
+   "exp_losses": 4.3919,
+   "exp_position": 2.5801,
+   "positions": [
+    0.0095,
+    0.4195,
+    0.5524,
+    0.0186,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0095,
+    "division": 1.0,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "Cincinnati Bengals",
+   "division": "North",
+   "position": 4,
+   "won": 10,
+   "tied": 0,
+   "lost": 5,
+   "pct": 0.6667,
+   "point_diff": 79,
+   "exp_wins": 11.43,
+   "exp_losses": 5.57,
+   "exp_position": 3.862,
+   "positions": [
+    0.0,
+    0.0097,
+    0.2632,
+    0.6692,
+    0.0009,
+    0.0305,
+    0.0233,
+    0.0032,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.9421,
+    "playoffs": 0.9968
+   }
+  },
+  {
+   "team": "Kansas City Chiefs",
+   "division": "West",
+   "position": 5,
+   "won": 10,
+   "tied": 0,
+   "lost": 5,
+   "pct": 0.6667,
+   "point_diff": 110,
+   "exp_wins": 11.5975,
+   "exp_losses": 5.4025,
+   "exp_position": 4.818,
+   "positions": [
+    0.0,
+    0.0031,
+    0.0653,
+    0.0642,
+    0.8505,
+    0.0124,
+    0.0038,
+    0.0007,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.1326,
+    "playoffs": 0.9993
+   }
+  },
+  {
+   "team": "Pittsburgh Steelers",
+   "division": "North",
+   "position": 6,
+   "won": 8,
+   "tied": 1,
+   "lost": 6,
+   "pct": 0.5667,
+   "point_diff": 10,
+   "exp_wins": 9.0201,
+   "exp_losses": 6.9799,
+   "exp_position": 6.5552,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0205,
+    0.0074,
+    0.5423,
+    0.256,
+    0.1738,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0205,
+    "playoffs": 0.8262
+   }
+  },
+  {
+   "team": "New England Patriots",
+   "division": "East",
+   "position": 7,
+   "won": 8,
+   "tied": 0,
+   "lost": 7,
+   "pct": 0.5333,
+   "point_diff": -26,
+   "exp_wins": 9.157,
+   "exp_losses": 7.843,
+   "exp_position": 6.8314,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0058,
+    0.3272,
+    0.4968,
+    0.1702,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.8298
+   }
+  },
+  {
+   "team": "Cleveland Browns",
+   "division": "North",
+   "position": 8,
+   "won": 8,
+   "tied": 0,
+   "lost": 7,
+   "pct": 0.5333,
+   "point_diff": -15,
+   "exp_wins": 8.9182,
+   "exp_losses": 8.0818,
+   "exp_position": 7.4823,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0374,
+    0.0028,
+    0.0876,
+    0.2201,
+    0.6235,
+    0.022,
+    0.0062,
+    0.0004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0374,
+    "playoffs": 0.3479
+   }
+  },
+  {
+   "team": "New York Jets",
+   "division": "East",
+   "position": 9,
+   "won": 6,
+   "tied": 0,
+   "lost": 9,
+   "pct": 0.4,
+   "point_diff": 7,
+   "exp_wins": 6.5217,
+   "exp_losses": 10.4783,
+   "exp_position": 10.9998,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0136,
+    0.0963,
+    0.1582,
+    0.3405,
+    0.3914,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Las Vegas Raiders",
+   "division": "West",
+   "position": 10,
+   "won": 6,
+   "tied": 0,
+   "lost": 9,
+   "pct": 0.4,
+   "point_diff": -67,
+   "exp_wins": 6.6456,
+   "exp_losses": 10.3544,
+   "exp_position": 10.4472,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0091,
+    0.1299,
+    0.4039,
+    0.3189,
+    0.1382,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Houston Texans",
+   "division": "South",
+   "position": 11,
+   "won": 6,
+   "tied": 0,
+   "lost": 9,
+   "pct": 0.4,
+   "point_diff": 32,
+   "exp_wins": 7.2556,
+   "exp_losses": 9.7444,
+   "exp_position": 9.5857,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0059,
+    0.6268,
+    0.2195,
+    0.0713,
+    0.0765,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Baltimore Ravens",
+   "division": "North",
+   "position": 12,
+   "won": 5,
+   "tied": 1,
+   "lost": 9,
+   "pct": 0.3667,
+   "point_diff": -53,
+   "exp_wins": 5.9351,
+   "exp_losses": 10.0649,
+   "exp_position": 10.9457,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.125,
+    0.2122,
+    0.2689,
+    0.3799,
+    0.014,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Indianapolis Colts",
+   "division": "South",
+   "position": 13,
+   "won": 4,
+   "tied": 0,
+   "lost": 11,
+   "pct": 0.2667,
+   "point_diff": -87,
+   "exp_wins": 4.4885,
+   "exp_losses": 12.5115,
+   "exp_position": 13.5565,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.014,
+    0.5417,
+    0.3181,
+    0.1262,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Los Angeles Chargers",
+   "division": "West",
+   "position": 14,
+   "won": 3,
+   "tied": 0,
+   "lost": 12,
+   "pct": 0.2,
+   "point_diff": -116,
+   "exp_wins": 3.494,
+   "exp_losses": 13.506,
+   "exp_position": 14.0323,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2494,
+    0.4689,
+    0.2817,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Tennessee Titans",
+   "division": "South",
+   "position": 15,
+   "won": 3,
+   "tied": 0,
+   "lost": 12,
+   "pct": 0.2,
+   "point_diff": -110,
+   "exp_wins": 3.5577,
+   "exp_losses": 13.4423,
+   "exp_position": 14.4058,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1949,
+    0.213,
+    0.5835,
+    0.0086
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Miami Dolphins",
+   "division": "East",
+   "position": 16,
+   "won": 1,
+   "tied": 0,
+   "lost": 14,
+   "pct": 0.0667,
+   "point_diff": -164,
+   "exp_wins": 1.2853,
+   "exp_losses": 15.7147,
+   "exp_position": 15.9914,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0086,
+    0.9914
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "San Francisco 49ers",
+   "division": "West",
+   "position": 1,
+   "won": 13,
+   "tied": 0,
+   "lost": 2,
+   "pct": 0.8667,
+   "point_diff": 137,
+   "exp_wins": 14.8026,
+   "exp_losses": 2.1974,
+   "exp_position": 1.1121,
+   "positions": [
+    0.8879,
+    0.1121,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.8879,
+    "division": 1.0,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "Chicago Bears",
+   "division": "North",
+   "position": 2,
+   "won": 12,
+   "tied": 0,
+   "lost": 3,
+   "pct": 0.8,
+   "point_diff": 89,
+   "exp_wins": 13.0967,
+   "exp_losses": 3.9033,
+   "exp_position": 3.303,
+   "positions": [
+    0.0601,
+    0.5286,
+    0.0,
+    0.0,
+    0.2821,
+    0.1292,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0601,
+    "division": 0.5887,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "Carolina Panthers",
+   "division": "South",
+   "position": 3,
+   "won": 9,
+   "tied": 0,
+   "lost": 6,
+   "pct": 0.6,
+   "point_diff": 42,
+   "exp_wins": 10.2415,
+   "exp_losses": 6.7585,
+   "exp_position": 3.2211,
+   "positions": [
+    0.0,
+    0.0,
+    0.7789,
+    0.2211,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 1.0,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "New York Giants",
+   "division": "East",
+   "position": 4,
+   "won": 8,
+   "tied": 1,
+   "lost": 6,
+   "pct": 0.5667,
+   "point_diff": -21,
+   "exp_wins": 9.0391,
+   "exp_losses": 6.9609,
+   "exp_position": 5.0175,
+   "positions": [
+    0.0,
+    0.0,
+    0.2116,
+    0.5507,
+    0.0,
+    0.0,
+    0.0,
+    0.0562,
+    0.0847,
+    0.0968,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.7623,
+    "playoffs": 0.7623
+   }
+  },
+  {
+   "team": "Detroit Lions",
+   "division": "North",
+   "position": 5,
+   "won": 12,
+   "tied": 0,
+   "lost": 3,
+   "pct": 0.8,
+   "point_diff": 89,
+   "exp_wins": 13.0234,
+   "exp_losses": 3.9766,
+   "exp_position": 3.7985,
+   "positions": [
+    0.052,
+    0.3593,
+    0.0,
+    0.0,
+    0.5043,
+    0.0844,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.052,
+    "division": 0.4113,
+    "playoffs": 1.0
+   }
+  },
+  {
+   "team": "Minnesota Vikings",
+   "division": "North",
+   "position": 6,
+   "won": 10,
+   "tied": 0,
+   "lost": 5,
+   "pct": 0.6667,
+   "point_diff": 43,
+   "exp_wins": 11.1243,
+   "exp_losses": 5.8757,
+   "exp_position": 6.267,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1292,
+    0.5028,
+    0.3398,
+    0.0282,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.9718
+   }
+  },
+  {
+   "team": "Seattle Seahawks",
+   "division": "West",
+   "position": 7,
+   "won": 10,
+   "tied": 0,
+   "lost": 5,
+   "pct": 0.6667,
+   "point_diff": 114,
+   "exp_wins": 11.2104,
+   "exp_losses": 5.7896,
+   "exp_position": 6.5822,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0844,
+    0.2836,
+    0.5974,
+    0.0346,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.9654
+   }
+  },
+  {
+   "team": "Los Angeles Rams",
+   "division": "West",
+   "position": 8,
+   "won": 8,
+   "tied": 0,
+   "lost": 7,
+   "pct": 0.5333,
+   "point_diff": 52,
+   "exp_wins": 9.0101,
+   "exp_losses": 7.9899,
+   "exp_position": 8.6467,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0282,
+    0.5582,
+    0.224,
+    0.1179,
+    0.0717,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0282
+   }
+  },
+  {
+   "team": "Green Bay Packers",
+   "division": "North",
+   "position": 9,
+   "won": 8,
+   "tied": 0,
+   "lost": 7,
+   "pct": 0.5333,
+   "point_diff": 21,
+   "exp_wins": 8.9491,
+   "exp_losses": 8.0509,
+   "exp_position": 8.9499,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0346,
+    0.2605,
+    0.4502,
+    0.2298,
+    0.0249,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0346
+   }
+  },
+  {
+   "team": "Washington Commanders",
+   "division": "East",
+   "position": 10,
+   "won": 7,
+   "tied": 1,
+   "lost": 7,
+   "pct": 0.5,
+   "point_diff": -13,
+   "exp_wins": 7.8778,
+   "exp_losses": 8.1222,
+   "exp_position": 8.3319,
+   "positions": [
+    0.0,
+    0.0,
+    0.0095,
+    0.2282,
+    0.0,
+    0.0,
+    0.0,
+    0.0523,
+    0.1896,
+    0.4586,
+    0.0618,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.2377,
+    "playoffs": 0.2377
+   }
+  },
+  {
+   "team": "Tampa Bay Buccaneers",
+   "division": "South",
+   "position": 11,
+   "won": 6,
+   "tied": 0,
+   "lost": 9,
+   "pct": 0.4,
+   "point_diff": 10,
+   "exp_wins": 6.9803,
+   "exp_losses": 10.0197,
+   "exp_position": 11.164,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    0.0515,
+    0.0969,
+    0.5109,
+    0.2715,
+    0.0552,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "New Orleans Saints",
+   "division": "South",
+   "position": 12,
+   "won": 5,
+   "tied": 0,
+   "lost": 10,
+   "pct": 0.3333,
+   "point_diff": -45,
+   "exp_wins": 5.9458,
+   "exp_losses": 11.0542,
+   "exp_position": 12.3745,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3051,
+    0.3098,
+    0.1545,
+    0.1693,
+    0.0587,
+    0.0026
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Dallas Cowboys",
+   "division": "East",
+   "position": 13,
+   "won": 5,
+   "tied": 0,
+   "lost": 10,
+   "pct": 0.3333,
+   "point_diff": -15,
+   "exp_wins": 5.9422,
+   "exp_losses": 11.0578,
+   "exp_position": 13.0784,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0243,
+    0.2853,
+    0.4289,
+    0.138,
+    0.0962,
+    0.0273
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Atlanta Falcons",
+   "division": "South",
+   "position": 14,
+   "won": 4,
+   "tied": 0,
+   "lost": 11,
+   "pct": 0.2667,
+   "point_diff": -109,
+   "exp_wins": 4.6119,
+   "exp_losses": 12.3881,
+   "exp_position": 13.9943,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1076,
+    0.2412,
+    0.3053,
+    0.2411,
+    0.1048
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Arizona Cardinals",
+   "division": "West",
+   "position": 15,
+   "won": 4,
+   "tied": 0,
+   "lost": 11,
+   "pct": 0.2667,
+   "point_diff": -187,
+   "exp_wins": 4.5632,
+   "exp_losses": 12.4368,
+   "exp_position": 14.8004,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0006,
+    0.0164,
+    0.0796,
+    0.2229,
+    0.4464,
+    0.2341
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  },
+  {
+   "team": "Philadelphia Eagles",
+   "division": "East",
+   "position": 16,
+   "won": 4,
+   "tied": 0,
+   "lost": 11,
+   "pct": 0.2667,
+   "point_diff": -109,
+   "exp_wins": 4.4716,
+   "exp_losses": 12.5284,
+   "exp_position": 15.3585,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0007,
+    0.0094,
+    0.0406,
+    0.1605,
+    0.1576,
+    0.6312
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.0
+   }
+  }
+ ],
+ "previous": null,
+ "history": [
+  {
+   "date": "2026-12-30",
+   "teams": {
+    "Buffalo Bills": {
+     "exp_points": 14.7662,
+     "position": 1,
+     "zones": {
+      "first_seed": 0.9905,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "Denver Broncos": {
+     "exp_points": 12.4294,
+     "position": 2,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.8674,
+      "playoffs": 1.0
+     }
+    },
+    "Jacksonville Jaguars": {
+     "exp_points": 12.6081,
+     "position": 3,
+     "zones": {
+      "first_seed": 0.0095,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "Cincinnati Bengals": {
+     "exp_points": 11.43,
+     "position": 4,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.9421,
+      "playoffs": 0.9968
+     }
+    },
+    "Kansas City Chiefs": {
+     "exp_points": 11.5975,
+     "position": 5,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.1326,
+      "playoffs": 0.9993
+     }
+    },
+    "Pittsburgh Steelers": {
+     "exp_points": 9.0201,
+     "position": 6,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0205,
+      "playoffs": 0.8262
+     }
+    },
+    "New England Patriots": {
+     "exp_points": 9.157,
+     "position": 7,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.8298
+     }
+    },
+    "Cleveland Browns": {
+     "exp_points": 8.9182,
+     "position": 8,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0374,
+      "playoffs": 0.3479
+     }
+    },
+    "New York Jets": {
+     "exp_points": 6.5217,
+     "position": 9,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Las Vegas Raiders": {
+     "exp_points": 6.6456,
+     "position": 10,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Houston Texans": {
+     "exp_points": 7.2556,
+     "position": 11,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Baltimore Ravens": {
+     "exp_points": 5.9351,
+     "position": 12,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Indianapolis Colts": {
+     "exp_points": 4.4885,
+     "position": 13,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Los Angeles Chargers": {
+     "exp_points": 3.494,
+     "position": 14,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Tennessee Titans": {
+     "exp_points": 3.5577,
+     "position": 15,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Miami Dolphins": {
+     "exp_points": 1.2853,
+     "position": 16,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "San Francisco 49ers": {
+     "exp_points": 14.8026,
+     "position": 1,
+     "zones": {
+      "first_seed": 0.8879,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "Chicago Bears": {
+     "exp_points": 13.0967,
+     "position": 2,
+     "zones": {
+      "first_seed": 0.0601,
+      "division": 0.5887,
+      "playoffs": 1.0
+     }
+    },
+    "Carolina Panthers": {
+     "exp_points": 10.2415,
+     "position": 3,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "New York Giants": {
+     "exp_points": 9.0391,
+     "position": 4,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.7623,
+      "playoffs": 0.7623
+     }
+    },
+    "Detroit Lions": {
+     "exp_points": 13.0234,
+     "position": 5,
+     "zones": {
+      "first_seed": 0.052,
+      "division": 0.4113,
+      "playoffs": 1.0
+     }
+    },
+    "Minnesota Vikings": {
+     "exp_points": 11.1243,
+     "position": 6,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.9718
+     }
+    },
+    "Seattle Seahawks": {
+     "exp_points": 11.2104,
+     "position": 7,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.9654
+     }
+    },
+    "Los Angeles Rams": {
+     "exp_points": 9.0101,
+     "position": 8,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0282
+     }
+    },
+    "Green Bay Packers": {
+     "exp_points": 8.9491,
+     "position": 9,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0346
+     }
+    },
+    "Washington Commanders": {
+     "exp_points": 7.8778,
+     "position": 10,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.2377,
+      "playoffs": 0.2377
+     }
+    },
+    "Tampa Bay Buccaneers": {
+     "exp_points": 6.9803,
+     "position": 11,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "New Orleans Saints": {
+     "exp_points": 5.9458,
+     "position": 12,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Dallas Cowboys": {
+     "exp_points": 5.9422,
+     "position": 13,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Atlanta Falcons": {
+     "exp_points": 4.6119,
+     "position": 14,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Arizona Cardinals": {
+     "exp_points": 4.5632,
+     "position": 15,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Philadelphia Eagles": {
+     "exp_points": 4.4716,
+     "position": 16,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

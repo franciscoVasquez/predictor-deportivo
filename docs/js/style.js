@@ -1,10 +1,10 @@
 // Estilo ofensivo o defensivo de cada equipo y tipo de partido (data/styles.json, src/predictor/style.py).
 // Informativo: no cambia ningún pronóstico. Sin datos (la NFL o antes de la primera actualización) no pinta nada.
-import { t } from "../i18n.js?v=19";
-import { PCT, dec1, esc, int, signed, state } from "./util.js?v=19";
-import { hasFav, star } from "./favorites.js?v=19";
-import { nick } from "./today.js?v=19";
-import { teamLink } from "./team.js?v=19";
+import { t } from "../i18n.js?v=20";
+import { PCT, dec1, esc, int, signed, state } from "./util.js?v=20";
+import { hasFav, star } from "./favorites.js?v=20";
+import { nick } from "./today.js?v=20";
+import { teamLink } from "./team.js?v=20";
 
 const sportOf = (code) => state.styles?.sports?.[code === "NBA" ? "nba" : "football"];
 export const teamStyle = (code, team) => state.styles?.leagues?.[code]?.teams?.[team] ?? null;

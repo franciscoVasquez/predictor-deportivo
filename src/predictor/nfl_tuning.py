@@ -39,8 +39,9 @@ def total_rmse(preds: pd.DataFrame, seasons: Iterable[int]) -> float:
 def run_elo(games: pd.DataFrame, base: EloModel, bye_days: int, changes: Mapping[str, Any]) -> pd.DataFrame:
     ch = dict(changes)
     bye = float(ch.pop("bye_bonus", 0.0))
+    qb = float(ch.pop("qb_penalty", 0.0))
     model = replace(base, ratings={}, season=None, played={}, **ch)
-    return model.run(games.assign(elo_extra=elo_extra(games, model.home_adv, bye, bye_days)))
+    return model.run(games.assign(elo_extra=elo_extra(games, model.home_adv, bye, bye_days, qb)))
 
 
 def _elo_job(args: tuple) -> dict[str, Any]:

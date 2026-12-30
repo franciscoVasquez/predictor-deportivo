@@ -61,12 +61,19 @@ diferencia no se distingue de la suerte.
 **NFL** (`src/predictor/data/nfl.py`, `src/predictor/nfl_forecast.py`): resultados, calendario y cuotas salen
 de un único CSV público de nflverse (`games.csv`), sin clave y sin gastar créditos de The Odds API. nflverse no
 dice de qué casa son las cuotas, así que la web las llama «Mercado». El modelo reutiliza el Elo y el modelo de
-puntos de la NBA con sus propios parámetros (`config.yaml` → `nfl`), sin ventaja de campo en sede neutral y con
-un extra para quien llega de la semana libre. Los parámetros se eligieron con 2012-2019 y se miden en
-2020-2026 (1.925 partidos): log loss 0,6338 frente a 0,6068 del mercado, y apostar a las diferencias de más de
-10 puntos habría perdido un 13,8 %. No conoce lesiones ni cambios de quarterback. Quedan fuera la
-clasificación, la matriz de valor y el resumen de Telegram. Para repetir la búsqueda de parámetros:
-`python scripts/run_backtest.py --nfl`; para omitir la NFL en el pipeline: `--skip-nfl`.
+puntos de la NBA con sus propios parámetros (`config.yaml` → `nfl`): sin ventaja de campo en sede neutral, un
+extra para quien llega de la semana libre y una resta para quien juega con un quarterback suplente. Los
+parámetros se eligieron con 2012-2019 y se miden en 2020-2026 (1.926 partidos): log loss 0,6286 frente a
+0,6066 del mercado, y apostar a las diferencias de más de 10 puntos habría perdido un 5,3 %. Para repetir la
+búsqueda de parámetros: `python scripts/run_backtest.py --nfl`; para omitir la NFL en el pipeline: `--skip-nfl`.
+
+- **Bajas**: JSON de ESPN sin clave. Se enseñan solo las de jugadores habituales, según el porcentaje de jugadas
+  que publica nflverse (`src/predictor/data/nfl_snaps.py`). Solo la del quarterback titular cambia el modelo.
+- **Clasificación** (`src/predictor/nfl_standings.py`): orden de playoffs con las reglas de desempate de la NFL y
+  proyección de lo que queda. Con los resultados de 2006-2025 acierta los clasificados, los descansos y los
+  emparejamientos de la primera ronda de las 40 conferencias.
+- **Fuera de temporada**: la pestaña se oculta cuando la Super Bowl tiene resultado y vuelve sola una semana antes
+  del primer partido de la siguiente (`nfl.tab`). El backtest sigue en Rendimiento.
 
 `data/nba/odds_history.csv` guarda cada consulta de cuotas NBA y está versionado a propósito: The Odds API
 no ofrece histórico gratis, así que ese fichero es el único registro para comparar el Elo con Pinnacle.
