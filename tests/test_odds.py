@@ -68,3 +68,11 @@ def test_shin_known_value() -> None:
     z = brentq(f, 0, 0.5)
     expected = (np.sqrt(z**2 + 4 * (1 - z) * pi**2 / pi.sum()) - z) / (2 * (1 - z))
     assert fair_probs(1 / pi[None, :], "shin")[0] == pytest.approx(expected, abs=1e-9)
+
+
+def test_value_mask_needs_a_minimum_probability() -> None:
+    from predictor.odds import value_mask
+    model = np.array([[0.70, 0.20, 0.10], [0.50, 0.30, 0.20]])
+    fair = np.array([[0.62, 0.23, 0.15], [0.42, 0.33, 0.25]])
+    assert value_mask(model, fair, 0.03).tolist() == [[True, False, False]] * 2
+    assert value_mask(model, fair, 0.03, min_prob=0.65).tolist() == [[True, False, False], [False] * 3]

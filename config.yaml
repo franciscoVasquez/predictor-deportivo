@@ -257,6 +257,15 @@ model:
   # 2023-25 la diferencia con los mejores era < 0,0005.
   shots_weight: 0.3          # objetivo = 70 % goles + 30 % tiros a puerta × conversión media
   sharpen: 1.25              # estira log(λ_local / λ_visitante) un 25 %
+  # Juego ofensivo (30-dic-2026, a petición de Javi): dominio = lo que ataca un equipo menos lo que le atacan
+  # (remates, tiros a puerta y córners; ajustes de volumen en style.football). La ventaja de un equipo sobre otro pasa
+  # a ser 0,7 × la de goles + 1,0 × la diferencia de dominio, sin tocar el total de goles. Rejilla escala
+  # 0,5–1 × peso 0–1,2, ESCOGIENDO CON 2023-25 Y MIDIENDO EN 2025-27 (cinco ligas, 6.010 partidos). Log loss 1X2:
+  # 0,9769 → 0,9747 y 0,9871 → 0,9831 (Bet365 0,9584 y 0,9742); la mejora de la prueba es 0,0040 ± 0,0016. El
+  # más/menos 2,5 no cambia (0,6694 y 0,6769). Lo abierto o cerrado del partido (la suma de los estilos) no mejora
+  # el más/menos 2,5. En la NBA el dominio no ayuda (coeficiente −1,0 ± 1,4 en 2022-24, +1,2 ± 0,9 en 2024-26).
+  style_weight: 1.0          # 0 = no se usa
+  style_scale: 0.7
   # Parámetros propios de una liga: sustituyen a los de arriba solo en esa liga.
   # Bundesliga (18-dic-2026), misma convención: rejilla walk-forward (ridge 1,5/3/6/10 × ξ 0,002/0,004 ×
   # tiros 0/0,3 × sharpen 0,85–1,25 × ventana 730/1460), ESCOGIENDO CON 2023-24 Y 2024-25 Y MIDIENDO
@@ -293,6 +302,18 @@ odds:
   # marcadas en 2025-27 pasan de 381 (−2,9 %) a 313 (−6,1 %): dentro del ruido (±5 pp con ~300
   # apuestas), pero no mejora. Afecta también a Pinnacle en la NBA y a la matriz de valor.
   margin_method: "power"          # proportional | shin | power
+  # Probabilidad mínima del modelo para marcar «valor», en todos los deportes y en la matriz de valor (Javi,
+  # 30-dic-2026: no basta con que la cuota sea buena, tiene que ser probable acertar). Suelos de 55 a 70 %
+  # mirados con 2023-25 y medidos en 2025-27 (NFL: 2012-19 y 2020-26). Aciertos (y ROI) sin suelo → con 65 %:
+  #   1X2 (favorito a más de 3 pp): 53 % → 68 % (−4,0 → −1,8 %) y 53 % → 72 % (−3,7 → +4,1 %, 247 apuestas, ± 4,3)
+  #   Más/menos 2,5 (matriz):       46 % → 68 % (−6,8 → +4,4 %) y 44 % → 61 % (−7,8 → −5,7 %, 88 apuestas, ± 8,0)
+  #   NFL (más de 10 pp):           43 % → 63 % (+7,1 → +5,3 %) y 38 % → 63 % (−5,3 → +7,0 %, 95 apuestas, ± 8,7)
+  # Se acierta más; ganar dinero sigue sin demostrarse (el ROI está dentro del ruido). En las marcadas el modelo
+  # exagera: dice 75 % de media y acierta el 68–72 %. En la NBA no hay histórico de cuotas para medirlo. Los
+  # puntos y el hándicap de la NBA rondan el 50 %, así que casi nunca llegan: salen como POCO PROBABLE.
+  # Probado y descartado como filtro: el árbitro (los partidos con uno «a favor» de los goles aciertan menos en
+  # 2023-25, 51 % frente a 55 %, y más en 2025-27, 59 % frente a 52 %: ruido).
+  min_prob: 0.65
   value_threshold: 0.05           # 5 pp (NBA, frente a Pinnacle)
   # «Valor» del fútbol (1X2 frente a Bet365). Con la regla anterior (cualquier resultado a más
   # de 5 pp) el backtest perdía: −17 % en LaLiga y −5,5 % en la Premier. Elegida el 18-dic-2026
@@ -681,8 +702,8 @@ teams:
   evolution_days: 14        # la fuerza del modelo se recalcula cada 14 días de la temporada (gráfico)
   h2h_seasons: 4            # temporadas de resultados para el cara a cara
 
-# Estilo de los equipos, ofensivo o defensivo (src/predictor/style.py → docs/data/styles.json). Solo informativo:
-# no entra en ningún pronóstico. Se mide por el volumen de ataque (stats, cada una entre su media de la liga), no por
+# Estilo de los equipos, ofensivo o defensivo (src/predictor/style.py → docs/data/styles.json). En fútbol, el
+# dominio (ataque − concedido) entra en el 1X2 (model.style_weight); el resto es informativo. Se mide por el volumen de ataque (stats, cada una entre su media de la liga), no por
 # goles ni puntos. Índice = lo que ataca + lo que le atacan frente a la media (0,06 = 6 %), descontando a los rivales.
 # Comprobado el 29-dic-2026: entre la primera y la segunda mitad de la temporada se mantiene mejor que medido por
 # goles (correlación 0,48 frente a 0,36) o puntos (0,70 frente a 0,54). ξ y ridge: rejilla walk-forward con 2023-25

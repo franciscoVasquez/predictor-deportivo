@@ -105,3 +105,10 @@ def test_spread_cover_probability_and_clv():
     assert c["games"] == 2 and c["value_bets"] == 2
     assert c["toward_model"] == pytest.approx((0.06 - 0.02) / 2)       # 1.º hacia el modelo, 2.º en contra
     assert c["clv"] == pytest.approx(((1.60 / 1.45 - 1) + (1.75 / 1.82 - 1)) / 2)
+
+
+def test_add_value_needs_a_minimum_probability():
+    df = pd.DataFrame({"p_home": [0.7, 0.45], "p_away": [0.3, 0.55], "fair_home": [0.6, 0.55], "fair_away": [0.4, 0.45]})
+    assert add_value(df, 0.05)["flag"].tolist() == ["home", "away"]
+    flags = add_value(df, 0.05, 0.65)["flag"]
+    assert flags[0] == "home" and pd.isna(flags[1])

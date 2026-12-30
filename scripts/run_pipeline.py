@@ -112,7 +112,8 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     fv = cfg["odds"]["football_value"]
     # Regla de «valor» del fútbol: umbral y, opcionalmente, solo el favorito de la casa
     vrule = {"value_threshold": float(fv["threshold"]),
-             "market_favorite_only": bool(fv["market_favorite_only"])}
+             "market_favorite_only": bool(fv["market_favorite_only"]),
+             "min_prob": float(cfg["odds"]["min_prob"])}
     margin = cfg["odds"]["margin_method"]
     out_dir = ROOT / cfg["output"]["dir"]
     # Solo depende de config.yaml: la web saca de aquí las pestañas de las ligas.
@@ -369,7 +370,7 @@ def settings_info(ms: ModelSettings, vrule: dict[str, Any], margin: str) -> dict
     """Parámetros del modelo de fútbol que se publican en los JSON."""
     return {"type": ms.kind, "ridge": ms.ridge, "time_decay_xi": ms.xi,
             "train_window_days": ms.window_days, "shots_weight": ms.shots_weight,
-            "sharpen": ms.sharpen, **vrule, "margin_method": margin}
+            "sharpen": ms.sharpen, "style_weight": ms.style_weight, "style_scale": ms.style_scale, **vrule, "margin_method": margin}
 
 
 def warn(msg: str, title: str = "NBA") -> None:
@@ -434,14 +435,14 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
         warn(f"Equipos de las cuotas sin equivalente en balldontlie (añadir a nba.team_aliases): "
              f"{sorted(unknown)}")
 
-    threshold = float(cfg["odds"]["value_threshold"])
+    threshold, min_prob = float(cfg["odds"]["value_threshold"]), float(cfg["odds"]["min_prob"])
     margin = cfg["odds"]["margin_method"]
     model = EloModel.from_config(cfg)
     points = PointsModel.from_config(cfg)
     win = WinModel.from_config(cfg)
     preds, upcoming, recent = predict_nba(
         games, odds_history, model, pd.Timestamp(now), days_ahead=int(n["upcoming_days"]),
-        n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, margin_method=margin,
+        n_recent=int(cfg["output"]["recent_matches"]), threshold=threshold, min_prob=min_prob, margin_method=margin,
         points=points, win=win, spread=SpreadSettings.from_config(cfg))
     model_info = {"type": "elo", **{k: n["elo"][k] for k in ("k", "home_adv", "carryover",
                                                               "b2b_penalty", "points_per_elo")},
@@ -449,7 +450,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
                   "early_season": {"games": model.early_games, "k_mult": model.early_k_mult},
                   "points": {k: n["points"][k] for k in ("time_decay_xi", "ridge", "window_days")},
                   "win": {"elo_weight": win.elo_weight, "prob_scale": win.prob_scale},
-                  "value_threshold": threshold, "margin_method": margin, "bookmaker": "Pinnacle"}
+                  "value_threshold": threshold, "min_prob": min_prob, "margin_method": margin, "bookmaker": "Pinnacle"}
     injuries, injuries_updated = load_injuries(cfg, status)
     unknown = set(injuries or {}) - (set(games.home) | set(games.away))
     if unknown:
@@ -469,10 +470,10 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
 
     bt = n["backtest"]
     res = evaluate_nba(preds, bt["seasons"], bins=int(bt["calibration_bins"]), value_threshold=threshold,
-                       early_games=int(bt.get("early_games", 10)))
+                       early_games=int(bt.get("early_games", 10)), min_prob=min_prob)
     res["points"] = evaluate_points(preds, bt["seasons"])
     res["spreads"] = evaluate_spreads(preds, bt["seasons"], bins=int(bt["calibration_bins"]))
-    res["clv"] = evaluate_clv(preds, threshold)
+    res["clv"] = evaluate_clv(preds, threshold, min_prob)
     res.update(name="NBA", seasons=list(bt["seasons"]), tune_seasons=list(bt.get("tune_seasons") or []),
                params=model_info,
                odds_since=odds_since(odds_history))
@@ -504,7 +505,7 @@ def run_nfl(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     models = nfl.NflModels.from_config(cfg)
     inj = n["injuries"]
     injuries, relevant = load_nfl_injuries(cfg, int(games["season"].max()), status)
-    preds = nfl.predict_all(games, models, threshold=threshold, margin_method=margin,
+    preds = nfl.predict_all(games, models, threshold=threshold, margin_method=margin, min_prob=float(cfg["odds"]["min_prob"]),
                             qb_out=nfl.outs(injuries or {}, inj["out_statuses"]))
     upcoming, recent = nfl.split_upcoming(preds, pd.Timestamp(now), int(n["upcoming_days"]),
                                           int(cfg["output"]["recent_matches"]))
@@ -530,7 +531,7 @@ def run_nfl(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     log.info("NFL: %d próximos partidos exportados", len(upcoming))
     bt = n["backtest"]
     res = nfl.evaluate_nfl(preds, bt["seasons"], bins=int(bt["calibration_bins"]), threshold=threshold,
-                           early_games=int(bt["early_games"]))
+                           early_games=int(bt["early_games"]), min_prob=float(cfg["odds"]["min_prob"]))
     res.update(name="NFL", seasons=list(bt["seasons"]), tune_seasons=list(bt["tune_seasons"]), params=info)
     return NflRun(res, games)
 
@@ -580,7 +581,8 @@ def adjust_for_injuries(cfg: dict[str, Any], adj: nba_inj.InjuryAdjustment, game
         return upcoming, None, None
     status.ok("espn_players", players=len(players))
     impacts = nba_inj.team_impacts(injuries, players, nba_inj.team_games_played(games), adj)
-    adjusted = nba_inj.apply_injuries(upcoming, impacts, model, threshold, adj.total_factor)
+    adjusted = nba_inj.apply_injuries(upcoming, impacts, model, threshold, adj.total_factor,
+                                      min_prob=float(cfg["odds"]["min_prob"]))
     nba_inj.append_history(adjusted, pd.Timestamp(now), adj.history_path)
     gap = nba_inj.market_gap(adjusted)
     n_inj = sum(len(v) for v in injuries.values())

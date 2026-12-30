@@ -84,17 +84,18 @@ def value(model_probs: np.ndarray, fair: np.ndarray) -> np.ndarray:
 
 
 def value_mask(model_probs: np.ndarray, fair: np.ndarray, threshold: float,
-               market_favorite_only: bool = False) -> np.ndarray:
+               market_favorite_only: bool = False, min_prob: float = 0.0) -> np.ndarray:
     """Resultados marcados como «valor»: P_modelo − P_justa > ``threshold``.
 
     Con ``market_favorite_only`` solo cuenta el favorito de la casa (el resultado con más
     probabilidad sin margen): en el backtest, las diferencias a favor de los no favoritos
-    perdían mucho más (el margen de la casa pesa más en las cuotas altas).
+    perdían mucho más (el margen de la casa pesa más en las cuotas altas). ``min_prob``: probabilidad
+    mínima del modelo (que la cuota sea buena no basta: además tiene que ser probable que acierte).
     """
     fair = np.atleast_2d(np.asarray(fair, float))
     val = value(np.atleast_2d(model_probs), fair)
     with np.errstate(invalid="ignore"):
-        mask = val > threshold
+        mask = (val > threshold) & (np.atleast_2d(np.asarray(model_probs, float)) >= min_prob)
     if market_favorite_only:
         fav = np.zeros_like(mask)
         ok = ~np.isnan(fair).any(axis=1)

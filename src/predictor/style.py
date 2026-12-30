@@ -1,7 +1,8 @@
 """Estilo de cada equipo, ofensivo o defensivo (docs/data/styles.json).
 
 Se mide por lo que hace el equipo en el campo, no por los goles ni los puntos: remates, tiros a puerta y córners en
-fútbol; tiros de campo y canastas en la NBA. Es información añadida: no entra en ningún pronóstico.
+fútbol; tiros de campo y canastas en la NBA. En fútbol, el dominio (``attack − conceded``) entra en el 1X2
+(``models/poisson.py``); lo demás es información añadida.
 
 Cada estadística se divide por su media de la liga y se promedian (volumen de ataque: 1 = la media). Con el volumen
 de los dos equipos de cada partido se ajustan, por mínimos cuadrados con decaimiento temporal y ridge (como el modelo

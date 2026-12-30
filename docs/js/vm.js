@@ -1,12 +1,12 @@
-import { t } from "../i18n.js?v=20";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=20";
-import { kickoff } from "./today.js?v=20";
-import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=20";
+import { t } from "../i18n.js?v=21";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=21";
+import { kickoff } from "./today.js?v=21";
+import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=21";
 
 // ------------------------------------------------------------------ matriz de valor
 
 // Los estados llegan del JSON en español (VALOR, REVISAR...): son la clave; t("status") da la etiqueta visible.
-export const STATUS_CLASS = { "VALOR": "st-value", "REVISAR": "st-review", "SIN VALOR": "st-none",
+export const STATUS_CLASS = { "VALOR": "st-value", "REVISAR": "st-review", "SIN VALOR": "st-none", "POCO PROBABLE": "st-none",
   "SIN DATOS": "st-na", "SIN CUOTA": "st-na" };
 export const evText = (v) => (v == null ? "–" : `${signed(v * 100, 1)}${PCT()}`);
 
@@ -124,7 +124,7 @@ export function nbaTotalsTable(rows, bookmaker) {
 }
 
 export function statusRows(h) {
-  return ["VALOR", "SIN VALOR", "REVISAR"].map((s) => {
+  return ["VALOR", "POCO PROBABLE", "SIN VALOR", "REVISAR"].filter((s) => h.by_status[s]).map((s) => {
     const r = h.by_status[s];
     return `<tr><td>${statusBadge(s)}</td>
       <td class="num ${r.roi > 0 ? "pos" : r.roi < 0 ? "neg" : ""}"><b>${evText(r.roi)}</b></td>
@@ -272,6 +272,7 @@ export function historyBlock(h) {
   const seasons = (h.seasons || []).map(seasonLabel);
   const ll = h.ou_log_loss || {};
   const roi12 = h.roi_1x2_value;
+  const rates = (r) => (r?.picks ? { hits: pct(r.hit_rate), roi: evText(r.roi) } : null);
   const v = h.by_status["VALOR"], rv = h.by_status["REVISAR"];
   return `
     <h2>${t("vm.historyBacktest", seasons.length ? t("vm.range", seasons[0], seasons[seasons.length - 1]) : "")}</h2>
@@ -279,7 +280,7 @@ export function historyBlock(h) {
       ${statusHead()}
       <tbody>${statusRows(h)}</tbody></table></div>
     <div class="prose">
-      <p>${t("vm.historyText1", pct(Math.abs(v.roi ?? 0), 1), rv.roi > 0 ? rv.picks : null)}</p>
+      <p>${t("vm.historyText1", rates(v) ?? { hits: "–", roi: "–" }, rates(h.by_status["POCO PROBABLE"]), rv.roi > 0 ? rv.picks : null)}</p>
       <p>${t("vm.historyText2", num(ll.model, 3), num(ll.bet365, 3), roi12 ? evText(roi12.roi) : "–", roi12 ? roi12.bets : null)}</p>
     </div>`;
 }
@@ -344,7 +345,7 @@ export function renderVM() {
   el.innerHTML = `
     <p class="nota small">${t("vm.intro", {
       nbaBook: nba ? esc(nba.bookmaker) : null, evMin: pct(r.ev_min),
-      edgeMin: Math.round(r.edge_min * 100), edgeMax: Math.round(r.edge_max * 100),
+      minProb: r.min_prob ? pct(r.min_prob) : null, edgeMin: Math.round(r.edge_min * 100), edgeMax: Math.round(r.edge_max * 100),
       reviewModel: pct(r.review_model_min), reviewMarket: pct(r.review_market_max), cap: pct(r.stake_cap) })}</p>
     <div class="legend"><span>${t("vm.legendEv")}</span><span>${t("vm.legendProj")}</span><span>${t("vm.legendScroll")}</span></div>
     ${toolbar("vm", { sorts: [["date", t("filter.byDate")], ["value", t("filter.byEdge")], ["over", t("filter.byPOver")]],

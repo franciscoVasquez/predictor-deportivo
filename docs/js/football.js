@@ -1,13 +1,13 @@
-import { t } from "../i18n.js?v=20";
-import { hasFav, star } from "./favorites.js?v=20";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=20";
-import { teamLink } from "./team.js?v=20";
-import { standingsBlock } from "./standings.js?v=20";
-import { styleLine, stylesBlock } from "./style.js?v=20";
-import { calendarBlock } from "./calendar.js?v=20";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=20";
-import { injuriesBlock } from "./nba.js?v=20";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=20";
+import { t } from "../i18n.js?v=21";
+import { hasFav, star } from "./favorites.js?v=21";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=21";
+import { teamLink } from "./team.js?v=21";
+import { standingsBlock } from "./standings.js?v=21";
+import { styleLine, stylesBlock } from "./style.js?v=21";
+import { calendarBlock } from "./calendar.js?v=21";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=21";
+import { injuriesBlock } from "./nba.js?v=21";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=21";
 
 // ------------------------------------------------------------------ partidos
 
@@ -25,7 +25,7 @@ export function matchCard(m, code) {
   const vm = vmHot(code, m);
   const fair = m.bet365?.fair_prob;
   const badge = flag
-    ? `<span class="badge" title="${esc(t("card.badgeTitle", pp(m.value[flag])))}">${t("card.badge", OUTCOME_LABEL[flag], pp(m.value[flag]))}</span>`
+    ? `<span class="badge" title="${esc(t("card.badgeTitle", pp(m.value[flag])))}">${t("card.badge", OUTCOME_LABEL[flag], pp(m.value[flag]), pct(m.model[flag]))}</span>`
     : "";
   const values = m.value
     ? `<div class="values">${t("card.diff")} ` +
@@ -171,7 +171,8 @@ export function renderLeague(code) {
       <span>${t("legend.bet365")}</span>
     </div>
     ${cards}
-    <p class="muted small">${t("league.flagged", Math.round(threshold * 100), d.model_params?.market_favorite_only)}
+    <p class="muted small">${t("league.flagged", Math.round(threshold * 100), d.model_params?.market_favorite_only,
+      d.model_params?.min_prob ? pct(d.model_params.min_prob) : null, d.model_params?.style_weight > 0, d.injuries_ok)}
     ${d.injuries_ok
       ? `${t("league.injuries", esc(d.injuries_source))} ${footballAdjText(d)}`
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}

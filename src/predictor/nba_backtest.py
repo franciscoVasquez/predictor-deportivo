@@ -108,7 +108,7 @@ def split_metrics(df: pd.DataFrame, base: np.ndarray, mask: np.ndarray) -> dict[
 
 
 def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, bins: int = 10,
-                 value_threshold: float = 0.05, early_games: int = 10) -> dict[str, Any]:
+                 value_threshold: float = 0.05, early_games: int = 10, min_prob: float = 0.0) -> dict[str, Any]:
     """Métricas del Elo y de las referencias en los partidos terminados de ``seasons``."""
     base = home_rate_baseline(preds)
     sel = preds["final"].to_numpy() & preds["season"].isin(seasons).to_numpy()
@@ -147,16 +147,17 @@ def evaluate_nba(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], *, b
         fair = with_odds["fair_home"].to_numpy()
         val = np.column_stack([model_p - fair, fair - model_p])  # valor local / visitante
         odds = with_odds[["odds_home", "odds_away"]].to_numpy(float)
-        bets = val > value_threshold
+        bets = (val > value_threshold) & (np.column_stack([model_p, 1 - model_p]) >= min_prob)
         profit = np.where(np.column_stack([w, 1 - w]) == 1, odds - 1, -1.0)
         n = int(bets.sum())
+        hits = int((profit[bets] > 0).sum())
         res["vs_pinnacle"] = {
             "games": int(len(with_odds)),
             "model": binary_metrics(model_p, w, bins),
             "pinnacle": binary_metrics(fair, w, bins),
             **({"elo_only": binary_metrics(with_odds["p_home_pure"].to_numpy(), w, bins)}
                if "p_home_pure" in with_odds else {}),
-            "roi_value_bets": {"bets": n, "profit": float(profit[bets].sum()),
+            "roi_value_bets": {"bets": n, "hits": hits, "hit_rate": hits / n if n else None, "profit": float(profit[bets].sum()),
                                "roi": float(profit[bets].sum() / n) if n else None},
         }
 
@@ -288,7 +289,7 @@ def evaluate_spreads(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], 
     return out
 
 
-def evaluate_clv(preds: pd.DataFrame, value_threshold: float = 0.05) -> dict[str, Any] | None:
+def evaluate_clv(preds: pd.DataFrame, value_threshold: float = 0.05, min_prob: float = 0.0) -> dict[str, Any] | None:
     """CLV del ganador: cuánto se movió la cuota entre la primera consulta («apertura») y la última
     antes del partido («cierre»). Solo partidos con dos consultas distintas.
 
@@ -310,7 +311,8 @@ def evaluate_clv(preds: pd.DataFrame, value_threshold: float = 0.05) -> dict[str
     toward = side * move
     val_home = p - open_fair
     val_away = (1 - p) - df["open_fair_away"].to_numpy(float)
-    flag_home, flag_away = val_home > value_threshold, val_away > value_threshold
+    flag_home = (val_home > value_threshold) & (p >= min_prob)
+    flag_away = (val_away > value_threshold) & (1 - p >= min_prob)
     clv = np.concatenate([
         df["open_odds_home"].to_numpy(float)[flag_home] / df["odds_home"].to_numpy(float)[flag_home] - 1,
         df["open_odds_away"].to_numpy(float)[flag_away] / df["odds_away"].to_numpy(float)[flag_away] - 1])

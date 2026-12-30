@@ -1,3 +1,4 @@
+from dataclasses import replace
 import math
 
 import numpy as np
@@ -15,7 +16,16 @@ RULES = vm.ValueRules()
 
 
 def test_rules_from_config_match_defaults() -> None:
-    assert vm.ValueRules.from_config(load_config()) == RULES
+    assert vm.ValueRules.from_config(load_config()) == replace(RULES, min_prob=0.65)
+
+
+def test_good_price_without_enough_probability_is_unlikely() -> None:
+    rules = replace(RULES, min_prob=0.65)
+    assert vm.classify(0.70, 0.64, 0.05, rules) == vm.VALUE
+    assert vm.classify(0.55, 0.49, 0.05, rules) == vm.UNLIKELY
+    assert vm.classify(0.55, 0.40, 0.20, rules) == vm.REVIEW      # la diferencia sospechosa manda
+    assert vm.classify(0.70, 0.69, 0.01, rules) == vm.NO_VALUE    # probable, pero sin mejor cuota
+    assert vm.stake(0.55, 2.0, vm.UNLIKELY, rules) == 0.0
     ps = vm.ProjectionSettings.from_config(load_config())
     assert ps.lines == (8.5, 9.5, 10.5) and ps.backtest_line == 9.5
 
