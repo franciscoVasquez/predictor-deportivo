@@ -1,7 +1,7 @@
 {
  "league": "F1",
  "name": "Ligue 1",
- "generated_at": "2026-12-30T12:57:00Z",
+ "generated_at": "2026-12-30T15:47:37Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -10,8 +10,11 @@
   "train_window_days": 1460,
   "shots_weight": 0.3,
   "sharpen": 1.25,
+  "style_weight": 1.0,
+  "style_scale": 0.7,
   "value_threshold": 0.03,
   "market_favorite_only": true,
+  "min_prob": 0.65,
   "margin_method": "power"
  },
  "injuries_source": null,
@@ -30,12 +33,12 @@
    "home": "Lyon",
    "away": "Marseille",
    "model": {
-    "home": 0.4234,
-    "draw": 0.2412,
-    "away": 0.3354,
+    "home": 0.4068,
+    "draw": 0.242,
+    "away": 0.3512,
     "over25": 0.609,
-    "xg_home": 1.6761,
-    "xg_away": 1.4713,
+    "xg_home": 1.6383,
+    "xg_away": 1.5091,
     "top_score": "1-1"
    },
    "bet365": {
@@ -54,9 +57,9 @@
     }
    },
    "value": {
-    "home": -0.0236,
-    "draw": -0.0077,
-    "away": 0.0313,
+    "home": -0.0402,
+    "draw": -0.0069,
+    "away": 0.0471,
     "over25": 0.0567
    },
    "flag": null,
@@ -72,13 +75,13 @@
    "home": "Lorient",
    "away": "Lille",
    "model": {
-    "home": 0.2912,
-    "draw": 0.2964,
-    "away": 0.4125,
+    "home": 0.2558,
+    "draw": 0.2916,
+    "away": 0.4526,
     "over25": 0.3764,
-    "xg_home": 0.9777,
-    "xg_away": 1.2191,
-    "top_score": "1-1"
+    "xg_home": 0.9015,
+    "xg_away": 1.2952,
+    "top_score": "0-1"
    },
    "bet365": {
     "odds": {
@@ -96,12 +99,12 @@
     }
    },
    "value": {
-    "home": -0.0235,
-    "draw": -0.0077,
-    "away": 0.0312,
+    "home": -0.0589,
+    "draw": -0.0124,
+    "away": 0.0714,
     "over25": -0.03
    },
-   "flag": "away",
+   "flag": null,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -114,12 +117,12 @@
    "home": "Rennes",
    "away": "Monaco",
    "model": {
-    "home": 0.4293,
-    "draw": 0.2276,
-    "away": 0.3431,
+    "home": 0.4643,
+    "draw": 0.225,
+    "away": 0.3108,
     "over25": 0.6757,
-    "xg_home": 1.8455,
-    "xg_away": 1.6358,
+    "xg_home": 1.9283,
+    "xg_away": 1.5531,
     "top_score": "1-1"
    },
    "bet365": {
@@ -138,9 +141,9 @@
     }
    },
    "value": {
-    "home": 0.0226,
-    "draw": -0.0398,
-    "away": 0.0172,
+    "home": 0.0576,
+    "draw": -0.0424,
+    "away": -0.0152,
     "over25": 0.0821
    },
    "flag": null,
@@ -156,12 +159,12 @@
    "home": "Nice",
    "away": "Lens",
    "model": {
-    "home": 0.3288,
-    "draw": 0.2535,
-    "away": 0.4177,
+    "home": 0.2805,
+    "draw": 0.2485,
+    "away": 0.471,
     "over25": 0.5516,
-    "xg_home": 1.3452,
-    "xg_away": 1.5442,
+    "xg_home": 1.2302,
+    "xg_away": 1.6592,
     "top_score": "1-1"
    },
    "bet365": {
@@ -180,9 +183,9 @@
     }
    },
    "value": {
-    "home": -0.0896,
-    "draw": 0.0026,
-    "away": 0.087,
+    "home": -0.1379,
+    "draw": -0.0024,
+    "away": 0.1403,
     "over25": -0.042
    },
    "flag": null,
@@ -198,13 +201,13 @@
    "home": "Brest",
    "away": "Troyes",
    "model": {
-    "home": 0.6505,
-    "draw": 0.205,
-    "away": 0.1444,
+    "home": 0.5257,
+    "draw": 0.2371,
+    "away": 0.2372,
     "over25": 0.5656,
-    "xg_home": 2.0798,
-    "xg_away": 0.8705,
-    "top_score": "2-0"
+    "xg_home": 1.8064,
+    "xg_away": 1.1439,
+    "top_score": "1-1"
    },
    "bet365": {
     "odds": {
@@ -222,12 +225,12 @@
     }
    },
    "value": {
-    "home": 0.0986,
-    "draw": -0.0406,
-    "away": -0.058,
+    "home": -0.0262,
+    "draw": -0.0086,
+    "away": 0.0347,
     "over25": 0.037
    },
-   "flag": "home",
+   "flag": null,
    "result": {
     "home_goals": 0,
     "away_goals": 1,
@@ -240,12 +243,12 @@
    "home": "Angers",
    "away": "Strasbourg",
    "model": {
-    "home": 0.2188,
-    "draw": 0.2359,
-    "away": 0.5453,
+    "home": 0.2088,
+    "draw": 0.2331,
+    "away": 0.5581,
     "over25": 0.5512,
-    "xg_home": 1.0709,
-    "xg_away": 1.817,
+    "xg_home": 1.0435,
+    "xg_away": 1.8444,
     "top_score": "1-1"
    },
    "bet365": {
@@ -264,12 +267,12 @@
     }
    },
    "value": {
-    "home": -0.0208,
-    "draw": -0.0174,
-    "away": 0.0383,
+    "home": -0.0308,
+    "draw": -0.0202,
+    "away": 0.0511,
     "over25": -0.0228
    },
-   "flag": "away",
+   "flag": null,
    "result": {
     "home_goals": 1,
     "away_goals": 0,
@@ -282,12 +285,12 @@
    "home": "Paris SG",
    "away": "Paris FC",
    "model": {
-    "home": 0.6739,
-    "draw": 0.1921,
-    "away": 0.134,
+    "home": 0.7125,
+    "draw": 0.1781,
+    "away": 0.1094,
     "over25": 0.5998,
-    "xg_home": 2.2186,
-    "xg_away": 0.8858,
+    "xg_home": 2.3113,
+    "xg_away": 0.7931,
     "top_score": "2-0"
    },
    "bet365": {
@@ -306,9 +309,9 @@
     }
    },
    "value": {
-    "home": -0.013,
-    "draw": 0.0035,
-    "away": 0.0095,
+    "home": 0.0255,
+    "draw": -0.0105,
+    "away": -0.015,
     "over25": -0.0705
    },
    "flag": null,
@@ -324,12 +327,12 @@
    "home": "Le Havre",
    "away": "Le Mans",
    "model": {
-    "home": 0.384,
-    "draw": 0.2662,
-    "away": 0.3498,
+    "home": 0.4065,
+    "draw": 0.2653,
+    "away": 0.3282,
     "over25": 0.5011,
-    "xg_home": 1.3762,
-    "xg_away": 1.3023,
+    "xg_home": 1.4239,
+    "xg_away": 1.2546,
     "top_score": "1-1"
    },
    "bet365": {
@@ -348,9 +351,9 @@
     }
    },
    "value": {
-    "home": 0.0414,
-    "draw": -0.0137,
-    "away": -0.0278,
+    "home": 0.0639,
+    "draw": -0.0146,
+    "away": -0.0493,
     "over25": 0.0011
    },
    "flag": null,
@@ -366,12 +369,12 @@
    "home": "Auxerre",
    "away": "Toulouse",
    "model": {
-    "home": 0.3313,
-    "draw": 0.273,
-    "away": 0.3957,
+    "home": 0.3284,
+    "draw": 0.2729,
+    "away": 0.3988,
     "over25": 0.4706,
-    "xg_home": 1.21,
-    "xg_away": 1.3466,
+    "xg_home": 1.2036,
+    "xg_away": 1.353,
     "top_score": "1-1"
    },
    "bet365": {
@@ -390,9 +393,9 @@
     }
    },
    "value": {
-    "home": 0.1118,
-    "draw": 0.0146,
-    "away": -0.1264,
+    "home": 0.1088,
+    "draw": 0.0145,
+    "away": -0.1233,
     "over25": -0.0817
    },
    "flag": null,
@@ -408,12 +411,12 @@
    "home": "Marseille",
    "away": "Nice",
    "model": {
-    "home": 0.5878,
-    "draw": 0.2098,
-    "away": 0.2024,
+    "home": 0.6015,
+    "draw": 0.2065,
+    "away": 0.192,
     "over25": 0.6491,
-    "xg_home": 2.1467,
-    "xg_away": 1.1962,
+    "xg_home": 2.1787,
+    "xg_away": 1.1642,
     "top_score": "2-1"
    },
    "bet365": {
@@ -432,12 +435,12 @@
     }
    },
    "value": {
-    "home": 0.0927,
-    "draw": -0.0354,
-    "away": -0.0573,
+    "home": 0.1064,
+    "draw": -0.0388,
+    "away": -0.0676,
     "over25": 0.0026
    },
-   "flag": "home",
+   "flag": null,
    "result": {
     "home_goals": 1,
     "away_goals": 0,

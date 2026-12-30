@@ -1,7 +1,7 @@
 {
  "league": "I1",
  "name": "Serie A",
- "generated_at": "2026-12-30T12:57:00Z",
+ "generated_at": "2026-12-30T15:47:37Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -10,8 +10,11 @@
   "train_window_days": 1460,
   "shots_weight": 0.3,
   "sharpen": 1.25,
+  "style_weight": 1.0,
+  "style_scale": 0.7,
   "value_threshold": 0.03,
   "market_favorite_only": true,
+  "min_prob": 0.65,
   "margin_method": "power"
  },
  "injuries_source": null,
@@ -30,12 +33,12 @@
    "home": "Atalanta",
    "away": "Napoli",
    "model": {
-    "home": 0.3696,
-    "draw": 0.2586,
-    "away": 0.3718,
+    "home": 0.3162,
+    "draw": 0.2564,
+    "away": 0.4274,
     "over25": 0.4909,
-    "xg_home": 1.3162,
-    "xg_away": 1.3211,
+    "xg_home": 1.1989,
+    "xg_away": 1.4384,
     "top_score": "1-1"
    },
    "bet365": {
@@ -54,9 +57,9 @@
     }
    },
    "value": {
-    "home": -0.0053,
-    "draw": 0.0084,
-    "away": -0.0031,
+    "home": -0.0587,
+    "draw": 0.0062,
+    "away": 0.0525,
     "over25": -0.1794
    },
    "flag": null,
@@ -72,12 +75,12 @@
    "home": "Torino",
    "away": "Cagliari",
    "model": {
-    "home": 0.4646,
-    "draw": 0.2653,
-    "away": 0.2701,
+    "home": 0.4684,
+    "draw": 0.2648,
+    "away": 0.2668,
     "over25": 0.4347,
-    "xg_home": 1.4111,
-    "xg_away": 1.0058,
+    "xg_home": 1.4186,
+    "xg_away": 0.9983,
     "top_score": "1-0"
    },
    "bet365": {
@@ -96,9 +99,9 @@
     }
    },
    "value": {
-    "home": -0.0182,
-    "draw": -0.0247,
-    "away": 0.0429,
+    "home": -0.0144,
+    "draw": -0.0252,
+    "away": 0.0396,
     "over25": -0.013
    },
    "flag": null,
@@ -114,12 +117,12 @@
    "home": "Fiorentina",
    "away": "Bologna",
    "model": {
-    "home": 0.3453,
-    "draw": 0.2636,
-    "away": 0.3912,
+    "home": 0.3503,
+    "draw": 0.2637,
+    "away": 0.386,
     "over25": 0.4682,
-    "xg_home": 1.2249,
-    "xg_away": 1.322,
+    "xg_home": 1.2357,
+    "xg_away": 1.3112,
     "top_score": "1-1"
    },
    "bet365": {
@@ -138,9 +141,9 @@
     }
    },
    "value": {
-    "home": -0.0807,
-    "draw": -0.0211,
-    "away": 0.1019,
+    "home": -0.0757,
+    "draw": -0.021,
+    "away": 0.0967,
     "over25": -0.0318
    },
    "flag": null,
@@ -156,12 +159,12 @@
    "home": "Genoa",
    "away": "Udinese",
    "model": {
-    "home": 0.4333,
-    "draw": 0.2695,
-    "away": 0.2972,
+    "home": 0.4197,
+    "draw": 0.2707,
+    "away": 0.3096,
     "over25": 0.4322,
-    "xg_home": 1.3447,
-    "xg_away": 1.0626,
+    "xg_home": 1.3175,
+    "xg_away": 1.0898,
     "top_score": "1-1"
    },
    "bet365": {
@@ -180,9 +183,9 @@
     }
    },
    "value": {
-    "home": 0.013,
-    "draw": -0.0386,
-    "away": 0.0256,
+    "home": -0.0006,
+    "draw": -0.0375,
+    "away": 0.0381,
     "over25": 0.0258
    },
    "flag": null,
@@ -198,12 +201,12 @@
    "home": "Venezia",
    "away": "Monza",
    "model": {
-    "home": 0.3453,
-    "draw": 0.2613,
-    "away": 0.3934,
+    "home": 0.3565,
+    "draw": 0.2616,
+    "away": 0.3819,
     "over25": 0.4776,
-    "xg_home": 1.241,
-    "xg_away": 1.3434,
+    "xg_home": 1.2652,
+    "xg_away": 1.3192,
     "top_score": "1-1"
    },
    "bet365": {
@@ -222,9 +225,9 @@
     }
    },
    "value": {
-    "home": -0.082,
-    "draw": -0.0159,
-    "away": 0.098,
+    "home": -0.0708,
+    "draw": -0.0156,
+    "away": 0.0865,
     "over25": -0.0509
    },
    "flag": null,
@@ -240,13 +243,13 @@
    "home": "Sassuolo",
    "away": "Parma",
    "model": {
-    "home": 0.4557,
-    "draw": 0.2646,
-    "away": 0.2797,
+    "home": 0.4684,
+    "draw": 0.263,
+    "away": 0.2686,
     "over25": 0.4424,
-    "xg_home": 1.4074,
-    "xg_away": 1.0393,
-    "top_score": "1-1"
+    "xg_home": 1.4326,
+    "xg_away": 1.0141,
+    "top_score": "1-0"
    },
    "bet365": {
     "odds": {
@@ -264,9 +267,9 @@
     }
    },
    "value": {
-    "home": -0.0548,
-    "draw": 0.0032,
-    "away": 0.0516,
+    "home": -0.0421,
+    "draw": 0.0016,
+    "away": 0.0405,
     "over25": -0.0576
    },
    "flag": null,
@@ -282,12 +285,12 @@
    "home": "Roma",
    "away": "Juventus",
    "model": {
-    "home": 0.4624,
-    "draw": 0.2555,
-    "away": 0.2821,
+    "home": 0.4386,
+    "draw": 0.258,
+    "away": 0.3034,
     "over25": 0.4793,
-    "xg_home": 1.489,
-    "xg_away": 1.1022,
+    "xg_home": 1.4402,
+    "xg_away": 1.151,
     "top_score": "1-1"
    },
    "bet365": {
@@ -306,9 +309,9 @@
     }
    },
    "value": {
-    "home": -0.0421,
-    "draw": -0.0027,
-    "away": 0.0448,
+    "home": -0.066,
+    "draw": -0.0001,
+    "away": 0.0661,
     "over25": -0.0729
    },
    "flag": null,
@@ -324,12 +327,12 @@
    "home": "Milan",
    "away": "Como",
    "model": {
-    "home": 0.3699,
-    "draw": 0.2669,
-    "away": 0.3631,
+    "home": 0.3066,
+    "draw": 0.2642,
+    "away": 0.4292,
     "over25": 0.4558,
-    "xg_home": 1.2564,
-    "xg_away": 1.2422,
+    "xg_home": 1.1204,
+    "xg_away": 1.3782,
     "top_score": "1-1"
    },
    "bet365": {
@@ -348,9 +351,9 @@
     }
    },
    "value": {
-    "home": -0.006,
-    "draw": -0.0031,
-    "away": 0.009,
+    "home": -0.0693,
+    "draw": -0.0058,
+    "away": 0.0751,
     "over25": -0.0727
    },
    "flag": null,
@@ -366,12 +369,12 @@
    "home": "Frosinone",
    "away": "Lazio",
    "model": {
-    "home": 0.3735,
-    "draw": 0.2194,
-    "away": 0.4071,
+    "home": 0.4275,
+    "draw": 0.2187,
+    "away": 0.3538,
     "over25": 0.6859,
-    "xg_home": 1.7273,
-    "xg_away": 1.8096,
+    "xg_home": 1.8589,
+    "xg_away": 1.678,
     "top_score": "1-1"
    },
    "bet365": {
@@ -390,9 +393,9 @@
     }
    },
    "value": {
-    "home": 0.0856,
-    "draw": -0.0118,
-    "away": -0.0737,
+    "home": 0.1396,
+    "draw": -0.0125,
+    "away": -0.1271,
     "over25": -0.0306
    },
    "flag": null,
@@ -408,12 +411,12 @@
    "home": "Lecce",
    "away": "Inter",
    "model": {
-    "home": 0.0921,
-    "draw": 0.1533,
-    "away": 0.7546,
+    "home": 0.0802,
+    "draw": 0.1446,
+    "away": 0.7752,
     "over25": 0.6249,
-    "xg_home": 0.7433,
-    "xg_away": 2.48,
+    "xg_home": 0.6877,
+    "xg_away": 2.5356,
     "top_score": "0-2"
    },
    "bet365": {
@@ -432,9 +435,9 @@
     }
    },
    "value": {
-    "home": -0.002,
-    "draw": 0.0078,
-    "away": -0.0058,
+    "home": -0.0139,
+    "draw": -0.0009,
+    "away": 0.0148,
     "over25": -0.0454
    },
    "flag": null,

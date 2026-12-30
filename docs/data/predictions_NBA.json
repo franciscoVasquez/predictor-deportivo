@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2026-12-30T12:57:00Z",
+ "generated_at": "2026-12-30T15:47:37Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -25,13 +25,14 @@
    "prob_scale": 1.1
   },
   "value_threshold": 0.05,
+  "min_prob": 0.65,
   "margin_method": "power",
   "bookmaker": "Pinnacle"
  },
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2026-12-30T12:58:50Z",
+ "injuries_updated": "2026-12-30T15:49:30Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -46,8 +47,8 @@
   "offense_share": 0.75,
   "market_gap": {
    "games": 6,
-   "elo": 0.04,
-   "elo_injuries": 0.0666
+   "elo": 0.0461,
+   "elo_injuries": 0.0647
   }
  },
  "matches": [
@@ -80,8 +81,8 @@
     "away": 106.2,
     "total": 222.7,
     "sd": 18.8,
-    "line": 220.5,
-    "over": 0.5464,
+    "line": 219.5,
+    "over": 0.5674,
     "total_no_injuries": 224.6
    },
    "injury_points": {
@@ -91,38 +92,38 @@
    "pinnacle": {
     "odds": {
      "home": 1.29,
-     "away": 3.79
+     "away": 3.86
     },
     "fair_prob": {
-     "home": 0.7608,
-     "away": 0.2392
+     "home": 0.7626,
+     "away": 0.2374
     }
    },
    "value": {
-    "home": 0.038,
-    "away": -0.038
+    "home": 0.0362,
+    "away": -0.0362
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 220.5,
+    "line": 219.5,
     "odds": {
-     "over": 2.0,
-     "under": 1.87
+     "over": 1.93,
+     "under": 1.94
     },
     "fair_prob": {
-     "over": 0.4823,
-     "under": 0.5177
+     "over": 0.5014,
+     "under": 0.4986
     }
    },
    "pinnacle_spread": {
     "line": -9.0,
     "odds": {
-     "home": 1.98,
-     "away": 1.91
+     "home": 1.95,
+     "away": 1.93
     },
     "fair_prob": {
-     "home": 0.4906,
-     "away": 0.5094
+     "home": 0.4973,
+     "away": 0.5027
     }
    },
    "injuries": {
@@ -201,8 +202,8 @@
     "b2b_home": false,
     "b2b_away": false,
     "cover": {
-     "home": 0.3624,
-     "away": 0.6376,
+     "home": 0.3461,
+     "away": 0.6539,
      "sd": 14.8638
     },
     "elo_only": {
@@ -215,8 +216,8 @@
     "away": 110.1,
     "total": 222.4,
     "sd": 18.8,
-    "line": 221.5,
-    "over": 0.5192,
+    "line": 217.5,
+    "over": 0.6031,
     "total_no_injuries": 225.1
    },
    "injury_points": {
@@ -226,38 +227,38 @@
    "pinnacle": {
     "odds": {
      "home": 1.34,
-     "away": 3.47
+     "away": 3.46
     },
     "fair_prob": {
-     "home": 0.733,
-     "away": 0.267
+     "home": 0.7327,
+     "away": 0.2673
     }
    },
    "value": {
-    "home": -0.1582,
-    "away": 0.1582
+    "home": -0.1579,
+    "away": 0.1579
    },
-   "flag": "away",
+   "flag": null,
    "pinnacle_total": {
-    "line": 221.5,
+    "line": 217.5,
     "odds": {
-     "over": 2.02,
-     "under": 1.85
+     "over": 1.87,
+     "under": 2.0
     },
     "fair_prob": {
-     "over": 0.4769,
-     "under": 0.5231
+     "over": 0.5177,
+     "under": 0.4823
     }
    },
    "pinnacle_spread": {
-    "line": -7.5,
+    "line": -8.0,
     "odds": {
-     "home": 1.87,
-     "away": 2.02
+     "home": 1.94,
+     "away": 1.94
     },
     "fair_prob": {
-     "home": 0.5201,
-     "away": 0.4799
+     "home": 0.5,
+     "away": 0.5
     }
    },
    "injuries": {
@@ -409,8 +410,8 @@
     "away": 118.8,
     "total": 225.4,
     "sd": 18.8,
-    "line": 225.5,
-    "over": 0.4986,
+    "line": 227.0,
+    "over": 0.4661,
     "total_no_injuries": 226.1
    },
    "injury_points": {
@@ -419,39 +420,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 5.18,
+     "home": 5.19,
      "away": 1.18
     },
     "fair_prob": {
-     "home": 0.1655,
-     "away": 0.8345
+     "home": 0.1654,
+     "away": 0.8346
     }
    },
    "value": {
-    "home": -0.0004,
-    "away": 0.0004
+    "home": -0.0003,
+    "away": 0.0003
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 225.5,
+    "line": 227.0,
     "odds": {
-     "over": 1.93,
-     "under": 1.94
+     "over": 1.96,
+     "under": 1.91
     },
     "fair_prob": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.4932,
+     "under": 0.5068
     }
    },
    "pinnacle_spread": {
     "line": 12.0,
     "odds": {
-     "home": 1.95,
-     "away": 1.93
+     "home": 1.94,
+     "away": 1.94
     },
     "fair_prob": {
-     "home": 0.4973,
-     "away": 0.5027
+     "home": 0.5,
+     "away": 0.5
     }
    },
    "injuries": {
@@ -508,8 +509,8 @@
     "away": 109.8,
     "total": 221.7,
     "sd": 18.8,
-    "line": 219.0,
-    "over": 0.5574,
+    "line": 220.0,
+    "over": 0.5359,
     "total_no_injuries": 222.6
    },
    "injury_points": {
@@ -518,39 +519,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.65,
-     "away": 2.36
+     "home": 1.7,
+     "away": 2.26
     },
     "fair_prob": {
-     "home": 0.5925,
-     "away": 0.4075
+     "home": 0.5739,
+     "away": 0.4261
     }
    },
    "value": {
-    "home": -0.0247,
-    "away": 0.0247
+    "home": -0.0062,
+    "away": 0.0062
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 219.0,
+    "line": 220.0,
     "odds": {
      "over": 1.93,
-     "under": 1.94
+     "under": 1.93
     },
     "fair_prob": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.5,
+     "under": 0.5
     }
    },
    "pinnacle_spread": {
     "line": -3.5,
     "odds": {
-     "home": 1.89,
-     "away": 1.99
+     "home": 1.98,
+     "away": 1.91
     },
     "fair_prob": {
-     "home": 0.5135,
-     "away": 0.4865
+     "home": 0.4906,
+     "away": 0.5094
     }
    },
    "injuries": {
@@ -618,8 +619,8 @@
     "b2b_home": false,
     "b2b_away": false,
     "cover": {
-     "home": 0.4586,
-     "away": 0.5414,
+     "home": 0.4439,
+     "away": 0.5561,
      "sd": 14.8638
     },
     "elo_only": {
@@ -642,17 +643,17 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 2.86,
-     "away": 1.47
+     "home": 2.74,
+     "away": 1.5
     },
     "fair_prob": {
-     "home": 0.3323,
-     "away": 0.6677
+     "home": 0.3468,
+     "away": 0.6532
     }
    },
    "value": {
-    "home": -0.0507,
-    "away": 0.0507
+    "home": -0.0653,
+    "away": 0.0653
    },
    "flag": "away",
    "pinnacle_total": {
@@ -667,14 +668,14 @@
     }
    },
    "pinnacle_spread": {
-    "line": 5.5,
+    "line": 5.0,
     "odds": {
-     "home": 1.97,
-     "away": 1.92
+     "home": 1.94,
+     "away": 1.94
     },
     "fair_prob": {
-     "home": 0.4933,
-     "away": 0.5067
+     "home": 0.5,
+     "away": 0.5
     }
    },
    "injuries": {
@@ -740,7 +741,7 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Hamstring",
-      "return_date": "2026-12-29",
+      "return_date": "2027-01-01",
       "comment": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",
       "impact": 0.0
      }
@@ -786,39 +787,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.25,
-     "away": 1.38
+     "home": 3.31,
+     "away": 1.37
     },
     "fair_prob": {
-     "home": 0.2882,
-     "away": 0.7118
+     "home": 0.2827,
+     "away": 0.7173
     }
    },
    "value": {
-    "home": -0.1278,
-    "away": 0.1278
+    "home": -0.1223,
+    "away": 0.1223
    },
    "flag": "away",
    "pinnacle_total": {
     "line": 221.5,
     "odds": {
-     "over": 1.94,
-     "under": 1.93
+     "over": 1.92,
+     "under": 1.95
     },
     "fair_prob": {
-     "over": 0.4986,
-     "under": 0.5014
+     "over": 0.5041,
+     "under": 0.4959
     }
    },
    "pinnacle_spread": {
     "line": 7.0,
     "odds": {
-     "home": 1.98,
-     "away": 1.91
+     "home": 2.01,
+     "away": 1.88
     },
     "fair_prob": {
-     "home": 0.4906,
-     "away": 0.5094
+     "home": 0.4826,
+     "away": 0.5174
     }
    },
    "injuries": {
@@ -969,7 +970,7 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Lower Leg",
-      "return_date": "2026-12-29",
+      "return_date": "2026-12-31",
       "comment": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
       "impact": 0.0
      }
@@ -1287,7 +1288,7 @@
       "status": "Out",
       "injury": "Hamstring",
       "return_date": "2027-01-12",
-      "comment": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland."
+      "comment": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday."
      },
      {
       "player": "Paolo Banchero",
@@ -1770,7 +1771,7 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Hamstring",
-      "return_date": "2026-12-29",
+      "return_date": "2027-01-01",
       "comment": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",
       "impact": 0.0
      }
@@ -1915,7 +1916,7 @@
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Lower Leg",
-      "return_date": "2026-12-29",
+      "return_date": "2026-12-31",
       "comment": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
       "impact": 0.0
      }
@@ -2046,7 +2047,7 @@
       "status": "Out",
       "injury": "Hamstring",
       "return_date": "2027-01-12",
-      "comment": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland."
+      "comment": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday."
      },
      {
       "player": "Paolo Banchero",
@@ -2274,9 +2275,9 @@
    "away": "Dallas Mavericks",
    "postseason": false,
    "model": {
-    "home": 0.7104,
-    "away": 0.2896,
-    "spread": 6.7474,
+    "home": 0.7643,
+    "away": 0.2357,
+    "spread": 8.8474,
     "elo_home": 1629.856,
     "elo_away": 1563.6439,
     "b2b_home": false,
@@ -2287,9 +2288,9 @@
     }
    },
    "points": {
-    "home": 116.6,
-    "away": 109.9,
-    "total": 226.4,
+    "home": 117.1,
+    "away": 108.3,
+    "total": 225.4,
     "sd": 18.8,
     "line": null,
     "over": null,
@@ -2297,7 +2298,7 @@
    },
    "injury_points": {
     "home": 0.29,
-    "away": 2.94
+    "away": 5.04
    },
    "pinnacle": null,
    "value": null,
@@ -2358,6 +2359,15 @@
       "return_date": "2027-01-01",
       "comment": "Lawal (ankle) has been ruled out for Tuesday's game against the Heat.",
       "impact": 0.0
+     },
+     {
+      "player": "Cooper Flagg",
+      "position": "F",
+      "status": "Day-To-Day",
+      "injury": "Arm",
+      "return_date": "2027-01-01",
+      "comment": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",
+      "impact": 2.1
      }
     ]
    }
@@ -2629,7 +2639,7 @@
     "home": -0.0624,
     "away": 0.0624
    },
-   "flag": "away",
+   "flag": null,
    "pinnacle_total": {
     "line": 223.0,
     "odds": {
@@ -2845,7 +2855,7 @@
     "home": 0.1639,
     "away": -0.1639
    },
-   "flag": "home",
+   "flag": null,
    "pinnacle_total": {
     "line": 230.5,
     "odds": {
@@ -3133,7 +3143,7 @@
     "home": -0.1437,
     "away": 0.1437
    },
-   "flag": "away",
+   "flag": null,
    "pinnacle_total": {
     "line": 229.5,
     "odds": {

@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2026-12-30T12:57:00Z",
+ "generated_at": "2026-12-30T15:47:37Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -21,6 +21,7 @@
    "prob_scale": 1.0
   },
   "value_threshold": 0.1,
+  "min_prob": 0.65,
   "margin_method": "power",
   "first_season": 2006
  },
@@ -74,12 +75,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.1894,
-     "away": 5.01
+     "home": 1.1873,
+     "away": 5.05
     },
     "fair_prob": {
-     "home": 0.8276,
-     "away": 0.1724
+     "home": 0.8292,
+     "away": 0.1708
     }
    },
    "market_total": {
@@ -92,15 +93,15 @@
    "market_spread": {
     "line": -10.5,
     "fair_prob": {
-     "home": 0.4965,
-     "away": 0.5035
+     "home": 0.5012,
+     "away": 0.4988
     }
    },
    "value": {
-    "home": -0.1573,
-    "away": 0.1573
+    "home": -0.1588,
+    "away": 0.1588
    },
-   "flag": "away",
+   "flag": null,
    "injuries": {
     "home": [
      {
@@ -217,12 +218,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.3425,
-     "away": 3.39
+     "home": 1.3401,
+     "away": 3.4
     },
     "fair_prob": {
-     "home": 0.7295,
-     "away": 0.2705
+     "home": 0.7307,
+     "away": 0.2693
     }
    },
    "market_total": {
@@ -240,8 +241,8 @@
     }
    },
    "value": {
-    "home": 0.0419,
-    "away": -0.0419
+    "home": 0.0408,
+    "away": -0.0408
    },
    "flag": null,
    "injuries": {
@@ -396,12 +397,12 @@
    },
    "market": {
     "odds": {
-     "home": 4.1,
-     "away": 1.2558
+     "home": 4.0,
+     "away": 1.2653
     },
     "fair_prob": {
-     "home": 0.218,
-     "away": 0.782
+     "home": 0.2241,
+     "away": 0.7759
     }
    },
    "market_total": {
@@ -419,8 +420,8 @@
     }
    },
    "value": {
-    "home": 0.0712,
-    "away": -0.0712
+    "home": 0.065,
+    "away": -0.065
    },
    "flag": null,
    "injuries": {
@@ -506,8 +507,8 @@
     "elo_home": 1321.2097,
     "elo_away": 1697.3561,
     "cover": {
-     "home": 0.4813,
-     "away": 0.5187,
+     "home": 0.4498,
+     "away": 0.5502,
      "sd": 12.6396
     }
    },
@@ -521,12 +522,12 @@
    },
    "market": {
     "odds": {
-     "home": 8.7,
-     "away": 1.0806
+     "home": 8.9,
+     "away": 1.0781
     },
     "fair_prob": {
-     "home": 0.0847,
-     "away": 0.9153
+     "home": 0.0823,
+     "away": 0.9177
     }
    },
    "market_total": {
@@ -537,15 +538,15 @@
     }
    },
    "market_spread": {
-    "line": 17.5,
+    "line": 16.5,
     "fair_prob": {
-     "home": 0.5186,
-     "away": 0.4814
+     "home": 0.4814,
+     "away": 0.5186
     }
    },
    "value": {
-    "home": -0.0012,
-    "away": 0.0012
+    "home": 0.0012,
+    "away": -0.0012
    },
    "flag": null,
    "injuries": {
@@ -646,12 +647,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.4386,
-     "away": 2.9
+     "home": 1.4237,
+     "away": 2.96
     },
     "fair_prob": {
-     "home": 0.6786,
-     "away": 0.3214
+     "home": 0.6859,
+     "away": 0.3141
     }
    },
    "market_total": {
@@ -669,8 +670,8 @@
     }
    },
    "value": {
-    "home": 0.0033,
-    "away": -0.0033
+    "home": -0.004,
+    "away": 0.004
    },
    "flag": null,
    "injuries": {
@@ -1158,8 +1159,8 @@
     "elo_home": 1423.9381,
     "elo_away": 1495.9409,
     "cover": {
-     "home": 0.4828,
-     "away": 0.5172,
+     "home": 0.4986,
+     "away": 0.5014,
      "sd": 12.6396
     }
    },
@@ -1173,12 +1174,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.5435,
-     "away": 2.55
+     "home": 1.625,
+     "away": 2.35
     },
     "fair_prob": {
-     "home": 0.6304,
-     "away": 0.3696
+     "home": 0.5968,
+     "away": 0.4032
     }
    },
    "market_total": {
@@ -1189,15 +1190,15 @@
     }
    },
    "market_spread": {
-    "line": -3.5,
+    "line": -3.0,
     "fair_prob": {
-     "home": 0.4942,
-     "away": 0.5058
+     "home": 0.5058,
+     "away": 0.4942
     }
    },
    "value": {
-    "home": -0.0337,
-    "away": 0.0337
+    "home": -0.0002,
+    "away": 0.0002
    },
    "flag": null,
    "injuries": {
@@ -1316,12 +1317,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.16,
-     "away": 1.7299
+     "home": 2.15,
+     "away": 1.7353
     },
     "fair_prob": {
-     "home": 0.4413,
-     "away": 0.5587
+     "home": 0.4433,
+     "away": 0.5567
     }
    },
    "market_total": {
@@ -1339,8 +1340,8 @@
     }
    },
    "value": {
-    "home": -0.0605,
-    "away": 0.0605
+    "home": -0.0625,
+    "away": 0.0625
    },
    "flag": null,
    "injuries": {
@@ -1460,11 +1461,11 @@
    "market": {
     "odds": {
      "home": 2.54,
-     "away": 1.5464
+     "away": 1.5435
     },
     "fair_prob": {
-     "home": 0.371,
-     "away": 0.629
+     "home": 0.3703,
+     "away": 0.6297
     }
    },
    "market_total": {
@@ -1482,8 +1483,8 @@
     }
    },
    "value": {
-    "home": -0.002,
-    "away": 0.002
+    "home": -0.0013,
+    "away": 0.0013
    },
    "flag": null,
    "injuries": {
@@ -1584,12 +1585,12 @@
    },
    "market": {
     "odds": {
-     "home": 3.21,
-     "away": 1.3717
+     "home": 3.2,
+     "away": 1.3745
     },
     "fair_prob": {
-     "home": 0.287,
-     "away": 0.713
+     "home": 0.2883,
+     "away": 0.7117
     }
    },
    "market_total": {
@@ -1602,15 +1603,15 @@
    "market_spread": {
     "line": 6.0,
     "fair_prob": {
-     "home": 0.5058,
-     "away": 0.4942
+     "home": 0.5082,
+     "away": 0.4918
     }
    },
    "value": {
-    "home": 0.1795,
-    "away": -0.1795
+    "home": 0.1782,
+    "away": -0.1782
    },
-   "flag": "home",
+   "flag": null,
    "injuries": {
     "home": [
      {
@@ -1754,12 +1755,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.4405,
-     "away": 2.88
+     "home": 1.4367,
+     "away": 2.9
     },
     "fair_prob": {
-     "home": 0.677,
-     "away": 0.323
+     "home": 0.6792,
+     "away": 0.3208
     }
    },
    "market_total": {
@@ -1772,13 +1773,13 @@
    "market_spread": {
     "line": -5.5,
     "fair_prob": {
-     "home": 0.493,
-     "away": 0.507
+     "home": 0.5012,
+     "away": 0.4988
     }
    },
    "value": {
-    "home": -0.0883,
-    "away": 0.0883
+    "home": -0.0904,
+    "away": 0.0904
    },
    "flag": null,
    "injuries": {
@@ -1906,12 +1907,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.0617,
-     "away": 10.1
+     "home": 1.0595,
+     "away": 10.4
     },
     "fair_prob": {
-     "home": 0.9325,
-     "away": 0.0675
+     "home": 0.9348,
+     "away": 0.0652
     }
    },
    "market_total": {
@@ -1929,8 +1930,8 @@
     }
    },
    "value": {
-    "home": -0.0449,
-    "away": 0.0449
+    "home": -0.0472,
+    "away": 0.0472
    },
    "flag": null,
    "injuries": {
@@ -2067,12 +2068,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.23,
-     "away": 1.6849
+     "home": 2.21,
+     "away": 1.6944
     },
     "fair_prob": {
-     "home": 0.426,
-     "away": 0.574
+     "home": 0.4297,
+     "away": 0.5703
     }
    },
    "market_total": {
@@ -2085,13 +2086,13 @@
    "market_spread": {
     "line": 2.5,
     "fair_prob": {
-     "home": 0.4861,
-     "away": 0.5139
+     "home": 0.4872,
+     "away": 0.5128
     }
    },
    "value": {
-    "home": -0.0677,
-    "away": 0.0677
+    "home": -0.0714,
+    "away": 0.0714
    },
    "flag": null,
    "injuries": {
@@ -2192,12 +2193,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.565,
-     "away": 2.49
+     "home": 1.5747,
+     "away": 2.47
     },
     "fair_prob": {
-     "home": 0.621,
-     "away": 0.379
+     "home": 0.6173,
+     "away": 0.3827
     }
    },
    "market_total": {
@@ -2215,8 +2216,8 @@
     }
    },
    "value": {
-    "home": -0.0679,
-    "away": 0.0679
+    "home": -0.0642,
+    "away": 0.0642
    },
    "flag": null,
    "injuries": {
@@ -2986,7 +2987,7 @@
     "home": 0.1197,
     "away": -0.1197
    },
-   "flag": "home",
+   "flag": null,
    "result": {
     "home_score": 6,
     "away_score": 16,

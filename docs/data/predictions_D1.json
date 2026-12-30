@@ -1,7 +1,7 @@
 {
  "league": "D1",
  "name": "Bundesliga",
- "generated_at": "2026-12-30T12:57:00Z",
+ "generated_at": "2026-12-30T15:47:37Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -10,8 +10,11 @@
   "train_window_days": 1460,
   "shots_weight": 0.3,
   "sharpen": 1.0,
+  "style_weight": 1.0,
+  "style_scale": 0.7,
   "value_threshold": 0.03,
   "market_favorite_only": true,
+  "min_prob": 0.65,
   "margin_method": "power"
  },
  "injuries_source": null,
@@ -30,12 +33,12 @@
    "home": "Schalke 04",
    "away": "M'gladbach",
    "model": {
-    "home": 0.3364,
-    "draw": 0.2711,
-    "away": 0.3925,
+    "home": 0.371,
+    "draw": 0.2717,
+    "away": 0.3573,
     "over25": 0.5211,
-    "xg_home": 1.3186,
-    "xg_away": 1.4418,
+    "xg_home": 1.3952,
+    "xg_away": 1.3652,
     "top_score": "1-1"
    },
    "bet365": {
@@ -54,9 +57,9 @@
     }
    },
    "value": {
-    "home": -0.1106,
-    "draw": 0.0222,
-    "away": 0.0884,
+    "home": -0.0759,
+    "draw": 0.0227,
+    "away": 0.0532,
     "over25": -0.0726
    },
    "flag": null,
@@ -72,12 +75,12 @@
    "home": "Freiburg",
    "away": "Stuttgart",
    "model": {
-    "home": 0.4129,
+    "home": 0.4131,
     "draw": 0.2469,
-    "away": 0.3402,
+    "away": 0.34,
     "over25": 0.6245,
-    "xg_home": 1.6961,
-    "xg_away": 1.5251,
+    "xg_home": 1.6965,
+    "xg_away": 1.5247,
     "top_score": "1-1"
    },
    "bet365": {
@@ -96,9 +99,9 @@
     }
    },
    "value": {
-    "home": -0.0919,
+    "home": -0.0917,
     "draw": 0.0028,
-    "away": 0.0891,
+    "away": 0.0889,
     "over25": -0.0057
    },
    "flag": null,
@@ -114,12 +117,12 @@
    "home": "Union Berlin",
    "away": "Hoffenheim",
    "model": {
-    "home": 0.3358,
-    "draw": 0.2588,
-    "away": 0.4054,
+    "home": 0.2816,
+    "draw": 0.2536,
+    "away": 0.4648,
     "over25": 0.5723,
-    "xg_home": 1.4112,
-    "xg_away": 1.569,
+    "xg_home": 1.281,
+    "xg_away": 1.6992,
     "top_score": "1-1"
    },
    "bet365": {
@@ -138,9 +141,9 @@
     }
    },
    "value": {
-    "home": 0.1038,
-    "draw": 0.0453,
-    "away": -0.1491,
+    "home": 0.0495,
+    "draw": 0.0401,
+    "away": -0.0897,
     "over25": -0.098
    },
    "flag": null,
@@ -156,12 +159,12 @@
    "home": "RB Leipzig",
    "away": "Dortmund",
    "model": {
-    "home": 0.4038,
-    "draw": 0.2468,
-    "away": 0.3494,
+    "home": 0.4325,
+    "draw": 0.2452,
+    "away": 0.3223,
     "over25": 0.6267,
-    "xg_home": 1.6801,
-    "xg_away": 1.552,
+    "xg_home": 1.746,
+    "xg_away": 1.4861,
     "top_score": "1-1"
    },
    "bet365": {
@@ -180,9 +183,9 @@
     }
    },
    "value": {
-    "home": -0.0892,
-    "draw": 0.0223,
-    "away": 0.0669,
+    "home": -0.0606,
+    "draw": 0.0208,
+    "away": 0.0398,
     "over25": -0.1075
    },
    "flag": null,
@@ -198,12 +201,12 @@
    "home": "Elversberg",
    "away": "Hamburg",
    "model": {
-    "home": 0.5609,
-    "draw": 0.2167,
-    "away": 0.2224,
+    "home": 0.5656,
+    "draw": 0.2157,
+    "away": 0.2187,
     "over25": 0.6774,
-    "xg_home": 2.168,
-    "xg_away": 1.3229,
+    "xg_home": 2.179,
+    "xg_away": 1.3118,
     "top_score": "2-1"
    },
    "bet365": {
@@ -222,9 +225,9 @@
     }
    },
    "value": {
-    "home": 0.0022,
-    "draw": -0.0067,
-    "away": 0.0046,
+    "home": 0.0069,
+    "draw": -0.0077,
+    "away": 0.0009,
     "over25": 0.0472
    },
    "flag": null,
@@ -240,12 +243,12 @@
    "home": "Augsburg",
    "away": "Paderborn",
    "model": {
-    "home": 0.5268,
-    "draw": 0.2378,
-    "away": 0.2354,
+    "home": 0.5576,
+    "draw": 0.2314,
+    "away": 0.211,
     "over25": 0.6019,
-    "xg_home": 1.9,
-    "xg_away": 1.2141,
+    "xg_home": 1.9681,
+    "xg_away": 1.146,
     "top_score": "1-1"
    },
    "bet365": {
@@ -264,9 +267,9 @@
     }
    },
    "value": {
-    "home": -0.0747,
-    "draw": 0.0329,
-    "away": 0.0418,
+    "home": -0.0439,
+    "draw": 0.0265,
+    "away": 0.0174,
     "over25": -0.1147
    },
    "flag": null,
@@ -282,12 +285,12 @@
    "home": "Mainz",
    "away": "FC Koln",
    "model": {
-    "home": 0.4662,
-    "draw": 0.2498,
-    "away": 0.284,
+    "home": 0.4828,
+    "draw": 0.2476,
+    "away": 0.2696,
     "over25": 0.5896,
-    "xg_home": 1.7391,
-    "xg_away": 1.3184,
+    "xg_home": 1.7754,
+    "xg_away": 1.2821,
     "top_score": "1-1"
    },
    "bet365": {
@@ -306,9 +309,9 @@
     }
    },
    "value": {
-    "home": -0.0311,
-    "draw": 0.0089,
-    "away": 0.0221,
+    "home": -0.0145,
+    "draw": 0.0068,
+    "away": 0.0078,
     "over25": -0.0219
    },
    "flag": null,
@@ -324,12 +327,12 @@
    "home": "Leverkusen",
    "away": "Ein Frankfurt",
    "model": {
-    "home": 0.6198,
-    "draw": 0.1961,
-    "away": 0.1841,
+    "home": 0.6504,
+    "draw": 0.1876,
+    "away": 0.162,
     "over25": 0.7157,
-    "xg_home": 2.4229,
-    "xg_away": 1.2841,
+    "xg_home": 2.5,
+    "xg_away": 1.207,
     "top_score": "2-1"
    },
    "bet365": {
@@ -348,9 +351,9 @@
     }
    },
    "value": {
-    "home": -0.0384,
-    "draw": 0.0338,
-    "away": 0.0046,
+    "home": -0.0077,
+    "draw": 0.0254,
+    "away": -0.0176,
     "over25": -0.0867
    },
    "flag": null,
@@ -366,12 +369,12 @@
    "home": "Bayern Munich",
    "away": "Werder Bremen",
    "model": {
-    "home": 0.8047,
-    "draw": 0.1221,
-    "away": 0.0732,
-    "over25": 0.7834,
-    "xg_home": 3.1995,
-    "xg_away": 0.9535,
+    "home": 0.8471,
+    "draw": 0.1023,
+    "away": 0.0506,
+    "over25": 0.7833,
+    "xg_home": 3.3515,
+    "xg_away": 0.8016,
     "top_score": "3-0"
    },
    "bet365": {
@@ -390,9 +393,9 @@
     }
    },
    "value": {
-    "home": 0.0676,
-    "draw": -0.025,
-    "away": -0.0426,
+    "home": 0.11,
+    "draw": -0.0448,
+    "away": -0.0653,
     "over25": 0.001
    },
    "flag": "home",
@@ -408,12 +411,12 @@
    "home": "Werder Bremen",
    "away": "Leverkusen",
    "model": {
-    "home": 0.3019,
-    "draw": 0.2388,
-    "away": 0.4593,
+    "home": 0.2476,
+    "draw": 0.23,
+    "away": 0.5224,
     "over25": 0.6456,
-    "xg_home": 1.4743,
-    "xg_away": 1.8511,
+    "xg_home": 1.3301,
+    "xg_away": 1.9952,
     "top_score": "1-1"
    },
    "bet365": {
@@ -432,9 +435,9 @@
     }
    },
    "value": {
-    "home": 0.0582,
-    "draw": 0.0195,
-    "away": -0.0778,
+    "home": 0.0039,
+    "draw": 0.0108,
+    "away": -0.0147,
     "over25": -0.0709
    },
    "flag": null,
