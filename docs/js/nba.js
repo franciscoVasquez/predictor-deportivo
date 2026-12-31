@@ -1,13 +1,13 @@
-import { t } from "../i18n.js?v=21";
-import { hasFav, star } from "./favorites.js?v=21";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=21";
-import { teamLink } from "./team.js?v=21";
-import { standingsBlock } from "./standings.js?v=21";
-import { styleLine, stylesBlock } from "./style.js?v=21";
-import { calendarBlock } from "./calendar.js?v=21";
-import { bar } from "./football.js?v=21";
-import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=21";
-import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=21";
+import { t } from "../i18n.js?v=23";
+import { hasFav, star } from "./favorites.js?v=23";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=23";
+import { teamLink } from "./team.js?v=23";
+import { standingsBlock } from "./standings.js?v=23";
+import { styleLine, stylesBlock } from "./style.js?v=23";
+import { calendarBlock } from "./calendar.js?v=23";
+import { bar } from "./football.js?v=23";
+import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=23";
+import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=23";
 
 // ------------------------------------------------------------------ NBA
 

@@ -96,3 +96,10 @@ def test_evaluate_runs_on_predictions() -> None:
     assert res["matches"] == len(preds)
     assert res["baseline_uniform"]["log_loss"] == pytest.approx(np.log(3))
     assert 0 < res["model"]["log_loss"] < 2
+
+
+def test_lines_calibration_uses_the_likelier_side() -> None:
+    # 1.ª línea: 80 % a «más» y sale; 2.ª: 20 % a «más» (80 % a «menos») y sale «más», o sea, falla
+    rows = bt.lines_calibration([np.array([0.8]), np.array([0.2])], [np.array([True]), np.array([True])])
+    assert len(rows) == 1 and rows[0]["n"] == 2
+    assert rows[0]["mean_pred"] == pytest.approx(0.8) and rows[0]["freq"] == pytest.approx(0.5)

@@ -510,3 +510,32 @@ details.cal summary { cursor: pointer; font-weight: 600; }
   table.styles-t td, table.styles-t th { padding-left: .3rem; padding-right: .3rem; }
   table.standings.styles-t .team-cell { min-width: 0; }
 }
+
+/* Calculadora de combinadas (js/calc.js) */
+.calc-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem .9rem; align-items: end;
+  padding: .8rem .9rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.calc-pick label, .calc-odds label { display: grid; gap: .2rem; font-size: .82rem; color: var(--muted); min-width: 0; }
+.calc-pick .wide { grid-column: 1 / -1; }
+.calc-pick select, .calc-odds input { font: inherit; font-size: 1rem; width: 100%; min-height: 2.6rem; padding: .35rem .5rem;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.calc-pick button { font: inherit; font-weight: 600; min-height: 2.6rem; padding: .35rem 1rem; border: 0; border-radius: 4px;
+  background: var(--cesped); color: var(--linea); cursor: pointer; }
+.calc-now { font-size: .9rem; margin: 0; }
+.calc-now b { font-family: var(--display); font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc-legs { list-style: none; margin: 0 0 1rem; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.calc-legs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .2rem .8rem; align-items: center; padding: .55rem .5rem .55rem .85rem; }
+.calc-legs li + li { border-top: 1px solid var(--border); }
+.calc-legs .p { font-family: var(--display); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc-legs button { border: 0; background: none; color: var(--muted); font-size: 1.3rem; line-height: 1; min-width: 2.6rem; min-height: 2.6rem; cursor: pointer; }
+.calc-odds { margin: 1rem 0; max-width: 32rem; }
+.calc-odds input { max-width: 9rem; }
+.calc-verdict { margin: .6rem 0 0; padding: .6rem .85rem; border-left: 4px solid var(--border); background: var(--surface); }
+.calc-verdict.good { border-left-color: var(--value); background: var(--value-bg); }
+.calc-verdict.unlikely, .calc-verdict.review { border-left-color: var(--tarjeta); }
+.calc-verdict.bad { border-left-color: var(--neg); }
+@media (max-width: 560px) {
+  #view-calc .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  #view-calc .kpi { padding: .5rem .55rem; font-size: .82rem; line-height: 1.25; }
+  #view-calc .kpi .big { font-size: 1.8rem; }
+  #view-calc .kpi .cmp { font-size: .74rem; }
+}

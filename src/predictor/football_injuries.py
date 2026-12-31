@@ -39,7 +39,8 @@ from predictor.forecast import add_market
 from predictor.models.poisson import PoissonModel
 from predictor.odds import fair_probs
 
-PRED_COLS = ["p_home", "p_draw", "p_away", "p_over25", "xg_home_pred", "xg_away_pred", "top_score"]
+PRED_COLS = ["p_home", "p_draw", "p_away", "p_over25", "xg_home_pred", "xg_away_pred", "top_score",
+             "p_over15", "p_over35"]     # las 6 primeras van también al registro (HISTORY_COLUMNS)
 HISTORY_COLUMNS = ["fetched_at", "date", "home", "away", "reduction_home", "reduction_away",
                    *[f"{c}_raw" for c in PRED_COLS[:6]], *PRED_COLS[:6]]
 
@@ -145,7 +146,9 @@ def apply_injuries(upcoming: pd.DataFrame, impacts: Mapping[str, Mapping[str, An
     out["p_home"] = [p.home for p in preds]
     out["p_draw"] = [p.draw for p in preds]
     out["p_away"] = [p.away for p in preds]
+    out["p_over15"] = [p.over15 for p in preds]
     out["p_over25"] = [p.over25 for p in preds]
+    out["p_over35"] = [p.over35 for p in preds]
     out["xg_home_pred"] = [p.xg_home for p in preds]
     out["xg_away_pred"] = [p.xg_away for p in preds]
     out["top_score"] = [p.top_score for p in preds]

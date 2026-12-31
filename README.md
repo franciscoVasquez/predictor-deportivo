@@ -93,6 +93,10 @@ navegador; las horas de football-data, que son del Reino Unido, se convierten), 
 7 días y un filtro de destacados (VALOR o REVISAR en la matriz de valor, o 3+ bajas en un equipo de fútbol).
 Se genera en el navegador a partir de los mismos JSON; no hay fichero nuevo.
 
+La pestaña **Combinadas** (`docs/js/calc.js`) calcula la probabilidad conjunta de apuestas de partidos distintos, su cuota
+justa y la cuota mínima que compensa (3 % de margen por selección). Incluye más/menos 1,5, 2,5 y 3,5 goles y cualquier
+hándicap o total de la NBA y la NFL. Solo admite una apuesta por partido, porque dos del mismo están relacionadas.
+
 La pestaña **Matriz de valor** (`docs/data/value_matrix.json`, `src/predictor/value_matrix.py`) se calcula
 de forma determinista en el pipeline: más/menos 2,5 goles del Dixon-Coles frente a Bet365 sin margen (EV,
 estado VALOR / POCO PROBABLE / REVISAR / SIN VALOR y stake de 1/4 de Kelly con tope, reglas en `config.yaml` →
