@@ -57,6 +57,7 @@ def test_records_and_payload_are_json_ready():
     assert rec["pinnacle"]["odds"] == {"home": 1.5, "away": 2.8}
     assert rec["model"]["home"] + rec["model"]["away"] == pytest.approx(1)
     assert "result" not in rec
+    assert rec["model"]["spread_sd"] > 0          # también sin línea de la casa: la calculadora lo necesita
     done = nba_record(recent.iloc[0].to_dict())
     assert done["result"] == {"home_score": 95, "away_score": 105, "outcome": "away"}
     assert done["pinnacle"] is None

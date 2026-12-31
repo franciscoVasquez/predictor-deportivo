@@ -26,7 +26,7 @@ DOCS = Path(os.environ.get("WEB_DOCS") or Path(__file__).resolve().parents[1] / 
 _LEAGUES = DOCS / "data" / "leagues.json"
 FOOTBALL = ([lg["code"] for lg in json.loads(_LEAGUES.read_text(encoding="utf-8"))["football"]]
             if _LEAGUES.is_file() else ["SP1", "E0", "D1"])
-VIEWS = ["hoy", *FOOTBALL, "NBA", "NFL", "vm", "compare", "perf"]
+VIEWS = ["hoy", *FOOTBALL, "NBA", "NFL", "vm", "calc", "compare", "perf"]
 if json.loads((DOCS / "data" / "predictions_NFL.json").read_text(encoding="utf-8")).get("season_active") is False:
     VIEWS.remove("NFL")          # fuera de temporada la web no enseña la pestaña
 CHART_STUB = ("window.Chart = class { constructor(ctx, cfg) { this.cfg = cfg; } destroy() {} update() {} };"
@@ -235,5 +235,77 @@ def test_break_notice_says_when_the_league_is_back(browser, server, lang, texts)
     page.wait_for_selector("#view-hoy .t-controls")
     assert "2 de enero" not in page.text_content("#view-SP1 .empty")
     assert "January" not in page.text_content("#view-SP1 .empty")
+    assert problems == []
+    page.context.close()
+
+
+def test_parlay_calculator(browser, server):
+    """Combinada de fútbol y NBA: probabilidades de cada línea, una por partido, cuota mínima y veredicto."""
+    from predictor.models.nba_points import p_over
+    fb = json.loads((DOCS / "data" / "predictions_SP1.json").read_text(encoding="utf-8"))
+    nba = json.loads((DOCS / "data" / "predictions_NBA.json").read_text(encoding="utf-8"))
+    fb["matches"] = [{"date": "2026-12-20", "time": "20:00", "home": "Betis", "away": "Sevilla",
+                      "model": {"home": 0.5, "draw": 0.3, "away": 0.2, "over15": 0.8, "over25": 0.6, "over35": 0.35,
+                                "xg_home": 1.7, "xg_away": 1.1, "top_score": "1-0"},
+                      "bet365": None, "value": None, "flag": None}]
+    nba["matches"] = [{"date": "2026-12-20", "tipoff": "2026-12-21T01:00:00Z", "home": "Boston Celtics",
+                       "away": "LA Clippers", "postseason": False,
+                       "model": {"home": 0.66, "away": 0.34, "spread": 5.2, "spread_sd": 14.4, "elo_home": 1600,
+                                 "elo_away": 1500, "b2b_home": False, "b2b_away": False},
+                       "points": {"home": 115.6, "away": 110.4, "total": 226.0, "sd": 18.0, "line": None, "over": None},
+                       "pinnacle": None, "value": None, "flag": None}]
+    page, problems = open_page(browser, server, width=390)
+    page.clock.set_fixed_time("2026-12-20T12:00:00Z")
+    page.route("**/data/predictions_SP1.json", lambda r: r.fulfill(json=fb))
+    page.route("**/data/predictions_NBA.json", lambda r: r.fulfill(json=nba))
+    page.goto(f"{server}/index.html#calc")
+    page.reload()
+    page.wait_for_selector("#view-calc [data-add]")
+    pick = lambda k, v: page.select_option(f"#view-calc [data-k='{k}']", v)  # noqa: E731
+    legs = page.locator(".calc-legs li")
+    pick("id", "SP1/2026-12-20/Betis")
+    pick("market", "total")
+    pick("line", "1.5")
+    page.click("[data-add]")
+    assert "80 %" in legs.first.inner_text()
+    # Otra del mismo partido sustituye a la anterior: están relacionadas
+    pick("side", "under")
+    pick("line", "3.5")
+    page.click("[data-add]")
+    assert legs.count() == 1 and "65 %" in legs.first.inner_text()
+    pick("id", "NBA/2026-12-20/Boston Celtics")
+    pick("market", "spread")
+    pick("side", "away")
+    pick("line", "15.5")
+    page.click("[data-add]")
+    p = float(p_over(-5.2, 14.4, -15.5))
+    assert legs.count() == 2 and f"{p * 100:.0f} %" in legs.nth(1).inner_text()
+    total = 0.65 * p
+    big = page.locator("#view-calc .kpi .big").all_inner_texts()
+    assert big[0] == f"{total * 100:.0f} %" and big[1] == f"{1 / total:.2f}".replace(".", ",")
+    # Con buena cuota pero menos del 65 % no se da por buena; con mala cuota, no compensa
+    page.fill("[data-odds]", "2,30")
+    assert page.locator(".calc-verdict.unlikely").count() == 1
+    page.fill("[data-odds]", "4")
+    assert page.locator(".calc-verdict.review").count() == 1
+    page.fill("[data-odds]", "1.5")
+    assert page.locator(".calc-verdict.bad").count() == 1
+    # Las mismas cuentas que en Python, también en la cola y con línea entera; ganar nunca es más fácil que cubrir +
+    js = page.evaluate("""async () => { const v = document.querySelector('script[src^="app.js"]').src.split('?')[1];
+      const c = await import(`${location.origin}/js/calc.js?${v}`);
+      const m = { model: { home: 0.66, away: 0.34, spread: 5.2, spread_sd: 14.4 } };
+      return [c.pOver(226, 18, 221.5), c.pOver(226, 18, 230), c.pOver(5.2, 14.4, 40.5), c.verdict(0.7, 1.5, 1.6, 0.65, 0.12),
+        c.legProb("NBA", m, { market: "spread", side: "home", line: 0.5 })]; }""")
+    assert js[:3] == pytest.approx([float(p_over(226, 18, 221.5)), float(p_over(226, 18, 230)),
+                                    float(p_over(5.2, 14.4, 40.5))], abs=1e-5)
+    assert js[3] == "good" and js[4] >= 0.66
+    # Se guarda al recargar y se quita sola cuando empieza el partido
+    page.reload()
+    page.wait_for_selector(".calc-legs")
+    assert legs.count() == 2
+    page.clock.set_fixed_time("2026-12-20T22:00:00Z")
+    page.reload()
+    page.wait_for_selector(".calc-legs")
+    assert legs.count() == 1
     assert problems == []
     page.context.close()
