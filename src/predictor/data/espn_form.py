@@ -98,14 +98,43 @@ def fetch_scoreboard(settings: FormSettings, day: date, *,
     return data
 
 
-def match_days(data: Mapping[str, Any], today: date) -> list[date]:
-    """Días con partidos del calendario de la liga hasta ``today`` incluido, del más reciente al más antiguo."""
+def calendar_days(data: Mapping[str, Any]) -> list[date]:
+    """Todos los días con partidos de la temporada, en orden."""
     try:
         cal = data["leagues"][0]["calendar"]
-        days = {datetime.fromisoformat(str(d).replace("Z", "+00:00")).date() for d in cal}
+        return sorted({datetime.fromisoformat(str(d).replace("Z", "+00:00")).date() for d in cal})
     except (KeyError, IndexError, TypeError, ValueError) as exc:
         raise FormDataError(f"Calendario inesperado en ESPN ({exc!r})") from exc
-    return sorted((d for d in days if d <= today), reverse=True)
+
+
+def match_days(data: Mapping[str, Any], today: date) -> list[date]:
+    """Días con partidos del calendario de la liga hasta ``today`` incluido, del más reciente al más antiguo."""
+    return [d for d in reversed(calendar_days(data)) if d <= today]
+
+
+def next_matchday(settings: FormSettings, now: datetime, *, max_days: int = 4,
+                  http_get: HttpGet = requests.get) -> tuple[date, datetime | None, date] | None:
+    """Siguiente día con partidos: (día, inicio del primero, día con partidos anterior). None si no queda ninguno.
+
+    Se mira el marcador de los ``max_days`` primeros días del calendario desde hoy, porque un día puede quedarse
+    sin partidos por aplazamientos. El inicio es None si la hora aún no está confirmada.
+    """
+    today = now.date()
+    board = fetch_scoreboard(settings, today, http_get=http_get)
+    days = calendar_days(board)
+    for day in [d for d in days if d >= today][:max_days]:
+        data = board if day == today else fetch_scoreboard(settings, day, http_get=http_get)
+        try:
+            pending = [(datetime.fromisoformat(ev["date"].replace("Z", "+00:00")),
+                        ev["competitions"][0].get("timeValid", True))
+                       for ev in data["events"] if ev["status"]["type"].get("state") == "pre"]
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError) as exc:
+            raise FormDataError(f"Formato inesperado en el marcador de ESPN ({exc!r})") from exc
+        pending = [p for p in pending if p[0] > now or not p[1]]
+        if pending:
+            start, confirmed = min(pending)
+            return day, start if confirmed else None, max((d for d in days if d < day), default=today)
+    return None
 
 
 def _stat(stats: list[Mapping[str, Any]], name: str) -> float | None:

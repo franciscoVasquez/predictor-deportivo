@@ -110,7 +110,7 @@ def test_every_tab_renders_without_errors(browser, server, lang):
     team = page.get_attribute("#view-SP1 [data-fav]", "data-team")
     page.click("#view-SP1 [data-fav]")
     page.reload()
-    page.wait_for_function("document.querySelector('#view-SP1').children.length > 0")
+    page.wait_for_function("document.querySelector('#view-SP1')?.children.length > 0")
     assert page.get_attribute(f"#view-SP1 [data-fav][data-team='{team}']", "aria-pressed") == "true"
     # Cambio de idioma en caliente
     page.click("[data-lang='en']" if lang == "es" else "[data-lang='es']")
@@ -204,6 +204,37 @@ def test_details_link_highlights_the_match(browser, server, width):
     # Al volver a la pestaña sin partido, deja de estar señalado
     page.click("[role=tab][data-view='NBA']")
     card.wait_for(state="detached")
+    assert problems == []
+    page.context.close()
+
+
+@pytest.mark.parametrize("lang,texts", [
+    ("es", ("está de parón: vuelve el sábado 2 de enero", "próximo partido el viernes 1 de enero", "vuelve el sábado 2 de enero")),
+    ("en", ("is on a break: back on Saturday 2 January", "next match on Friday 1 January", "is back on Saturday 2 January"))])
+def test_break_notice_says_when_the_league_is_back(browser, server, lang, texts):
+    page, problems = open_page(browser, server, lang)
+    nexts = {"SP1": {"date": "2027-01-02", "kickoff": "2027-01-02T13:00:00Z", "break": True},
+             "E0": {"date": "2027-01-01", "kickoff": None, "break": False}}
+    for code, info in nexts.items():
+        data = json.loads((DOCS / "data" / f"predictions_{code}.json").read_text(encoding="utf-8"))
+        data.update(matches=[], next=info)
+        page.route(f"**/data/predictions_{code}.json", functools.partial(lambda body, r: r.fulfill(json=body), data))
+    vm = json.loads((DOCS / "data" / "value_matrix.json").read_text(encoding="utf-8"))
+    vm["leagues"]["SP1"]["goals"] = []
+    page.route("**/data/value_matrix.json", lambda r: r.fulfill(json=vm))
+    page.clock.set_fixed_time("2026-12-31T12:00:00Z")
+    page.reload()
+    page.wait_for_selector("#view-hoy .next-notice")
+    assert texts[2] in page.text_content("#view-hoy .next-notice")
+    assert texts[0] in page.text_content("#view-SP1 .empty")
+    assert texts[1] in page.text_content("#view-E0 .empty")
+    assert texts[0] in page.text_content("#view-vm")
+    # Pasada la fecha sin datos nuevos, no se promete una vuelta que ya ha sido
+    page.clock.set_fixed_time("2027-01-05T12:00:00Z")
+    page.reload()
+    page.wait_for_selector("#view-hoy .t-controls")
+    assert "2 de enero" not in page.text_content("#view-SP1 .empty")
+    assert "January" not in page.text_content("#view-SP1 .empty")
     assert problems == []
     page.context.close()
 

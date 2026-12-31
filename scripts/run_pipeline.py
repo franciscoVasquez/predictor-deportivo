@@ -49,6 +49,7 @@ from predictor import live_tracking as live
 from predictor import style
 from predictor import value_matrix as vm
 from predictor.provisional import drop_finished, lag_days, provisional_results
+from predictor.next_match import keep_previous, next_from_games, next_info
 from predictor.source_status import StatusSettings, StatusTracker
 from predictor.timing import PhaseTimer
 from predictor.standings import StandingsSettings, football_standings_payload, nba_standings_payload
@@ -196,7 +197,10 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
                                  form, form_source, impacts=impacts, injury_adjustment=adj_info,
                                  referees=refs, referees_source=cfg["football"]["referees"].get("sources", {}).get(league),
                                  referees_corners=bool(corner_refs[league]))
-        write_json(out_dir / f"predictions_{league}.json", payload)
+        path = out_dir / f"predictions_{league}.json"
+        with TIMER.phase("fútbol · próxima jornada"):
+            payload["next"] = football_next(cfg, league, now, read_previous(path))
+        write_json(path, payload)
         log.info("%s: %d próximos partidos exportados", league, len(upcoming))
         with TIMER.phase("fútbol · fichas y clasificación"):
             run_football_extras(cfg, league, name, hist, prov, model, fx, lms, payload, form_df, fpl.by_team,
@@ -463,9 +467,10 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
                                                           threshold, now, status)
     preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), win, adj.total_factor)
     run_nba_extras(cfg, preds, injuries, win, model, now, out_dir)
-    write_json(out_dir / "predictions_NBA.json",
-               nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
-                           impacts, adj_info))
+    payload = nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
+                          impacts, adj_info)
+    payload["next"] = next_from_games(games, now, int(cfg["breaks"]["min_gap_days"]["NBA"]))
+    write_json(out_dir / "predictions_NBA.json", payload)
     log.info("NBA: %d próximos partidos exportados", len(upcoming))
 
     bt = n["backtest"]
@@ -513,8 +518,9 @@ def run_nfl(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
         relevant = nfl.add_qb_impact(relevant, injuries, upcoming, models.qb_penalty / models.elo.points_per_elo,
                                      inj["out_statuses"])
     info = nfl.model_info(cfg, models, threshold, margin)
-    write_json(out_dir / "predictions_NFL.json", nfl.nfl_payload(info, upcoming, recent, now, models.bye_days,
-                                                                 active=active, injuries=relevant))
+    payload = nfl.nfl_payload(info, upcoming, recent, now, models.bye_days, active=active, injuries=relevant)
+    payload["next"] = next_from_games(games, now, int(cfg["breaks"]["min_gap_days"]["NFL"]))
+    write_json(out_dir / "predictions_NFL.json", payload)
 
     def teams_json() -> None:
         data = nfl.nfl_teams(preds, models, now, TeamSettings.from_config(cfg))
@@ -792,6 +798,25 @@ def load_football_form(cfg: dict[str, Any], league: str, hist: pd.DataFrame, tod
         warn(f"Equipos de {settings.source} sin equivalente en football-data "
              f"(añadir a football.form.leagues.{league}.team_aliases): {sorted(unknown)}", title=league)
     return espn_form.form_by_team(df, settings.matches), settings.source, df
+
+
+def football_next(cfg: dict[str, Any], league: str, now: datetime,
+                  previous: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Cuándo vuelve a jugarse la liga, según el calendario de ESPN. Es informativo: si falla, se conserva la
+    fecha del JSON anterior mientras no haya pasado."""
+    fcfg = cfg["football"].get("form") or {}
+    lcfg = (fcfg.get("leagues") or {}).get(league)
+    if not lcfg:
+        return None
+    try:
+        found = espn_form.next_matchday(espn_form.FormSettings.from_config(fcfg, lcfg, root=ROOT), now)
+    except espn_form.FormDataError as exc:
+        warn(f"{league} sin fecha del próximo partido: fallo en ESPN: {exc}", title=league)
+        return keep_previous(previous, now)
+    if found is None:
+        return None
+    day, kickoff, last = found
+    return next_info(day, kickoff, last, int(cfg["breaks"]["min_gap_days"]["football"]))
 
 
 def run_value_matrix(cfg: dict[str, Any], fd: FootballDataSettings, histories: dict[str, pd.DataFrame],

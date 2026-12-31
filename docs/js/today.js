@@ -1,12 +1,13 @@
-import { t, LOCALE } from "../i18n.js?v=23";
-import { favFirst, hasFav, star } from "./favorites.js?v=23";
-import { teamLink } from "./team.js?v=23";
-import { calendarBlock } from "./calendar.js?v=23";
-import { bar, formPill } from "./football.js?v=23";
-import { bar2 } from "./nba.js?v=23";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=23";
-import { matchTypeTag } from "./style.js?v=23";
-import { statusBadge } from "./vm.js?v=23";
+import { t, LOCALE } from "../i18n.js?v=24";
+import { favFirst, hasFav, star } from "./favorites.js?v=24";
+import { teamLink } from "./team.js?v=24";
+import { calendarBlock } from "./calendar.js?v=24";
+import { bar, formPill } from "./football.js?v=24";
+import { bar2 } from "./nba.js?v=24";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=24";
+import { nextNotice } from "./next.js?v=24";
+import { matchTypeTag } from "./style.js?v=24";
+import { statusBadge } from "./vm.js?v=24";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -188,6 +189,7 @@ export function renderToday() {
   el.innerHTML = `
     <h2>${t("today.title")}</h2>
     ${missing.length ? `<p class="nota small">${t("today.missing", esc(joinAnd(missing.map((c) => COMP_SHORT[c]))))}</p>` : ""}
+    ${nextNotice()}
     <div class="t-controls">
       <div class="segmented" role="group" aria-label="${esc(t("today.windowLabel"))}">
         ${TODAY_WINDOWS.map(([h, l]) => `<button data-hours="${h}" aria-pressed="${h === state.todayHours}">${l()}</button>`).join("")}

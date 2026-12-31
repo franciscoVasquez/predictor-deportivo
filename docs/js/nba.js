@@ -1,13 +1,14 @@
-import { t } from "../i18n.js?v=23";
-import { hasFav, star } from "./favorites.js?v=23";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=23";
-import { teamLink } from "./team.js?v=23";
-import { standingsBlock } from "./standings.js?v=23";
-import { styleLine, stylesBlock } from "./style.js?v=23";
-import { calendarBlock } from "./calendar.js?v=23";
-import { bar } from "./football.js?v=23";
-import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=23";
-import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=23";
+import { t } from "../i18n.js?v=24";
+import { hasFav, star } from "./favorites.js?v=24";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=24";
+import { teamLink } from "./team.js?v=24";
+import { standingsBlock } from "./standings.js?v=24";
+import { styleLine, stylesBlock } from "./style.js?v=24";
+import { emptyLeague } from "./next.js?v=24";
+import { calendarBlock } from "./calendar.js?v=24";
+import { bar } from "./football.js?v=24";
+import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=24";
+import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=24";
 
 // ------------------------------------------------------------------ NBA
 
@@ -167,7 +168,7 @@ export function renderNBA() {
   const threshold = d.model_params?.value_threshold ?? 0.05;
   const cards = d.matches.length
     ? `${toolbar("NBA", nbaSorts())}<div class="cards" data-list="NBA"></div>`
-    : `<p class="empty">${t("nba.noMatches")}</p>`;
+    : emptyLeague("NBA", "nba.noMatches");
   el.innerHTML = `
     <h2>${t("nba.title")}</h2>
     <p class="nota small">${t("nba.reference", oddsSinceText(d.odds_since))}</p>

@@ -1,12 +1,13 @@
-import { t } from "../i18n.js?v=23";
-import { hasFav, star } from "./favorites.js?v=23";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=23";
-import { teamLink } from "./team.js?v=23";
-import { calendarBlock } from "./calendar.js?v=23";
-import { standingsBlock } from "./standings.js?v=23";
-import { bar2, injuriesBlock, spreadText } from "./nba.js?v=23";
-import { kickoff, matchKey, nick } from "./today.js?v=23";
-import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=23";
+import { t } from "../i18n.js?v=24";
+import { hasFav, star } from "./favorites.js?v=24";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=24";
+import { teamLink } from "./team.js?v=24";
+import { emptyLeague } from "./next.js?v=24";
+import { calendarBlock } from "./calendar.js?v=24";
+import { standingsBlock } from "./standings.js?v=24";
+import { bar2, injuriesBlock, spreadText } from "./nba.js?v=24";
+import { kickoff, matchKey, nick } from "./today.js?v=24";
+import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=24";
 
 // ------------------------------------------------------------------ NFL
 
@@ -108,7 +109,7 @@ export function renderNFL() {
       <span>${t("legend.localTime")}</span>
     </div>
     ${d.matches.length ? `${toolbar("NFL", { sorts })}<div class="cards" data-list="NFL"></div>`
-      : `<p class="empty">${t("nfl.noMatches")}</p>`}
+      : emptyLeague("NFL", "nfl.noMatches")}
     <p class="muted small">${t("nfl.note", { threshold: Math.round(p.value_threshold * 100), min: p.min_prob ? pct(p.min_prob) : null, bye: p.bye_bonus, homeAdv: p.home_adv, qb: p.qb_penalty,
       qbPoints: dec(p.qb_penalty / p.points_per_elo, 1) })}</p>
     ${standingsBlock("NFL")}

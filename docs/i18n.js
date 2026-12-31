@@ -214,6 +214,12 @@ export const I18N = {
       modelo (Elo mezclado con este modelo de puntos, con bajas), la misma que da la probabilidad de victoria. <b>Más de</b>: probabilidad de pasar la línea de puntos totales de
       Pinnacle, con una normal de la desviación típica de los errores pasados del modelo.`,
     "nba.title": "Próximos partidos de la NBA",
+    "next.break": (name, when) => `<b>${name}</b> está de parón: vuelve el ${when}.`,
+    "next.match": (name, when) => `<b>${name}</b>: próximo partido el ${when}.`,
+    "next.soon": "Los pronósticos aparecerán aquí en cuanto se publiquen los partidos.",
+    "next.title": "Ligas sin partidos publicados todavía",
+    "next.itemBreak": (name, when) => `<b>${name}</b> vuelve el ${when}`,
+    "next.itemMatch": (name, when) => `<b>${name}</b> juega el ${when}`,
     "nba.noMatches": "No hay partidos de la NBA en los próximos días.",
     "nba.reference": (since) => `La referencia es <b>Pinnacle</b> sin margen: Bet365 no está disponible para la NBA en
       The Odds API. No hay cuotas históricas gratuitas, así que la comparación con Pinnacle solo cubre los
@@ -1005,6 +1011,12 @@ export const I18N = {
       margin (Elo blended with this points model, with absences), the same one behind the win probability. <b>Over</b>: probability of beating Pinnacle's total points line,
       from a normal with the standard deviation of the model's past errors.`,
     "nba.title": "Upcoming NBA games",
+    "next.break": (name, when) => `<b>${name}</b> is on a break: back on ${when}.`,
+    "next.match": (name, when) => `<b>${name}</b>: next match on ${when}.`,
+    "next.soon": "Predictions will appear here as soon as the matches are published.",
+    "next.title": "Leagues with no published matches yet",
+    "next.itemBreak": (name, when) => `<b>${name}</b> is back on ${when}`,
+    "next.itemMatch": (name, when) => `<b>${name}</b> plays on ${when}`,
     "nba.noMatches": "No NBA games in the coming days.",
     "nba.reference": (since) => `The reference is margin-free <b>Pinnacle</b>: Bet365 is not available for the NBA on
       The Odds API. There are no free historical odds, so the comparison with Pinnacle only covers games with

@@ -350,6 +350,13 @@ value_matrix:
     backtest_seasons: ["2324", "2425", "2526", "2627"]
     refit_days: 7
 
+# Parones: si entre un día con partidos y el siguiente pasan estos días o más, la web dice que la liga está de
+# parón y cuándo vuelve (src/predictor/next_match.py). En fútbol una jornada normal deja como mucho 8 días y un
+# parón de selecciones, 12 o más; en la NBA solo el All-Star pasa de 3 (7 días en 2027); en la NFL, la semana
+# previa a la Super Bowl (14).
+breaks:
+  min_gap_days: {football: 10, NBA: 5, NFL: 10}
+
 # Normalización de nombres de equipos entre fuentes (se rellenará al cruzar fuentes)
 team_aliases: {}
 
