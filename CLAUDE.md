@@ -176,6 +176,8 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).
 - Aviso visible: proyecto estadístico, no asesoramiento de apuestas.
+- Parones: si una liga no tiene partidos publicados, la web dice cuándo vuelve (`next` en `predictions_*.json`, `next_match.py`
+  y `js/next.js`). La fecha sale del calendario de ESPN (fútbol), balldontlie (NBA) o nflverse (NFL); umbrales en `config.yaml` → `breaks`.
 - Módulos ES nativos, sin build: `app.js` (entrada, navegación) importa `i18n.js` y `js/*.js` (`util.js`
   formatos y estado, `football.js`, `nba.js`, `nfl.js`, `vm.js`, `perf.js`, `today.js`, `status.js`...). Test de humo
   con Playwright en `tests/test_web_smoke.py` (abre cada pestaña con los JSON de `docs/data`).

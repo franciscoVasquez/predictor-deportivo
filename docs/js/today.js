@@ -1,12 +1,13 @@
-import { t, LOCALE } from "../i18n.js?v=24";
-import { favFirst, hasFav, star } from "./favorites.js?v=24";
-import { teamLink } from "./team.js?v=24";
-import { calendarBlock } from "./calendar.js?v=24";
-import { bar, formPill, hitBadge, hitTitle } from "./football.js?v=24";
-import { bar2 } from "./nba.js?v=24";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=24";
-import { matchTypeTag } from "./style.js?v=24";
-import { statusBadge } from "./vm.js?v=24";
+import { t, LOCALE } from "../i18n.js?v=25";
+import { favFirst, hasFav, star } from "./favorites.js?v=25";
+import { teamLink } from "./team.js?v=25";
+import { calendarBlock } from "./calendar.js?v=25";
+import { bar, formPill, hitBadge, hitTitle } from "./football.js?v=25";
+import { bar2 } from "./nba.js?v=25";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=25";
+import { nextNotice } from "./next.js?v=25";
+import { matchTypeTag } from "./style.js?v=25";
+import { statusBadge } from "./vm.js?v=25";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -188,6 +189,7 @@ export function renderToday() {
   el.innerHTML = `
     <h2>${t("today.title")}</h2>
     ${missing.length ? `<p class="nota small">${t("today.missing", esc(joinAnd(missing.map((c) => COMP_SHORT[c]))))}</p>` : ""}
+    ${nextNotice()}
     <div class="t-controls">
       <div class="segmented" role="group" aria-label="${esc(t("today.windowLabel"))}">
         ${TODAY_WINDOWS.map(([h, l]) => `<button data-hours="${h}" aria-pressed="${h === state.todayHours}">${l()}</button>`).join("")}
