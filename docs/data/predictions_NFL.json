@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2026-12-31T03:07:47Z",
+ "generated_at": "2026-12-31T13:15:21Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -75,19 +75,19 @@
    },
    "market": {
     "odds": {
-     "home": 1.173,
-     "away": 5.33
+     "home": 1.1681,
+     "away": 5.43
     },
     "fair_prob": {
-     "home": 0.8398,
-     "away": 0.1602
+     "home": 0.8434,
+     "away": 0.1566
     }
    },
    "market_total": {
     "line": 51.5,
     "fair_prob": {
-     "over": 0.5058,
-     "under": 0.4942
+     "over": 0.5012,
+     "under": 0.4988
     }
    },
    "market_spread": {
@@ -98,8 +98,8 @@
     }
    },
    "value": {
-    "home": -0.1694,
-    "away": 0.1694
+    "home": -0.1731,
+    "away": 0.1731
    },
    "flag": null,
    "injuries": {
@@ -110,7 +110,7 @@
       "status": "Out",
       "injury": "Knee",
       "return_date": "2027-01-10",
-      "comment": "Risner (knee/illness) has been ruled out for Thursday's game against Baltimore.",
+      "comment": "Risner was hospitalized Tuesday to treat an infection in his knee, Charlie Clifford of WLWT News 5 Cincinnati reports.",
       "share": 0.9392
      }
     ],
@@ -209,12 +209,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.3215,
+     "home": 1.3226,
      "away": 3.52
     },
     "fair_prob": {
-     "home": 0.7412,
-     "away": 0.2588
+     "home": 0.7408,
+     "away": 0.2592
     }
    },
    "market_total": {
@@ -232,8 +232,8 @@
     }
    },
    "value": {
-    "home": 0.0302,
-    "away": -0.0302
+    "home": 0.0306,
+    "away": -0.0306
    },
    "flag": null,
    "injuries": {
@@ -397,19 +397,19 @@
    },
    "market": {
     "odds": {
-     "home": 4.09,
-     "away": 1.2564
+     "home": 4.16,
+     "away": 1.2506
     },
     "fair_prob": {
-     "home": 0.2185,
-     "away": 0.7815
+     "home": 0.2145,
+     "away": 0.7855
     }
    },
    "market_total": {
     "line": 43.5,
     "fair_prob": {
-     "over": 0.4907,
-     "under": 0.5093
+     "over": 0.5012,
+     "under": 0.4988
     }
    },
    "market_spread": {
@@ -420,8 +420,8 @@
     }
    },
    "value": {
-    "home": 0.0707,
-    "away": -0.0707
+    "home": 0.0746,
+    "away": -0.0746
    },
    "flag": null,
    "injuries": {
@@ -522,12 +522,12 @@
    },
    "market": {
     "odds": {
-     "home": 10.1,
-     "away": 1.0625
+     "home": 9.7,
+     "away": 1.0667
     },
     "fair_prob": {
-     "home": 0.068,
-     "away": 0.932
+     "home": 0.072,
+     "away": 0.928
     }
    },
    "market_total": {
@@ -545,8 +545,8 @@
     }
    },
    "value": {
-    "home": 0.0155,
-    "away": -0.0155
+    "home": 0.0115,
+    "away": -0.0115
    },
    "flag": null,
    "injuries": {
@@ -640,7 +640,7 @@
       "status": "Questionable",
       "injury": "Hip",
       "return_date": "2027-01-03",
-      "comment": "Kincaid (hip) was listed as a limited participant Wednesday's walk-through, David Furones of the South Florida Sun Sentinel reports.",
+      "comment": "Kincaid (hip) was listed as a limited participant in Wednesday's walk-through, David Furones of the South Florida Sun Sentinel reports.",
       "share": 0.5979
      }
     ]
@@ -687,36 +687,36 @@
     "away": 18.9,
     "total": 43.6,
     "sd": 13.4,
-    "line": 40.5,
-    "over": 0.5911
+    "line": 41.5,
+    "over": 0.5619
    },
    "market": {
     "odds": {
-     "home": 1.365,
-     "away": 3.25
+     "home": 1.361,
+     "away": 3.27
     },
     "fair_prob": {
-     "home": 0.7168,
-     "away": 0.2832
+     "home": 0.7189,
+     "away": 0.2811
     }
    },
    "market_total": {
-    "line": 40.5,
+    "line": 41.5,
     "fair_prob": {
-     "over": 0.5128,
-     "under": 0.4872
+     "over": 0.4837,
+     "under": 0.5163
     }
    },
    "market_spread": {
     "line": -6.0,
     "fair_prob": {
-     "home": 0.4965,
-     "away": 0.5035
+     "home": 0.5012,
+     "away": 0.4988
     }
    },
    "value": {
-    "home": -0.0349,
-    "away": 0.0349
+    "home": -0.037,
+    "away": 0.037
    },
    "flag": null,
    "injuries": {
@@ -901,15 +901,6 @@
    "injuries": {
     "home": [
      {
-      "player": "Tristan Wirfs",
-      "position": "OT",
-      "status": "Injured Reserve",
-      "injury": "Knee",
-      "return_date": "2027-02-15",
-      "comment": "The Buccaneers placed Wirfs (knee) on injured reserve Wednesday.",
-      "share": 0.9857
-     },
-     {
       "player": "Josiah Trotter",
       "position": "LB",
       "status": "Injured Reserve",
@@ -1014,12 +1005,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.68,
-     "away": 1.4975
+     "home": 2.65,
+     "away": 1.5076
     },
     "fair_prob": {
-     "home": 0.3497,
-     "away": 0.6503
+     "home": 0.3542,
+     "away": 0.6458
     }
    },
    "market_total": {
@@ -1037,8 +1028,8 @@
     }
    },
    "value": {
-    "home": 0.0146,
-    "away": -0.0146
+    "home": 0.0101,
+    "away": -0.0101
    },
    "flag": null,
    "injuries": {
@@ -1157,12 +1148,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.2,
-     "away": 1.7042
+     "home": 2.15,
+     "away": 1.7353
     },
     "fair_prob": {
-     "home": 0.4326,
-     "away": 0.5674
+     "home": 0.4433,
+     "away": 0.5567
     }
    },
    "market_total": {
@@ -1175,13 +1166,13 @@
    "market_spread": {
     "line": 2.5,
     "fair_prob": {
-     "home": 0.4918,
-     "away": 0.5082
+     "home": 0.5012,
+     "away": 0.4988
     }
    },
    "value": {
-    "home": 0.0446,
-    "away": -0.0446
+    "home": 0.0339,
+    "away": -0.0339
    },
    "flag": null,
    "injuries": {
@@ -1309,12 +1300,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.6369,
+     "home": 1.6329,
      "away": 2.33
     },
     "fair_prob": {
-     "home": 0.5926,
-     "away": 0.4074
+     "home": 0.5935,
+     "away": 0.4065
     }
    },
    "market_total": {
@@ -1332,8 +1323,8 @@
     }
    },
    "value": {
-    "home": 0.004,
-    "away": -0.004
+    "home": 0.0032,
+    "away": -0.0032
    },
    "flag": null,
    "injuries": {
@@ -1461,12 +1452,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.16,
-     "away": 1.7246
+     "home": 2.14,
+     "away": 1.7407
     },
     "fair_prob": {
-     "home": 0.4404,
-     "away": 0.5596
+     "home": 0.4453,
+     "away": 0.5547
     }
    },
    "market_total": {
@@ -1484,8 +1475,8 @@
     }
    },
    "value": {
-    "home": -0.0596,
-    "away": 0.0596
+    "home": -0.0645,
+    "away": 0.0645
    },
    "flag": null,
    "injuries": {
@@ -1528,15 +1519,6 @@
      }
     ],
     "away": [
-     {
-      "player": "Keeanu Benton",
-      "position": "DT",
-      "status": "Injured Reserve",
-      "injury": "Lower Leg",
-      "return_date": "2027-01-23",
-      "comment": "The Steelers placed Benton (lower leg) on injured reserve Wednesday, Teresa Varley of the Steelers' official site reports.",
-      "share": 0.6107
-     },
      {
       "player": "Mason Rudolph",
       "position": "QB",
@@ -1622,12 +1604,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.54,
-     "away": 1.5464
+     "home": 2.63,
+     "away": 1.5128
     },
     "fair_prob": {
-     "home": 0.371,
-     "away": 0.629
+     "home": 0.3568,
+     "away": 0.6432
     }
    },
    "market_total": {
@@ -1640,13 +1622,13 @@
    "market_spread": {
     "line": 3.5,
     "fair_prob": {
-     "home": 0.5163,
-     "away": 0.4837
+     "home": 0.5012,
+     "away": 0.4988
     }
    },
    "value": {
-    "home": -0.002,
-    "away": 0.002
+    "home": 0.0123,
+    "away": -0.0123
    },
    "flag": null,
    "injuries": {
@@ -1768,8 +1750,8 @@
     "elo_home": 1316.4577,
     "elo_away": 1389.779,
     "cover": {
-     "home": 0.6387,
-     "away": 0.3613,
+     "home": 0.6579,
+     "away": 0.3421,
      "sd": 12.6396
     }
    },
@@ -1783,12 +1765,12 @@
    },
    "market": {
     "odds": {
-     "home": 3.16,
-     "away": 1.3802
+     "home": 3.19,
+     "away": 1.3745
     },
     "fair_prob": {
-     "home": 0.2918,
-     "away": 0.7082
+     "home": 0.2887,
+     "away": 0.7113
     }
    },
    "market_total": {
@@ -1799,15 +1781,15 @@
     }
    },
    "market_spread": {
-    "line": 5.5,
+    "line": 6.0,
     "fair_prob": {
-     "home": 0.4942,
-     "away": 0.5058
+     "home": 0.5058,
+     "away": 0.4942
     }
    },
    "value": {
-    "home": 0.1747,
-    "away": -0.1747
+    "home": 0.1778,
+    "away": -0.1778
    },
    "flag": null,
    "injuries": {
@@ -1827,7 +1809,7 @@
       "status": "Questionable",
       "injury": "Knee",
       "return_date": "2027-01-03",
-      "comment": "McBride was limited at Wednesday's practice due to a knee injury, Darren Urban of the Cardinals&#39; official site reports.",
+      "comment": "McBride was limited at Wednesday's practice due to a knee injury, Darren Urban of the Cardinals' official site reports.",
       "share": 0.888
      },
      {
@@ -1962,12 +1944,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.4255,
-     "away": 2.95
+     "home": 1.4274,
+     "away": 2.94
     },
     "fair_prob": {
-     "home": 0.6849,
-     "away": 0.3151
+     "home": 0.6839,
+     "away": 0.3161
     }
    },
    "market_total": {
@@ -1980,13 +1962,13 @@
    "market_spread": {
     "line": -5.5,
     "fair_prob": {
-     "home": 0.5035,
-     "away": 0.4965
+     "home": 0.5082,
+     "away": 0.4918
     }
    },
    "value": {
-    "home": -0.0962,
-    "away": 0.0962
+    "home": -0.0952,
+    "away": 0.0952
    },
    "flag": null,
    "injuries": {
@@ -2123,19 +2105,19 @@
    },
    "market": {
     "odds": {
-     "home": 1.0556,
+     "home": 1.0562,
      "away": 10.7
     },
     "fair_prob": {
-     "home": 0.9384,
-     "away": 0.0616
+     "home": 0.9379,
+     "away": 0.0621
     }
    },
    "market_total": {
     "line": 41.5,
     "fair_prob": {
-     "over": 0.4942,
-     "under": 0.5058
+     "over": 0.4895,
+     "under": 0.5105
     }
    },
    "market_spread": {
@@ -2146,8 +2128,8 @@
     }
    },
    "value": {
-    "home": -0.0508,
-    "away": 0.0508
+    "home": -0.0503,
+    "away": 0.0503
    },
    "flag": null,
    "injuries": {
@@ -2311,19 +2293,19 @@
    },
    "market": {
     "odds": {
-     "home": 2.25,
-     "away": 1.6757
+     "home": 2.22,
+     "away": 1.6897
     },
     "fair_prob": {
-     "home": 0.4223,
-     "away": 0.5777
+     "home": 0.4279,
+     "away": 0.5721
     }
    },
    "market_total": {
     "line": 38.5,
     "fair_prob": {
-     "over": 0.5105,
-     "under": 0.4895
+     "over": 0.5209,
+     "under": 0.4791
     }
    },
    "market_spread": {
@@ -2334,8 +2316,8 @@
     }
    },
    "value": {
-    "home": -0.064,
-    "away": 0.064
+    "home": -0.0695,
+    "away": 0.0695
    },
    "flag": null,
    "injuries": {
@@ -2454,12 +2436,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.5747,
+     "home": 1.578,
      "away": 2.46
     },
     "fair_prob": {
-     "home": 0.6166,
-     "away": 0.3834
+     "home": 0.6158,
+     "away": 0.3842
     }
    },
    "market_total": {
@@ -2477,8 +2459,8 @@
     }
    },
    "value": {
-    "home": -0.0635,
-    "away": 0.0635
+    "home": -0.0627,
+    "away": 0.0627
    },
    "flag": null,
    "injuries": {
