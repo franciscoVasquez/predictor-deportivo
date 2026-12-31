@@ -1,7 +1,7 @@
-import { t } from "../i18n.js?v=22";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=22";
-import { kickoff } from "./today.js?v=22";
-import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=22";
+import { t } from "../i18n.js?v=24";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=24";
+import { kickoff } from "./today.js?v=24";
+import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=24";
 
 // ------------------------------------------------------------------ matriz de valor
 

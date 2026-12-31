@@ -102,6 +102,8 @@ def test_evaluate_points_beats_league_average_on_structured_data():
     res = evaluate_points(preds, [2025])
     assert res["games"] > 100
     assert res["total"]["mae"] < res["baseline_total"]["mae"]
+    assert all(0.5 <= r["mean_pred"] <= 1 and abs(r["freq"] - r["mean_pred"]) < 0.12
+               for r in res["lines_calibration"] if r["n"] > 300)
     assert 0 <= res["coverage"]["80"] <= 1 and "vs_pinnacle" not in res
     base = recent_mean_total(preds)
     assert np.isnan(base[0]) and base[5] == pytest.approx(

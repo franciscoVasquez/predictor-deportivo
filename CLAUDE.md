@@ -168,7 +168,10 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
 ## Web (GitHub Pages)
 
 - HTML + JS vanilla (sin build). Chart.js desde CDN para las gráficas.
-- Pestañas: LaLiga · Premier · NBA (fase 2) · NFL · Rendimiento del modelo.
+- Pestañas: LaLiga · Premier · NBA (fase 2) · NFL · Combinadas · Rendimiento del modelo.
+- Combinadas (`js/calc.js`): probabilidad conjunta y cuota mínima. Una apuesta por partido (dos del mismo están relacionadas y no se
+  multiplican). Goles 1,5/2,5/3,5 salen de la matriz de marcadores (`over15`, `over25`, `over35`); en NBA y NFL, cualquier línea con la misma
+  normal que `p_over` (`spread_sd`, `points.sd`): si cambia una, cambiar la otra. Fiabilidad: `lines_calibration` en `backtest_summary.json`.
 - Tabla de próximos partidos: probabilidades del modelo vs Bet365, con los partidos de "valor" resaltados.
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).

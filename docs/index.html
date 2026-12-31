@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <!-- ?v=: subir el número al cambiar styles.css o cualquier .js (aquí y en todos los import), para que el navegador no mezcle versiones. -->
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
   <header class="site-header">
@@ -48,6 +48,7 @@
       <button role="tab" id="tab-NBA" aria-controls="view-NBA" aria-selected="false" data-view="NBA">NBA</button>
       <button role="tab" id="tab-NFL" aria-controls="view-NFL" aria-selected="false" data-view="NFL">NFL</button>
       <button role="tab" id="tab-vm" aria-controls="view-vm" aria-selected="false" data-view="vm" data-i18n="tabs.vm">Matriz de valor</button>
+      <button role="tab" id="tab-calc" aria-controls="view-calc" aria-selected="false" data-view="calc" data-i18n="tabs.calc">Combinadas</button>
       <button role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" data-view="compare" data-i18n="tabs.compare">Comparar</button>
       <button role="tab" id="tab-perf" aria-controls="view-perf" aria-selected="false" data-view="perf" data-i18n="tabs.perf">Rendimiento</button>
     </nav>
@@ -58,6 +59,7 @@
     <section id="view-NBA" class="view" role="tabpanel" aria-labelledby="tab-NBA" hidden></section>
     <section id="view-NFL" class="view" role="tabpanel" aria-labelledby="tab-NFL" hidden></section>
     <section id="view-vm" class="view" role="tabpanel" aria-labelledby="tab-vm" hidden></section>
+    <section id="view-calc" class="view" role="tabpanel" aria-labelledby="tab-calc" hidden></section>
     <section id="view-compare" class="view" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
     <section id="view-perf" class="view" role="tabpanel" aria-labelledby="tab-perf" hidden></section>
     <section id="view-team" class="view" hidden></section>
@@ -76,6 +78,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <!-- Módulos ES (diferidos por defecto): app.js importa i18n.js y js/*.js con el mismo ?v=. -->
-  <script type="module" src="app.js?v=22"></script>
+  <script type="module" src="app.js?v=24"></script>
 </body>
 </html>

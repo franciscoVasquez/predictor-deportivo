@@ -40,7 +40,8 @@ def _triple(row: Mapping[str, Any], prefix: str) -> dict[str, Any]:
 
 def _model_block(row: Mapping[str, Any], suffix: str = "") -> dict[str, Any]:
     return {**{k: row.get(f"p_{k}{suffix}") for k in ("home", "draw", "away")},
-            "over25": row.get(f"p_over25{suffix}"), "xg_home": row.get(f"xg_home_pred{suffix}"),
+            "over15": row.get(f"p_over15{suffix}"), "over25": row.get(f"p_over25{suffix}"),
+            "over35": row.get(f"p_over35{suffix}"), "xg_home": row.get(f"xg_home_pred{suffix}"),
             "xg_away": row.get(f"xg_away_pred{suffix}"), "top_score": row.get(f"top_score{suffix}")}
 
 

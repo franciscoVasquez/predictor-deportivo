@@ -1,4 +1,4 @@
-import { t, LANG, LOCALE } from "../i18n.js?v=22";
+import { t, LANG, LOCALE } from "../i18n.js?v=24";
 
 // Constantes, estado compartido de la web y formatos según el idioma (los textos están en i18n.js).
 
@@ -15,7 +15,7 @@ export const SOURCES = [...Object.keys(LEAGUES), "NBA", "NFL"];
 export const COMP_NAMES = { ...LEAGUES, NBA: "NBA", NFL: "NFL" };
 // NBA y NFL: dos resultados, puntos en vez de goles y Elo (el resto son ligas de fútbol).
 export const isUS = (code) => code === "NBA" || code === "NFL";
-export const VIEWS = ["hoy", ...SOURCES, "vm", "compare", "perf"];
+export const VIEWS = ["hoy", ...SOURCES, "vm", "calc", "compare", "perf"];
 export const DEFAULT_VIEW = "hoy";
 export const OUTCOME_LABEL = { home: "1", draw: "X", away: "2" };
 export const sideText = (k) => t(`side.${k}`);

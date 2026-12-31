@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=22";
-import { oddsSinceText } from "./nba.js?v=22";
-import { COMP_SHORT, nick } from "./today.js?v=22";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=22";
+import { t, LOCALE } from "../i18n.js?v=24";
+import { oddsSinceText } from "./nba.js?v=24";
+import { COMP_SHORT, nick } from "./today.js?v=24";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=24";
 
 // ------------------------------------------------------------------ rendimiento
 

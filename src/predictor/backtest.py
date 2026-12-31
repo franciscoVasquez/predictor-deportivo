@@ -19,6 +19,7 @@ from predictor.odds import fair_probs, hit_probs, value_mask
 log = logging.getLogger(__name__)
 
 OUTCOMES = ("home", "draw", "away")
+GOAL_LINES = {"p_over15": 1.5, "p_over25": 2.5, "p_over35": 3.5}
 RESULT_TO_INDEX = {"H": 0, "D": 1, "A": 2}
 
 
@@ -88,7 +89,8 @@ def walk_forward(history: pd.DataFrame, model_factory: Callable[[], GoalModel],
                     p = model.predict(match.home, match.away)
                     rows.append({**match._asdict(), "fit_date": start,
                                  "p_home": p.home, "p_draw": p.draw, "p_away": p.away,
-                                 "p_over25": p.over25, "xg_home_pred": p.xg_home,
+                                 "p_over15": p.over15, "p_over25": p.over25,
+                                 "p_over35": p.over35, "xg_home_pred": p.xg_home,
                                  "xg_away_pred": p.xg_away, "top_score": p.top_score})
             start += step
     return pd.DataFrame(rows)
@@ -128,6 +130,14 @@ def calibration(probs: np.ndarray, outcomes: np.ndarray, bins: int = 10) -> list
                           "mean_pred": float(p[sel].mean()), "freq": float(o[sel].mean()),
                           "n": int(sel.sum())})
     return table
+
+
+def lines_calibration(probs: Sequence[np.ndarray], hits: Sequence[np.ndarray],
+                      bins: int = 10) -> list[dict[str, float]]:
+    """Calibración de varias líneas (más de 1,5, 2,5... o hándicaps alternativos): en cada partido y línea,
+    la probabilidad del lado que el modelo ve más probable (50-100 %) y si ese lado acertó. ``n`` cuenta líneas."""
+    p, y = np.concatenate(probs), np.concatenate(hits).astype(float)
+    return calibration(np.where(p >= 0.5, p, 1 - p), np.where(p >= 0.5, y, 1 - y), bins)
 
 
 def flat_stake_roi(model_p: np.ndarray, fair_p: np.ndarray, odds: np.ndarray,
@@ -174,11 +184,15 @@ def evaluate(preds: pd.DataFrame, *, value_threshold: float = 0.05, market_favor
         o = np.column_stack([over, 1 - over])[ou_ok]
         return log_loss(p, o)
 
+    goals = (df.home_goals + df.away_goals).to_numpy(float)
+    lines = [(c, line) for c, line in GOAL_LINES.items() if c in df]
     return {
         "matches": int(len(df)),
         "model": {"log_loss": log_loss(model, outcomes), "brier": brier(model, outcomes),
                   "log_loss_over25": ou_ll(df["p_over25"].to_numpy()),
                   "calibration": calibration(model, outcomes, bins),
+                  "lines_calibration": lines_calibration([df[c].to_numpy(float) for c, _ in lines],
+                                                         [goals > line for _, line in lines], bins),
                   "roi_value_bets": flat_stake_roi(model, fo, open_odds[ok], outcomes, value_threshold,
                                                    market_favorite_only, min_prob, hit_weight)},
         "bet365_open": {"log_loss": log_loss(fo, outcomes), "brier": brier(fo, outcomes),
