@@ -13,7 +13,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from predictor.backtest import calibration, log_loss
+from predictor.backtest import calibration, lines_calibration, log_loss
+from predictor.models.nba_points import p_over
 from predictor.odds import fair_probs
 
 TOTAL_COLS = ("total_line", "odds_over", "odds_under")
@@ -205,6 +206,15 @@ def _errors(pred: np.ndarray, real: np.ndarray) -> dict[str, float]:
     return {"mae": float(np.mean(np.abs(e))), "rmse": float(np.sqrt(np.mean(e ** 2))), "bias": float(np.mean(e))}
 
 
+LINE_OFFSETS = (-15, -10, -5, 0, 5, 10, 15)   # líneas alternativas: puntos por encima o por debajo de lo esperado
+
+
+def alt_lines_calibration(pred: np.ndarray, sd: np.ndarray, real: np.ndarray, bins: int = 10) -> list[dict[str, float]]:
+    """Calibración de las líneas alternativas (acabadas en ,5) del total o de la diferencia de puntos."""
+    lines = [np.floor(pred + off) + 0.5 for off in LINE_OFFSETS]
+    return lines_calibration([p_over(pred, sd, ln) for ln in lines], [real > ln for ln in lines], bins)
+
+
 def evaluate_points(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...]) -> dict[str, Any] | None:
     """Error del total de puntos (y de los puntos de cada equipo) del modelo de puntos.
 
@@ -231,6 +241,7 @@ def evaluate_points(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...]) -
         "team": _errors(team_pred, team_real),
         "sd": float(df["total_sd"].mean()),
         "coverage": {"50": float(np.mean(np.abs(z) < 0.6745)), "80": float(np.mean(np.abs(z) < 1.2816))},
+        "lines_calibration": alt_lines_calibration(pred, df["total_sd"].to_numpy(float), real),
         "by_season": [],
     }
     for season, grp in df.groupby("season"):
@@ -276,6 +287,8 @@ def evaluate_spreads(preds: pd.DataFrame, seasons: list[int] | tuple[int, ...], 
         "rmse": float(np.sqrt(np.mean((real - df["spread_pred"]) ** 2))),
         "sd": float(df["spread_sd"].mean()),
         "coverage": {"50": float(np.mean(np.abs(z) <= 0.6745)), "80": float(np.mean(np.abs(z) <= 1.2816))},
+        "lines_calibration": alt_lines_calibration(df["spread_pred"].to_numpy(float), df["spread_sd"].to_numpy(float),
+                                                   real, bins),
     }
     if "p_cover_home" in df and df["p_cover_home"].notna().any() and "fair_spread_home" in df:
         w = df[df["p_cover_home"].notna() & df["fair_spread_home"].notna()]

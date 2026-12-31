@@ -94,7 +94,8 @@ def _describe(spec: Any) -> str:
 # ------------------------------------------------------------------ fútbol
 
 _TRIPLE = {"home": NUM, "draw": NUM, "away": NUM}
-_FOOTBALL_MODEL = {**_TRIPLE, "over25": Opt(NUM), "xg_home": NUM, "xg_away": NUM, "top_score": Opt(str)}
+_FOOTBALL_MODEL = {**_TRIPLE, "over25": Opt(NUM), "over15?": Opt(NUM), "over35?": Opt(NUM),
+                   "xg_home": NUM, "xg_away": NUM, "top_score": Opt(str)}
 _FOOTBALL_MATCH = {
     "date": str, "time?": Opt(str), "home": str, "away": str,
     "model": _FOOTBALL_MODEL,
@@ -122,8 +123,8 @@ FOOTBALL = {
 
 _NBA_MATCH = {
     "date": str, "tipoff": Opt(str), "home": str, "away": str, "postseason": bool,
-    "model": {"home": NUM, "away": NUM, "spread": NUM, "elo_home": NUM, "elo_away": NUM,
-              "b2b_home": bool, "b2b_away": bool},
+    "model": {"home": NUM, "away": NUM, "spread": NUM, "spread_sd?": Opt(NUM),
+              "elo_home": NUM, "elo_away": NUM, "b2b_home": bool, "b2b_away": bool},
     "points": Opt({"home": NUM, "away": NUM, "total": NUM, "sd": NUM, "line": Opt(NUM), "over": Opt(NUM)}),
     "pinnacle": Opt({"odds": {"home": NUM, "away": NUM}, "fair_prob": {"home": NUM, "away": NUM}}),
     "value": Opt({"home": NUM, "away": NUM}),
@@ -145,7 +146,8 @@ _NFL_MATCH = {
     "bye": {"home": bool, "away": bool},
     "qb?": {s: {"name": Opt(str), "usual": Opt(str), "backup": bool} for s in ("home", "away")},
     "injuries?": {"home": [{"player": str}], "away": [{"player": str}]},
-    "model": {**_SIDES, "spread": NUM, "elo_home": NUM, "elo_away": NUM, "cover?": {**_SIDES, "sd": NUM}},
+    "model": {**_SIDES, "spread": NUM, "spread_sd?": Opt(NUM), "elo_home": NUM, "elo_away": NUM,
+              "cover?": {**_SIDES, "sd": NUM}},
     "points": Opt({**_SIDES, "total": NUM, "sd": NUM, "line": Opt(NUM), "over": Opt(NUM)}),
     "market": Opt({"odds": _SIDES, "fair_prob": _SIDES}),
     "market_total": Opt({"line": NUM, "fair_prob": {"over": NUM, "under": NUM}}),

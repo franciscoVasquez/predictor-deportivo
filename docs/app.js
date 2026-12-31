@@ -1,20 +1,21 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=21";
-import { clearFilter } from "./js/filters.js?v=21";
-import { toggleFav } from "./js/favorites.js?v=21";
-import { renderCompare } from "./js/compare.js?v=21";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=21";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=21";
-import { renderLeague } from "./js/football.js?v=21";
-import { renderNBA } from "./js/nba.js?v=21";
-import { renderNFL } from "./js/nfl.js?v=21";
-import { renderPerf } from "./js/perf.js?v=21";
-import { renderStatus } from "./js/status.js?v=21";
-import { renderSummary, renderToday } from "./js/today.js?v=21";
-import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=21";
-import { renderVM } from "./js/vm.js?v=21";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=22";
+import { clearFilter } from "./js/filters.js?v=22";
+import { toggleFav } from "./js/favorites.js?v=22";
+import { renderCalc } from "./js/calc.js?v=22";
+import { renderCompare } from "./js/compare.js?v=22";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=22";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=22";
+import { renderLeague } from "./js/football.js?v=22";
+import { renderNBA } from "./js/nba.js?v=22";
+import { renderNFL } from "./js/nfl.js?v=22";
+import { renderPerf } from "./js/perf.js?v=22";
+import { renderStatus } from "./js/status.js?v=22";
+import { renderSummary, renderToday } from "./js/today.js?v=22";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=22";
+import { renderVM } from "./js/vm.js?v=22";
 
 // ------------------------------------------------------------------ navegación e idioma
 
@@ -79,6 +80,7 @@ function show(view, scroll) {
   if (view === "perf") renderPerf();
   if (view === "hoy") renderToday();
   if (view === "compare") renderCompare();
+  if (view === "calc") renderCalc();
   if (match) markMatch(...match, scroll);
   else document.querySelectorAll(".card.target").forEach((c) => c.classList.remove("target"));
 }

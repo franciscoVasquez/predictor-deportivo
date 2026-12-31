@@ -47,6 +47,8 @@ class MatchPrediction:
     xg_home: float
     xg_away: float
     top_score: str
+    over15: float
+    over35: float
 
 
 @dataclass
@@ -230,14 +232,16 @@ class PoissonModel:
 
 
 def summarize_matrix(m: np.ndarray, xg_home: float, xg_away: float) -> MatchPrediction:
-    """Probabilidades 1/X/2, más de 2.5 y marcador más probable a partir de la matriz."""
+    """Probabilidades 1/X/2, más de 1.5, 2.5 y 3.5 goles, y marcador más probable a partir de la matriz."""
     i, j = np.indices(m.shape)
     top = np.unravel_index(np.argmax(m), m.shape)
     return MatchPrediction(
         home=float(m[i > j].sum()),
         draw=float(np.trace(m)),
         away=float(m[i < j].sum()),
+        over15=float(m[i + j > 1].sum()),
         over25=float(m[i + j > 2].sum()),
+        over35=float(m[i + j > 3].sum()),
         xg_home=xg_home,
         xg_away=xg_away,
         top_score=f"{top[0]}-{top[1]}",

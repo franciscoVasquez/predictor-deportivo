@@ -139,3 +139,10 @@ def test_attacking_dominance_shifts_the_advantage_but_not_the_total_goals() -> N
     # Sin estadísticas de tiros, el modelo se queda solo con los goles.
     plain = PoissonModel(style=style, style_weight=1.0).fit(df.drop(columns=["home_shots"]))
     assert plain.dominance == {} and plain.expected_goals("T0", "T3") == pytest.approx(before)
+
+
+def test_goal_lines_come_from_the_same_matrix() -> None:
+    m = np.zeros((4, 4))
+    m[0, 0], m[1, 0], m[1, 1], m[2, 1], m[2, 2] = 0.1, 0.2, 0.3, 0.25, 0.15
+    p = summarize_matrix(m, 1.0, 1.0)
+    assert (p.over15, p.over25, p.over35) == pytest.approx((0.7, 0.4, 0.15))
