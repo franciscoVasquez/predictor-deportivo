@@ -1,7 +1,7 @@
 // «Mis equipos»: favoritos guardados en el navegador (localStorage, sin cuentas). La clave lleva la
 // competición (SP1|Betis), así un nombre repetido en dos ligas no se mezcla.
-import { t } from "../i18n.js?v=22";
-import { esc, readPref, savePref } from "./util.js?v=22";
+import { t } from "../i18n.js?v=23";
+import { esc, readPref, savePref } from "./util.js?v=23";
 
 const KEY = "favorites";
 
