@@ -66,3 +66,9 @@ def test_description_has_model_and_bookmaker(code):
         pytest.skip("sin partidos publicados")
     text = cal.describe(code, p["matches"][0], SITE)
     assert text.startswith("Modelo:") and f"{SITE}#{code}" in text
+
+
+def test_description_of_a_flagged_match_gives_the_corrected_probability():
+    m = {"home": "Betis", "away": "Getafe", "model": {"home": 0.75, "draw": 0.15, "away": 0.10}, "flag": "home"}
+    assert "corregida con el backtest" not in cal.describe("SP1", m, SITE)
+    assert "corregida con el backtest: 68 %" in cal.describe("SP1", {**m, "hit_prob": 0.678}, SITE)

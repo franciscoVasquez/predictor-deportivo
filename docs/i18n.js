@@ -74,6 +74,8 @@ export const I18N = {
     // ---------------------------------------------------------------- fútbol: tarjetas
     "card.badgeTitle": (v) => `El modelo da ${v} más que Bet365 sin margen`,
     "card.badge": (o, v, p) => `Valor en ${o}: ${p} (${v})`,
+    "card.badgeHit": (o, p) => `Valor en ${o}: acierta el ${p}`,
+    "card.badgeHitTitle": (hit, model, house) => `El modelo da un ${model} y Bet365 sin margen un ${house}. En partidos así el modelo suele exagerar: lo que se acierta de verdad ronda el ${hit}`,
     "card.diff": "Modelo − Bet365:",
     "card.noOdds": "Sin cuotas de Bet365 para este partido.",
     "card.xg": "Goles esp.",
@@ -127,11 +129,13 @@ export const I18N = {
     "league.noMatches": `No hay próximos partidos publicados todavía. football-data.co.uk publica cada jornada
       con unos días de antelación; la web se actualiza automáticamente.`,
     "legend.bet365": "* Bet365 sin margen",
-    "league.flagged": (thr, fav, min, usesStyle, hasInjuries) => fav
+    "league.flagged": (thr, fav, min, usesStyle, hasInjuries, corrected) => fav
       ? `<b>Valor</b>: el modelo da al favorito de Bet365 más de ${thr} puntos por encima de la casa${min
           ? ` y, además, al menos un ${min} de probabilidad: no basta con que la cuota sea buena` : ""}.
         ${usesStyle ? `Esa probabilidad ya cuenta el juego ofensivo de los dos equipos (remates, tiros a puerta y
         córners, a favor y en contra)${hasInjuries ? " y las bajas" : ""}. El árbitro no cuenta: no se ha encontrado efecto en los goles.` : ""}
+        ${corrected ? `La etiqueta enseña la probabilidad de acertar corregida con el backtest, porque en estos partidos el modelo
+        exagera; queda muy cerca de la de Bet365, así que «valor» no quiere decir que la apuesta sea rentable.` : ""}
         Ninguna regla ha ganado dinero con claridad en el backtest (ver <a href="#perf">Rendimiento</a>).`
       : `Se marcan los partidos en los que el modelo da a un resultado más de
         ${thr} puntos por encima de Bet365. En el backtest, apostar a esas diferencias
@@ -384,6 +388,8 @@ export const I18N = {
     "perf.llOu": (line) => `Log loss más/menos ${line}`,
     "perf.roi": "ROI simulado (solo informativo)",
     "perf.close": "cierre",
+    "perf.hitProb": (model, shown, real) => `En los partidos marcados como valor el modelo decía un ${model} de media y se acertó el ${real}.
+      Por eso la etiqueta de «valor» enseña la probabilidad corregida, que habría dicho un ${shown}.`,
     "perf.calibTitle": "Calibración",
     "perf.calibText": `Si el modelo está bien calibrado, de los resultados a los que da un 40 %
       se cumple aproximadamente el 40 %: los puntos deberían caer sobre la diagonal.`,
@@ -496,7 +502,6 @@ export const I18N = {
     "today.days7": "7 días",
     "today.hours": (h) => `${h} horas`,
     "today.badgeTitle": "Probabilidad según el modelo y, entre paréntesis, cuánto supera a la casa sin margen",
-    "today.badge": (v, side, p) => `Valor en ${side}: ${p} (${v})`,
     "today.wins": (team) => `gana ${team}`,
     "today.over": (side, line) => `${side} ${line}`,
     "today.injTitle": (home, h, away, a) => `${home}: ${h.out} bajas, ${h.doubt} en duda · ${away}: ${a.out} bajas, ${a.doubt} en duda`,
@@ -522,7 +527,7 @@ export const I18N = {
     "legend.house": "* Casa sin margen",
     "today.note": `<b>Destacados</b>: la <a href="#vm">matriz de valor</a> marca VALOR o REVISAR, o en fútbol
       un equipo tiene 3 o más bajas. La etiqueta amarilla «Valor en…» da la probabilidad del modelo
-      y, entre paréntesis, cuánto supera a la casa: solo sale si la cuota es buena y además es probable acertar.
+      y, entre paréntesis, cuánto supera a la casa (en fútbol, la probabilidad de acertar corregida con el backtest): solo sale si la cuota es buena y además es probable acertar.
       En el backtest eso sube los aciertos, pero no demuestra que se gane dinero (ver <a href="#perf">Rendimiento</a>). <b>Forma</b>: últimos partidos de
       cada equipo, el más reciente a la izquierda.`,
     "filter.search": "Buscar equipo",
@@ -702,7 +707,7 @@ export const I18N = {
     "calc.relTotal": (c) => `${c}: puntos`,
     "calc.relSpread": (c) => `${c}: hándicap`,
     "calc.relN": (n) => `${n} líneas`,
-    "calc.note": "Las probabilidades son las del modelo, con las bajas que tiene en cuenta cada deporte. Las selecciones de partidos distintos se tratan como independientes. Tus selecciones se guardan solo en este navegador.",
+    "calc.note": "Las probabilidades son las del modelo, con las bajas que tiene en cuenta cada deporte. En el resultado de los partidos de fútbol marcados como valor se usa la probabilidad corregida, la misma de la tarjeta. Las selecciones de partidos distintos se tratan como independientes. Tus selecciones se guardan solo en este navegador.",
     "compare.title": "Comparar dos equipos",
     "compare.comp": "Competición:",
     "compare.team": "Equipo",
@@ -872,6 +877,8 @@ export const I18N = {
     // ---------------------------------------------------------------- football: cards
     "card.badgeTitle": (v) => `The model gives ${v} more than margin-free Bet365`,
     "card.badge": (o, v, p) => `Value on ${o}: ${p} (${v})`,
+    "card.badgeHit": (o, p) => `Value on ${o}: hits ${p}`,
+    "card.badgeHitTitle": (hit, model, house) => `The model gives ${model} and margin-free Bet365 ${house}. On matches like this the model tends to overrate: the real hit rate is around ${hit}`,
     "card.diff": "Model − Bet365:",
     "card.noOdds": "No Bet365 odds for this match.",
     "card.xg": "Exp. goals",
@@ -925,11 +932,13 @@ export const I18N = {
     "league.noMatches": `No upcoming matches published yet. football-data.co.uk publishes each matchday
       a few days in advance; the site updates automatically.`,
     "legend.bet365": "* Bet365 without margin",
-    "league.flagged": (thr, fav, min, usesStyle, hasInjuries) => fav
+    "league.flagged": (thr, fav, min, usesStyle, hasInjuries, corrected) => fav
       ? `<b>Value</b>: the model gives the Bet365 favourite more than ${thr} points above the bookmaker${min
           ? ` and also a probability of at least ${min}: a good price is not enough` : ""}.
         ${usesStyle ? `That probability already counts both teams' attacking play (shots, shots on target and corners,
         for and against)${hasInjuries ? " and the absences" : ""}. The referee does not count: no effect on goals has been found.` : ""}
+        ${corrected ? `The tag shows the chance of hitting corrected with the backtest, because the model overrates these matches;
+        it ends up very close to Bet365's, so «value» does not mean the bet is profitable.` : ""}
         No rule has clearly made money in the backtest (see <a href="#perf">Performance</a>).`
       : `Matches are flagged when the model gives an outcome more than
         ${thr} points above Bet365. In the backtest, betting on those gaps has lost money:
@@ -1180,6 +1189,8 @@ export const I18N = {
     "perf.llOu": (line) => `Log loss over/under ${line}`,
     "perf.roi": "Simulated ROI (for information only)",
     "perf.close": "closing",
+    "perf.hitProb": (model, shown, real) => `On matches flagged as value the model said ${model} on average and ${real} hit.
+      That is why the «value» tag shows the corrected probability, which would have said ${shown}.`,
     "perf.calibTitle": "Calibration",
     "perf.calibText": `If the model is well calibrated, of the outcomes it gives 40% to, roughly 40% happen:
       the points should fall on the diagonal.`,
@@ -1291,7 +1302,6 @@ export const I18N = {
     "today.days7": "7 days",
     "today.hours": (h) => `${h} hours`,
     "today.badgeTitle": "Model probability and, in brackets, how far it is above the margin-free bookmaker",
-    "today.badge": (v, side, p) => `Value on ${side}: ${p} (${v})`,
     "today.wins": (team) => `${team} to win`,
     "today.over": (side, line) => `${side} ${line}`,
     "today.injTitle": (home, h, away, a) => `${home}: ${h.out} out, ${h.doubt} doubtful · ${away}: ${a.out} out, ${a.doubt} doubtful`,
@@ -1317,7 +1327,7 @@ export const I18N = {
     "legend.house": "* Bookmaker without margin",
     "today.note": `<b>Highlights</b>: the <a href="#vm">value matrix</a> flags VALUE or REVIEW, or in football
       a team has 3 or more players out. The yellow «Value on…» tag gives the model probability and, in
-      brackets, how far it is above the bookmaker: it only shows when the price is good and the pick is likely.
+      brackets, how far it is above the bookmaker (in football, the chance of hitting corrected with the backtest): it only shows when the price is good and the pick is likely.
       In the backtest that raises the hit rate but does not prove a profit (see <a href="#perf">Performance</a>). <b>Form</b>: each team's latest
       matches, most recent on the left.`,
     "filter.search": "Search team",
@@ -1496,7 +1506,7 @@ export const I18N = {
     "calc.relTotal": (c) => `${c}: points`,
     "calc.relSpread": (c) => `${c}: handicap`,
     "calc.relN": (n) => `${n} lines`,
-    "calc.note": "Probabilities come from the model, including the absences each sport takes into account. Selections from different matches are treated as independent. Your selections are stored only in this browser.",
+    "calc.note": "Probabilities come from the model, including the absences each sport takes into account. For the result of football matches flagged as value it uses the corrected probability, the same one as on the card. Selections from different matches are treated as independent. Your selections are stored only in this browser.",
     "compare.title": "Compare two teams",
     "compare.comp": "Competition:",
     "compare.team": "Team",

@@ -2,9 +2,9 @@
 // cuota a partir de la que compensan. Una sola apuesta por partido: dos del mismo están relacionadas y sus
 // probabilidades no se multiplican. Goles: líneas publicadas en predictions_<liga>.json. NBA y NFL: cualquier
 // línea, con la misma normal que models/nba_points.py (p_over). Las selecciones se guardan en localStorage.
-import { t, LANG } from "../i18n.js?v=24";
-import { COMP_NAMES, SOURCES, dec, esc, formatDate, formatTipoff, int, isUS, num, pct, readPref, savePref, state } from "./util.js?v=24";
-import { kickoff, matchKey } from "./today.js?v=24";
+import { t, LANG } from "../i18n.js?v=25";
+import { COMP_NAMES, SOURCES, dec, esc, formatDate, formatTipoff, int, isUS, num, pct, readPref, savePref, state } from "./util.js?v=25";
+import { kickoff, matchKey } from "./today.js?v=25";
 
 const GOAL_LINES = [1.5, 2.5, 3.5];
 const SPAN = { spread: 20, total: 30 };   // puntos a cada lado de lo esperado que se ofrecen en la lista de líneas
@@ -39,9 +39,17 @@ const goalLines = (m) => GOAL_LINES.filter((l) => m.model[goalKey(l)] != null);
 export const sides = (code, market) => (market === "total" ? ["over", "under"]
   : market === "win" && !isUS(code) ? ["home", "draw", "away"] : ["home", "away"]);
 
+// En los partidos de fútbol marcados como valor, la misma probabilidad corregida que la tarjeta (hit_prob); lo
+// que pierde el marcado se reparte entre los otros dos resultados, para que sigan sumando 1.
+function winProb(m, side) {
+  const p = m.model[side] ?? null;
+  if (p == null || !m.flag || m.hit_prob == null) return p;
+  return side === m.flag ? m.hit_prob : p * (1 - m.hit_prob) / (1 - m.model[m.flag]);
+}
+
 /** Probabilidad del modelo para {market, side, line}; en el hándicap, ``line`` es la del equipo elegido. */
 export function legProb(code, m, { market, side, line }) {
-  if (market === "win") return m.model[side] ?? null;
+  if (market === "win") return winProb(m, side);
   if (market === "total") {
     const over = isUS(code) ? (m.points?.sd ? pOver(m.points.total, m.points.sd, line) : null) : m.model[goalKey(line)];
     return over == null ? null : side === "over" ? over : 1 - over;

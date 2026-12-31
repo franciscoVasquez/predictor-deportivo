@@ -111,7 +111,8 @@ def describe(code: str, m: Mapping[str, Any], site_url: str) -> str:
         if model.get("top_score"):
             lines.append(f"Marcador más probable: {model['top_score']} · Más de 2,5 goles: {_pct(model.get('over25'))}")
     if m.get("flag"):
-        lines.append("Marcado como «valor» (probable según el modelo y con mejor cuota de la que le corresponde).")
+        lines.append("Marcado como «valor» (probable según el modelo y con mejor cuota de la que le corresponde)."
+                     + (f" Probabilidad de acertar, corregida con el backtest: {_pct(m['hit_prob'])}." if m.get("hit_prob") else ""))
     lines.append("Proyecto estadístico, no es asesoramiento de apuestas.")
     lines.append(f"{site_url}#{code}")
     return "\n".join(lines)

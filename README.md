@@ -35,7 +35,10 @@ remates, tiros a puerta y córners, descontando a los rivales (`src/predictor/st
 Un partido se marca como **«valor»** si se cumplen las dos cosas: la cuota es mejor de lo que le corresponde (en fútbol, el
 modelo da al favorito de Bet365 más de 3 puntos que la casa sin margen; 5 en la NBA y 10 en la NFL) y es probable
 acertar (el modelo le da al menos un 65 %, `odds.min_prob`). En el backtest de fútbol 2023-27, las 621 marcadas en
-1X2 aciertan el 70 % (ROI +0,6 %, dentro del ruido); con la regla y el modelo anteriores acertaban el 50 % (−5,9 %). La
+1X2 aciertan el 70 % (ROI +0,6 %, dentro del ruido); con la regla y el modelo anteriores acertaban el 50 % (−5,9 %). En
+esas marcadas el modelo exagera (dice un 75 %), así que la etiqueta de las tarjetas de fútbol enseña la probabilidad
+corregida, `odds.football_value.hit_weight`: la de Bet365 sin margen más un 10 % de la diferencia con el modelo. Queda en
+torno al 68 %, casi la de la casa: «valor» no quiere decir rentable. No cambia qué partidos se marcan. La
 probabilidad ya incluye las bajas donde hay fuente (Premier, NBA y el quarterback en la NFL). El árbitro no cuenta: no se
 ha encontrado efecto en los goles.
 

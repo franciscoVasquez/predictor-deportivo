@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from predictor.odds import fair_probs, implied_probs, margin, value
+from predictor.odds import fair_probs, hit_probs, implied_probs, margin, value
 
 
 def test_fair_probs_proportional() -> None:
@@ -76,3 +76,9 @@ def test_value_mask_needs_a_minimum_probability() -> None:
     fair = np.array([[0.62, 0.23, 0.15], [0.42, 0.33, 0.25]])
     assert value_mask(model, fair, 0.03).tolist() == [[True, False, False]] * 2
     assert value_mask(model, fair, 0.03, min_prob=0.65).tolist() == [[True, False, False], [False] * 3]
+
+
+def test_hit_probs_keeps_only_part_of_the_gap_with_the_bookmaker():
+    model, fair = np.array([[0.75, 0.15, 0.10]]), np.array([[0.65, 0.20, 0.15]])
+    assert hit_probs(model, fair, 0.1)[0] == pytest.approx([0.66, 0.195, 0.145])
+    assert hit_probs(model, fair, 1.0)[0] == pytest.approx(model[0])

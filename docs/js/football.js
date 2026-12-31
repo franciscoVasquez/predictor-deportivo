@@ -1,14 +1,14 @@
-import { t } from "../i18n.js?v=24";
-import { hasFav, star } from "./favorites.js?v=24";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=24";
-import { teamLink } from "./team.js?v=24";
-import { standingsBlock } from "./standings.js?v=24";
-import { emptyLeague } from "./next.js?v=24";
-import { styleLine, stylesBlock } from "./style.js?v=24";
-import { calendarBlock } from "./calendar.js?v=24";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=24";
-import { injuriesBlock } from "./nba.js?v=24";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=24";
+import { t } from "../i18n.js?v=25";
+import { hasFav, star } from "./favorites.js?v=25";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=25";
+import { teamLink } from "./team.js?v=25";
+import { standingsBlock } from "./standings.js?v=25";
+import { emptyLeague } from "./next.js?v=25";
+import { styleLine, stylesBlock } from "./style.js?v=25";
+import { calendarBlock } from "./calendar.js?v=25";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=25";
+import { injuriesBlock } from "./nba.js?v=25";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=25";
 
 // ------------------------------------------------------------------ partidos
 
@@ -21,12 +21,20 @@ export function bar(p) {
     seg("h", p.home) + seg("d", p.draw) + seg("a", p.away) + "</div>";
 }
 
+// Etiqueta de «valor»: con hit_prob (fútbol), la probabilidad de acertar corregida con el backtest; sin ella
+// (NBA, NFL o un JSON anterior), la del modelo y cuánto supera a la casa.
+export const hitBadge = (m, side) => (m.hit_prob != null
+  ? t("card.badgeHit", side, pct(m.hit_prob)) : t("card.badge", side, pp(m.value[m.flag]), pct(m.model[m.flag])));
+export const hitTitle = (m) => (m.hit_prob != null
+  ? t("card.badgeHitTitle", pct(m.hit_prob), pct(m.model[m.flag]), pct(m.bet365.fair_prob[m.flag]))
+  : t("card.badgeTitle", pp(m.value[m.flag])));
+
 export function matchCard(m, code) {
   const flag = m.flag;
   const vm = vmHot(code, m);
   const fair = m.bet365?.fair_prob;
   const badge = flag
-    ? `<span class="badge" title="${esc(t("card.badgeTitle", pp(m.value[flag])))}">${t("card.badge", OUTCOME_LABEL[flag], pp(m.value[flag]), pct(m.model[flag]))}</span>`
+    ? `<span class="badge" title="${esc(hitTitle(m))}">${hitBadge(m, OUTCOME_LABEL[flag])}</span>`
     : "";
   const values = m.value
     ? `<div class="values">${t("card.diff")} ` +
@@ -173,7 +181,7 @@ export function renderLeague(code) {
     </div>
     ${cards}
     <p class="muted small">${t("league.flagged", Math.round(threshold * 100), d.model_params?.market_favorite_only,
-      d.model_params?.min_prob ? pct(d.model_params.min_prob) : null, d.model_params?.style_weight > 0, d.injuries_ok)}
+      d.model_params?.min_prob ? pct(d.model_params.min_prob) : null, d.model_params?.style_weight > 0, d.injuries_ok, d.model_params?.hit_weight < 1)}
     ${d.injuries_ok
       ? `${t("league.injuries", esc(d.injuries_source))} ${footballAdjText(d)}`
       : d.injuries_source ? t("league.injuriesFailed") : t("league.injuriesNone")}

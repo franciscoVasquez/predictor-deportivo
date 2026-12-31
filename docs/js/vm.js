@@ -1,8 +1,8 @@
-import { t } from "../i18n.js?v=24";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=24";
-import { emptyLeague } from "./next.js?v=24";
-import { kickoff } from "./today.js?v=24";
-import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=24";
+import { t } from "../i18n.js?v=25";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=25";
+import { emptyLeague } from "./next.js?v=25";
+import { kickoff } from "./today.js?v=25";
+import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=25";
 
 // ------------------------------------------------------------------ matriz de valor
 

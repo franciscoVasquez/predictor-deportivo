@@ -105,7 +105,7 @@ _FOOTBALL_MATCH = {
     "bet365": Opt({"odds": {"home": Opt(NUM), "draw": Opt(NUM), "away": Opt(NUM)},
                    "fair_prob": {"home": Opt(NUM), "draw": Opt(NUM), "away": Opt(NUM)}}),
     "value": Opt({"home": Opt(NUM), "draw": Opt(NUM), "away": Opt(NUM)}),
-    "flag": Opt(str),
+    "flag": Opt(str), "hit_prob?": Opt(NUM),
     "result?": {"home_goals": int, "away_goals": int, "outcome": Opt(str)},
     "provisional?": bool,
     "model_raw?": _FOOTBALL_MODEL,

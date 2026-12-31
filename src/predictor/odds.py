@@ -83,6 +83,16 @@ def value(model_probs: np.ndarray, fair: np.ndarray) -> np.ndarray:
     return np.asarray(model_probs, float) - np.asarray(fair, float)
 
 
+def hit_probs(model_probs: np.ndarray, fair: np.ndarray, weight: float) -> np.ndarray:
+    """Probabilidad de acertar de las marcadas: P_justa + ``weight`` · (P_modelo − P_justa).
+
+    Donde el modelo se aleja de la casa suele exagerar; ``weight`` es la parte de esa diferencia que se
+    cumple en el backtest (1 = la probabilidad del modelo sin tocar).
+    """
+    fair = np.asarray(fair, float)
+    return fair + weight * value(model_probs, fair)
+
+
 def value_mask(model_probs: np.ndarray, fair: np.ndarray, threshold: float,
                market_favorite_only: bool = False, min_prob: float = 0.0) -> np.ndarray:
     """Resultados marcados como «valor»: P_modelo − P_justa > ``threshold``.

@@ -114,7 +114,7 @@ def run(args: argparse.Namespace, cfg: dict[str, Any], now: datetime, status: St
     # Regla de «valor» del fútbol: umbral y, opcionalmente, solo el favorito de la casa
     vrule = {"value_threshold": float(fv["threshold"]),
              "market_favorite_only": bool(fv["market_favorite_only"]),
-             "min_prob": float(cfg["odds"]["min_prob"])}
+             "min_prob": float(cfg["odds"]["min_prob"]), "hit_weight": float(fv["hit_weight"])}
     margin = cfg["odds"]["margin_method"]
     out_dir = ROOT / cfg["output"]["dir"]
     # Solo depende de config.yaml: la web saca de aquí las pestañas de las ligas.

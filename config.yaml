@@ -324,6 +324,19 @@ odds:
   football_value:
     threshold: 0.03               # P_modelo − P_justa > 3 pp...
     market_favorite_only: true    # ...y solo en el favorito de Bet365
+    # Probabilidad de acertar que se enseña en las marcadas: P_justa + hit_weight × (P_modelo − P_justa). No cambia
+    # qué se marca. Las marcadas son justo los partidos en los que el modelo se aleja de la casa, y ahí
+    # exagera. Elegido el 31-dic-2026 con 2023-25 (el peso con el que lo que se dice coincide con lo que se acierta)
+    # y medido en 2025-27; 2021-23 es una comprobación más. Cinco ligas:
+    #                      dice el modelo   dice ajustado   se acierta     log loss de las marcadas
+    #   2023-25 (374)          75,2 %          68,2 %       68,2 ± 2,4 %      0,6154 → 0,5951
+    #   2025-27 (248)          74,9 %          68,1 %       72,2 ± 2,8 %      0,5762 → 0,5695 (dentro del ruido)
+    #   2021-23 (398)          75,5 %          68,4 %       65,1 ± 2,4 %      0,6646 → 0,6371
+    # Con 0 (la probabilidad de Bet365 tal cual) sale casi igual: donde discrepan, manda la casa. Con la
+    # probabilidad ajustada solo el 4 % de las marcadas tiene valor esperado positivo.
+    # Probado y descartado: el mismo ajuste en el más/menos 2,5 (mejora en 2021-23 y 2025-27, pero empeora en 2023-25:
+    # 0,6269 → 0,6340) y suavizar todo el 1X2 (con P^0,9 el log loss solo baja 0,0004 y las marcadas siguen exagerando).
+    hit_weight: 0.1
 
 # Pestaña "Matriz de valor": más/menos 2.5 goles frente a Bet365 y proyección de córners (sin cuotas).
 # Las mismas reglas se aplican al ganador de los partidos NBA frente a Pinnacle.
