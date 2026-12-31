@@ -11,7 +11,7 @@ import pandas as pd
 from predictor.backtest import season_priors, time_weights
 from predictor.models import build_model
 from predictor.models.poisson import PoissonModel
-from predictor.odds import fair_probs, value, value_mask
+from predictor.odds import fair_probs, hit_probs, value, value_mask
 from predictor.style import StyleSettings
 
 
@@ -61,7 +61,7 @@ def fit_current(history: pd.DataFrame, fixtures: pd.DataFrame, settings: ModelSe
 
 
 def predict_fixtures(model: PoissonModel, fixtures: pd.DataFrame, *, value_threshold: float,
-                     market_favorite_only: bool = False, min_prob: float = 0.0,
+                     market_favorite_only: bool = False, min_prob: float = 0.0, hit_weight: float = 1.0,
                      margin_method: str = "proportional") -> pd.DataFrame:
     """Añade probabilidades del modelo, de Bet365 sin margen y el valor a cada partido."""
     preds = [model.predict(r.home, r.away) for r in fixtures.itertuples(index=False)]
@@ -74,15 +74,16 @@ def predict_fixtures(model: PoissonModel, fixtures: pd.DataFrame, *, value_thres
     out["xg_away_pred"] = [p.xg_away for p in preds]
     out["top_score"] = [p.top_score for p in preds]
     return add_market(out, value_threshold=value_threshold, market_favorite_only=market_favorite_only,
-                      min_prob=min_prob, margin_method=margin_method)
+                      min_prob=min_prob, hit_weight=hit_weight, margin_method=margin_method)
 
 
 def add_market(df: pd.DataFrame, *, value_threshold: float, market_favorite_only: bool = False,
-               min_prob: float = 0.0, margin_method: str = "proportional") -> pd.DataFrame:
-    """Columnas fair_* (Bet365 sin margen), value_* y flag (resultado marcado con más valor).
+               min_prob: float = 0.0, hit_weight: float = 1.0, margin_method: str = "proportional") -> pd.DataFrame:
+    """Columnas fair_* (Bet365 sin margen), value_*, flag (resultado marcado con más valor) y p_hit.
 
     Un resultado se marca si P_modelo − P_justa > ``value_threshold`` y, con
     ``market_favorite_only``, además es el favorito de la casa, y P_modelo llega a ``min_prob`` (``odds.value_mask``).
+    ``p_hit`` es la probabilidad de acertar del resultado marcado, corregida con ``hit_weight`` (``odds.hit_probs``).
     """
     out = df.copy()
     fair = fair_probs(out[["b365_home", "b365_draw", "b365_away"]].to_numpy(float), margin_method)
@@ -97,10 +98,13 @@ def add_market(df: pd.DataFrame, *, value_threshold: float, market_favorite_only
 
     names = ("home", "draw", "away")
     mask = value_mask(model, fair, value_threshold, market_favorite_only, min_prob)
-    flags = []
-    for row, ok in zip(val, mask):
+    p_hit = hit_probs(model, fair, hit_weight)
+    flags, hits = [], []
+    for row, ok, p in zip(val, mask, p_hit):
         k = int(np.argmax(np.where(ok, row, -np.inf)))
         flags.append(names[k] if ok[k] else None)
+        hits.append(p[k] if ok[k] else np.nan)
     # dtype object: pandas 3 convertiría None en NaN al inferir una columna de texto
     out["flag"] = pd.Series(flags, index=out.index, dtype=object)
+    out["p_hit"] = hits
     return out

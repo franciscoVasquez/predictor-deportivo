@@ -169,6 +169,37 @@ def test_offline_shows_last_data_with_notice(browser, server):
     ctx.close()
 
 
+def test_football_value_badge_shows_corrected_probability(browser, server):
+    """La etiqueta de «valor» del fútbol enseña hit_prob, no la probabilidad del modelo."""
+    model = {"home": 0.75, "draw": 0.15, "away": 0.10, "over25": 0.55, "xg_home": 2.1, "xg_away": 0.8, "top_score": "2-0"}
+    match = {"date": "2027-01-10", "time": "15:00", "home": "Betis", "away": "Getafe", "model": model,
+             "bet365": {"odds": {"home": 1.42, "draw": 4.5, "away": 8.0}, "fair_prob": {"home": 0.67, "draw": 0.21, "away": 0.12}},
+             "value": {"home": 0.08, "draw": -0.06, "away": -0.02}, "flag": "home", "hit_prob": 0.678}
+    data = json.loads((DOCS / "data" / "predictions_SP1.json").read_text(encoding="utf-8"))
+    data["matches"] = [match]
+    data["model_params"]["hit_weight"] = 0.1
+    summary = json.loads((DOCS / "data" / "backtest_summary.json").read_text(encoding="utf-8"))
+    summary["leagues"]["ALL"]["model"]["roi_value_bets"].update(avg_prob=0.7506, avg_hit_prob=0.6815, hit_rate=0.698)
+    page, problems = open_page(browser, server)
+    page.route("**/data/predictions_SP1.json", lambda r: r.fulfill(json=data))
+    page.route("**/data/backtest_summary.json", lambda r: r.fulfill(json=summary))
+    page.clock.set_fixed_time("2027-01-10T09:00:00Z")
+    page.reload()
+    page.wait_for_selector("#view-hoy .badge")
+    assert "68" in page.inner_text("#view-hoy .badge") and "75" not in page.inner_text("#view-hoy .badge")
+    page.click("[role=tab][data-view='SP1']")
+    badge = page.locator("#view-SP1 .card .badge")
+    assert "68" in badge.inner_text() and "75" in badge.get_attribute("title")
+    if shot := os.environ.get("BADGE_SHOT"):
+        page.screenshot(path=shot)
+    page.click("[role=tab][data-view='perf']")
+    page.wait_for_selector("#view-perf .kpis")
+    text = " ".join(page.inner_text("#view-perf").split())   # sin espacios duros
+    assert all(p in text for p in ("un 75 % de media", "acertó el 70 %", "habría dicho un 68 %"))
+    assert problems == []
+    page.context.close()
+
+
 @pytest.mark.parametrize("width", [1280, 390])
 def test_details_link_highlights_the_match(browser, server, width):
     """«Detalle» en Hoy lleva a la tarjeta del partido, resaltada si la matriz de valor lo marca."""

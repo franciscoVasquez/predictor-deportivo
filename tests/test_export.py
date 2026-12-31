@@ -80,3 +80,15 @@ def test_add_market_market_favorite_only() -> None:
     assert add_market(df, value_threshold=0.03).flag.tolist() == ["away", "away"]
     out = add_market(df, value_threshold=0.03, market_favorite_only=True)
     assert out.flag.tolist() == ["home", None]
+
+
+def test_hit_prob_is_corrected_only_on_flagged_matches_and_does_not_change_flags() -> None:
+    df = pd.DataFrame([fixture_row(p_home=0.80, p_draw=0.12, p_away=0.08), fixture_row()])
+    raw = add_market(df, value_threshold=0.05)
+    out = add_market(df, value_threshold=0.05, hit_weight=0.1)
+    assert out.flag.tolist() == raw.flag.tolist() == ["home", None]
+    assert raw.loc[0, "p_hit"] == pytest.approx(0.80)
+    fair = out.loc[0, "fair_home"]
+    assert out.loc[0, "p_hit"] == pytest.approx(fair + 0.1 * (0.80 - fair))
+    assert match_record(out.iloc[0].to_dict())["hit_prob"] == round(out.loc[0, "p_hit"], 4)
+    assert match_record(out.iloc[1].to_dict())["hit_prob"] is None

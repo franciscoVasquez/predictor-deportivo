@@ -84,6 +84,7 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 - Probabilidad implícita = 1 / cuota; **eliminar el margen** (normalización proporcional como mínimo; opcionalmente el método de Shin).
 - "Valor" = P_modelo − P_casa_sin_margen. Marcar partidos con diferencia > umbral configurable (p. ej. 5 pp) **y**
   P_modelo ≥ `odds.min_prob` (65 %): buena cuota y acierto probable, en todos los deportes y en la matriz.
+- En las marcadas del 1X2 de fútbol el modelo exagera: la etiqueta enseña `hit_prob` = P_justa + `football_value.hit_weight` × valor.
 
 ---
 

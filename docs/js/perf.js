@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=21";
-import { oddsSinceText } from "./nba.js?v=21";
-import { COMP_SHORT, nick } from "./today.js?v=21";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=21";
+import { t, LOCALE } from "../i18n.js?v=22";
+import { oddsSinceText } from "./nba.js?v=22";
+import { COMP_SHORT, nick } from "./today.js?v=22";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=22";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -37,6 +37,8 @@ export function renderPerf() {
       ${kpi(t("perf.llOu", LINE25()), num(m.log_loss_over25), `Bet365 ${num(bo.log_loss_over25)}`)}
       ${kpi(t("perf.roi"), pct(roi.roi, 1), t("unitBets", roi.bets, num(roi.profit, 1), roi.hit_rate != null ? pct(roi.hit_rate) : null))}
     </div>
+
+    ${state.perfScope === "ALL" && roi.avg_hit_prob != null ? `<p class="muted small prose">${t("perf.hitProb", pct(roi.avg_prob), pct(roi.avg_hit_prob), pct(roi.hit_rate))}</p>` : ""}
 
     ${state.perfScope === "E0" ? footballInjuryPerfBlock(scope) : ""}
 

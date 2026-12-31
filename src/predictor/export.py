@@ -78,6 +78,7 @@ def match_record(row: Mapping[str, Any],
         "bet365": None,
         "value": None,
         "flag": row.get("flag"),
+        "hit_prob": row.get("p_hit"),     # probabilidad de acertar del marcado, corregida (odds.hit_probs)
     }
     if has_odds:
         rec["bet365"] = {

@@ -148,7 +148,7 @@ def nfl_grid(cfg: dict, refresh: bool) -> None:
 def report(name: str, preds: pd.DataFrame, cfg: dict) -> None:
     fv = cfg["odds"]["football_value"]
     res = evaluate(preds, value_threshold=fv["threshold"], market_favorite_only=fv["market_favorite_only"],
-                   min_prob=cfg["odds"]["min_prob"],
+                   min_prob=cfg["odds"]["min_prob"], hit_weight=fv["hit_weight"],
                    margin_method=cfg["odds"]["margin_method"],
                    bins=cfg["backtest"]["calibration_bins"])
     print(f"\n== {name}: {res['matches']} partidos")
