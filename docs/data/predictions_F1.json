@@ -1,7 +1,7 @@
 {
  "league": "F1",
  "name": "Ligue 1",
- "generated_at": "2026-12-31T13:15:21Z",
+ "generated_at": "2026-12-31T21:01:45Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -15,6 +15,7 @@
   "value_threshold": 0.03,
   "market_favorite_only": true,
   "min_prob": 0.65,
+  "hit_weight": 0.1,
   "margin_method": "power"
  },
  "injuries_source": null,
@@ -25,7 +26,1898 @@
  "referees_ok": false,
  "referees_corners": false,
  "referees_source": null,
- "matches": [],
+ "matches": [
+  {
+   "date": "2027-01-02",
+   "time": "16:00",
+   "home": "Brest",
+   "away": "Marseille",
+   "model": {
+    "home": 0.3306,
+    "draw": 0.2392,
+    "away": 0.4302,
+    "over15": 0.82,
+    "over25": 0.6036,
+    "over35": 0.3802,
+    "xg_home": 1.4457,
+    "xg_away": 1.6766,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.7,
+     "draw": 3.6,
+     "away": 2.45,
+     "over25": 1.67,
+     "under25": 2.2
+    },
+    "fair_prob": {
+     "home": 0.3513,
+     "draw": 0.2595,
+     "away": 0.3892,
+     "over25": 0.574
+    }
+   },
+   "value": {
+    "home": -0.0207,
+    "draw": -0.0203,
+    "away": 0.041,
+    "over25": 0.0296
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Troyes",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 49.7,
+       "shots": 13.0,
+       "shots_on_target": 7.0,
+       "corners": 2.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Rennes",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 34.3,
+       "shots": 11.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-27",
+       "opponent": "Paris FC",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 33.4,
+       "shots": 17.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Strasbourg",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 31.4,
+       "shots": 16.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Lyon",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 31.1,
+       "shots": 13.0,
+       "shots_on_target": 6.0,
+       "corners": 1.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 36.0,
+      "shots": 14.0,
+      "shots_on_target": 4.2,
+      "corners": 2.0,
+      "shots_against": 14.4,
+      "shots_on_target_against": 5.0,
+      "goals_for": 1.4,
+      "goals_against": 1.0
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-13",
+       "opponent": "Lyon",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 39.1,
+       "shots": 6.0,
+       "shots_on_target": 3.0,
+       "corners": 2.0,
+       "shots_against": 27.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Nice",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 55.9,
+       "shots": 19.0,
+       "shots_on_target": 5.0,
+       "corners": 4.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Auxerre",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 69.6,
+       "shots": 13.0,
+       "shots_on_target": 5.0,
+       "corners": 7.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Le Mans",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 55.2,
+       "shots": 11.0,
+       "shots_on_target": 5.0,
+       "corners": 2.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 9.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Lens",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 58.7,
+       "shots": 16.0,
+       "shots_on_target": 5.0,
+       "corners": 6.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 6.0
+      }
+     ],
+     "avg": {
+      "possession": 55.7,
+      "shots": 13.0,
+      "shots_on_target": 4.6,
+      "corners": 4.2,
+      "shots_against": 17.4,
+      "shots_on_target_against": 6.0,
+      "goals_for": 1.8,
+      "goals_against": 1.0
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "home": "Lorient",
+   "away": "Auxerre",
+   "model": {
+    "home": 0.5042,
+    "draw": 0.2618,
+    "away": 0.234,
+    "over15": 0.7101,
+    "over25": 0.4505,
+    "over35": 0.2377,
+    "xg_home": 1.5254,
+    "xg_away": 0.9526,
+    "top_score": "1-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.7,
+     "draw": 3.6,
+     "away": 5.25,
+     "over25": 2.1,
+     "under25": 1.73
+    },
+    "fair_prob": {
+     "home": 0.57,
+     "draw": 0.2574,
+     "away": 0.1726,
+     "over25": 0.4477
+    }
+   },
+   "value": {
+    "home": -0.0658,
+    "draw": 0.0043,
+    "away": 0.0614,
+    "over25": 0.0028
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-13",
+       "opponent": "Lille",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 53.4,
+       "shots": 34.0,
+       "shots_on_target": 10.0,
+       "corners": 8.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Strasbourg",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 33.6,
+       "shots": 10.0,
+       "shots_on_target": 5.0,
+       "corners": 3.0,
+       "shots_against": 20.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Paris SG",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 34.6,
+       "shots": 6.0,
+       "shots_on_target": 1.0,
+       "corners": 4.0,
+       "shots_against": 26.0,
+       "shots_on_target_against": 12.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Rennes",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 50.5,
+       "shots": 12.0,
+       "shots_on_target": 3.0,
+       "corners": 7.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Le Havre",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 46.1,
+       "shots": 7.0,
+       "shots_on_target": 3.0,
+       "corners": 0.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 43.6,
+      "shots": 13.8,
+      "shots_on_target": 4.4,
+      "corners": 4.4,
+      "shots_against": 17.4,
+      "shots_on_target_against": 5.4,
+      "goals_for": 1.4,
+      "goals_against": 0.6
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-11",
+       "opponent": "Toulouse",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 45.5,
+       "shots": 10.0,
+       "shots_on_target": 3.0,
+       "corners": 4.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Lille",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 29.8,
+       "shots": 8.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 32.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Marseille",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 30.4,
+       "shots": 17.0,
+       "shots_on_target": 4.0,
+       "corners": 7.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Monaco",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 34.4,
+       "shots": 6.0,
+       "shots_on_target": 2.0,
+       "corners": 0.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-07",
+       "opponent": "Paris FC",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 35.2,
+       "shots": 7.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 3.0
+      }
+     ],
+     "avg": {
+      "possession": 35.1,
+      "shots": 9.6,
+      "shots_on_target": 2.8,
+      "corners": 3.0,
+      "shots_against": 17.2,
+      "shots_on_target_against": 4.4,
+      "goals_for": 0.6,
+      "goals_against": 1.2
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "home": "Monaco",
+   "away": "Nice",
+   "model": {
+    "home": 0.545,
+    "draw": 0.2237,
+    "away": 0.2313,
+    "over15": 0.8209,
+    "over25": 0.6052,
+    "over35": 0.3818,
+    "xg_home": 1.9359,
+    "xg_away": 1.1936,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.91,
+     "draw": 3.7,
+     "away": 3.9,
+     "over25": 1.67,
+     "under25": 2.2
+    },
+    "fair_prob": {
+     "home": 0.507,
+     "draw": 0.2533,
+     "away": 0.2397,
+     "over25": 0.574
+    }
+   },
+   "value": {
+    "home": 0.038,
+    "draw": -0.0296,
+    "away": -0.0084,
+    "over25": 0.0312
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-13",
+       "opponent": "Rennes",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 43.2,
+       "shots": 8.0,
+       "shots_on_target": 5.0,
+       "corners": 3.0,
+       "shots_against": 30.0,
+       "shots_on_target_against": 11.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Angers",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 64.9,
+       "shots": 11.0,
+       "shots_on_target": 4.0,
+       "corners": 9.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Lyon",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 39.7,
+       "shots": 15.0,
+       "shots_on_target": 6.0,
+       "corners": 3.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Auxerre",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 65.6,
+       "shots": 15.0,
+       "shots_on_target": 4.0,
+       "corners": 3.0,
+       "shots_against": 6.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Le Mans",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 51.8,
+       "shots": 5.0,
+       "shots_on_target": 3.0,
+       "corners": 7.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 53.0,
+      "shots": 10.8,
+      "shots_on_target": 4.4,
+      "corners": 5.0,
+      "shots_against": 15.4,
+      "shots_on_target_against": 4.6,
+      "goals_for": 1.8,
+      "goals_against": 1.6
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Lens",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 68.6,
+       "shots": 16.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Marseille",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 44.1,
+       "shots": 12.0,
+       "shots_on_target": 4.0,
+       "corners": 7.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Troyes",
+       "venue": "H",
+       "goals_for": 4,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 57.1,
+       "shots": 17.0,
+       "shots_on_target": 7.0,
+       "corners": 7.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Paris SG",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 36.7,
+       "shots": 4.0,
+       "shots_on_target": 3.0,
+       "corners": 1.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Angers",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 48.4,
+       "shots": 16.0,
+       "shots_on_target": 8.0,
+       "corners": 4.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 4.0
+      }
+     ],
+     "avg": {
+      "possession": 51.0,
+      "shots": 13.0,
+      "shots_on_target": 5.0,
+      "corners": 4.4,
+      "shots_against": 14.2,
+      "shots_on_target_against": 4.2,
+      "goals_for": 1.8,
+      "goals_against": 1.4
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "home": "Toulouse",
+   "away": "Angers",
+   "model": {
+    "home": 0.6767,
+    "draw": 0.2029,
+    "away": 0.1204,
+    "over15": 0.7546,
+    "over25": 0.5088,
+    "over35": 0.2881,
+    "xg_home": 2.0024,
+    "xg_away": 0.7073,
+    "top_score": "2-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.5,
+     "draw": 4.33,
+     "away": 6.5,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.6508,
+     "draw": 0.2116,
+     "away": 0.1376,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": 0.0259,
+    "draw": -0.0088,
+    "away": -0.0172,
+    "over25": -0.0848
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-11",
+       "opponent": "Auxerre",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 54.5,
+       "shots": 16.0,
+       "shots_on_target": 5.0,
+       "corners": 8.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-04",
+       "opponent": "Paris SG",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 42.6,
+       "shots": 8.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Rennes",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 38.4,
+       "shots": 9.0,
+       "shots_on_target": 4.0,
+       "corners": 2.0,
+       "shots_against": 22.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Lens",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 40.4,
+       "shots": 9.0,
+       "shots_on_target": 5.0,
+       "corners": 5.0,
+       "shots_against": 22.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-06",
+       "opponent": "Strasbourg",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 47.3,
+       "shots": 10.0,
+       "shots_on_target": 5.0,
+       "corners": 7.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 4.0
+      }
+     ],
+     "avg": {
+      "possession": 44.6,
+      "shots": 10.4,
+      "shots_on_target": 4.2,
+      "corners": 5.4,
+      "shots_against": 16.2,
+      "shots_on_target_against": 5.4,
+      "goals_for": 1.6,
+      "goals_against": 1.4
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Strasbourg",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 28.8,
+       "shots": 2.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Monaco",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 35.1,
+       "shots": 9.0,
+       "shots_on_target": 3.0,
+       "corners": 1.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Lens",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 5,
+       "result": "L",
+       "possession": 40.6,
+       "shots": 11.0,
+       "shots_on_target": 4.0,
+       "corners": 3.0,
+       "shots_against": 22.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Paris FC",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 35.1,
+       "shots": 9.0,
+       "shots_on_target": 1.0,
+       "corners": 2.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 9.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Nice",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 51.6,
+       "shots": 12.0,
+       "shots_on_target": 4.0,
+       "corners": 6.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 8.0
+      }
+     ],
+     "avg": {
+      "possession": 38.2,
+      "shots": 8.6,
+      "shots_on_target": 2.8,
+      "corners": 3.4,
+      "shots_against": 16.4,
+      "shots_on_target_against": 6.8,
+      "goals_for": 0.8,
+      "goals_against": 2.6
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "home": "Troyes",
+   "away": "Rennes",
+   "model": {
+    "home": 0.2693,
+    "draw": 0.2291,
+    "away": 0.5016,
+    "over15": 0.8283,
+    "over25": 0.6167,
+    "over35": 0.3939,
+    "xg_home": 1.3177,
+    "xg_away": 1.8662,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 3.75,
+     "draw": 3.6,
+     "away": 1.95,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.2476,
+     "draw": 0.2585,
+     "away": 0.4939,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": 0.0218,
+    "draw": -0.0294,
+    "away": 0.0076,
+    "over25": 0.0231
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Brest",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 50.3,
+       "shots": 11.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Lyon",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 38.3,
+       "shots": 16.0,
+       "shots_on_target": 5.0,
+       "corners": 7.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Nice",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 42.9,
+       "shots": 12.0,
+       "shots_on_target": 2.0,
+       "corners": 7.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-20",
+       "opponent": "Le Havre",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 46.5,
+       "shots": 19.0,
+       "shots_on_target": 7.0,
+       "corners": 7.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-07",
+       "opponent": "Paris SG",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 27.0,
+       "shots": 8.0,
+       "shots_on_target": 3.0,
+       "corners": 1.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 7.0
+      }
+     ],
+     "avg": {
+      "possession": 41.0,
+      "shots": 13.2,
+      "shots_on_target": 3.8,
+      "corners": 5.4,
+      "shots_against": 12.2,
+      "shots_on_target_against": 5.6,
+      "goals_for": 1.2,
+      "goals_against": 1.6
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-13",
+       "opponent": "Monaco",
+       "venue": "H",
+       "goals_for": 4,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 56.8,
+       "shots": 30.0,
+       "shots_on_target": 11.0,
+       "corners": 14.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Brest",
+       "venue": "H",
+       "goals_for": 4,
+       "goals_against": 3,
+       "result": "W",
+       "possession": 65.7,
+       "shots": 18.0,
+       "shots_on_target": 8.0,
+       "corners": 4.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Toulouse",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 61.6,
+       "shots": 22.0,
+       "shots_on_target": 7.0,
+       "corners": 10.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Lorient",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 49.5,
+       "shots": 13.0,
+       "shots_on_target": 3.0,
+       "corners": 5.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Lille",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 55.5,
+       "shots": 15.0,
+       "shots_on_target": 2.0,
+       "corners": 7.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 3.0
+      }
+     ],
+     "avg": {
+      "possession": 57.8,
+      "shots": 19.6,
+      "shots_on_target": 6.2,
+      "corners": 8.0,
+      "shots_against": 9.6,
+      "shots_on_target_against": 3.6,
+      "goals_for": 2.4,
+      "goals_against": 2.2
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "time": "14:00",
+   "home": "Le Mans",
+   "away": "Lyon",
+   "model": {
+    "home": 0.2815,
+    "draw": 0.2477,
+    "away": 0.4708,
+    "over15": 0.7786,
+    "over25": 0.5417,
+    "over35": 0.3186,
+    "xg_home": 1.2119,
+    "xg_away": 1.6353,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 3.9,
+     "draw": 3.4,
+     "away": 2.0,
+     "over25": 1.91,
+     "under25": 1.91
+    },
+    "fair_prob": {
+     "home": 0.2398,
+     "draw": 0.2769,
+     "away": 0.4832,
+     "over25": 0.5
+    }
+   },
+   "value": {
+    "home": 0.0417,
+    "draw": -0.0292,
+    "away": -0.0125,
+    "over25": 0.0417
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Le Havre",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 62.9,
+       "shots": 14.0,
+       "shots_on_target": 3.0,
+       "corners": 11.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Paris FC",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 0,
+       "result": "D",
+       "possession": 28.3,
+       "shots": 2.0,
+       "shots_on_target": 0.0,
+       "corners": 1.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Lille",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 40.8,
+       "shots": 15.0,
+       "shots_on_target": 5.0,
+       "corners": 6.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Marseille",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 44.8,
+       "shots": 18.0,
+       "shots_on_target": 9.0,
+       "corners": 5.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Monaco",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 48.2,
+       "shots": 19.0,
+       "shots_on_target": 5.0,
+       "corners": 8.0,
+       "shots_against": 5.0,
+       "shots_on_target_against": 3.0
+      }
+     ],
+     "avg": {
+      "possession": 45.0,
+      "shots": 13.6,
+      "shots_on_target": 4.4,
+      "corners": 6.2,
+      "shots_against": 10.6,
+      "shots_on_target_against": 4.8,
+      "goals_for": 1.2,
+      "goals_against": 1.2
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-13",
+       "opponent": "Marseille",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 60.9,
+       "shots": 27.0,
+       "shots_on_target": 7.0,
+       "corners": 11.0,
+       "shots_against": 6.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Troyes",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 61.7,
+       "shots": 9.0,
+       "shots_on_target": 4.0,
+       "corners": 1.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Monaco",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 60.3,
+       "shots": 13.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Lille",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 51.7,
+       "shots": 9.0,
+       "shots_on_target": 6.0,
+       "corners": 7.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Brest",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 68.9,
+       "shots": 10.0,
+       "shots_on_target": 2.0,
+       "corners": 8.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 6.0
+      }
+     ],
+     "avg": {
+      "possession": 60.7,
+      "shots": 13.6,
+      "shots_on_target": 4.2,
+      "corners": 5.6,
+      "shots_against": 12.8,
+      "shots_on_target_against": 5.0,
+      "goals_for": 1.0,
+      "goals_against": 1.6
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "time": "16:15",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "model": {
+    "home": 0.515,
+    "draw": 0.247,
+    "away": 0.2379,
+    "over15": 0.7565,
+    "over25": 0.5109,
+    "over35": 0.29,
+    "xg_home": 1.6654,
+    "xg_away": 1.053,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.91,
+     "draw": 3.4,
+     "away": 4.2,
+     "over25": 1.91,
+     "under25": 1.91
+    },
+    "fair_prob": {
+     "home": 0.5052,
+     "draw": 0.2749,
+     "away": 0.2199,
+     "over25": 0.5
+    }
+   },
+   "value": {
+    "home": 0.0099,
+    "draw": -0.0278,
+    "away": 0.018,
+    "over25": 0.0109
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-13",
+       "opponent": "Lorient",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 46.6,
+       "shots": 7.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 34.0,
+       "shots_on_target_against": 10.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Auxerre",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 70.2,
+       "shots": 32.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Le Mans",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 59.2,
+       "shots": 10.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Lyon",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 48.3,
+       "shots": 14.0,
+       "shots_on_target": 5.0,
+       "corners": 7.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Rennes",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 44.5,
+       "shots": 8.0,
+       "shots_on_target": 3.0,
+       "corners": 2.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 53.8,
+      "shots": 14.2,
+      "shots_on_target": 3.6,
+      "corners": 4.4,
+      "shots_against": 16.2,
+      "shots_on_target_against": 5.2,
+      "goals_for": 0.8,
+      "goals_against": 1.4
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Angers",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 71.2,
+       "shots": 15.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 2.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Lorient",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 66.4,
+       "shots": 20.0,
+       "shots_on_target": 5.0,
+       "corners": 10.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Le Havre",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 65.6,
+       "shots": 26.0,
+       "shots_on_target": 14.0,
+       "corners": 3.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Brest",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 68.6,
+       "shots": 15.0,
+       "shots_on_target": 5.0,
+       "corners": 8.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-06",
+       "opponent": "Toulouse",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 52.7,
+       "shots": 9.0,
+       "shots_on_target": 4.0,
+       "corners": 1.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 64.9,
+      "shots": 17.0,
+      "shots_on_target": 6.6,
+      "corners": 6.2,
+      "shots_against": 9.6,
+      "shots_on_target_against": 3.2,
+      "goals_for": 0.8,
+      "goals_against": 1.6
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "time": "16:15",
+   "home": "Paris FC",
+   "away": "Le Havre",
+   "model": {
+    "home": 0.6523,
+    "draw": 0.2115,
+    "away": 0.1362,
+    "over15": 0.7545,
+    "over25": 0.5086,
+    "over35": 0.2879,
+    "xg_home": 1.9488,
+    "xg_away": 0.7601,
+    "top_score": "1-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.33,
+     "draw": 5.25,
+     "away": 9.0,
+     "over25": 1.53,
+     "under25": 2.5
+    },
+    "fair_prob": {
+     "home": 0.7365,
+     "draw": 0.1688,
+     "away": 0.0947,
+     "over25": 0.6302
+    }
+   },
+   "value": {
+    "home": -0.0841,
+    "draw": 0.0426,
+    "away": 0.0415,
+    "over25": -0.1217
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Paris SG",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 42.4,
+       "shots": 12.0,
+       "shots_on_target": 3.0,
+       "corners": 5.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Le Mans",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 0,
+       "result": "D",
+       "possession": 71.7,
+       "shots": 17.0,
+       "shots_on_target": 8.0,
+       "corners": 5.0,
+       "shots_against": 2.0,
+       "shots_on_target_against": 0.0
+      },
+      {
+       "date": "2026-11-27",
+       "opponent": "Brest",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 66.6,
+       "shots": 18.0,
+       "shots_on_target": 8.0,
+       "corners": 5.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Angers",
+       "venue": "H",
+       "goals_for": 4,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 64.9,
+       "shots": 18.0,
+       "shots_on_target": 9.0,
+       "corners": 10.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 1.0
+      },
+      {
+       "date": "2026-11-07",
+       "opponent": "Auxerre",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 64.8,
+       "shots": 10.0,
+       "shots_on_target": 3.0,
+       "corners": 5.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 62.1,
+      "shots": 15.0,
+      "shots_on_target": 6.2,
+      "corners": 6.0,
+      "shots_against": 10.8,
+      "shots_on_target_against": 2.2,
+      "goals_for": 1.0,
+      "goals_against": 0.6
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Le Mans",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 37.1,
+       "shots": 10.0,
+       "shots_on_target": 5.0,
+       "corners": 3.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Lens",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 36.7,
+       "shots": 9.0,
+       "shots_on_target": 3.0,
+       "corners": 4.0,
+       "shots_against": 25.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Strasbourg",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 34.4,
+       "shots": 10.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 26.0,
+       "shots_on_target_against": 14.0
+      },
+      {
+       "date": "2026-11-20",
+       "opponent": "Troyes",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 53.5,
+       "shots": 7.0,
+       "shots_on_target": 3.0,
+       "corners": 0.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Lorient",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 53.9,
+       "shots": 21.0,
+       "shots_on_target": 5.0,
+       "corners": 5.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 3.0
+      }
+     ],
+     "avg": {
+      "possession": 43.1,
+      "shots": 11.4,
+      "shots_on_target": 3.6,
+      "corners": 3.4,
+      "shots_against": 18.2,
+      "shots_on_target_against": 6.4,
+      "goals_for": 1.0,
+      "goals_against": 1.6
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "time": "19:45",
+   "home": "Lens",
+   "away": "Paris SG",
+   "model": {
+    "home": 0.2558,
+    "draw": 0.2309,
+    "away": 0.5132,
+    "over15": 0.8156,
+    "over25": 0.5968,
+    "over35": 0.3731,
+    "xg_home": 1.2447,
+    "xg_away": 1.846,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 5.25,
+     "draw": 4.2,
+     "away": 1.6,
+     "over25": 1.44,
+     "under25": 2.75
+    },
+    "fair_prob": {
+     "home": 0.1729,
+     "draw": 0.219,
+     "away": 0.6081,
+     "over25": 0.6703
+    }
+   },
+   "value": {
+    "home": 0.0829,
+    "draw": 0.012,
+    "away": -0.0949,
+    "over25": -0.0735
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Nice",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 31.4,
+       "shots": 14.0,
+       "shots_on_target": 5.0,
+       "corners": 7.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Le Havre",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 63.3,
+       "shots": 25.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Angers",
+       "venue": "A",
+       "goals_for": 5,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 59.4,
+       "shots": 22.0,
+       "shots_on_target": 8.0,
+       "corners": 2.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Toulouse",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 59.6,
+       "shots": 22.0,
+       "shots_on_target": 8.0,
+       "corners": 9.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-08",
+       "opponent": "Marseille",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 41.3,
+       "shots": 13.0,
+       "shots_on_target": 6.0,
+       "corners": 4.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 51.0,
+      "shots": 19.2,
+      "shots_on_target": 6.4,
+      "corners": 6.2,
+      "shots_against": 12.2,
+      "shots_on_target_against": 4.0,
+      "goals_for": 1.8,
+      "goals_against": 1.4
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-12",
+       "opponent": "Paris FC",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 57.6,
+       "shots": 19.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-04",
+       "opponent": "Toulouse",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 57.4,
+       "shots": 18.0,
+       "shots_on_target": 5.0,
+       "corners": 8.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Lorient",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 65.4,
+       "shots": 26.0,
+       "shots_on_target": 12.0,
+       "corners": 10.0,
+       "shots_against": 6.0,
+       "shots_on_target_against": 1.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Nice",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 63.3,
+       "shots": 14.0,
+       "shots_on_target": 5.0,
+       "corners": 5.0,
+       "shots_against": 4.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-07",
+       "opponent": "Troyes",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 73.0,
+       "shots": 15.0,
+       "shots_on_target": 7.0,
+       "corners": 6.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 3.0
+      }
+     ],
+     "avg": {
+      "possession": 63.3,
+      "shots": 18.4,
+      "shots_on_target": 6.8,
+      "corners": 7.6,
+      "shots_against": 7.6,
+      "shots_on_target_against": 2.4,
+      "goals_for": 2.0,
+      "goals_against": 0.4
+     }
+    }
+   }
+  }
+ ],
  "recent": [
   {
    "date": "2026-12-13",
@@ -36,7 +1928,9 @@
     "home": 0.4068,
     "draw": 0.242,
     "away": 0.3512,
+    "over15": 0.8248,
     "over25": 0.609,
+    "over35": 0.3857,
     "xg_home": 1.6383,
     "xg_away": 1.5091,
     "top_score": "1-1"
@@ -63,6 +1957,7 @@
     "over25": 0.0567
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 2,
@@ -78,7 +1973,9 @@
     "home": 0.2558,
     "draw": 0.2916,
     "away": 0.4526,
+    "over15": 0.6483,
     "over25": 0.3764,
+    "over35": 0.18,
     "xg_home": 0.9015,
     "xg_away": 1.2952,
     "top_score": "0-1"
@@ -105,6 +2002,7 @@
     "over25": -0.03
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -120,7 +2018,9 @@
     "home": 0.4643,
     "draw": 0.225,
     "away": 0.3108,
+    "over15": 0.8648,
     "over25": 0.6757,
+    "over35": 0.4593,
     "xg_home": 1.9283,
     "xg_away": 1.5531,
     "top_score": "1-1"
@@ -147,6 +2047,7 @@
     "over25": 0.0821
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 4,
     "away_goals": 2,
@@ -162,7 +2063,9 @@
     "home": 0.2805,
     "draw": 0.2485,
     "away": 0.471,
+    "over15": 0.787,
     "over25": 0.5516,
+    "over35": 0.328,
     "xg_home": 1.2302,
     "xg_away": 1.6592,
     "top_score": "1-1"
@@ -189,6 +2092,7 @@
     "over25": -0.042
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 2,
@@ -204,7 +2108,9 @@
     "home": 0.5257,
     "draw": 0.2371,
     "away": 0.2372,
+    "over15": 0.7964,
     "over25": 0.5656,
+    "over35": 0.3416,
     "xg_home": 1.8064,
     "xg_away": 1.1439,
     "top_score": "1-1"
@@ -231,6 +2137,7 @@
     "over25": 0.037
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 0,
     "away_goals": 1,
@@ -246,7 +2153,9 @@
     "home": 0.2088,
     "draw": 0.2331,
     "away": 0.5581,
+    "over15": 0.7865,
     "over25": 0.5512,
+    "over35": 0.3277,
     "xg_home": 1.0435,
     "xg_away": 1.8444,
     "top_score": "1-1"
@@ -273,6 +2182,7 @@
     "over25": -0.0228
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 0,
@@ -288,7 +2198,9 @@
     "home": 0.7125,
     "draw": 0.1781,
     "away": 0.1094,
+    "over15": 0.8183,
     "over25": 0.5998,
+    "over35": 0.3761,
     "xg_home": 2.3113,
     "xg_away": 0.7931,
     "top_score": "2-0"
@@ -315,6 +2227,7 @@
     "over25": -0.0705
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -330,7 +2243,9 @@
     "home": 0.4065,
     "draw": 0.2653,
     "away": 0.3282,
+    "over15": 0.7509,
     "over25": 0.5011,
+    "over35": 0.2812,
     "xg_home": 1.4239,
     "xg_away": 1.2546,
     "top_score": "1-1"
@@ -357,6 +2272,7 @@
     "over25": 0.0011
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -372,7 +2288,9 @@
     "home": 0.3284,
     "draw": 0.2729,
     "away": 0.3988,
+    "over15": 0.7277,
     "over25": 0.4706,
+    "over35": 0.2546,
     "xg_home": 1.2036,
     "xg_away": 1.353,
     "top_score": "1-1"
@@ -399,6 +2317,7 @@
     "over25": -0.0817
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 1,
@@ -414,7 +2333,9 @@
     "home": 0.6015,
     "draw": 0.2065,
     "away": 0.192,
+    "over15": 0.8495,
     "over25": 0.6491,
+    "over35": 0.4291,
     "xg_home": 2.1787,
     "xg_away": 1.1642,
     "top_score": "2-1"
@@ -441,11 +2362,17 @@
     "over25": 0.0026
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 0,
     "outcome": "home"
    }
   }
- ]
+ ],
+ "next": {
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00Z",
+  "break": true
+ }
 }

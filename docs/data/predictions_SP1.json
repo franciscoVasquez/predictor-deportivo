@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2026-12-31T13:15:21Z",
+ "generated_at": "2026-12-31T21:01:45Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -15,6 +15,7 @@
   "value_threshold": 0.03,
   "market_favorite_only": true,
   "min_prob": 0.65,
+  "hit_weight": 0.1,
   "margin_method": "power"
  },
  "injuries_source": null,
@@ -28,7 +29,2118 @@
   "name": "Quién Pita",
   "url": "https://quienpita.com/designaciones/designaciones-arbitrales/"
  },
- "matches": [],
+ "matches": [
+  {
+   "date": "2027-01-02",
+   "time": "13:00",
+   "home": "Vallecano",
+   "away": "Ath Madrid",
+   "model": {
+    "home": 0.253,
+    "draw": 0.2581,
+    "away": 0.4889,
+    "over15": 0.7591,
+    "over25": 0.5097,
+    "over35": 0.2889,
+    "xg_home": 1.0974,
+    "xg_away": 1.6162,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 5.0,
+     "draw": 4.0,
+     "away": 1.67,
+     "over25": 1.73,
+     "under25": 2.1
+    },
+    "fair_prob": {
+     "home": 0.1841,
+     "draw": 0.2328,
+     "away": 0.5832,
+     "over25": 0.5523
+    }
+   },
+   "value": {
+    "home": 0.0689,
+    "draw": 0.0254,
+    "away": -0.0943,
+    "over25": -0.0426
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Malaga",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 48.5,
+       "shots": 17.0,
+       "shots_on_target": 8.0,
+       "corners": 12.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Villarreal",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 34.1,
+       "shots": 13.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 23.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-09",
+       "opponent": "Ath Bilbao",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 5,
+       "result": "L",
+       "possession": 49.9,
+       "shots": 15.0,
+       "shots_on_target": 6.0,
+       "corners": 3.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Levante",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 44.8,
+       "shots": 24.0,
+       "shots_on_target": 7.0,
+       "corners": 10.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Betis",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 45.3,
+       "shots": 13.0,
+       "shots_on_target": 4.0,
+       "corners": 2.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 44.5,
+      "shots": 16.4,
+      "shots_on_target": 5.4,
+      "corners": 6.4,
+      "shots_against": 15.4,
+      "shots_on_target_against": 5.2,
+      "goals_for": 1.2,
+      "goals_against": 2.0
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Celta",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 58.6,
+       "shots": 17.0,
+       "shots_on_target": 6.0,
+       "corners": 8.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Valencia",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 2,
+       "result": "D",
+       "possession": 63.3,
+       "shots": 12.0,
+       "shots_on_target": 2.0,
+       "corners": 3.0,
+       "shots_against": 4.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Betis",
+       "venue": "H",
+       "goals_for": 5,
+       "goals_against": 6,
+       "result": "L",
+       "possession": 60.6,
+       "shots": 15.0,
+       "shots_on_target": 7.0,
+       "corners": 8.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 9.0
+      },
+      {
+       "date": "2026-12-02",
+       "opponent": "Barcelona",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 43.1,
+       "shots": 10.0,
+       "shots_on_target": 5.0,
+       "corners": 7.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Elche",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 47.8,
+       "shots": 14.0,
+       "shots_on_target": 4.0,
+       "corners": 1.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 54.7,
+      "shots": 13.6,
+      "shots_on_target": 4.8,
+      "corners": 5.4,
+      "shots_against": 10.6,
+      "shots_on_target_against": 5.4,
+      "goals_for": 2.6,
+      "goals_against": 2.4
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-02",
+   "time": "15:15",
+   "home": "Levante",
+   "away": "Valencia",
+   "model": {
+    "home": 0.4467,
+    "draw": 0.2712,
+    "away": 0.282,
+    "over15": 0.7347,
+    "over25": 0.477,
+    "over35": 0.2601,
+    "xg_home": 1.4671,
+    "xg_away": 1.1148,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.6,
+     "draw": 3.3,
+     "away": 2.7,
+     "over25": 2.0,
+     "under25": 1.8
+    },
+    "fair_prob": {
+     "home": 0.3651,
+     "draw": 0.284,
+     "away": 0.3509,
+     "over25": 0.4715
+    }
+   },
+   "value": {
+    "home": 0.0816,
+    "draw": -0.0127,
+    "away": -0.0689,
+    "over25": 0.0056
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Getafe",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 52.2,
+       "shots": 5.0,
+       "shots_on_target": 2.0,
+       "corners": 2.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Alaves",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 3,
+       "result": "D",
+       "possession": 43.1,
+       "shots": 15.0,
+       "shots_on_target": 5.0,
+       "corners": 2.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Vallecano",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 55.2,
+       "shots": 14.0,
+       "shots_on_target": 4.0,
+       "corners": 6.0,
+       "shots_against": 24.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-27",
+       "opponent": "Santander",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 56.2,
+       "shots": 23.0,
+       "shots_on_target": 3.0,
+       "corners": 9.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-23",
+       "opponent": "Elche",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 50.7,
+       "shots": 18.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 4.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 51.5,
+      "shots": 15.0,
+      "shots_on_target": 3.2,
+      "corners": 4.8,
+      "shots_against": 13.6,
+      "shots_on_target_against": 4.6,
+      "goals_for": 1.2,
+      "goals_against": 2.0
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Espanol",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 50.8,
+       "shots": 14.0,
+       "shots_on_target": 4.0,
+       "corners": 7.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Ath Madrid",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 2,
+       "result": "D",
+       "possession": 36.7,
+       "shots": 4.0,
+       "shots_on_target": 3.0,
+       "corners": 2.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Getafe",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 40.5,
+       "shots": 5.0,
+       "shots_on_target": 3.0,
+       "corners": 1.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Osasuna",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 54.6,
+       "shots": 13.0,
+       "shots_on_target": 3.0,
+       "corners": 6.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Vallecano",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 36.1,
+       "shots": 11.0,
+       "shots_on_target": 2.0,
+       "corners": 5.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 43.7,
+      "shots": 9.4,
+      "shots_on_target": 3.0,
+      "corners": 4.2,
+      "shots_against": 15.6,
+      "shots_on_target_against": 4.4,
+      "goals_for": 1.4,
+      "goals_against": 1.0
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-02",
+   "time": "17:30",
+   "home": "Sociedad",
+   "away": "Osasuna",
+   "model": {
+    "home": 0.5649,
+    "draw": 0.2345,
+    "away": 0.2006,
+    "over15": 0.7885,
+    "over25": 0.5516,
+    "over35": 0.3281,
+    "xg_home": 1.8637,
+    "xg_away": 1.026,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.6,
+     "draw": 4.33,
+     "away": 5.0,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.6074,
+     "draw": 0.2113,
+     "away": 0.1814,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": -0.0425,
+    "draw": 0.0232,
+    "away": 0.0192,
+    "over25": -0.042
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Barcelona",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 38.7,
+       "shots": 11.0,
+       "shots_on_target": 4.0,
+       "corners": 4.0,
+       "shots_against": 20.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Getafe",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 71.5,
+       "shots": 13.0,
+       "shots_on_target": 5.0,
+       "corners": 10.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Villarreal",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 48.9,
+       "shots": 12.0,
+       "shots_on_target": 2.0,
+       "corners": 6.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-02",
+       "opponent": "Real Madrid",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 43.7,
+       "shots": 8.0,
+       "shots_on_target": 3.0,
+       "corners": 4.0,
+       "shots_against": 16.0,
+       "shots_on_target_against": 9.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Sevilla",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 69.3,
+       "shots": 20.0,
+       "shots_on_target": 9.0,
+       "corners": 2.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 7.0
+      }
+     ],
+     "avg": {
+      "possession": 54.4,
+      "shots": 12.8,
+      "shots_on_target": 4.6,
+      "corners": 5.2,
+      "shots_against": 15.2,
+      "shots_on_target_against": 6.6,
+      "goals_for": 1.0,
+      "goals_against": 2.8
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Villarreal",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 35.3,
+       "shots": 15.0,
+       "shots_on_target": 6.0,
+       "corners": 3.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Real Madrid",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 5,
+       "result": "L",
+       "possession": 36.3,
+       "shots": 7.0,
+       "shots_on_target": 0.0,
+       "corners": 0.0,
+       "shots_against": 29.0,
+       "shots_on_target_against": 10.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Elche",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 28.6,
+       "shots": 11.0,
+       "shots_on_target": 4.0,
+       "corners": 1.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Valencia",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 45.4,
+       "shots": 13.0,
+       "shots_on_target": 5.0,
+       "corners": 5.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Malaga",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 47.2,
+       "shots": 11.0,
+       "shots_on_target": 2.0,
+       "corners": 4.0,
+       "shots_against": 5.0,
+       "shots_on_target_against": 0.0
+      }
+     ],
+     "avg": {
+      "possession": 38.6,
+      "shots": 11.4,
+      "shots_on_target": 3.4,
+      "corners": 2.6,
+      "shots_against": 15.4,
+      "shots_on_target_against": 4.6,
+      "goals_for": 1.0,
+      "goals_against": 1.8
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "home": "Espanol",
+   "away": "Barcelona",
+   "model": {
+    "home": 0.0789,
+    "draw": 0.1461,
+    "away": 0.775,
+    "over15": 0.8592,
+    "over25": 0.6655,
+    "over35": 0.4476,
+    "xg_home": 0.7599,
+    "xg_away": 2.6678,
+    "top_score": "0-2"
+   },
+   "bet365": {
+    "odds": {
+     "home": 12.0,
+     "draw": 9.0,
+     "away": 1.17,
+     "over25": 1.29,
+     "under25": 3.75
+    },
+    "fair_prob": {
+     "home": 0.0665,
+     "draw": 0.091,
+     "away": 0.8426,
+     "over25": 0.7598
+    }
+   },
+   "value": {
+    "home": 0.0125,
+    "draw": 0.0551,
+    "away": -0.0676,
+    "over25": -0.0942
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Valencia",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 49.2,
+       "shots": 13.0,
+       "shots_on_target": 6.0,
+       "corners": 7.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-14",
+       "opponent": "Celta",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 52.8,
+       "shots": 21.0,
+       "shots_on_target": 6.0,
+       "corners": 11.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-04",
+       "opponent": "Alaves",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 2,
+       "result": "D",
+       "possession": 56.0,
+       "shots": 15.0,
+       "shots_on_target": 4.0,
+       "corners": 7.0,
+       "shots_against": 19.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-30",
+       "opponent": "Getafe",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 0,
+       "result": "D",
+       "possession": 70.1,
+       "shots": 12.0,
+       "shots_on_target": 3.0,
+       "corners": 4.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-20",
+       "opponent": "Ath Bilbao",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 42.2,
+       "shots": 6.0,
+       "shots_on_target": 3.0,
+       "corners": 2.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 6.0
+      }
+     ],
+     "avg": {
+      "possession": 54.1,
+      "shots": 13.4,
+      "shots_on_target": 4.4,
+      "corners": 6.2,
+      "shots_against": 14.8,
+      "shots_on_target_against": 4.4,
+      "goals_for": 1.2,
+      "goals_against": 0.6
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Sociedad",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 61.3,
+       "shots": 20.0,
+       "shots_on_target": 7.0,
+       "corners": 6.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Malaga",
+       "venue": "A",
+       "goals_for": 6,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 80.2,
+       "shots": 21.0,
+       "shots_on_target": 12.0,
+       "corners": 5.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Celta",
+       "venue": "H",
+       "goals_for": 4,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 63.9,
+       "shots": 21.0,
+       "shots_on_target": 6.0,
+       "corners": 2.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-02",
+       "opponent": "Ath Madrid",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 56.9,
+       "shots": 13.0,
+       "shots_on_target": 7.0,
+       "corners": 5.0,
+       "shots_against": 10.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "La Coruna",
+       "venue": "A",
+       "goals_for": 5,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 74.0,
+       "shots": 23.0,
+       "shots_on_target": 12.0,
+       "corners": 8.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 67.3,
+      "shots": 19.6,
+      "shots_on_target": 8.8,
+      "corners": 5.2,
+      "shots_against": 8.6,
+      "shots_on_target_against": 4.2,
+      "goals_for": 4.0,
+      "goals_against": 0.6
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-03",
+   "time": "13:00",
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "model": {
+    "home": 0.5845,
+    "draw": 0.2194,
+    "away": 0.1961,
+    "over15": 0.8266,
+    "over25": 0.6096,
+    "over35": 0.3864,
+    "xg_home": 2.0414,
+    "xg_away": 1.1088,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.9,
+     "draw": 3.9,
+     "away": 3.75,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.5101,
+     "draw": 0.2399,
+     "away": 0.25,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": 0.0744,
+    "draw": -0.0205,
+    "away": -0.0539,
+    "over25": 0.016
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Osasuna",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 64.7,
+       "shots": 15.0,
+       "shots_on_target": 6.0,
+       "corners": 5.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Vallecano",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 65.9,
+       "shots": 23.0,
+       "shots_on_target": 7.0,
+       "corners": 9.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Sociedad",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 51.1,
+       "shots": 19.0,
+       "shots_on_target": 7.0,
+       "corners": 8.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Celta",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 41.0,
+       "shots": 5.0,
+       "shots_on_target": 2.0,
+       "corners": 2.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Barcelona",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 30.1,
+       "shots": 4.0,
+       "shots_on_target": 2.0,
+       "corners": 0.0,
+       "shots_against": 30.0,
+       "shots_on_target_against": 9.0
+      }
+     ],
+     "avg": {
+      "possession": 50.6,
+      "shots": 13.2,
+      "shots_on_target": 4.8,
+      "corners": 4.8,
+      "shots_against": 16.2,
+      "shots_on_target_against": 4.4,
+      "goals_for": 2.4,
+      "goals_against": 1.2
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Santander",
+       "venue": "H",
+       "goals_for": 4,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 39.9,
+       "shots": 23.0,
+       "shots_on_target": 10.0,
+       "corners": 6.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-11",
+       "opponent": "Elche",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 0,
+       "result": "D",
+       "possession": 38.9,
+       "shots": 9.0,
+       "shots_on_target": 3.0,
+       "corners": 1.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-07",
+       "opponent": "Malaga",
+       "venue": "H",
+       "goals_for": 6,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 50.9,
+       "shots": 17.0,
+       "shots_on_target": 9.0,
+       "corners": 5.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 1.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Sociedad",
+       "venue": "A",
+       "goals_for": 4,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 30.7,
+       "shots": 9.0,
+       "shots_on_target": 7.0,
+       "corners": 3.0,
+       "shots_against": 20.0,
+       "shots_on_target_against": 9.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Betis",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 50.0,
+       "shots": 25.0,
+       "shots_on_target": 6.0,
+       "corners": 7.0,
+       "shots_against": 6.0,
+       "shots_on_target_against": 3.0
+      }
+     ],
+     "avg": {
+      "possession": 42.1,
+      "shots": 16.6,
+      "shots_on_target": 7.0,
+      "corners": 4.4,
+      "shots_against": 12.0,
+      "shots_on_target_against": 3.6,
+      "goals_for": 3.0,
+      "goals_against": 0.8
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-03",
+   "time": "15:15",
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "model": {
+    "home": 0.8411,
+    "draw": 0.1226,
+    "away": 0.0363,
+    "over15": 0.7994,
+    "over25": 0.5711,
+    "over35": 0.3471,
+    "xg_home": 2.5799,
+    "xg_away": 0.3951,
+    "top_score": "2-0"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.09,
+     "draw": 11.0,
+     "away": 23.0,
+     "over25": 1.33,
+     "under25": 3.4
+    },
+    "fair_prob": {
+     "home": 0.9066,
+     "draw": 0.0653,
+     "away": 0.0282,
+     "over25": 0.7343
+    }
+   },
+   "value": {
+    "home": -0.0655,
+    "draw": 0.0574,
+    "away": 0.0081,
+    "over25": -0.1631
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "La Coruna",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 55.6,
+       "shots": 14.0,
+       "shots_on_target": 6.0,
+       "corners": 6.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Osasuna",
+       "venue": "H",
+       "goals_for": 5,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 63.7,
+       "shots": 29.0,
+       "shots_on_target": 10.0,
+       "corners": 10.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 0.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Ath Bilbao",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 40.7,
+       "shots": 9.0,
+       "shots_on_target": 3.0,
+       "corners": 4.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-02",
+       "opponent": "Sociedad",
+       "venue": "A",
+       "goals_for": 4,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 56.3,
+       "shots": 16.0,
+       "shots_on_target": 9.0,
+       "corners": 12.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Alaves",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 74.3,
+       "shots": 24.0,
+       "shots_on_target": 7.0,
+       "corners": 13.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 58.1,
+      "shots": 18.4,
+      "shots_on_target": 7.0,
+      "corners": 9.0,
+      "shots_against": 11.0,
+      "shots_on_target_against": 3.4,
+      "goals_for": 2.8,
+      "goals_against": 0.6
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Levante",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 47.8,
+       "shots": 16.0,
+       "shots_on_target": 2.0,
+       "corners": 4.0,
+       "shots_against": 5.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Sociedad",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 28.5,
+       "shots": 12.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Valencia",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 59.5,
+       "shots": 19.0,
+       "shots_on_target": 4.0,
+       "corners": 6.0,
+       "shots_against": 5.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-30",
+       "opponent": "Espanol",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 0,
+       "result": "D",
+       "possession": 29.9,
+       "shots": 11.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 12.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Ath Madrid",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 31.3,
+       "shots": 11.0,
+       "shots_on_target": 1.0,
+       "corners": 2.0,
+       "shots_against": 20.0,
+       "shots_on_target_against": 10.0
+      }
+     ],
+     "avg": {
+      "possession": 39.4,
+      "shots": 13.8,
+      "shots_on_target": 2.6,
+      "corners": 3.6,
+      "shots_against": 11.0,
+      "shots_on_target_against": 4.6,
+      "goals_for": 0.2,
+      "goals_against": 1.6
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-03",
+   "time": "17:30",
+   "home": "Malaga",
+   "away": "Elche",
+   "model": {
+    "home": 0.2629,
+    "draw": 0.2494,
+    "away": 0.4877,
+    "over15": 0.7896,
+    "over25": 0.5528,
+    "over35": 0.3292,
+    "xg_home": 1.1933,
+    "xg_away": 1.7014,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 2.55,
+     "draw": 3.4,
+     "away": 2.7,
+     "over25": 1.73,
+     "under25": 2.1
+    },
+    "fair_prob": {
+     "home": 0.3731,
+     "draw": 0.2756,
+     "away": 0.3513,
+     "over25": 0.5523
+    }
+   },
+   "value": {
+    "home": -0.1102,
+    "draw": -0.0262,
+    "away": 0.1364,
+    "over25": 0.0005
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Vallecano",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 51.5,
+       "shots": 17.0,
+       "shots_on_target": 4.0,
+       "corners": 7.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Barcelona",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 6,
+       "result": "L",
+       "possession": 19.8,
+       "shots": 7.0,
+       "shots_on_target": 2.0,
+       "corners": 2.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 12.0
+      },
+      {
+       "date": "2026-12-07",
+       "opponent": "Sevilla",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 6,
+       "result": "L",
+       "possession": 49.1,
+       "shots": 9.0,
+       "shots_on_target": 1.0,
+       "corners": 4.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 9.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Ath Bilbao",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 50.6,
+       "shots": 18.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 8.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Osasuna",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 52.8,
+       "shots": 5.0,
+       "shots_on_target": 0.0,
+       "corners": 1.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 44.8,
+      "shots": 11.2,
+      "shots_on_target": 2.4,
+      "corners": 4.6,
+      "shots_against": 16.2,
+      "shots_on_target_against": 7.8,
+      "goals_for": 1.2,
+      "goals_against": 4.0
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Alaves",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 58.4,
+       "shots": 7.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-12-11",
+       "opponent": "Sevilla",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 0,
+       "result": "D",
+       "possession": 61.1,
+       "shots": 14.0,
+       "shots_on_target": 2.0,
+       "corners": 6.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Osasuna",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 71.4,
+       "shots": 15.0,
+       "shots_on_target": 4.0,
+       "corners": 11.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Ath Madrid",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 52.2,
+       "shots": 10.0,
+       "shots_on_target": 5.0,
+       "corners": 5.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-23",
+       "opponent": "Levante",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 49.3,
+       "shots": 4.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 58.5,
+      "shots": 10.0,
+      "shots_on_target": 3.0,
+      "corners": 4.8,
+      "shots_against": 14.0,
+      "shots_on_target_against": 4.0,
+      "goals_for": 0.6,
+      "goals_against": 1.6
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-03",
+   "time": "17:30",
+   "home": "Santander",
+   "away": "Ath Bilbao",
+   "model": {
+    "home": 0.1957,
+    "draw": 0.2146,
+    "away": 0.5897,
+    "over15": 0.8392,
+    "over25": 0.6301,
+    "over35": 0.4082,
+    "xg_home": 1.144,
+    "xg_away": 2.1045,
+    "top_score": "1-2"
+   },
+   "bet365": {
+    "odds": {
+     "home": 4.5,
+     "draw": 4.1,
+     "away": 1.7,
+     "over25": 1.44,
+     "under25": 2.75
+    },
+    "fair_prob": {
+     "home": 0.2041,
+     "draw": 0.2251,
+     "away": 0.5708,
+     "over25": 0.6703
+    }
+   },
+   "value": {
+    "home": -0.0083,
+    "draw": -0.0106,
+    "away": 0.0189,
+    "over25": -0.0402
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-19",
+       "opponent": "Sevilla",
+       "venue": "A",
+       "goals_for": 0,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 60.1,
+       "shots": 11.0,
+       "shots_on_target": 3.0,
+       "corners": 2.0,
+       "shots_against": 23.0,
+       "shots_on_target_against": 10.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Betis",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 40.5,
+       "shots": 8.0,
+       "shots_on_target": 4.0,
+       "corners": 2.0,
+       "shots_against": 23.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "La Coruna",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 55.6,
+       "shots": 21.0,
+       "shots_on_target": 6.0,
+       "corners": 7.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-11-27",
+       "opponent": "Levante",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 43.8,
+       "shots": 15.0,
+       "shots_on_target": 8.0,
+       "corners": 5.0,
+       "shots_against": 23.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-22",
+       "opponent": "Sociedad",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 2,
+       "result": "W",
+       "possession": 37.2,
+       "shots": 12.0,
+       "shots_on_target": 8.0,
+       "corners": 7.0,
+       "shots_against": 31.0,
+       "shots_on_target_against": 7.0
+      }
+     ],
+     "avg": {
+      "possession": 47.4,
+      "shots": 13.4,
+      "shots_on_target": 5.8,
+      "corners": 4.6,
+      "shots_against": 22.6,
+      "shots_on_target_against": 6.2,
+      "goals_for": 1.6,
+      "goals_against": 2.0
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-21",
+       "opponent": "Betis",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 48.4,
+       "shots": 18.0,
+       "shots_on_target": 4.0,
+       "corners": 5.0,
+       "shots_against": 11.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "La Coruna",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 70.6,
+       "shots": 25.0,
+       "shots_on_target": 4.0,
+       "corners": 8.0,
+       "shots_against": 4.0,
+       "shots_on_target_against": 1.0
+      },
+      {
+       "date": "2026-12-09",
+       "opponent": "Vallecano",
+       "venue": "A",
+       "goals_for": 5,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 50.1,
+       "shots": 9.0,
+       "shots_on_target": 6.0,
+       "corners": 7.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Real Madrid",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 59.3,
+       "shots": 18.0,
+       "shots_on_target": 5.0,
+       "corners": 8.0,
+       "shots_against": 9.0,
+       "shots_on_target_against": 3.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Malaga",
+       "venue": "A",
+       "goals_for": 4,
+       "goals_against": 3,
+       "result": "W",
+       "possession": 49.4,
+       "shots": 15.0,
+       "shots_on_target": 8.0,
+       "corners": 5.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 5.0
+      }
+     ],
+     "avg": {
+      "possession": 55.6,
+      "shots": 17.0,
+      "shots_on_target": 5.4,
+      "corners": 6.6,
+      "shots_against": 11.4,
+      "shots_on_target_against": 3.8,
+      "goals_for": 2.6,
+      "goals_against": 1.2
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-03",
+   "time": "20:00",
+   "home": "Celta",
+   "away": "La Coruna",
+   "model": {
+    "home": 0.5461,
+    "draw": 0.2503,
+    "away": 0.2037,
+    "over15": 0.7464,
+    "over25": 0.4929,
+    "over35": 0.2739,
+    "xg_home": 1.6996,
+    "xg_away": 0.9456,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.91,
+     "draw": 3.4,
+     "away": 4.2,
+     "over25": 2.0,
+     "under25": 1.8
+    },
+    "fair_prob": {
+     "home": 0.5052,
+     "draw": 0.2749,
+     "away": 0.2199,
+     "over25": 0.4715
+    }
+   },
+   "value": {
+    "home": 0.0409,
+    "draw": -0.0246,
+    "away": -0.0163,
+    "over25": 0.0214
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Ath Madrid",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 41.4,
+       "shots": 13.0,
+       "shots_on_target": 3.0,
+       "corners": 6.0,
+       "shots_against": 17.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-14",
+       "opponent": "Espanol",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 47.2,
+       "shots": 13.0,
+       "shots_on_target": 4.0,
+       "corners": 7.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Barcelona",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 4,
+       "result": "L",
+       "possession": 36.1,
+       "shots": 8.0,
+       "shots_on_target": 5.0,
+       "corners": 3.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Villarreal",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 59.0,
+       "shots": 11.0,
+       "shots_on_target": 3.0,
+       "corners": 3.0,
+       "shots_against": 5.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Real Madrid",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 36.5,
+       "shots": 8.0,
+       "shots_on_target": 4.0,
+       "corners": 3.0,
+       "shots_against": 24.0,
+       "shots_on_target_against": 7.0
+      }
+     ],
+     "avg": {
+      "possession": 44.0,
+      "shots": 10.6,
+      "shots_on_target": 3.8,
+      "corners": 4.4,
+      "shots_against": 17.6,
+      "shots_on_target_against": 5.4,
+      "goals_for": 0.8,
+      "goals_against": 2.2
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Real Madrid",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 44.4,
+       "shots": 14.0,
+       "shots_on_target": 7.0,
+       "corners": 4.0,
+       "shots_against": 14.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-12-13",
+       "opponent": "Ath Bilbao",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 29.4,
+       "shots": 4.0,
+       "shots_on_target": 1.0,
+       "corners": 2.0,
+       "shots_against": 25.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-05",
+       "opponent": "Santander",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 44.4,
+       "shots": 13.0,
+       "shots_on_target": 5.0,
+       "corners": 11.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 6.0
+      },
+      {
+       "date": "2026-11-29",
+       "opponent": "Barcelona",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 5,
+       "result": "L",
+       "possession": 26.0,
+       "shots": 7.0,
+       "shots_on_target": 5.0,
+       "corners": 4.0,
+       "shots_against": 23.0,
+       "shots_on_target_against": 12.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Alaves",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 3,
+       "result": "L",
+       "possession": 51.6,
+       "shots": 7.0,
+       "shots_on_target": 2.0,
+       "corners": 2.0,
+       "shots_against": 21.0,
+       "shots_on_target_against": 8.0
+      }
+     ],
+     "avg": {
+      "possession": 39.2,
+      "shots": 9.0,
+      "shots_on_target": 4.0,
+      "corners": 4.6,
+      "shots_against": 20.8,
+      "shots_on_target_against": 7.2,
+      "goals_for": 1.0,
+      "goals_against": 2.6
+     }
+    }
+   },
+   "referee": null
+  },
+  {
+   "date": "2027-01-04",
+   "time": "20:00",
+   "home": "Betis",
+   "away": "Alaves",
+   "model": {
+    "home": 0.5369,
+    "draw": 0.242,
+    "away": 0.2211,
+    "over15": 0.7842,
+    "over25": 0.5452,
+    "over35": 0.3219,
+    "xg_home": 1.7898,
+    "xg_away": 1.0721,
+    "top_score": "1-1"
+   },
+   "bet365": {
+    "odds": {
+     "home": 1.7,
+     "draw": 3.9,
+     "away": 4.75,
+     "over25": 1.62,
+     "under25": 2.3
+    },
+    "fair_prob": {
+     "home": 0.5705,
+     "draw": 0.2371,
+     "away": 0.1924,
+     "over25": 0.5936
+    }
+   },
+   "value": {
+    "home": -0.0336,
+    "draw": 0.0049,
+    "away": 0.0287,
+    "over25": -0.0484
+   },
+   "flag": null,
+   "hit_prob": null,
+   "form": {
+    "home": {
+     "matches": [
+      {
+       "date": "2026-12-21",
+       "opponent": "Ath Bilbao",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 2,
+       "result": "L",
+       "possession": 51.6,
+       "shots": 11.0,
+       "shots_on_target": 4.0,
+       "corners": 3.0,
+       "shots_against": 18.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Santander",
+       "venue": "H",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 59.5,
+       "shots": 23.0,
+       "shots_on_target": 6.0,
+       "corners": 7.0,
+       "shots_against": 8.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-12-06",
+       "opponent": "Ath Madrid",
+       "venue": "A",
+       "goals_for": 6,
+       "goals_against": 5,
+       "result": "W",
+       "possession": 39.4,
+       "shots": 13.0,
+       "shots_on_target": 9.0,
+       "corners": 3.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Vallecano",
+       "venue": "H",
+       "goals_for": 0,
+       "goals_against": 1,
+       "result": "L",
+       "possession": 54.7,
+       "shots": 14.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 13.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "Sevilla",
+       "venue": "A",
+       "goals_for": 1,
+       "goals_against": 1,
+       "result": "D",
+       "possession": 50.0,
+       "shots": 6.0,
+       "shots_on_target": 3.0,
+       "corners": 2.0,
+       "shots_against": 25.0,
+       "shots_on_target_against": 6.0
+      }
+     ],
+     "avg": {
+      "possession": 51.0,
+      "shots": 13.4,
+      "shots_on_target": 5.4,
+      "corners": 4.8,
+      "shots_against": 15.8,
+      "shots_on_target_against": 5.0,
+      "goals_for": 1.8,
+      "goals_against": 2.0
+     }
+    },
+    "away": {
+     "matches": [
+      {
+       "date": "2026-12-20",
+       "opponent": "Elche",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 0,
+       "result": "W",
+       "possession": 41.6,
+       "shots": 18.0,
+       "shots_on_target": 7.0,
+       "corners": 6.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 2.0
+      },
+      {
+       "date": "2026-12-12",
+       "opponent": "Levante",
+       "venue": "A",
+       "goals_for": 3,
+       "goals_against": 3,
+       "result": "D",
+       "possession": 56.9,
+       "shots": 9.0,
+       "shots_on_target": 4.0,
+       "corners": 2.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 5.0
+      },
+      {
+       "date": "2026-12-04",
+       "opponent": "Espanol",
+       "venue": "H",
+       "goals_for": 2,
+       "goals_against": 2,
+       "result": "D",
+       "possession": 44.0,
+       "shots": 19.0,
+       "shots_on_target": 5.0,
+       "corners": 9.0,
+       "shots_against": 15.0,
+       "shots_on_target_against": 4.0
+      },
+      {
+       "date": "2026-11-28",
+       "opponent": "Real Madrid",
+       "venue": "A",
+       "goals_for": 2,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 25.7,
+       "shots": 8.0,
+       "shots_on_target": 2.0,
+       "corners": 1.0,
+       "shots_against": 24.0,
+       "shots_on_target_against": 7.0
+      },
+      {
+       "date": "2026-11-21",
+       "opponent": "La Coruna",
+       "venue": "H",
+       "goals_for": 3,
+       "goals_against": 1,
+       "result": "W",
+       "possession": 48.4,
+       "shots": 21.0,
+       "shots_on_target": 8.0,
+       "corners": 8.0,
+       "shots_against": 7.0,
+       "shots_on_target_against": 2.0
+      }
+     ],
+     "avg": {
+      "possession": 43.3,
+      "shots": 15.0,
+      "shots_on_target": 5.2,
+      "corners": 5.2,
+      "shots_against": 13.6,
+      "shots_on_target_against": 4.0,
+      "goals_for": 2.4,
+      "goals_against": 1.4
+     }
+    }
+   },
+   "referee": null
+  }
+ ],
  "recent": [
   {
    "date": "2026-12-21",
@@ -39,7 +2151,9 @@
     "home": 0.5106,
     "draw": 0.2529,
     "away": 0.2364,
+    "over15": 0.7676,
     "over25": 0.5208,
+    "over35": 0.299,
     "xg_home": 1.6846,
     "xg_away": 1.0747,
     "top_score": "1-1"
@@ -66,6 +2180,7 @@
     "over25": -0.0532
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 1,
@@ -81,7 +2196,9 @@
     "home": 0.2481,
     "draw": 0.2598,
     "away": 0.4921,
+    "over15": 0.7553,
     "over25": 0.5038,
+    "over35": 0.2836,
     "xg_home": 1.0774,
     "xg_away": 1.6121,
     "top_score": "1-1"
@@ -108,6 +2225,7 @@
     "over25": 0.0038
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 0,
     "away_goals": 2,
@@ -123,7 +2241,9 @@
     "home": 0.7383,
     "draw": 0.1696,
     "away": 0.0921,
+    "over15": 0.8233,
     "over25": 0.6053,
+    "over35": 0.3819,
     "xg_home": 2.3947,
     "xg_away": 0.7354,
     "top_score": "2-0"
@@ -150,6 +2270,7 @@
     "over25": 0.0313
    },
    "flag": "home",
+   "hit_prob": 0.6316,
    "result": {
     "home_goals": 3,
     "away_goals": 2,
@@ -165,7 +2286,9 @@
     "home": 0.0902,
     "draw": 0.1665,
     "away": 0.7433,
+    "over15": 0.8285,
     "over25": 0.6136,
+    "over35": 0.3906,
     "xg_home": 0.7388,
     "xg_away": 2.4304,
     "top_score": "0-2"
@@ -192,6 +2315,7 @@
     "over25": -0.1207
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 0,
     "away_goals": 3,
@@ -207,7 +2331,9 @@
     "home": 0.5034,
     "draw": 0.2621,
     "away": 0.2345,
+    "over15": 0.7401,
     "over25": 0.4836,
+    "over35": 0.2658,
     "xg_home": 1.5956,
     "xg_away": 1.0126,
     "top_score": "1-1"
@@ -234,6 +2360,7 @@
     "over25": -0.0164
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -249,7 +2376,9 @@
     "home": 0.3953,
     "draw": 0.3028,
     "away": 0.3019,
+    "over15": 0.6521,
     "over25": 0.3774,
+    "over35": 0.1807,
     "xg_home": 1.1931,
     "xg_away": 1.0073,
     "top_score": "1-1"
@@ -276,6 +2405,7 @@
     "over25": -0.0486
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 0,
@@ -291,7 +2421,9 @@
     "home": 0.8995,
     "draw": 0.0693,
     "away": 0.0312,
+    "over15": 0.9469,
     "over25": 0.8414,
+    "over35": 0.6804,
     "xg_home": 3.8922,
     "xg_away": 0.7502,
     "top_score": "3-0"
@@ -318,6 +2450,7 @@
     "over25": -0.0184
    },
    "flag": "home",
+   "hit_prob": 0.8699,
    "result": {
     "home_goals": 3,
     "away_goals": 0,
@@ -333,7 +2466,9 @@
     "home": 0.6822,
     "draw": 0.1778,
     "away": 0.14,
+    "over15": 0.8789,
     "over25": 0.6989,
+    "over35": 0.4868,
     "xg_home": 2.5239,
     "xg_away": 1.0856,
     "top_score": "2-1"
@@ -360,6 +2495,7 @@
     "over25": 0.0286
    },
    "flag": "home",
+   "hit_prob": 0.6327,
    "result": {
     "home_goals": 4,
     "away_goals": 0,
@@ -375,7 +2511,9 @@
     "home": 0.2631,
     "draw": 0.2555,
     "away": 0.4814,
+    "over15": 0.7757,
     "over25": 0.5321,
+    "over35": 0.3095,
     "xg_home": 1.16,
     "xg_away": 1.6463,
     "top_score": "1-1"
@@ -402,6 +2540,7 @@
     "over25": -0.0202
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 3,
@@ -417,7 +2556,9 @@
     "home": 0.4521,
     "draw": 0.2907,
     "away": 0.2573,
+    "over15": 0.6711,
     "over25": 0.399,
+    "over35": 0.1968,
     "xg_home": 1.3384,
     "xg_away": 0.9427,
     "top_score": "1-1"
@@ -444,11 +2585,17 @@
     "over25": -0.0488
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 0,
     "away_goals": 2,
     "outcome": "away"
    }
   }
- ]
+ ],
+ "next": {
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T13:00:00Z",
+  "break": true
+ }
 }

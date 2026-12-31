@@ -1,7 +1,7 @@
 {
  "league": "D1",
  "name": "Bundesliga",
- "generated_at": "2026-12-31T13:15:21Z",
+ "generated_at": "2026-12-31T21:01:45Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -15,6 +15,7 @@
   "value_threshold": 0.03,
   "market_favorite_only": true,
   "min_prob": 0.65,
+  "hit_weight": 0.1,
   "margin_method": "power"
  },
  "injuries_source": null,
@@ -36,7 +37,9 @@
     "home": 0.371,
     "draw": 0.2717,
     "away": 0.3573,
+    "over15": 0.7705,
     "over25": 0.5211,
+    "over35": 0.2993,
     "xg_home": 1.3952,
     "xg_away": 1.3652,
     "top_score": "1-1"
@@ -63,6 +66,7 @@
     "over25": -0.0726
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 1,
@@ -78,7 +82,9 @@
     "home": 0.4131,
     "draw": 0.2469,
     "away": 0.34,
+    "over15": 0.8387,
     "over25": 0.6245,
+    "over35": 0.4022,
     "xg_home": 1.6965,
     "xg_away": 1.5247,
     "top_score": "1-1"
@@ -105,6 +111,7 @@
     "over25": -0.0057
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 1,
@@ -120,7 +127,9 @@
     "home": 0.2816,
     "draw": 0.2536,
     "away": 0.4648,
+    "over15": 0.8056,
     "over25": 0.5723,
+    "over35": 0.3483,
     "xg_home": 1.281,
     "xg_away": 1.6992,
     "top_score": "1-1"
@@ -147,6 +156,7 @@
     "over25": -0.098
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 5,
@@ -162,7 +172,9 @@
     "home": 0.4325,
     "draw": 0.2452,
     "away": 0.3223,
+    "over15": 0.8401,
     "over25": 0.6267,
+    "over35": 0.4046,
     "xg_home": 1.746,
     "xg_away": 1.4861,
     "top_score": "1-1"
@@ -189,6 +201,7 @@
     "over25": -0.1075
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -204,7 +217,9 @@
     "home": 0.5656,
     "draw": 0.2157,
     "away": 0.2187,
+    "over15": 0.8692,
     "over25": 0.6774,
+    "over35": 0.4614,
     "xg_home": 2.179,
     "xg_away": 1.3118,
     "top_score": "2-1"
@@ -231,6 +246,7 @@
     "over25": 0.0472
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 1,
     "away_goals": 1,
@@ -246,7 +262,9 @@
     "home": 0.5576,
     "draw": 0.2314,
     "away": 0.211,
+    "over15": 0.8242,
     "over25": 0.6019,
+    "over35": 0.3783,
     "xg_home": 1.9681,
     "xg_away": 1.146,
     "top_score": "1-1"
@@ -273,6 +291,7 @@
     "over25": -0.1147
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 3,
     "away_goals": 2,
@@ -288,7 +307,9 @@
     "home": 0.4828,
     "draw": 0.2476,
     "away": 0.2696,
+    "over15": 0.8167,
     "over25": 0.5896,
+    "over35": 0.3657,
     "xg_home": 1.7754,
     "xg_away": 1.2821,
     "top_score": "1-1"
@@ -315,6 +336,7 @@
     "over25": -0.0219
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 2,
     "away_goals": 2,
@@ -330,7 +352,9 @@
     "home": 0.6504,
     "draw": 0.1876,
     "away": 0.162,
+    "over15": 0.8896,
     "over25": 0.7157,
+    "over35": 0.5073,
     "xg_home": 2.5,
     "xg_away": 1.207,
     "top_score": "2-1"
@@ -357,6 +381,7 @@
     "over25": -0.0867
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 4,
     "away_goals": 1,
@@ -372,7 +397,9 @@
     "home": 0.8471,
     "draw": 0.1023,
     "away": 0.0506,
+    "over15": 0.9219,
     "over25": 0.7833,
+    "over35": 0.5955,
     "xg_home": 3.3515,
     "xg_away": 0.8016,
     "top_score": "3-0"
@@ -399,6 +426,7 @@
     "over25": 0.001
    },
    "flag": "home",
+   "hit_prob": 0.7481,
    "result": {
     "home_goals": 2,
     "away_goals": 0,
@@ -414,7 +442,9 @@
     "home": 0.2476,
     "draw": 0.23,
     "away": 0.5224,
+    "over15": 0.851,
     "over25": 0.6456,
+    "over35": 0.4253,
     "xg_home": 1.3301,
     "xg_away": 1.9952,
     "top_score": "1-1"
@@ -441,11 +471,17 @@
     "over25": -0.0709
    },
    "flag": null,
+   "hit_prob": null,
    "result": {
     "home_goals": 0,
     "away_goals": 3,
     "outcome": "away"
    }
   }
- ]
+ ],
+ "next": {
+  "date": "2027-01-08",
+  "kickoff": "2027-01-08T19:30:00Z",
+  "break": true
+ }
 }

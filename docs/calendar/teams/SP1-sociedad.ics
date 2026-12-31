@@ -9,16 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:SP1-2026-12-19-barcelona-sociedad@predictor-deportivo
-DTSTAMP:20261231T131521Z
+DTSTAMP:20261231T210145Z
 DTSTART:20261219T200000Z
 DTEND:20261219T215000Z
 SUMMARY:Barcelona – Sociedad (LaLiga)
 DESCRIPTION:Resultado: Barcelona 3-0 Sociedad\nModelo: 1 90 % · X 7 % · 2
   3 %\nBet365 sin margen: 1 87 % · X 7 % · 2 6 %\nMarcador más probable:
   3-0 · Más de 2\,5 goles: 84 %\nMarcado como «valor» (probable según 
- el modelo y con mejor cuota de la que le corresponde).\nProyecto estadíst
- ico\, no es asesoramiento de apuestas.\nhttps://franciscovasquez.github.io
- /predictor-deportivo/#SP1
+ el modelo y con mejor cuota de la que le corresponde). Probabilidad de ace
+ rtar\, corregida con el backtest: 87 %.\nProyecto estadístico\, no es ase
+ soramiento de apuestas.\nhttps://franciscovasquez.github.io/predictor-depo
+ rtivo/#SP1
+URL:https://franciscovasquez.github.io/predictor-deportivo/#SP1
+END:VEVENT
+BEGIN:VEVENT
+UID:SP1-2027-01-02-sociedad-osasuna@predictor-deportivo
+DTSTAMP:20261231T210145Z
+DTSTART:20270102T173000Z
+DTEND:20270102T192000Z
+SUMMARY:Sociedad – Osasuna (LaLiga)
+DESCRIPTION:Modelo: 1 56 % · X 23 % · 2 20 %\nBet365 sin margen: 1 61 % 
+ · X 21 % · 2 18 %\nMarcador más probable: 1-1 · Más de 2\,5 goles: 55
+  %\nProyecto estadístico\, no es asesoramiento de apuestas.\nhttps://fran
+ ciscovasquez.github.io/predictor-deportivo/#SP1
 URL:https://franciscovasquez.github.io/predictor-deportivo/#SP1
 END:VEVENT
 END:VCALENDAR

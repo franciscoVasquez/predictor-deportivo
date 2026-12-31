@@ -2,7 +2,7 @@
  "league": "NFL",
  "name": "NFL",
  "kind": "nba",
- "generated_at": "2026-12-31T13:15:21Z",
+ "generated_at": "2026-12-31T21:01:45Z",
  "season": "2026",
  "teams": {
   "Arizona Cardinals": {
@@ -177,7 +177,7 @@
      "status": "Questionable",
      "injury": "Back",
      "return_date": "2027-01-03",
-     "comment": "Wingard (back/elbow) was a limited participant in Wednesday's practice, Darren Urban of the Cardinals' official site reports.",
+     "comment": "Wingard (back/elbow) was estimated to be a limited participant in Wednesday's walkthrough, Darren Urban of the Cardinals' official site reports.",
      "share": 0.88
     },
     {
@@ -773,7 +773,7 @@
      "status": "Questionable",
      "injury": "Knee",
      "return_date": "2027-01-03",
-     "comment": "Moore (knee) will be deemed a non-participant in Wednesday's walk-through, per Bills head coach Joe Brady, Sal Capaccio of WGR Sports Radio 550 Buffalo reports.",
+     "comment": "Moore (knee) was not spotted at the open part of Thursday's practice, Joe Buscaglia of The Athletic reports.",
      "share": 0.6208
     },
     {
@@ -782,7 +782,7 @@
      "status": "Questionable",
      "injury": "Hip",
      "return_date": "2027-01-03",
-     "comment": "Kincaid (hip) was listed as a limited participant in Wednesday's walk-through, David Furones of the South Florida Sun Sentinel reports.",
+     "comment": "Kincaid (hip) was among the Bills not practicing Thursday, per Matt Parrino of The Syracuse Post-Standard.",
      "share": 0.5979
     }
    ]
@@ -1131,13 +1131,13 @@
      "share": 0.9967
     },
     {
-     "player": "Jaylon Johnson",
-     "position": "CB",
+     "player": "Garrett Bradbury",
+     "position": "C",
      "status": "Questionable",
-     "injury": "Illness",
+     "injury": "Elbow",
      "return_date": "2027-01-03",
      "comment": "questionable",
-     "share": 0.98
+     "share": 0.9921
     },
     {
      "player": "Jonah Jackson",
@@ -1313,7 +1313,7 @@
      "status": "Out",
      "injury": "Knee",
      "return_date": "2027-01-10",
-     "comment": "Risner was hospitalized Tuesday to treat an infection in his knee, Charlie Clifford of WLWT News 5 Cincinnati reports.",
+     "comment": "Risner was hospitalized Tuesday and underwent a procedure to treat an infection in his left knee, Charlie Clifford of WLWT News 5 Cincinnati reports.",
      "share": 0.9392
     }
    ]
@@ -1494,15 +1494,6 @@
      "share": 1.0
     },
     {
-     "player": "Quincy Williams",
-     "position": "LB",
-     "status": "Questionable",
-     "injury": "Knee",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9307
-    },
-    {
      "player": "Grant Delpit",
      "position": "S",
      "status": "Questionable",
@@ -1519,6 +1510,15 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.9087
+    },
+    {
+     "player": "Ronnie Hickman",
+     "position": "S",
+     "status": "Questionable",
+     "injury": "Back",
+     "return_date": "2027-01-03",
+     "comment": "questionable",
+     "share": 0.9029
     }
    ]
   },
@@ -2211,21 +2211,12 @@
    ],
    "injuries": [
     {
-     "player": "Karl Brooks",
-     "position": "DT",
-     "status": "Injured Reserve",
-     "injury": "Knee",
-     "return_date": "2027-01-16",
-     "comment": "The Packers placed Brooks (knee) on injured reserve Saturday.",
-     "share": 0.5738
-    },
-    {
      "player": "Aaron Banks",
      "position": "G",
      "status": "Injured Reserve",
-     "injury": "Undisclosed",
+     "injury": "Knee",
      "return_date": "2027-01-31",
-     "comment": "The Packers placed Banks (undisclosed) on injured reserve Wednesday.",
+     "comment": "Head coach Matt LaFleur said Thursday that Banks' placement on injured reserve Wednesday was due to a knee injury, Matt Schneidman of The Athletic reports.",
      "share": 0.5383
     },
     {
@@ -2422,6 +2413,15 @@
      "return_date": "2027-01-04",
      "comment": "questionable",
      "share": 0.9027
+    },
+    {
+     "player": "Woody Marks",
+     "position": "RB",
+     "status": "Questionable",
+     "injury": "Ankle",
+     "return_date": "2027-01-04",
+     "comment": "Marks (ankle) wasn't seen during the open portion of Thursday's practice, Aaron Wilson of KPRC 2 Houston reports.",
+     "share": 0.57
     }
    ]
   },
@@ -2590,15 +2590,6 @@
      "return_date": "2027-02-15",
      "comment": "The Colts placed Allen (hamstring) on injured reserve Tuesday.",
      "share": 0.6427
-    },
-    {
-     "player": "Grover Stewart",
-     "position": "DT",
-     "status": "Injured Reserve",
-     "injury": "Calf",
-     "return_date": "2027-02-15",
-     "comment": "The Colts placed Stewart (calf) on injured reserve Tuesday.",
-     "share": 0.5943
     },
     {
      "player": "Tanor Bortolini",
@@ -2975,11 +2966,20 @@
     {
      "player": "Xavier Worthy",
      "position": "WR",
-     "status": "Questionable",
+     "status": "Out",
      "injury": "Shoulder",
-     "return_date": "2027-01-02",
-     "comment": "Worthy (shoulder) wasn't participating in Wednesday's practice, Pete Sweeney of The Kansas City Star reports.",
+     "return_date": "2027-01-10",
+     "comment": "Worthy (shoulder) won't play Saturday against the Chargers.",
      "share": 0.7447
+    },
+    {
+     "player": "Felix Anudike-Uzomah",
+     "position": "DE",
+     "status": "Out",
+     "injury": "Elbow",
+     "return_date": "2027-01-10",
+     "comment": "out",
+     "share": 0.5086
     },
     {
      "player": "L'Jarius Sneed",
@@ -2989,15 +2989,6 @@
      "return_date": "2027-01-02",
      "comment": "questionable",
      "share": 0.5188
-    },
-    {
-     "player": "Felix Anudike-Uzomah",
-     "position": "DE",
-     "status": "Questionable",
-     "injury": "Elbow",
-     "return_date": "2027-01-02",
-     "comment": "questionable",
-     "share": 0.5086
     }
    ]
   },
@@ -3359,7 +3350,7 @@
      "status": "Questionable",
      "injury": "Back",
      "return_date": "2027-01-02",
-     "comment": "Harris (back) was listed as a limited participant in Wednesday's practice.",
+     "comment": "Harris (back) is listed as questionable for Saturday's game against the Chiefs.",
      "share": 0.7073
     }
    ]
@@ -3702,9 +3693,9 @@
      "player": "Jacob Rodriguez",
      "position": "LB",
      "status": "Questionable",
-     "injury": "Quadriceps",
+     "injury": "Hand",
      "return_date": "2027-01-03",
-     "comment": "Dolphins head coach Jeff Hafley said that Rodriguez (quadriceps) is \"feeling good\" and will be a limited participant in Wednesday's practice, C. Isaiah Smalls II of the Miami Herald reports.",
+     "comment": "Dolphins head coach Jeff Hafley said that Rodriguez (hand/quadriceps) is \"feeling good\" and will be a limited participant in Wednesday's practice, C. Isaiah Smalls II of the Miami Herald reports.",
      "share": 0.956
     },
     {
@@ -4083,9 +4074,9 @@
      "player": "Christian Elliss",
      "position": "LB",
      "status": "Questionable",
-     "injury": "Head",
+     "injury": "Concussion",
      "return_date": "2027-01-03",
-     "comment": "Elliss (head) will not practice Wednesday, Andrew Callahan of the Boston Herald reports.",
+     "comment": "Elliss (concussion) will not practice Wednesday, Andrew Callahan of the Boston Herald reports.",
      "share": 0.928
     },
     {
@@ -4103,7 +4094,7 @@
      "status": "Questionable",
      "injury": "Chest",
      "return_date": "2027-01-03",
-     "comment": "DeVito (chest/ribs) was listed as a limited participant in Wednesday's practice.",
+     "comment": "DeVito (chest) was listed as a limited participant in Wednesday's practice.",
      "share": 0.7438
     },
     {
@@ -4112,7 +4103,7 @@
      "status": "Questionable",
      "injury": "Knee",
      "return_date": "2027-01-03",
-     "comment": "Stevenson (knee) was officially listed as a limited participant in Wednesday's practice.",
+     "comment": "Stevenson (knee) was absent from Thursday's practice, Doug Kyed of the Boston Herald reports.",
      "share": 0.6647
     }
    ]
@@ -4653,7 +4644,7 @@
      "status": "Questionable",
      "injury": "Knee - MCL",
      "return_date": "2027-01-03",
-     "comment": "Smith (knee) will be listed as limited in Wednesday's walkthrough, according to Jets coach Aaron Glenn.",
+     "comment": "Smith (knee) was spotted participating in individual drills during Thursday's practice, Zack Rosenblatt of The Athletic reports.",
      "share": 0.9027
     },
     {
@@ -4825,6 +4816,15 @@
      "share": 0.6573
     },
     {
+     "player": "Marcus Epps",
+     "position": "S",
+     "status": "Injured Reserve",
+     "injury": "Shoulder",
+     "return_date": "2027-02-15",
+     "comment": "The Eagles placed Epps (shoulder) on injured reserve Thursday.",
+     "share": 0.61
+    },
+    {
      "player": "Jordan Mailata",
      "position": "OT",
      "status": "Questionable",
@@ -4859,15 +4859,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.944
-    },
-    {
-     "player": "Riq Woolen",
-     "position": "CB",
-     "status": "Questionable",
-     "injury": "Quadriceps",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9436
     }
    ]
   },
@@ -5629,8 +5620,8 @@
      "position": "RB",
      "status": "Out",
      "injury": "Personal",
-     "return_date": "2027-02-15",
-     "comment": "Irving (ankle/personal) was absent from Wednesday's walkthrough, Brianna Dix of the Buccaneers' official site reports.",
+     "return_date": "2027-01-10",
+     "comment": "Irving (personal/ankle) was absent from Thursday's practice, Greg Auman of Fox Sports reports.",
      "share": 0.6623
     },
     {
@@ -5639,7 +5630,7 @@
      "status": "Questionable",
      "injury": "Concussion",
      "return_date": "2027-01-03",
-     "comment": "Parrish (concussion) was estimated as a non-participant in Wednesday's practice walkthrough.",
+     "comment": "Parrish (concussion) was estimated as a nonparticipant in Wednesday's practice walkthrough.",
      "share": 0.8357
     }
    ]
@@ -5825,7 +5816,7 @@
      "status": "Questionable",
      "injury": "Ankle",
      "return_date": "2027-01-03",
-     "comment": "Tate (ankle) won't practice Wednesday, Jim Wyatt of the Titans&#39; official site reports.",
+     "comment": "Tate (ankle) plans to work on the side during Thursday's practice, Terry McCormick of TitanInsider.com reports.",
      "share": 0.7808
     }
    ]
@@ -5980,6 +5971,24 @@
    ],
    "injuries": [
     {
+     "player": "Treylon Burks",
+     "position": "WR",
+     "status": "Out",
+     "injury": "Quadriceps",
+     "return_date": "2027-01-10",
+     "comment": "Commanders head coach Dan Quinn said that Burks (quadriceps) has been ruled out for Saturday's game at Jacksonville, Nicki Jhabvala of The Athletic reports.",
+     "share": 0.625
+    },
+    {
+     "player": "Quan Martin",
+     "position": "S",
+     "status": "Out",
+     "injury": "Groin",
+     "return_date": "2027-01-10",
+     "comment": "Martin (groin) has been ruled out for Saturday's game against Jacksonville, Nicki Jhabvala of The Athletic reports.",
+     "share": 0.5786
+    },
+    {
      "player": "Brandon Coleman",
      "position": "G",
      "status": "Questionable",
@@ -6007,31 +6016,13 @@
      "share": 0.94
     },
     {
-     "player": "Treylon Burks",
-     "position": "WR",
-     "status": "Questionable",
-     "injury": "Quadriceps",
-     "return_date": "2027-01-02",
-     "comment": "Burks (quadriceps) isn't participating in Wednesday's practice, Martenzie Johnson of WashingtonSun.com reports.",
-     "share": 0.625
-    },
-    {
      "player": "Stefon Diggs",
      "position": "WR",
      "status": "Questionable",
      "injury": "Illness",
      "return_date": "2027-01-02",
-     "comment": "Diggs (illness) wasn't on the field for the open portion of Wednesday's practice, Ben Standig of The Team 980 Washington D.C. reports.",
+     "comment": "Diggs (illness) was on the field for the start of practice Thursday, Martenzie Johnson of WashingtonSun.com reports.",
      "share": 0.6214
-    },
-    {
-     "player": "Charles Omenihu",
-     "position": "DE",
-     "status": "Questionable",
-     "injury": "Calf",
-     "return_date": "2027-01-02",
-     "comment": "questionable",
-     "share": 0.579
     }
    ]
   }

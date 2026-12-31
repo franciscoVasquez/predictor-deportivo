@@ -9,16 +9,29 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:SP1-2026-12-20-vallecano-malaga@predictor-deportivo
-DTSTAMP:20261231T131521Z
+DTSTAMP:20261231T210145Z
 DTSTART:20261220T130000Z
 DTEND:20261220T145000Z
 SUMMARY:Vallecano – Malaga (LaLiga)
 DESCRIPTION:Resultado: Vallecano 3-2 Malaga\nModelo: 1 74 % · X 17 % · 2 
  9 %\nBet365 sin margen: 1 62 % · X 22 % · 2 16 %\nMarcador más probable
  : 2-0 · Más de 2\,5 goles: 61 %\nMarcado como «valor» (probable según
-  el modelo y con mejor cuota de la que le corresponde).\nProyecto estadís
- tico\, no es asesoramiento de apuestas.\nhttps://franciscovasquez.github.i
- o/predictor-deportivo/#SP1
+  el modelo y con mejor cuota de la que le corresponde). Probabilidad de ac
+ ertar\, corregida con el backtest: 63 %.\nProyecto estadístico\, no es as
+ esoramiento de apuestas.\nhttps://franciscovasquez.github.io/predictor-dep
+ ortivo/#SP1
+URL:https://franciscovasquez.github.io/predictor-deportivo/#SP1
+END:VEVENT
+BEGIN:VEVENT
+UID:SP1-2027-01-03-malaga-elche@predictor-deportivo
+DTSTAMP:20261231T210145Z
+DTSTART:20270103T173000Z
+DTEND:20270103T192000Z
+SUMMARY:Malaga – Elche (LaLiga)
+DESCRIPTION:Modelo: 1 26 % · X 25 % · 2 49 %\nBet365 sin margen: 1 37 % 
+ · X 28 % · 2 35 %\nMarcador más probable: 1-1 · Más de 2\,5 goles: 55
+  %\nProyecto estadístico\, no es asesoramiento de apuestas.\nhttps://fran
+ ciscovasquez.github.io/predictor-deportivo/#SP1
 URL:https://franciscovasquez.github.io/predictor-deportivo/#SP1
 END:VEVENT
 END:VCALENDAR
