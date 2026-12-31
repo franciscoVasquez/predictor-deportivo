@@ -91,6 +91,9 @@ def _describe(spec: Any) -> str:
     return _type_name(spec)
 
 
+# Siguiente día con partidos (predictor.next_match); la web lo enseña si aún no hay partidos publicados.
+_NEXT = Opt({"date": str, "kickoff": Opt(str), "break": bool})
+
 # ------------------------------------------------------------------ fútbol
 
 _TRIPLE = {"home": NUM, "draw": NUM, "away": NUM}
@@ -115,7 +118,7 @@ FOOTBALL = {
     "league": str, "name": str, "generated_at": str, "model": str, "model_params": dict,
     "injuries_source": Opt(str), "injuries_ok": bool, "form_source": Opt(str), "form_ok": bool,
     "referees_ok?": bool, "referees_corners?": bool, "referees_source?": Opt({"name": str, "url": str}),
-    "matches": [_FOOTBALL_MATCH], "recent": [_FOOTBALL_MATCH],
+    "next?": _NEXT, "matches": [_FOOTBALL_MATCH], "recent": [_FOOTBALL_MATCH],
 }
 
 # ------------------------------------------------------------------ NBA
@@ -134,7 +137,7 @@ _NBA_MATCH = {
 NBA = {
     "league": str, "name": str, "generated_at": str, "model": str, "model_params": dict,
     "reference": str, "odds_since": Opt(str), "injuries_source": Opt(str),
-    "matches": [_NBA_MATCH], "recent": [_NBA_MATCH],
+    "next?": _NEXT, "matches": [_NBA_MATCH], "recent": [_NBA_MATCH],
 }
 
 # ------------------------------------------------------------------ NFL
@@ -154,7 +157,7 @@ _NFL_MATCH = {
     "result?": {"home_score": int, "away_score": int, "outcome": str},
 }
 NFL = {"league": str, "name": str, "generated_at": str, "model": str, "model_params": dict, "source": str,
-       "season_active?": bool, "injuries_source?": Opt(str), "matches": [_NFL_MATCH], "recent": [_NFL_MATCH]}
+       "season_active?": bool, "injuries_source?": Opt(str), "next?": _NEXT, "matches": [_NFL_MATCH], "recent": [_NFL_MATCH]}
 
 # ------------------------------------------------------------------ resto
 

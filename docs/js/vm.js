@@ -1,7 +1,8 @@
-import { t } from "../i18n.js?v=21";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=21";
-import { kickoff } from "./today.js?v=21";
-import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=21";
+import { t } from "../i18n.js?v=22";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=22";
+import { emptyLeague } from "./next.js?v=22";
+import { kickoff } from "./today.js?v=22";
+import { LINE25, PCT, dec, esc, formatDate, formatTipoff, joinAnd, num, pct, seasonLabel, signed, state } from "./util.js?v=22";
 
 // ------------------------------------------------------------------ matriz de valor
 
@@ -20,8 +21,8 @@ export function matchCell(m) {
     <span class="t">${esc(m.home)}</span><span class="t">${esc(m.away)}</span></td>`;
 }
 
-export function goalsTable(rows) {
-  if (!rows.length) return `<p class="empty">${t("vm.noMatches")}</p>`;
+export function goalsTable(rows, code) {
+  if (!rows.length) return emptyLeague(code, "vm.noMatches");
   const body = rows.map((m) => {
     const side = m.pick;
     const pr = m.projection || {};
@@ -61,7 +62,7 @@ export function nbaSpread(m) {
 }
 
 export function nbaVmTable(rows, bookmaker) {
-  if (!rows.length) return `<p class="empty">${t("nba.noMatches")}</p>`;
+  if (!rows.length) return emptyLeague("NBA", "nba.noMatches");
   const body = rows.map((m) => {
     const side = m.pick;
     if (!side) {
@@ -90,7 +91,7 @@ export function nbaVmTable(rows, bookmaker) {
 }
 
 export function nbaTotalsTable(rows, bookmaker) {
-  if (!rows.length) return `<p class="empty">${t("nba.noMatches")}</p>`;
+  if (!rows.length) return emptyLeague("NBA", "nba.noMatches");
   const proj = (m) => {
     const pr = m.projection || {};
     return pr.total == null ? "–"
@@ -169,7 +170,7 @@ export const lineFor = (m, side) => {
 };
 
 export function nbaSpreadsTable(rows, bookmaker) {
-  if (!rows.length) return `<p class="empty">${t("nba.noMatches")}</p>`;
+  if (!rows.length) return emptyLeague("NBA", "nba.noMatches");
   const proj = (m) => (m.projection?.spread == null ? "–" : nbaSpread(m));
   const body = rows.map((m) => {
     const side = m.pick;
@@ -337,7 +338,7 @@ export function renderVM() {
       const corners = f(code, e.corners);
       return `
     <h2>${t("vm.goalsTitle", esc(e.name), LINE25())}</h2>
-    ${goalsTable(f(code, e.goals))}
+    ${goalsTable(f(code, e.goals), code)}
     ${corners.length ? `<h3 class="sub-h">${t("vm.cornersSub", esc(e.name))}</h3>${cornersTable(corners)}` : ""}`;
     }).join("");
     return sections + nbaSection;
