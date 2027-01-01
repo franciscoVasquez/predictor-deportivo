@@ -1,7 +1,7 @@
-import { t, LOCALE } from "../i18n.js?v=27";
-import { oddsSinceText } from "./nba.js?v=27";
-import { COMP_SHORT, nick } from "./today.js?v=27";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=27";
+import { t, LOCALE } from "../i18n.js?v=28";
+import { oddsSinceText } from "./nba.js?v=28";
+import { COMP_SHORT, nick } from "./today.js?v=28";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, decSep, esc, formatDate, int, isUS, longDate, num, pct, pp, seasonLabel, signed, state } from "./util.js?v=28";
 
 // ------------------------------------------------------------------ rendimiento
 
@@ -60,7 +60,8 @@ export function renderPerf() {
       uniform: num(u.log_loss), threshold: Math.round(s.model.value_threshold * 100), type: esc(s.model.type),
       xi: decSep(String(s.model.time_decay_xi)), window: s.model.train_window_days,
       fav: s.model.market_favorite_only, min: s.model.min_prob ? pct(s.model.min_prob) : null, style: s.model.style_weight > 0, shots: s.model.shots_weight ? Math.round(s.model.shots_weight * 100) : 0,
-      sharpen: decSep(String(s.model.sharpen ?? 1)), margin: s.model.margin_method,
+      sharpen: (s.model.sharpen ?? 1) !== 1 ? decSep(String(s.model.sharpen)) : null,
+      market: s.model.market_weight ? pct(s.model.market_weight) : null, margin: s.model.margin_method,
     }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
 
   bindScopes(el);
@@ -182,7 +183,7 @@ export function renderPerfNFL(el, n) {
 
     <h2>${t("perf.btTitle")}</h2>
     <p class="muted prose">${t("seasonsRange", seasonLabel(n.seasons[0]), seasonLabel(n.seasons.at(-1)))}
-      ${t("perf.nflIntro", int(games), n.ties)}</p>
+      ${t("perf.nflIntro", int(games), n.ties, winBlend(p, n))}</p>
     <p class="muted small prose">${t("perf.nbaTuned", seasonSpan(n.tune_seasons), seasonSpan(n.seasons))}</p>
     <div class="kpis">
       ${kpi(t("perf.ll"), num(m.log_loss), `${mk} ${num(k.log_loss)} · ${home} ${num(base.log_loss)} · ${t("random")} ${num(coin.log_loss)}`)}
@@ -209,7 +210,8 @@ export function renderPerfNFL(el, n) {
 
     <h2>${t("perf.howTo")}</h2>
     <ul class="prose">${t("perf.nflHowItems", { coin: num(coin.log_loss), k: p.k, homeAdv: p.home_adv, carry: pct(p.carryover),
-      bye: p.bye_bonus, qb: p.qb_penalty, ppe: p.points_per_elo }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
+      bye: p.bye_bonus, qb: p.qb_penalty, ppe: p.points_per_elo,
+      market: p.points?.market_weight ? pct(p.points.market_weight) : null }).map((li) => `<li>${li}</li>`).join("")}</ul>`;
   bindScopes(el);
   drawCalibration([[t("model"), m.calibration, "--home"], [mk, k.calibration, "--away"]]);
   drawLive();

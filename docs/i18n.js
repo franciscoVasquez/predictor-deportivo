@@ -432,8 +432,11 @@ export const I18N = {
           modelo suele pasarse de optimista, y un ROI de unos pocos puntos con esta muestra es azar.`
         : `El <b>ROI</b> apuesta 1 unidad a cada resultado en el que el modelo supera a Bet365 en más de
           ${p.threshold} puntos. Es negativo: esas diferencias suelen ser errores del modelo.`,
+      ...(p.market ? [`La fuerza de cada equipo sale en un ${p.market} de lo que Bet365 esperaba de él en sus partidos <b>anteriores</b>
+        (cuotas de cierre) y, en el resto, de sus goles y tiros a puerta. La cuota del partido que se predice no entra, pero el
+        modelo ya no es una opinión del todo independiente de la casa.`] : []),
       `Parámetros: ${p.type}, decaimiento ξ = ${p.xi}/día, ventana de ${p.window} días${p.shots
-        ? `, tiros a puerta con un peso del ${p.shots} % y confianza en los favoritos ×${p.sharpen}` : ""}${p.style ? ", más el juego ofensivo de cada equipo" : ""}.
+        ? `, tiros a puerta con un peso del ${p.shots} %${p.sharpen ? ` y confianza en los favoritos ×${p.sharpen}` : ""}` : ""}${p.style ? ", más el juego ofensivo de cada equipo" : ""}.
         Se eligieron con las temporadas 2023-24 y 2024-25 de este mismo backtest, así que en ellas las cifras
         son algo optimistas.`,
     ],
@@ -791,7 +794,7 @@ export const I18N = {
     "nfl.bye": "Viene de descanso",
     "nfl.byeTitle": "Equipo que llega de su semana libre (bye)",
     "nfl.badgeTitle": (v) => `El modelo da ${v} más que el mercado sin margen`,
-    "nfl.diff": "Elo − mercado:",
+    "nfl.diff": "Modelo − mercado:",
     "nfl.noOdds": "Sin cuotas para este partido todavía.",
     "nfl.overTitle": "Probabilidad del modelo de que se supere la línea de puntos totales (y la del mercado sin margen)",
     "nfl.coverTitle": (sd) => `Hándicap del local y probabilidad de que lo cubra: la diferencia real se reparte como una normal alrededor de la esperada, con desviación típica ≈ ${sd} puntos`,
@@ -804,17 +807,18 @@ export const I18N = {
     "nfl.reference": `La referencia es la <b>línea del mercado</b> sin margen que publica nflverse junto a los resultados.
       No indica de qué casa es, así que no es Bet365 ni Pinnacle.`,
     "nfl.note": (p) => `Se marcan los partidos en los que el modelo da a un equipo más de ${p.threshold} puntos por encima del
-      mercado${p.min ? ` y al menos un ${p.min} de probabilidad de ganar` : ""}. Lo normal es que la diferencia sea un error del modelo: solo ve resultados y quién juega de
+      mercado${p.min ? ` y al menos un ${p.min} de probabilidad de ganar` : ""}. Lo normal es que la diferencia sea un error del modelo: solo ve resultados${p.market ? ", líneas de partidos anteriores" : ""} y quién juega de
       quarterback, no las demás lesiones ni el tiempo; en el backtest esa ventaja no está demostrada
       (<a href="#perf">Rendimiento</a>). El Elo suma ${p.homeAdv} puntos al local (0 en campo neutral) y ${p.bye} al
       equipo que llega de su semana libre si el rival no, y resta ${p.qb} (unos ${p.qbPoints} puntos de marcador) al que juega
       con un quarterback suplente. Las bajas son de ESPN y solo incluyen a jugadores habituales. El <b>total</b> de puntos sale de un modelo de ataque y defensa por
-      equipo, y se reparte con la diferencia esperada del Elo.`,
+      equipo, ${p.market ? `ajustado un ${p.market} a lo que esperaba el mercado de cada equipo en partidos anteriores. La diferencia esperada es un ${p.elo} la del Elo y el resto la de ese modelo` : "y se reparte con la diferencia esperada del Elo"}.`,
     "team.noteNFL": "Datos: nflverse (resultados y calendario) y ESPN (bajas de jugadores habituales). De las bajas, el modelo solo cuenta la del quarterback titular.",
     "team.noUpcomingNFL": "Sin partidos pendientes en el calendario publicado.",
     "perf.nflTitle": "Rendimiento del modelo NFL",
-    "perf.nflIntro": (n, ties) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados
-      anteriores. ${n} partidos evaluados, todos con cuotas; los ${ties} empates no cuentan.`,
+    "perf.nflIntro": (n, ties, w) => `El Elo se actualiza partido a partido, así que cada predicción usa solo resultados
+      anteriores. ${n} partidos evaluados, todos con cuotas; los ${ties} empates no cuentan.${w ? ` La probabilidad mezcla la diferencia
+      de puntos del Elo (${w.elo}) con la del modelo de puntos (${w.points}); el Elo solo daría ${w.eloLl} de log loss.` : ""}`,
     "perf.nflText": (thr, min) => `El mercado de referencia es el de cierre (la última línea antes del partido), el más difícil de
       igualar. ROI: apuesta de 1 unidad a esas cuotas cuando el modelo da más de ${thr} puntos por encima del mercado${min ? ` y al menos un ${min} de probabilidad` : ""}.`,
     "perf.nflSpread": "Error medio de la diferencia (puntos)",
@@ -824,6 +828,7 @@ export const I18N = {
         anteriores: es lo mínimo que hay que mejorar. El <b>azar</b> (50 %) da ${p.coin} de log loss.`,
       `Parámetros: K = ${p.k}, ventaja de campo ${p.homeAdv} puntos Elo, ${p.bye} por llegar de la semana libre, −${p.qb} por jugar con un quarterback suplente, se conserva
         el ${p.carry} del Elo entre temporadas y ${p.ppe} puntos Elo ≈ 1 punto de diferencia.`,
+      ...(p.market ? [`El modelo de puntos se ajusta un ${p.market} a los puntos que esperaba el mercado de cada equipo en partidos <b>anteriores</b>. La línea del partido que se predice no entra.`] : []),
       "El modelo sabe de resultados y de quién juega de quarterback, pero no conoce las demás lesiones ni el tiempo. Las casas sí.",
     ],
   },
@@ -1252,8 +1257,11 @@ export const I18N = {
           model tends to be too optimistic, and with this sample a ROI of a few points is chance.`
         : `The <b>ROI</b> bets 1 unit on every outcome where the model beats Bet365 by more than
           ${p.threshold} points. It is negative: those gaps are usually model errors.`,
+      ...(p.market ? [`${p.market} of each team's strength comes from what Bet365 expected of it in its <b>previous</b> matches
+        (closing odds), and the rest from its goals and shots on target. The odds of the match being predicted are not used, but the
+        model is no longer a fully independent opinion from the bookmaker's.`] : []),
       `Parameters: ${p.type}, decay ξ = ${p.xi}/day, ${p.window}-day window${p.shots
-        ? `, shots on target weighted at ${p.shots}% and confidence in favourites ×${p.sharpen}` : ""}${p.style ? ", plus each team's attacking play" : ""}.
+        ? `, shots on target weighted at ${p.shots}%${p.sharpen ? ` and confidence in favourites ×${p.sharpen}` : ""}` : ""}${p.style ? ", plus each team's attacking play" : ""}.
         They were chosen with the 2023-24 and 2024-25 seasons of this same backtest, so the figures for those
         seasons are somewhat optimistic.`,
     ],
@@ -1609,7 +1617,7 @@ export const I18N = {
     "nfl.bye": "Off a bye",
     "nfl.byeTitle": "Team coming off its bye week",
     "nfl.badgeTitle": (v) => `The model gives ${v} more than the margin-free market`,
-    "nfl.diff": "Elo − market:",
+    "nfl.diff": "Model − market:",
     "nfl.noOdds": "No odds for this game yet.",
     "nfl.overTitle": "Model probability of going over the total points line (and the margin-free market's)",
     "nfl.coverTitle": (sd) => `Handicap for the home team and the probability that it covers: the real margin is spread as a normal around the expected one, with standard deviation ≈ ${sd} points`,
@@ -1622,17 +1630,18 @@ export const I18N = {
     "nfl.reference": `The reference is the margin-free <b>market line</b> that nflverse publishes with the results.
       It does not say which bookmaker it comes from, so it is neither Bet365 nor Pinnacle.`,
     "nfl.note": (p) => `Games are flagged when the model gives a team more than ${p.threshold} points above the market${p.min ? ` and at least a ${p.min} chance of winning` : ""}. The gap
-      is usually a model error: it only sees results and who plays quarterback, not the other injuries or
+      is usually a model error: it only sees results${p.market ? ", the lines of earlier games" : ""} and who plays quarterback, not the other injuries or
       the weather; in the backtest that edge is not proven
       (<a href="#perf">Performance</a>). Elo adds ${p.homeAdv} points to the home team (0 at a neutral site) and ${p.bye} to a
       team coming off its bye if the opponent is not, and takes ${p.qb} (about ${p.qbPoints} points on the scoreboard) off a team
       playing a backup quarterback. Absences come from ESPN and only include regular players. The <b>total</b> comes from an attack and defence model per
-      team, split with Elo's expected margin.`,
+      team, ${p.market ? `fitted ${p.market} to what the market expected of each team in earlier games. The expected margin is ${p.elo} Elo's and the rest that model's` : "split with Elo's expected margin"}.`,
     "team.noteNFL": "Data: nflverse (results and schedule) and ESPN (absences of regular players). Of the absences, the model only counts the starting quarterback.",
     "team.noUpcomingNFL": "No games left in the published schedule.",
     "perf.nflTitle": "NFL model performance",
-    "perf.nflIntro": (n, ties) => `Elo is updated game by game, so each prediction only uses earlier results.
-      ${n} games evaluated, all with odds; the ${ties} ties do not count.`,
+    "perf.nflIntro": (n, ties, w) => `Elo is updated game by game, so each prediction only uses earlier results.
+      ${n} games evaluated, all with odds; the ${ties} ties do not count.${w ? ` The probability blends Elo's points margin (${w.elo})
+      with the points model's (${w.points}); Elo alone would score ${w.eloLl} log loss.` : ""}`,
     "perf.nflText": (thr, min) => `The reference is the closing market (the last line before the game), the hardest one to match.
       ROI: 1-unit bets at those odds when the model is more than ${thr} points above the market${min ? ` with at least a ${min} probability` : ""}.`,
     "perf.nflSpread": "Mean margin error (points)",
@@ -1642,6 +1651,7 @@ export const I18N = {
         it is the minimum to beat. <b>Random</b> (50%) scores ${p.coin} log loss.`,
       `Parameters: K = ${p.k}, home advantage ${p.homeAdv} Elo points, ${p.bye} for coming off a bye, −${p.qb} for playing a backup quarterback, ${p.carry} of Elo carried
         over between seasons, and ${p.ppe} Elo points ≈ 1 point of margin.`,
+      ...(p.market ? [`The points model is fitted ${p.market} to the points the market expected of each team in <b>earlier</b> games. The line of the game being predicted is not used.`] : []),
       "The model knows results and who plays quarterback, but nothing of other injuries or the weather. The bookmakers do.",
     ],
   },

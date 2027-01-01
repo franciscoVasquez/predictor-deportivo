@@ -66,7 +66,7 @@ def main() -> None:
                               refit_days=b["refit_days"], min_train_matches=b["min_train_matches"],
                               xi=ms.xi)
         print(f"{league}: modelo {ms.kind} | ridge={ms.ridge} xi={ms.xi} ventana={ms.window_days} días "
-              f"tiros={ms.shots_weight} sharpen={ms.sharpen}")
+              f"tiros={ms.shots_weight} sharpen={ms.sharpen} mercado={ms.market_weight}")
         preds = walk_forward(load_history(fd, league, refresh_current=args.refresh), ms.build, bt)
         all_preds.append(preds)
         report(league, preds, cfg)
@@ -134,15 +134,17 @@ def nfl_grid(cfg: dict, refresh: bool) -> None:
         elo("quarterback suplente", bye, {"qb_penalty": [0.0, 40.0, 60.0, 80.0, 90.0, 100.0, 110.0, 130.0]})
         elo("arranque de temporada", best, {"early_games": [2, 4, 6], "early_k_mult": [1.0, 1.25, 1.5, 2.0]})
         elo("playoffs", best, {"playoff_k_mult": [0.75, 1.0, 1.25], "playoff_home_adv": [None, 30, 60, 80]})
-        preds = nfl_tuning.run_elo(games, models.elo, models.bye_days, best)
+        # El modelo de puntos y la mezcla, sobre el Elo de config.yaml (con descanso y quarterback)
+        preds = nfl_tuning.run_elo(games, models.elo, models.bye_days,
+                                   {"bye_bonus": models.bye_bonus, "qb_penalty": models.qb_penalty})
         ppe = nfl_tuning.fit_points_per_elo(preds, tune)
         print(f"\nPuntos Elo por punto de diferencia (ajuste): {ppe:.1f}")
-        pts = show("Modelo de puntos (error cuadrático medio del total)", nfl_tuning.points_grid(
-            preds, replace(models.points, refit_days=7), {"time_decay_xi": [0.002, 0.004, 0.006],
-                                                          "ridge": [20, 40, 60, 90]}, tune, ev, pool))
-    preds = replace(models.points, **pts).run(preds)
+        show("Modelo de puntos (error cuadrático medio del total)", nfl_tuning.points_grid(
+            preds, replace(models.points, refit_days=7), {"market_weight": [0.0, 0.7, 0.85, 1.0],
+                                                          "time_decay_xi": [0.004, 0.01, 0.02, 0.04], "ridge": [4, 40]}, tune, ev, pool))
+    preds = models.points.run(preds)
     show("Mezcla Elo + puntos (log loss)", nfl_tuning.win_grid(
-        preds, round(ppe), {"elo_weight": [0.0, 0.25, 0.5, 0.75, 1.0], "prob_scale": [0.8, 0.9, 1.0, 1.1, 1.2]}, tune, ev))
+        preds, round(ppe), {"elo_weight": [0.0, 0.3, 0.5, 0.75, 1.0], "prob_scale": [0.9, 1.0, 1.1, 1.2, 1.3]}, tune, ev))
 
 
 def report(name: str, preds: pd.DataFrame, cfg: dict) -> None:

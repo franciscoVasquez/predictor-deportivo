@@ -31,14 +31,17 @@ CHOOSE = ("2324", "2425")
 TEST = ("2526", "2627")
 
 # nombre → cambios sobre los parámetros de config.yaml (None = los de cada liga tal cual)
+# Las variantes anteriores al mercado (1-ene-2027) fijan también los parámetros que llevaban entonces.
+BEFORE = {"market_weight": 0.0, "ridge": 3.0, "xi": 0.002, "shots_weight": 0.3, "sharpen": 1.25, "style_scale": 0.7, "rho": None}
 VARIANTS: dict[str, dict[str, Any] | None] = {
-    "Poisson simple, sin decaimiento": {"kind": "poisson", "xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
-    "Dixon-Coles, sin decaimiento": {"xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
-    "Dixon-Coles + decaimiento (ξ 0,002)": {"shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
-    "  + tiros a puerta (30 %)": {"sharpen": 1.0, "style_weight": 0.0},
-    "  + favoritos ×1,25 (sharpen)": {"sharpen": 1.25, "style_weight": 0.0},
-    "Sin juego ofensivo (con ajustes por liga)": {"style_weight": 0.0},
-    "Actual (config.yaml, con ajustes por liga)": None,
+    "Poisson simple, sin decaimiento": {**BEFORE, "kind": "poisson", "xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
+    "Dixon-Coles, sin decaimiento": {**BEFORE, "xi": 0.0, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
+    "Dixon-Coles + decaimiento (ξ 0,002)": {**BEFORE, "shots_weight": 0.0, "sharpen": 1.0, "style_weight": 0.0},
+    "  + tiros a puerta (30 %)": {**BEFORE, "sharpen": 1.0, "style_weight": 0.0},
+    "  + favoritos ×1,25 (sharpen)": {**BEFORE, "style_weight": 0.0},
+    "  + juego ofensivo (modelo hasta el 1-ene-2027)": {**BEFORE, "style_weight": 1.0},
+    "  + cuotas de partidos anteriores, sin fijar ρ": {"rho": None},
+    "Actual (cuotas de partidos anteriores y ρ fija)": None,
 }
 BLEND_GRID = np.round(np.arange(0.0, 1.01, 0.1), 2)
 
@@ -97,7 +100,7 @@ def main() -> None:
             m = metrics(d, d[["p_home", "p_draw", "p_away"]].to_numpy(), cfg)
             rows.append({"variante": name, "parte": part, **m})
     # Mezcla con el mercado sobre la variante actual: peso elegido en 2023-25
-    cur = preds[preds.variant == "Actual (config.yaml, con ajustes por liga)"]
+    cur = preds[preds.variant == "Actual (cuotas de partidos anteriores y ρ fija)"]
     method = cfg["odds"]["margin_method"]
 
     def blended(d: pd.DataFrame, w: float) -> np.ndarray:

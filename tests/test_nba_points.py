@@ -145,3 +145,37 @@ def test_nba_total_rows_explain_injuries():
     row = vm.nba_total_rows(up, vm.ValueRules())[0]
     assert row["projection"]["total_no_injuries"] == 229.0
     assert row["why"] and "Las bajas le restan 3,0 puntos al total." in row["why"]
+
+
+def test_market_lines_of_past_games_drive_the_points_model():
+    g = EloModel().run(synthetic(noise=8.0))
+    real = g.assign(total_line=220.0, spread_line=np.where(g.home == "A", -12.0, np.where(g.away == "A", 12.0, 0.0)))
+    out = model(market_weight=1.0).run(real)
+    last = out.iloc[-12:]
+    assert last.loc[last.home == "A", "pts_home_raw"].sub(last["pts_away_raw"]).dropna().to_numpy() == pytest.approx(12, abs=0.2)
+    # la línea del propio partido no entra: cambiarla no mueve su predicción
+    changed = real.copy()
+    changed.loc[changed.index[-1], ["spread_line", "total_line"]] = [30.0, 300.0]
+    assert model(market_weight=1.0).run(changed).iloc[-1]["total_pred"] == pytest.approx(out.iloc[-1]["total_pred"])
+    # sin peso, las líneas no cambian nada; y los marcadores publicados son los reales
+    plain = model().run(g)
+    assert model().run(real)["total_pred"].equals(plain["total_pred"])
+    assert out["home_score"].equals(g["home_score"])
+
+
+def test_known_absence_moves_its_game_and_not_the_rating():
+    g = EloModel().run(synthetic())
+    i = g.index[-20]
+    hit = g.assign(pts_adj_home=0.0, pts_adj_away=0.0)
+    hit.loc[i, "pts_adj_home"] = -4.0
+    hit.loc[i, "home_score"] -= 4.0                       # jugó sin su titular y marcó 4 menos
+    a, b = model().run(g), model().run(hit)
+    assert b.loc[i, "pts_home_raw"] == pytest.approx(a.loc[i, "pts_home_raw"] - 4.0)
+    assert b.iloc[-1]["total_pred"] == pytest.approx(a.iloc[-1]["total_pred"])
+
+
+def test_no_home_advantage_at_a_neutral_site():
+    g = EloModel().run(synthetic()).assign(neutral=False)
+    n = g.copy()
+    n.loc[n.index[-1], "neutral"] = True
+    assert model().run(g).iloc[-1]["pts_home_raw"] - model().run(n).iloc[-1]["pts_home_raw"] == pytest.approx(3.0, abs=0.3)

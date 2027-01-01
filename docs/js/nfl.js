@@ -1,13 +1,13 @@
-import { t } from "../i18n.js?v=27";
-import { hasFav, star } from "./favorites.js?v=27";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=27";
-import { teamLink } from "./team.js?v=27";
-import { emptyLeague } from "./next.js?v=27";
-import { calendarBlock } from "./calendar.js?v=27";
-import { standingsBlock } from "./standings.js?v=27";
-import { bar2, injuriesBlock, spreadText } from "./nba.js?v=27";
-import { kickoff, matchKey, nick } from "./today.js?v=27";
-import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=27";
+import { t } from "../i18n.js?v=28";
+import { hasFav, star } from "./favorites.js?v=28";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=28";
+import { teamLink } from "./team.js?v=28";
+import { emptyLeague } from "./next.js?v=28";
+import { calendarBlock } from "./calendar.js?v=28";
+import { standingsBlock } from "./standings.js?v=28";
+import { bar2, injuriesBlock, spreadText } from "./nba.js?v=28";
+import { kickoff, matchKey, nick } from "./today.js?v=28";
+import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=28";
 
 // ------------------------------------------------------------------ NFL
 
@@ -41,7 +41,7 @@ function nflCard(m) {
     <article class="card${m.flag ? " flagged" : ""}${hasFav("NFL", m) ? " fav-match" : ""}" data-match="${esc(matchKey(m))}">
       <div class="card-top"><span class="muted small">${esc(when)} · ${roundText(m)}${m.neutral ? ` · ${t("nfl.neutral")}` : ""}</span>${badge}</div>
       <div class="teams">${star("NFL", m.home)}${teamLink("NFL", m.home)}<span class="vs">vs</span>${teamLink("NFL", m.away)}${star("NFL", m.away)}</div>
-      <div class="prob-row"><span class="label">Elo</span>${bar2(m.model)}</div>
+      <div class="prob-row"><span class="label">${t("model")}</span>${bar2(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">${t("market")}*</span>${bar2(fair)}</div>` : ""}
       <div class="facts facts-nfl">
         <div title="${esc(t("nba.spreadTitle"))}">${t("nba.spread")}<b>${spreadText(m.model.spread, m.home, m.away)}</b></div>
@@ -79,7 +79,7 @@ function recentTable(rows) {
   }).join("");
   return `<div class="table-scroll"><table>
     <thead><tr><th>${t("th.date")}</th><th>${t("th.match")}</th><th class="num">${t("th.result")}</th>
-      <th class="num">${t("nba.pElo")}</th><th class="num">${t("nfl.pMarket")}</th>
+      <th class="num">${t("recent.pModel")}</th><th class="num">${t("nfl.pMarket")}</th>
       <th class="num">${t("nba.spreadPred")}</th><th class="num">${t("nfl.spreadMarket")}</th><th class="num">${t("nba.spreadReal")}</th>
       <th class="num">${t("nba.totalPred")}</th><th class="num">${t("nba.totalReal")}</th></tr></thead>
     <tbody>${body}</tbody></table></div>
@@ -111,7 +111,8 @@ export function renderNFL() {
     ${d.matches.length ? `${toolbar("NFL", { sorts })}<div class="cards" data-list="NFL"></div>`
       : emptyLeague("NFL", "nfl.noMatches")}
     <p class="muted small">${t("nfl.note", { threshold: Math.round(p.value_threshold * 100), min: p.min_prob ? pct(p.min_prob) : null, bye: p.bye_bonus, homeAdv: p.home_adv, qb: p.qb_penalty,
-      qbPoints: dec(p.qb_penalty / p.points_per_elo, 1) })}</p>
+      qbPoints: dec(p.qb_penalty / p.points_per_elo, 1),
+      market: p.points?.market_weight ? pct(p.points.market_weight) : null, elo: pct(p.win?.elo_weight ?? 1) })}</p>
     ${standingsBlock("NFL")}
     ${calendarBlock("NFL")}
     <h2>${t("lastResults")}</h2>

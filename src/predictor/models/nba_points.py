@@ -19,6 +19,14 @@ modelo; así las dos partes de la web cuentan lo mismo:
 
 P(más de una línea) sale de una normal con la media del total y la desviación típica de los
 errores fuera de muestra de los ``sd_games`` partidos anteriores.
+
+Con ``market_weight`` > 0 (solo la NFL: es la que trae cuotas de todo el histórico) el modelo no se ajusta solo a los
+marcadores, sino a una mezcla con los puntos que esperaba el mercado de cada equipo en esos partidos ya jugados, que
+salen de sus líneas de total y hándicap. La línea del partido que se predice no entra.
+
+Las columnas opcionales ``pts_adj_home`` y ``pts_adj_away`` son puntos que se sabe que pierde o gana un equipo en ese
+partido (el quarterback suplente): se descuentan al ajustar, para no cargarlos a la fuerza del equipo, y se suman
+al predecir.
 """
 
 from __future__ import annotations
@@ -40,6 +48,7 @@ class PointsModel:
     min_train_games: int = 300
     sd_games: int = 1500
     default_sd: float = 18.5
+    market_weight: float = 0.0    # peso de los puntos que esperaba el mercado en los partidos del entrenamiento
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any]) -> "PointsModel":
@@ -47,7 +56,7 @@ class PointsModel:
         return cls(time_decay_xi=float(p["time_decay_xi"]), ridge=float(p["ridge"]),
                    window_days=int(p["window_days"]), refit_days=int(p["refit_days"]),
                    min_train_games=int(p["min_train_games"]), sd_games=int(p["sd_games"]),
-                   default_sd=float(p["default_sd"]))
+                   default_sd=float(p["default_sd"]), market_weight=float(p.get("market_weight", 0.0)))
 
     # ------------------------------------------------------------------ ajuste
 
@@ -74,10 +83,12 @@ class PointsModel:
         away = np.full(len(g), np.nan)
         beta, fitted_at = None, None
         final = g["final"].to_numpy(bool)
+        adj_home, adj_away = (_column(g, f"pts_adj_{side}") for side in ("home", "away"))
+        past = self._targets(g).assign(home_score=lambda d: d["home_score"] - adj_home, away_score=lambda d: d["away_score"] - adj_away)
         for day in sorted(g["date"].unique()):
             day = pd.Timestamp(day)
             if fitted_at is None or (day - fitted_at).days >= self.refit_days:
-                train = g[final & (g["date"] < day) & (g["date"] >= day - pd.Timedelta(days=self.window_days))]
+                train = past[final & (g["date"] < day) & (g["date"] >= day - pd.Timedelta(days=self.window_days))]
                 if len(train) >= self.min_train_games:
                     beta, fitted_at = self.fit(train, teams, day), day
             if beta is None:
@@ -86,8 +97,19 @@ class PointsModel:
             X, _, _ = _design(g.iloc[idx], teams, day)
             p = X @ beta
             home[idx], away[idx] = p[: len(idx)], p[len(idx):]
+        home, away = home + adj_home, away + adj_away
         out = g.assign(pts_home_raw=home, pts_away_raw=away, total_pred=home + away)
         out["total_sd"] = self._rolling_sd(out)
+        return out
+
+    def _targets(self, g: pd.DataFrame) -> pd.DataFrame:
+        """Partidos con los puntos a los que se ajusta el modelo: los reales o, con líneas, la mezcla con el mercado."""
+        if self.market_weight <= 0 or not {"total_line", "spread_line"} <= set(g.columns):
+            return g
+        total, spread = g["total_line"].astype(float), g["spread_line"].astype(float)   # spread < 0: favorito el local
+        out, k = g.copy(), self.market_weight
+        for col, market in (("home_score", (total - spread) / 2), ("away_score", (total + spread) / 2)):
+            out[col] = ((1 - k) * g[col] + k * market).where(market.notna(), g[col])
         return out
 
     def _rolling_sd(self, g: pd.DataFrame) -> np.ndarray:
@@ -105,6 +127,10 @@ class PointsModel:
         return sd
 
 
+def _column(games: pd.DataFrame, name: str) -> np.ndarray:
+    return games[name].to_numpy(float) if name in games else np.zeros(len(games))
+
+
 def _design(games: pd.DataFrame, teams: list[str], day: pd.Timestamp) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Dos filas por partido (puntos del local y del visitante): X, y y antigüedad en días."""
     ix = {t: i for i, t in enumerate(teams)}
@@ -114,7 +140,7 @@ def _design(games: pd.DataFrame, teams: list[str], day: pd.Timestamp) -> tuple[n
     r = np.arange(n)
     X = np.zeros((2 * n, 3 + 2 * n_t))
     X[:, 0] = 1.0
-    X[:n, 1] = 1.0
+    X[:n, 1] = 1.0 - _column(games, "neutral")   # sin ventaja de local en campo neutral (NFL)
     X[:n, 2] = games["b2b_home"].to_numpy(float)
     X[n:, 2] = games["b2b_away"].to_numpy(float)
     X[r, 3 + h] = 1.0

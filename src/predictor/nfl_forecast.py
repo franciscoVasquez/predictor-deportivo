@@ -6,6 +6,8 @@ de ``config.yaml`` → ``nfl``. Lo propio de la NFL:
 - descanso: puntos Elo para el equipo que llega de su semana libre (bye) si el rival no;
 - quarterback: puntos Elo menos para el equipo que no juega con su titular habitual de la temporada;
 - hay empates (1 o 2 por temporada): para el Elo son medio punto y no entran en las métricas de victoria;
+- los puntos que esperaba el mercado en los partidos ya jugados entran en el modelo de puntos
+  (``points.market_weight``), que se mezcla a medias con el Elo;
 - las cuotas vienen en el mismo CSV que los resultados, así que el backtest se compara con el mercado en
   todos los partidos.
 
@@ -105,12 +107,19 @@ def elo_extra(games: pd.DataFrame, home_adv: float, bye_bonus: float, bye_days: 
     return extra.to_numpy(float)
 
 
+def qb_points(games: pd.DataFrame, qb_penalty: float, points_per_elo: float) -> dict[str, np.ndarray]:
+    """Puntos de marcador que pierde cada equipo con un quarterback suplente, para el modelo de puntos: los mismos que
+    resta el Elo."""
+    return {f"pts_adj_{s}": -qb_penalty / points_per_elo * games[f"{s}_qb_backup"].to_numpy(float) for s in ("home", "away")}
+
+
 def predict_all(games: pd.DataFrame, models: NflModels, *, threshold: float, margin_method: str, min_prob: float = 0.0,
                 qb_out: Iterable[tuple[str, str]] = ()) -> pd.DataFrame:
     """Predicción previa a cada partido (el Elo y el modelo de puntos solo ven resultados anteriores),
     con las probabilidades del mercado sin margen y el valor."""
     g = add_quarterbacks(games, models.qb_min_starts, qb_out)
     g["elo_extra"] = elo_extra(g, models.elo.home_adv, models.bye_bonus, models.bye_days, models.qb_penalty)
+    g = g.assign(**qb_points(g, models.qb_penalty, models.elo.points_per_elo))
     elo = replace(models.elo, ratings={}, season=None, played={})   # run() modifica el modelo: siempre desde cero
     preds = models.win.combine(models.points.run(elo.run(g)))
     for odds, fair in FAIR.items():
@@ -227,7 +236,8 @@ def nfl_record(row: Mapping[str, Any], bye_days: int,
         "qb": {s: {"name": row[f"{s}_qb"] if _has(row, f"{s}_qb") else None, "backup": bool(row[f"{s}_qb_backup"]),
                    "usual": row[f"{s}_qb_usual"] if _has(row, f"{s}_qb_usual") else None} for s in ("home", "away")},
         "model": {"home": row["p_home"], "away": row["p_away"], "spread": row["spread_pred"], "spread_sd": row.get("spread_sd"),
-                  "elo_home": row["elo_home"], "elo_away": row["elo_away"]},
+                  "elo_home": row["elo_home"], "elo_away": row["elo_away"],
+                  "elo_only": {"home": row["p_home_pure"], "away": 1.0 - row["p_home_pure"]}},
         "points": points_block(row),
         "market": None, "market_total": None, "market_spread": None, "value": None,
         "flag": row["flag"] if _has(row, "flag") else None,
@@ -255,7 +265,8 @@ def nfl_record(row: Mapping[str, Any], bye_days: int,
 
 def nfl_teams(preds: pd.DataFrame, models: NflModels, now: datetime, settings: TeamSettings) -> dict[str, Any]:
     """Fichas de equipo (teams_NFL.json), con el mismo formato que las de la NBA."""
-    return nba_teams_payload(preds, models.win.prob, models.elo.home_adv, models.elo.points_per_elo, now,
+    # El comparador enfrenta a dos equipos solo con su Elo, así que usa la curva del Elo y no la de la mezcla
+    return nba_teams_payload(preds, models.elo.prob, models.elo.home_adv, models.elo.points_per_elo, now,
                              settings, league="NFL")
 
 
@@ -265,7 +276,8 @@ def model_info(cfg: Mapping[str, Any], models: NflModels, threshold: float, marg
     return {"type": "elo", "k": e.k, "home_adv": e.home_adv, "carryover": e.carryover,
             "points_per_elo": e.points_per_elo, "bye_bonus": models.bye_bonus,
             "qb_penalty": models.qb_penalty,
-            "points": {"time_decay_xi": p.time_decay_xi, "ridge": p.ridge, "window_days": p.window_days},
+            "points": {"time_decay_xi": p.time_decay_xi, "ridge": p.ridge, "window_days": p.window_days,
+                       "market_weight": p.market_weight},
             "win": {"elo_weight": models.win.elo_weight, "prob_scale": models.win.prob_scale},
             "value_threshold": threshold, "min_prob": float(cfg["odds"]["min_prob"]), "margin_method": margin_method, "first_season": cfg["nfl"]["first_season"]}
 

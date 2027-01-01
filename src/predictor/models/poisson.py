@@ -13,6 +13,9 @@ entrenamiento): los tiros son más estables que los goles y dicen antes quién g
 Los partidos sin tiros a puerta usan sus goles. La corrección de marcadores bajos de Dixon-Coles
 sigue usando los goles reales.
 
+Con ``market_weight`` > 0 el objetivo de cada partido ya jugado es, en esa parte, lo que esperaba de él el mercado
+(columnas ``home_mkt`` y ``away_mkt``, ``market_goals.py``) y, en el resto, la mezcla de goles y tiros de arriba.
+
 Con ``sharpen`` ≠ 1 la diferencia entre los goles esperados de los dos equipos se estira (> 1) o
 se encoge (< 1) en escala log, conservando su media geométrica: es la recalibración de la confianza
 del modelo (con la penalización hacia el prior, el modelo infravaloraba a los favoritos claros).
@@ -56,6 +59,7 @@ class PoissonModel:
     ridge: float = 1.0
     max_goals: int = 10
     shots_weight: float = 0.0   # peso de los tiros a puerta en el objetivo (0 = solo goles)
+    market_weight: float = 0.0  # peso de los goles que esperaba el mercado en los partidos del entrenamiento
     sharpen: float = 1.0        # factor sobre log(λ_local / λ_visitante) al predecir
     style: StyleSettings | None = None  # cómo se mide el volumen de ataque
     style_weight: float = 0.0   # peso de la diferencia de dominio (0 = no se usa)
@@ -93,7 +97,7 @@ class PoissonModel:
         yh = matches["home_goals"].to_numpy(float)
         ya = matches["away_goals"].to_numpy(float)
         w = np.ones(len(matches)) if weights is None else np.asarray(weights, float)
-        th, ta = self._targets(matches, yh, ya, w)
+        th, ta = self._blend_market(matches, *self._targets(matches, yh, ya, w))
 
         x0 = np.zeros(2 + 2 * n + self.n_extra)
         x0[0] = np.log(max((th @ w + ta @ w) / (2 * w.sum()), 1e-3)) if len(w) else 0.0
@@ -140,6 +144,14 @@ class PoissonModel:
         th = np.where(ok, (1 - k) * yh + k * self.conversion * np.nan_to_num(sh), yh)
         ta = np.where(ok, (1 - k) * ya + k * self.conversion * np.nan_to_num(sa), ya)
         return th, ta
+
+    def _blend_market(self, matches: pd.DataFrame, th: np.ndarray, ta: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Mezcla el objetivo con los goles que esperaba el mercado; los partidos sin cuotas se quedan como están."""
+        if self.market_weight <= 0 or not {"home_mkt", "away_mkt"} <= set(matches.columns):
+            return th, ta
+        mh, ma = matches["home_mkt"].to_numpy(float), matches["away_mkt"].to_numpy(float)
+        ok, k = np.isfinite(mh) & np.isfinite(ma), self.market_weight
+        return np.where(ok, (1 - k) * th + k * mh, th), np.where(ok, (1 - k) * ta + k * ma, ta)
 
     def _objective(self, x, h, a, th, ta, yh, ya, w, n, pa, pd_):
         mu, home = x[0], x[1]

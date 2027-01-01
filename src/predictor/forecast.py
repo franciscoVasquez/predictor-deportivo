@@ -27,11 +27,14 @@ class ModelSettings:
     style_weight: float = 0.0
     style_scale: float = 1.0
     style: StyleSettings | None = None
+    market_weight: float = 0.0
+    rho: float | None = None     # None = se ajusta
 
     def build(self) -> PoissonModel:
         return build_model(self.kind, ridge=self.ridge, max_goals=self.max_goals,
                            shots_weight=self.shots_weight, sharpen=self.sharpen,
-                           style=self.style, style_weight=self.style_weight, style_scale=self.style_scale)
+                           style=self.style, style_weight=self.style_weight, style_scale=self.style_scale,
+                           market_weight=self.market_weight, rho=self.rho)
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any], league: str | None = None) -> "ModelSettings":
@@ -43,6 +46,8 @@ class ModelSettings:
                    window_days=int(m["train_window_days"]), xi=float(m["time_decay_xi"]),
                    shots_weight=float(m.get("shots_weight", 0.0)), sharpen=float(m.get("sharpen", 1.0)),
                    style_weight=float(m.get("style_weight", 0.0)), style_scale=float(m.get("style_scale", 1.0)),
+                   market_weight=float(m.get("market_weight", 0.0)),
+                   rho=None if m.get("rho") is None else float(m["rho"]),
                    style=StyleSettings.from_config(cfg, "football") if m.get("style_weight") else None)
 
 

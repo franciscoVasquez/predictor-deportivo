@@ -69,3 +69,11 @@ def test_build_model() -> None:
     assert type(build_model("poisson", ridge=1, max_goals=10)) is PoissonModel
     with pytest.raises(ValueError, match="desconocido"):
         build_model("elo", ridge=1, max_goals=10)
+
+
+def test_fixed_rho_is_not_fitted() -> None:
+    df = pd.DataFrame([{"home": h, "away": a, "home_goals": 1, "away_goals": 1}
+                       for _ in range(6) for h in "ABC" for a in "ABC" if h != a])
+    assert build_model("dixon-coles", ridge=1, max_goals=10, rho=-0.1).fit(df).rho == -0.1
+    assert build_model("dixon-coles", ridge=1, max_goals=10).fit(df).rho == pytest.approx(-0.25)   # al tope: todo empates
+    assert type(build_model("poisson", ridge=1, max_goals=10, rho=-0.1)) is PoissonModel
