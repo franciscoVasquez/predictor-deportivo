@@ -374,7 +374,8 @@ def settings_info(ms: ModelSettings, vrule: dict[str, Any], margin: str) -> dict
     """Parámetros del modelo de fútbol que se publican en los JSON."""
     return {"type": ms.kind, "ridge": ms.ridge, "time_decay_xi": ms.xi,
             "train_window_days": ms.window_days, "shots_weight": ms.shots_weight,
-            "sharpen": ms.sharpen, "style_weight": ms.style_weight, "style_scale": ms.style_scale, **vrule, "margin_method": margin}
+            "sharpen": ms.sharpen, "style_weight": ms.style_weight, "style_scale": ms.style_scale,
+            "market_weight": ms.market_weight, "rho": ms.rho, **vrule, "margin_method": margin}
 
 
 def warn(msg: str, title: str = "NBA") -> None:

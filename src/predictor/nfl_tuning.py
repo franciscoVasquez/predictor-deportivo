@@ -18,7 +18,7 @@ from predictor.models.elo import EloModel
 from predictor.models.nba_points import PointsModel
 from predictor.models.nba_win import WinModel
 from predictor.nba_backtest import binary_metrics
-from predictor.nfl_forecast import elo_extra
+from predictor.nfl_forecast import elo_extra, qb_points
 
 
 def _done(preds: pd.DataFrame, seasons: Iterable[int]) -> pd.DataFrame:
@@ -41,7 +41,8 @@ def run_elo(games: pd.DataFrame, base: EloModel, bye_days: int, changes: Mapping
     bye = float(ch.pop("bye_bonus", 0.0))
     qb = float(ch.pop("qb_penalty", 0.0))
     model = replace(base, ratings={}, season=None, played={}, **ch)
-    return model.run(games.assign(elo_extra=elo_extra(games, model.home_adv, bye, bye_days, qb)))
+    return model.run(games.assign(elo_extra=elo_extra(games, model.home_adv, bye, bye_days, qb),
+                                  **qb_points(games, qb, model.points_per_elo)))
 
 
 def _elo_job(args: tuple) -> dict[str, Any]:

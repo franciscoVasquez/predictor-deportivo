@@ -20,6 +20,8 @@ from typing import Any, Callable, Mapping
 import pandas as pd
 import requests
 
+from predictor.market_goals import add_market_goals
+
 log = logging.getLogger(__name__)
 
 
@@ -89,6 +91,7 @@ class FootballDataSettings:
     team_aliases: Mapping[str, str] | None = None
     timeout: float = 30.0
     league_names: Mapping[str, str] | None = None
+    margin_method: str = "power"   # para los goles que esperaba el mercado (market_goals.py)
 
     @property
     def leagues_named(self) -> dict[str, str]:
@@ -112,6 +115,7 @@ class FootballDataSettings:
             team_aliases=cfg.get("team_aliases") or {},
             timeout=float(fb.get("timeout", 30)),
             league_names=dict(fb["leagues"]),
+            margin_method=(cfg.get("odds") or {}).get("margin_method", "power"),
         )
 
 
@@ -234,7 +238,7 @@ def drop_played(fixtures: pd.DataFrame, results: pd.DataFrame, today: date | Non
 
 def load_history(settings: FootballDataSettings, league: str, *, refresh_current: bool = True,
                  http_get: HttpGet = requests.get) -> pd.DataFrame:
-    """Une todas las temporadas configuradas de una liga.
+    """Une todas las temporadas configuradas de una liga, con los goles que esperaba el mercado en cada partido.
 
     La última temporada se vuelve a descargar si ``refresh_current`` (está en curso).
     """
@@ -248,7 +252,7 @@ def load_history(settings: FootballDataSettings, league: str, *, refresh_current
             raise FootballDataError(f"{path.name}: contiene filas de otra liga ({df['league'].unique()})")
         log.info("%s %s: %d partidos", league, season, len(df))
         frames.append(df)
-    return pd.concat(frames, ignore_index=True)
+    return add_market_goals(pd.concat(frames, ignore_index=True), settings.margin_method)
 
 
 def load_fixtures(settings: FootballDataSettings, results: pd.DataFrame, today: date, *,

@@ -1,11 +1,11 @@
 // Comparador rápido de dos equipos de la misma competición (pestaña «Comparar»). Datos de teams_<liga>.json.
-import { t, LOCALE } from "../i18n.js?v=27";
-import { COMP_NAMES, SOURCES, dec, dec1, esc, isUS, loadTeams, readPref, savePref, state } from "./util.js?v=27";
-import { bar } from "./football.js?v=27";
-import { bar2 } from "./nba.js?v=27";
-import { h2hTable, recordText, teamLink } from "./team.js?v=27";
-import { styleTag, teamStyle } from "./style.js?v=27";
-import { prob } from "./standings.js?v=27";
+import { t, LOCALE } from "../i18n.js?v=28";
+import { COMP_NAMES, SOURCES, dec, dec1, esc, isUS, loadTeams, readPref, savePref, state } from "./util.js?v=28";
+import { bar } from "./football.js?v=28";
+import { bar2 } from "./nba.js?v=28";
+import { h2hTable, recordText, teamLink } from "./team.js?v=28";
+import { styleTag, teamStyle } from "./style.js?v=28";
+import { prob } from "./standings.js?v=28";
 
 function getSel() {
   try { return JSON.parse(readPref("compare") || "{}"); } catch { return {}; }

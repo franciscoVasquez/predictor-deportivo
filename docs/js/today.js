@@ -1,14 +1,14 @@
-import { t, LOCALE } from "../i18n.js?v=27";
-import { favFirst, hasFav, star } from "./favorites.js?v=27";
-import { teamLink } from "./team.js?v=27";
-import { calendarBlock } from "./calendar.js?v=27";
-import { bar, formPill, hitBadge, hitTitle } from "./football.js?v=27";
-import { nbaPriceTags, priceTags } from "./prices.js?v=27";
-import { bar2 } from "./nba.js?v=27";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=27";
-import { nextNotice } from "./next.js?v=27";
-import { matchTypeTag } from "./style.js?v=27";
-import { statusBadge } from "./vm.js?v=27";
+import { t, LOCALE } from "../i18n.js?v=28";
+import { favFirst, hasFav, star } from "./favorites.js?v=28";
+import { teamLink } from "./team.js?v=28";
+import { calendarBlock } from "./calendar.js?v=28";
+import { bar, formPill, hitBadge, hitTitle } from "./football.js?v=28";
+import { nbaPriceTags, priceTags } from "./prices.js?v=28";
+import { bar2 } from "./nba.js?v=28";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=28";
+import { nextNotice } from "./next.js?v=28";
+import { matchTypeTag } from "./style.js?v=28";
+import { statusBadge } from "./vm.js?v=28";
 
 // ------------------------------------------------------------------ resumen de cabecera
 

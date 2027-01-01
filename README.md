@@ -22,20 +22,24 @@ La NBA necesita dos claves gratuitas: `BALLDONTLIE_API_KEY` ([balldontlie](https
 (`CLAVE=valor`, ignorado por git); en Actions, en GitHub Secrets. Sin ellas el pipeline omite la NBA con
 un aviso y actualiza solo el fútbol.
 
-El Dixon-Coles del fútbol no se ajusta solo a los goles: el objetivo de la parte de Poisson es un 70 % goles
-y un 30 % tiros a puerta por la conversión media (football-data trae `HST`/`AST`), y al predecir se estira
-un 25 % la diferencia entre los goles esperados de los dos equipos, porque el modelo se quedaba corto con
-los favoritos. Los tres parámetros se eligieron con las temporadas 2023-24 y 2024-25 y se midieron en
-2025-26 y 2026-27 (detalle en `config.yaml` → `model`).
+El Dixon-Coles del fútbol no se ajusta solo a los goles. Un 85 % del objetivo (`model.market_weight`) son los goles que
+Bet365 esperaba de cada equipo en sus partidos **anteriores**, sacados de las cuotas de cierre
+(`src/predictor/market_goals.py`), y el 15 % restante lo que pasó: 70 % goles y 30 % tiros a puerta por la conversión
+media. La cuota del partido que se predice no entra nunca. Elegido con 2023-25, baja el log loss 1X2 de 0,9747 a 0,9643;
+fuera de esa muestra, de 0,9825 a 0,9774 en 2025-27 (Bet365 0,9737) y de 0,9896 a 0,9835 en 2021-23 (0,9779). Esas
+cifras incluyen la corrección de empates de Dixon-Coles fija (`model.rho`): con tan poca memoria, ajustarla era ruido. El
+precio es que el modelo ya no es una opinión independiente de la casa y marca menos «valor» (detalle en `config.yaml` → `model`).
 
 El 1X2 cuenta también el **juego ofensivo** (`model.style_weight`): lo que ataca cada equipo menos lo que le atacan en
 remates, tiros a puerta y córners, descontando a los rivales (`src/predictor/style.py`). Elegido con 2023-25 y medido en
-2025-27, el log loss 1X2 baja de 0,9871 a 0,9831 (Bet365 0,9742). El más/menos 2,5 y la NBA no mejoran con él.
+2025-27, antes de usar las cuotas de partidos anteriores bajaba el log loss 1X2 de 0,9871 a 0,9831; ahora pesa menos (0,25), porque
+esas cuotas ya recogen casi todo. El más/menos 2,5 y la NBA no mejoran con él.
 
 Un partido se marca como **«valor»** si se cumplen las dos cosas: la cuota es mejor de lo que le corresponde (en fútbol, el
 modelo da al favorito de Bet365 más de 3 puntos que la casa sin margen; 5 en la NBA y 10 en la NFL) y es probable
-acertar (el modelo le da al menos un 65 %, `odds.min_prob`). En el backtest de fútbol 2023-27, las 621 marcadas en
-1X2 aciertan el 70 % (ROI +0,6 %, dentro del ruido); con la regla y el modelo anteriores acertaban el 50 % (−5,9 %). En
+acertar (el modelo le da al menos un 65 %, `odds.min_prob`). En el backtest de fútbol 2023-27, las 328 marcadas en
+1X2 aciertan el 70 % (ROI −1,8 %: −7,3 % en 2023-25 y +6,7 % en 2025-27); el modelo anterior a enero de 2027 marcaba 622, con un
+70 % y +0,7 %. Son diferencias dentro del ruido: ninguna versión gana dinero con claridad. En
 esas marcadas el modelo exagera (dice un 75 %), así que la etiqueta de las tarjetas de fútbol enseña la probabilidad
 corregida, `odds.football_value.hit_weight`: la de Bet365 sin margen más un 10 % de la diferencia con el modelo. Queda en
 torno al 68 %, casi la de la casa: «valor» no quiere decir rentable. No cambia qué partidos se marcan. La
@@ -85,9 +89,11 @@ diferencia no se distingue de la suerte.
 de un único CSV público de nflverse (`games.csv`), sin clave y sin gastar créditos de The Odds API. nflverse no
 dice de qué casa son las cuotas, así que la web las llama «Mercado». El modelo reutiliza el Elo y el modelo de
 puntos de la NBA con sus propios parámetros (`config.yaml` → `nfl`): sin ventaja de campo en sede neutral, un
-extra para quien llega de la semana libre y una resta para quien juega con un quarterback suplente. Los
-parámetros se eligieron con 2012-2019 y se miden en 2020-2026 (1.926 partidos): log loss 0,6286 frente a
-0,6066 del mercado, y apostar a las diferencias de más de 10 puntos habría perdido un 5,3 %. Para repetir la
+extra para quien llega de la semana libre y una resta para quien juega con un quarterback suplente. El modelo de
+puntos se ajusta un 85 % a lo que esperaba el mercado de cada equipo en sus partidos anteriores (`points.market_weight`, la
+misma idea que en el fútbol) y la diferencia esperada es mitad suya y mitad del Elo. Los
+parámetros se eligieron con 2012-2019 y se miden en 2020-2026 (1.927 partidos): log loss 0,6245 (0,6285 con el Elo solo) frente a
+0,6064 del mercado; las 110 marcadas dan un ROI de +3,6 %, dentro del ruido. Para repetir la
 búsqueda de parámetros: `python scripts/run_backtest.py --nfl`; para omitir la NFL en el pipeline: `--skip-nfl`.
 
 - **Bajas**: JSON de ESPN sin clave. Se enseñan solo las de jugadores habituales, según el porcentaje de jugadas
@@ -168,29 +174,30 @@ Datos: [football-data.co.uk](https://www.football-data.co.uk/) (fútbol), balldo
 
 ## Variantes del modelo de fútbol (issue #16)
 
-`python scripts/compare_variants.py` (unos 8 minutos) prueba cada variante con el backtest walk-forward de las
+`python scripts/compare_variants.py` (unos 2 minutos) prueba cada variante con el backtest walk-forward de las
 cinco ligas. Se elige con 2023-24 y 2024-25 y se mide en 2025-26 y 2026-27, que no se usan para elegir nada
-(2 506 partidos de prueba). Log loss 1X2 (más bajo es mejor); «valor» = regla de la web (favorito de Bet365,
-más de 3 pp y al menos un 65 % de probabilidad), apuesta plana de 1 unidad. Resultados del 30-dic-2026:
+(2 516 partidos de prueba). Log loss 1X2 (más bajo es mejor); «valor» = regla de la web (favorito de Bet365,
+más de 3 pp y al menos un 65 % de probabilidad), apuesta plana de 1 unidad. Resultados del 1-ene-2027:
 
 | Variante | Log loss 2023-25 (elección) | Log loss 2025-27 (prueba) | Apuestas «valor» 2025-27 | ROI 2025-27 |
 |---|---|---|---|---|
 | Poisson simple, sin decaimiento | 0,9859 | 0,9898 | 104 | −4,3 % |
 | Dixon-Coles, sin decaimiento | 0,9845 | 0,9895 | 96 | −4,6 % |
-| Dixon-Coles + decaimiento (ξ 0,002) | 0,9793 | 0,9903 | 61 | −15,4 % |
-| + tiros a puerta (30 %) | 0,9803 | 0,9892 | 26 | −18,7 % |
-| + favoritos ×1,25 (sharpen) | 0,9780 | 0,9871 | 198 | −1,8 % |
-| Sin juego ofensivo (con ajustes por liga) | 0,9769 | 0,9871 | 162 | −4,3 % |
-| **Actual** (`config.yaml`, con juego ofensivo) | 0,9747 | 0,9831 | 247 | +4,1 % |
-| Actual mezclada con Bet365 | 0,9584 | 0,9742 | – | – |
-| Bet365 sin margen (referencia) | 0,9584 | 0,9742 | – | – |
+| Dixon-Coles + decaimiento (ξ 0,002) | 0,9793 | 0,9901 | 61 | −15,4 % |
+| + tiros a puerta (30 %) | 0,9803 | 0,9890 | 26 | −18,7 % |
+| + favoritos ×1,25 (sharpen) | 0,9780 | 0,9867 | 198 | −1,8 % |
+| + juego ofensivo (modelo hasta el 1-ene-2027) | 0,9762 | 0,9828 | 282 | +5,1 % |
+| + cuotas de partidos anteriores, sin fijar ρ | 0,9664 | 0,9803 | 146 | +5,9 % |
+| **Actual** (cuotas de partidos anteriores y ρ fija) | 0,9643 | 0,9774 | 128 | +6,7 % |
+| Actual mezclada con Bet365 | 0,9584 | 0,9737 | – | – |
+| Bet365 sin margen (referencia) | 0,9584 | 0,9737 | – | – |
 
 Qué se saca:
-- La mayor mejora en la prueba es la del juego ofensivo (0,0040 de log loss); la distancia a Bet365 baja de ≈ 1,3 a
-  ≈ 0,9 pp. El +4,1 % de ROI tiene un error de ± 4,3 puntos: no demuestra que se gane dinero.
-- La sobreconfianza con los favoritos se corrige con el `sharpen` (cuando el modelo dice 75 %, ganan el 73 %),
-  salvo en la Bundesliga, que va sin él.
+- Las dos mayores mejoras en la prueba son el juego ofensivo (0,0039 de log loss) y las cuotas de partidos anteriores
+  con la corrección de empates fija (0,0054). La distancia a Bet365 queda en ≈ 0,4 pp. Con 128 apuestas, el ROI no demuestra que se gane dinero.
+- La sobreconfianza con los favoritos se corregía con el `sharpen`; con las cuotas de partidos anteriores ya no hace falta
+  (cuando el modelo dice 74 %, ganan el 75 %).
 - **Mezcla con el mercado**: con las temporadas de elección, el mejor peso del modelo es 0 (todo Bet365); cualquier
-  peso del modelo empeora el log loss (0,9591 con un 10 %). El modelo no aporta información que las cuotas no
+  peso del modelo empeora el log loss (0,9586 con un 10 %). El modelo no aporta información que las cuotas no
   tengan ya, así que mezclar solo serviría para copiar a la casa y el «valor» dejaría de tener sentido.
-  Por eso no se mezcla.
+  Por eso no se mezcla con la cuota del propio partido; las de partidos anteriores sí entran, como un dato más de cada equipo.

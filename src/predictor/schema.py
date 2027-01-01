@@ -153,7 +153,7 @@ _NFL_MATCH = {
     "qb?": {s: {"name": Opt(str), "usual": Opt(str), "backup": bool} for s in ("home", "away")},
     "injuries?": {"home": [{"player": str}], "away": [{"player": str}]},
     "model": {**_SIDES, "spread": NUM, "spread_sd?": Opt(NUM), "elo_home": NUM, "elo_away": NUM,
-              "cover?": {**_SIDES, "sd": NUM}},
+              "elo_only?": _SIDES, "cover?": {**_SIDES, "sd": NUM}},
     "points": Opt({**_SIDES, "total": NUM, "sd": NUM, "line": Opt(NUM), "over": Opt(NUM)}),
     "market": Opt({"odds": _SIDES, "fair_prob": _SIDES}),
     "market_total": Opt({"line": NUM, "fair_prob": {"over": NUM, "under": NUM}}),

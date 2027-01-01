@@ -1,9 +1,9 @@
 // Comparar cuotas antes de apostar y avisar si el pick marcado no llega a la cuota mínima para no perder a la larga
 // (1 / probabilidad de acertar). Fútbol: Bet365, Bwin, la media y la mejor del mercado (football-data.co.uk).
 // NBA: Pinnacle y las casas de The Odds API (`houses`), que no trae Bet365.
-import { t } from "../i18n.js?v=27";
-import { nick, vmHot } from "./today.js?v=27";
-import { LINE25, OUTCOME_LABEL, ceil2, dec, esc, state } from "./util.js?v=27";
+import { t } from "../i18n.js?v=28";
+import { nick, vmHot } from "./today.js?v=28";
+import { LINE25, OUTCOME_LABEL, ceil2, dec, esc, state } from "./util.js?v=28";
 
 const SIDES = ["home", "draw", "away", "over25", "under25"];
 const HOUSES = [["bet365", "Bet365"], ["bwin", "Bwin"], ["avg", null], ["best", null]];

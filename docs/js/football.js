@@ -1,15 +1,15 @@
-import { t } from "../i18n.js?v=27";
-import { hasFav, star } from "./favorites.js?v=27";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=27";
-import { teamLink } from "./team.js?v=27";
-import { standingsBlock } from "./standings.js?v=27";
-import { emptyLeague } from "./next.js?v=27";
-import { styleLine, stylesBlock } from "./style.js?v=27";
-import { calendarBlock } from "./calendar.js?v=27";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=27";
-import { priceTags, pricesBlock } from "./prices.js?v=27";
-import { injuriesBlock } from "./nba.js?v=27";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=27";
+import { t } from "../i18n.js?v=28";
+import { hasFav, star } from "./favorites.js?v=28";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=28";
+import { teamLink } from "./team.js?v=28";
+import { standingsBlock } from "./standings.js?v=28";
+import { emptyLeague } from "./next.js?v=28";
+import { styleLine, stylesBlock } from "./style.js?v=28";
+import { calendarBlock } from "./calendar.js?v=28";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=28";
+import { priceTags, pricesBlock } from "./prices.js?v=28";
+import { injuriesBlock } from "./nba.js?v=28";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=28";
 
 // ------------------------------------------------------------------ partidos
 

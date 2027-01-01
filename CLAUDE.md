@@ -62,8 +62,10 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 ### Fútbol
 1. **Base**: Poisson independiente con fuerza de ataque/defensa por equipo + ventaja de local.
 2. **Mejora**: Dixon-Coles (corrección de marcadores bajos) con **ponderación temporal** (decaimiento exponencial, parámetro ξ a ajustar en el backtest).
-3. Salida por partido: matriz de marcadores (0–10 × 0–10) → P(1), P(X), P(2), P(>2.5), marcador más probable, goles esperados.
-4. Equipos recién ascendidos: prior razonable (p. ej. media de ascendidos en temporadas anteriores).
+3. **Cuotas de partidos anteriores** (`market_goals.py`, `model.market_weight`): la fuerza de cada equipo se ajusta un 85 % a los goles que
+   esperaba de él el cierre de Bet365 en los partidos ya jugados. La cuota del partido que se predice **nunca** entra en el modelo.
+4. Salida por partido: matriz de marcadores (0–10 × 0–10) → P(1), P(X), P(2), P(>2.5), marcador más probable, goles esperados.
+5. Equipos recién ascendidos: prior razonable (p. ej. media de ascendidos en temporadas anteriores).
 
 ### NBA
 - Elo con K-factor, ventaja de campo y regresión a la media entre temporadas; ajuste por back-to-back opcional.
@@ -72,6 +74,7 @@ No hay backend ni base de datos: todo se genera en la Action y se sirve como fic
 ### NFL
 - Las mismas clases que la NBA (`EloModel`, `PointsModel`) con los parámetros de `config.yaml` → `nfl`. Sede neutral
   sin ventaja de campo, extra por semana libre, resta por quarterback suplente, empate = medio punto en el Elo y fuera de las métricas.
+- El modelo de puntos aprende también de las líneas de partidos anteriores (`points.market_weight`) y se mezcla a medias con el Elo.
 - Parámetros: elegir con 2012-2019, medir en 2020-2026; un cambio se queda solo si mejora en los dos.
 - La pestaña se oculta al acabar la Super Bowl (`season_active` en `predictions_NFL.json`) y vuelve con la temporada siguiente.
 

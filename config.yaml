@@ -243,9 +243,31 @@ football:
 model:
   type: "dixon-coles"        # poisson | dixon-coles
   max_goals: 10              # matriz de marcadores 0..10
-  ridge: 3.0                 # penalización L2 hacia el prior de cada equipo
+  ridge: 0.1                 # penalización L2 hacia el prior de cada equipo
   train_window_days: 1460    # ventana de entrenamiento hacia atrás (4 temporadas)
-  time_decay_xi: 0.002       # ξ por día: un partido de hace 1 año pesa ≈ 0,48
+  time_decay_xi: 0.015       # ξ por día: un partido de hace 46 días pesa la mitad
+  # Cuotas de los partidos ANTERIORES (1-ene-2027; src/predictor/market_goals.py): la fuerza de cada equipo se ajusta
+  # un 85 % a los goles que esperaba de él el cierre de Bet365 en cada partido ya jugado y un 15 % a lo que pasó (goles
+  # y tiros a puerta). La cuota del partido que se predice no entra. Como esa señal tiene mucho menos ruido que un
+  # marcador, conviene olvidar antes (ξ 0,002 → 0,015) y encoger menos (ridge 3 → 0,1), y dejan de hacer falta
+  # estirar a los favoritos (sharpen) y el ajuste propio de la Bundesliga. Rejilla mercado 0–0,95 × ridge 0,1–3 ×
+  # ξ 0,002–0,02 × sharpen 1–1,25 × juego ofensivo 0–1, ESCOGIENDO CON 2023-25; entre las que empatan (< 0,0005), la que
+  # más pesa los resultados y menos olvida. Log loss 1X2, cinco ligas, antes → ahora (Bet365 antes del partido):
+  #   2023-25 (elección)     0,9747 → 0,9664 (0,9584)   más/menos 2,5: 0,6694 → 0,6684
+  #   2025-27 (prueba)       0,9825 → 0,9803 (0,9737)                  0,6769 → 0,6701
+  #   2021-23 (otra prueba)  0,9896 → 0,9852 (0,9779)                  0,6834 → 0,6776
+  # La mejora de la prueba en el 1X2 es 0,0023 ± 0,0022 (en 2021-23, 0,0044 ± 0,0019). En 2025-27 mejoran cuatro ligas y la
+  # Premier empeora (1,0214 → 1,0280). El precio: el modelo opina menos por su cuenta y se marcan menos «valor».
+  market_weight: 0.85
+  # Corrección de Dixon-Coles de los marcadores bajos (empates), fija desde el 1-ene-2027; null = se ajusta en cada liga.
+  # Con ξ 0,015 el ajuste ve pocos partidos y ρ saltaba de −0,25 a 0,1 (los topes) de un mes a otro. Rejilla de −0,16
+  # a 0,03 con 2023-25: de −0,10 a −0,16 empatan (≈ 0,0003) y queda la corrección menor. Log loss 1X2, ajustada → fija:
+  # 0,9664 → 0,9643 en 2023-25, 0,9803 → 0,9774 en 2025-27 (± 0,0013) y 0,9852 → 0,9835 en 2021-23.
+  # Con ella el modelo da un 24,9 % de empates y hay un 25,3 %.
+  # Las dos cosas juntas, frente al modelo anterior: 2025-27 0,9825 → 0,9774 (mejora 0,0052 ± 0,0022; Bet365 0,9737) y la
+  # Premier queda casi igual (1,0214 → 1,0227); 2023-27 0,9780 → 0,9698 (0,9648).
+  rho: -0.1
+  # (Lo que sigue hasta «Parámetros propios» se midió antes de market_weight, con ridge 3, ξ 0,002 y sharpen 1,25.)
   # Tiros a puerta y recalibración de favoritos (src/predictor/models/poisson.py). Elegidos el
   # 18-dic-2026 con una rejilla walk-forward (tiros 0–1 × ridge 1,5/3/6 × ξ 0,002/0,003 × sharpen
   # 1–1,3), ESCOGIENDO CON 2023-24 Y 2024-25 Y MIDIENDO EN 2025-26 Y 2026-27 (aún sin usar).
@@ -256,7 +278,7 @@ model:
   # las diferencias entre equipos, pero junto al sharpen mejoran. Ridge y ξ se quedan: con
   # 2023-25 la diferencia con los mejores era < 0,0005.
   shots_weight: 0.3          # objetivo = 70 % goles + 30 % tiros a puerta × conversión media
-  sharpen: 1.25              # estira log(λ_local / λ_visitante) un 25 %
+  sharpen: 1.0               # factor sobre log(λ_local / λ_visitante); era 1,25 antes de market_weight
   # Juego ofensivo (30-dic-2026, a petición de Javi): dominio = lo que ataca un equipo menos lo que le atacan
   # (remates, tiros a puerta y córners; ajustes de volumen en style.football). La ventaja de un equipo sobre otro pasa
   # a ser 0,7 × la de goles + 1,0 × la diferencia de dominio, sin tocar el total de goles. Rejilla escala
@@ -264,24 +286,12 @@ model:
   # 0,9769 → 0,9747 y 0,9871 → 0,9831 (Bet365 0,9584 y 0,9742); la mejora de la prueba es 0,0040 ± 0,0016. El
   # más/menos 2,5 no cambia (0,6694 y 0,6769). Lo abierto o cerrado del partido (la suma de los estilos) no mejora
   # el más/menos 2,5. En la NBA el dominio no ayuda (coeficiente −1,0 ± 1,4 en 2022-24, +1,2 ± 0,9 en 2024-26).
-  style_weight: 1.0          # 0 = no se usa
-  style_scale: 0.7
-  # Parámetros propios de una liga: sustituyen a los de arriba solo en esa liga.
-  # Bundesliga (18-dic-2026), misma convención: rejilla walk-forward (ridge 1,5/3/6/10 × ξ 0,002/0,004 ×
-  # tiros 0/0,3 × sharpen 0,85–1,25 × ventana 730/1460), ESCOGIENDO CON 2023-24 Y 2024-25 Y MIDIENDO
-  # EN 2025-26 Y 2026-27. Con los parámetros de LaLiga y la Premier el modelo exageraba a los
-  # favoritos claros (Bayern). Sin sharpen, log loss 1X2 en 2023-25: 1,0022 → 0,9962 (Bet365 0,9674);
-  # en 2025-27 apenas cambia: 0,9797 → 0,9794 (Bet365 0,9597), y el más/menos 2,5 empeora un poco
-  # (0,6426 → 0,6446). Ridge, ξ, tiros y ventana se quedan: los que ganaban en 2023-25 (ξ 0,004)
-  # eran peores en 2025-27. La distancia a Bet365 (≈ 2 pp de log loss) no la cierra ningún parámetro.
-  # Ninguna combinación gana dinero con la regla de «valor» en la Bundesliga (−8 % a −34 %).
-  leagues:
-    D1:
-      sharpen: 1.0
-    # Serie A y Ligue 1 (20-dic-2026) usan los parámetros generales. Backtest walk-forward 2023-27:
-    # Serie A log loss 1X2 0,9773 (Bet365 0,9614), más/menos 2,5 0,6878 (0,6849), ROI de la regla de
-    # «valor» −5,1 % en 368 apuestas; Ligue 1 0,9994 (Bet365 0,9819), 0,6836 (0,6768), ROI −8,3 % en 260.
-    # La distancia a Bet365 (≈ 1,6–1,8 pp) es como la de la Bundesliga; sin rejilla propia todavía.
+  # Con market_weight (1-ene-2027) el mercado ya recoge casi todo el dominio: el mejor peso baja de 1 a 0,25.
+  style_weight: 0.25         # 0 = no se usa
+  style_scale: 1.0
+  # Parámetros propios de una liga: sustituyen a los de arriba solo en esa liga. Ninguna los necesita desde market_weight
+  # (la Bundesliga llevaba sharpen 1,0 porque con 1,25 el modelo exageraba a sus favoritos). Ejemplo: {D1: {sharpen: 1.1}}
+  leagues: {}
 
 backtest:
   seasons: ["2324", "2425", "2526", "2627"]
@@ -334,6 +344,9 @@ odds:
     #   2021-23 (398)          75,5 %          68,4 %       65,1 ± 2,4 %      0,6646 → 0,6371
     # Con 0 (la probabilidad de Bet365 tal cual) sale casi igual: donde discrepan, manda la casa. Con la
     # probabilidad ajustada solo el 4 % de las marcadas tiene valor esperado positivo.
+    # Con model.market_weight (1-ene-2027) se marcan menos. Dice el modelo / dice ajustado / se acierta (ROI):
+    #   2023-25 (200): 75,1 / 70,1 / 66,5 % (−7,3 %)   2025-27 (128): 74,6 / 69,2 / 75,0 % (+6,7 %)
+    #   2021-23 (197): 75,6 / 70,2 / 68,5 % (−3,4 %). En las tres, 69,3 ± 2,0 %: el peso 0,1 sigue valiendo.
     # Probado y descartado: el mismo ajuste en el más/menos 2,5 (mejora en 2021-23 y 2025-27, pero empeora en 2023-25:
     # 0,6269 → 0,6340) y suavizar todo el 1X2 (con P^0,9 el log loss solo baja 0,0004 y las marcadas siguen exagerando).
     hit_weight: 0.1
@@ -638,21 +651,26 @@ nfl:
     backup_qb: {penalty: 90, min_starts: 3}
     # Probados y descartados: K mayor en las primeras jornadas (no mejora en ajuste) y K 0,75 en playoffs
     # (0,6237 → 0,6234, pero 0,6344 → 0,6346).
-  # Total de puntos (ataque y defensa por equipo). ξ 0,002–0,006 × ridge 20–90: error cuadrático medio del
-  # total 13,72 en ajuste y 13,52 en evaluación.
+  # Puntos (ataque y defensa por equipo). Desde el 1-ene-2027 se ajusta un 85 % a los puntos que esperaba el mercado de
+  # cada equipo en los partidos ANTERIORES (líneas de total y hándicap de cierre) y un 15 % al marcador, igual que
+  # los goles del fútbol (model.market_weight). Rejilla mercado 0–1 × ξ 0,004–0,04 × ridge 1–40 × mezcla con el Elo
+  # 0–50 % × escala 1–1,3, ESCOGIENDO CON 2012-2019 (log loss de la victoria); entre las que empatan (< 0,0007), la que
+  # menos olvida. Error cuadrático medio del total, antes → ahora: 13,72 → 13,63 en ajuste y 13,52 → 13,50 en evaluación.
   points:
-    time_decay_xi: 0.004
-    ridge: 40
+    market_weight: 0.85
+    time_decay_xi: 0.02
+    ridge: 4
     window_days: 730
     refit_days: 7
     min_train_games: 200
     sd_games: 800
     default_sd: 13.5
-  # Mezclar la diferencia del Elo con la del modelo de puntos mejora en ajuste (0,6237 → 0,6226 con 50 % y
-  # escala 1,2) pero empeora en evaluación (0,6344 → 0,6352): solo el Elo.
+  # La diferencia de puntos es mitad del Elo y mitad del modelo de puntos. Sin el mercado en el modelo de puntos la mezcla
+  # empeoraba en evaluación; con él mejora en las dos muestras. Log loss, Elo solo → mezcla (mercado, el partido mismo):
+  # 0,6186 → 0,6149 en 2012-19 y 0,6285 → 0,6245 en 2020-26 (0,6064); diferencia −0,0040 ± 0,0018.
   win:
-    elo_weight: 1.0
-    prob_scale: 1.0
+    elo_weight: 0.5
+    prob_scale: 1.2
   spread: {sd_games: 800, min_games: 200, default_sd: 13.5}
   # Diferencia con el mercado a partir de la que se marca un partido. Con los 5 pp de la NBA saldrían marcados
   # 6 de cada 10 (el Elo se separa más de las cuotas en la NFL); con 10, 3 de cada 10. No es una señal de
