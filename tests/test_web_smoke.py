@@ -200,6 +200,37 @@ def test_football_value_badge_shows_corrected_probability(browser, server):
     page.context.close()
 
 
+@pytest.mark.parametrize("b365, prices, kind, text", [
+    (1.50, {"best": {"home": 1.52}}, "ok", "llega a la mínima"),
+    (1.42, {"best": {"home": 1.50, "draw": 4.6, "away": 8.5}, "avg": {"home": 1.41}, "bwin": {"home": 1.43}}, "other", "mejor cuota del mercado es 1,50"),
+    (1.42, {"best": {"home": 1.45}}, "low", "mejor cuota del mercado es 1,45"),
+    (1.42, None, "low", "Bet365 paga 1,42."),                    # JSON anterior, sin otras casas
+])
+def test_value_pick_below_the_minimum_odds_is_highlighted(browser, server, b365, prices, kind, text):
+    """Un pick con P = 0,678 necesita 1,48: se avisa en la tarjeta y en Hoy si Bet365 no llega."""
+    match = {"date": "2027-01-10", "time": "15:00", "home": "Betis", "away": "Getafe",
+             "model": {"home": 0.75, "draw": 0.15, "away": 0.10, "over25": 0.55, "xg_home": 2.1, "xg_away": 0.8, "top_score": "2-0"},
+             "bet365": {"odds": {"home": b365, "draw": 4.5, "away": 8.0}, "fair_prob": {"home": 0.67, "draw": 0.21, "away": 0.12}},
+             "value": {"home": 0.08, "draw": -0.06, "away": -0.02}, "flag": "home", "hit_prob": 0.678}
+    if prices:
+        match["prices"] = prices
+    data = json.loads((DOCS / "data" / "predictions_SP1.json").read_text(encoding="utf-8"))
+    data["matches"] = [match]
+    page, problems = open_page(browser, server, width=390)
+    page.route("**/data/predictions_SP1.json", lambda r: r.fulfill(json=data))
+    page.clock.set_fixed_time("2027-01-10T09:00:00Z")
+    page.reload()
+    page.wait_for_selector("#view-hoy .badge")
+    assert page.locator("#view-hoy .tag-low").count() == (0 if kind == "ok" else 1)
+    page.click("[role=tab][data-view='SP1']")
+    assert text in " ".join(page.inner_text(f"#view-SP1 .price-{kind}").split())
+    assert page.locator("#view-SP1 .card .tag-low").count() == (0 if kind == "ok" else 1)
+    assert page.locator("#view-SP1 .prices tbody tr").count() == (len(prices) + 1 if prices else 0)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert problems == []
+    page.context.close()
+
+
 @pytest.mark.parametrize("width", [1280, 390])
 def test_details_link_highlights_the_match(browser, server, width):
     """«Detalle» en Hoy lleva a la tarjeta del partido, resaltada si la matriz de valor lo marca."""

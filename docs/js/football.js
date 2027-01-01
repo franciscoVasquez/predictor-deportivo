@@ -1,14 +1,15 @@
-import { t } from "../i18n.js?v=25";
-import { hasFav, star } from "./favorites.js?v=25";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=25";
-import { teamLink } from "./team.js?v=25";
-import { standingsBlock } from "./standings.js?v=25";
-import { emptyLeague } from "./next.js?v=25";
-import { styleLine, stylesBlock } from "./style.js?v=25";
-import { calendarBlock } from "./calendar.js?v=25";
-import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=25";
-import { injuriesBlock } from "./nba.js?v=25";
-import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=25";
+import { t } from "../i18n.js?v=26";
+import { hasFav, star } from "./favorites.js?v=26";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=26";
+import { teamLink } from "./team.js?v=26";
+import { standingsBlock } from "./standings.js?v=26";
+import { emptyLeague } from "./next.js?v=26";
+import { styleLine, stylesBlock } from "./style.js?v=26";
+import { calendarBlock } from "./calendar.js?v=26";
+import { kickoff, matchKey, vmHot, vmTag } from "./today.js?v=26";
+import { priceTags, pricesBlock } from "./prices.js?v=26";
+import { injuriesBlock } from "./nba.js?v=26";
+import { LEAGUES, LINE25, OUTCOME_LABEL, PCT, dec, dec1, decSep, esc, formatDate, longDate, num, pct, pp, state } from "./util.js?v=26";
 
 // ------------------------------------------------------------------ partidos
 
@@ -36,6 +37,7 @@ export function matchCard(m, code) {
   const badge = flag
     ? `<span class="badge" title="${esc(hitTitle(m))}">${hitBadge(m, OUTCOME_LABEL[flag])}</span>`
     : "";
+  const low = priceTags(code, m);
   const values = m.value
     ? `<div class="values">${t("card.diff")} ` +
       ["home", "draw", "away"].map((k) =>
@@ -46,6 +48,7 @@ export function matchCard(m, code) {
     <article class="card${flag || vm ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}" data-match="${esc(matchKey(m))}">
       <div class="card-top"><span class="muted small">${esc(formatDate(m.date, m.time))}</span>${badge}</div>
       ${vm ? `<div class="card-vm">${vmTag(code, m, vm)}</div>` : ""}
+      ${low.length ? `<div class="card-vm">${low.join(" ")}</div>` : ""}
       <div class="teams">${star(code, m.home)}${teamLink(code, m.home)}<span class="vs">vs</span>${teamLink(code, m.away)}${star(code, m.away)}</div>
       <div class="prob-row"><span class="label">${t("model")}</span>${bar(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Bet365*</span>${bar(fair)}</div>` : ""}
@@ -56,6 +59,7 @@ export function matchCard(m, code) {
         <div>${t("card.over25", LINE25())}<b>${pct(m.model.over25)}</b>${fair?.over25 != null ? `<span class="muted">B365 ${pct(fair.over25)}</span>` : ""}</div>
       </div>
       ${values}
+      ${pricesBlock(code, m)}
       ${refereeBlock(m)}
       ${styleLine(code, m)}
       ${formBlock(m)}

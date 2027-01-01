@@ -106,6 +106,7 @@ _FOOTBALL_MATCH = {
                    "fair_prob": {"home": Opt(NUM), "draw": Opt(NUM), "away": Opt(NUM)}}),
     "value": Opt({"home": Opt(NUM), "draw": Opt(NUM), "away": Opt(NUM)}),
     "flag": Opt(str), "hit_prob?": Opt(NUM),
+    "prices?": Map(Map(Opt(NUM))),          # cuotas de otras casas (export._prices)
     "result?": {"home_goals": int, "away_goals": int, "outcome": Opt(str)},
     "provisional?": bool,
     "model_raw?": _FOOTBALL_MODEL,

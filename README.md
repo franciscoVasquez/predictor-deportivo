@@ -42,6 +42,12 @@ torno al 68 %, casi la de la casa: «valor» no quiere decir rentable. No cambia
 probabilidad ya incluye las bajas donde hay fuente (Premier, NBA y el quarterback en la NFL). El árbitro no cuenta: no se
 ha encontrado efecto en los goles.
 
+Las tarjetas de fútbol comparan la cuota de Bet365 con Bwin, la media y la mejor del mercado (`prices`, columnas `BW*`,
+`Avg*` y `Max*` de `fixtures.csv`; `docs/js/prices.js`) y avisan si un pick marcado no llega a la cuota mínima para no
+perder a la larga (1 / probabilidad de acertar). En las 622 marcadas de 2023-27, Bet365 llega en el 4 % y la mejor cuota
+en el 80 %. Con la mejor cuota el ROI pasa de +0,7 % a +3,3 % (± 2,8, dentro del ruido). El aviso sirve para no aceptar
+un mal precio, no para elegir picks: los que no llegaban no acertaron menos.
+
 El Elo de los próximos partidos NBA se ajusta por las bajas (`src/predictor/nba_injuries.py`): con las
 bajas y las estadísticas de la temporada de cada jugador de ESPN (JSON sin clave, no oficial), cada baja
 resta puntos según su Game Score por encima de un suplente, la probabilidad de que no juegue y la parte de

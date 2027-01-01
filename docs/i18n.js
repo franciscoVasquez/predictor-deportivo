@@ -86,6 +86,18 @@ export const I18N = {
     "card.raw": (probs, goals, lost) => `Sin bajas: ${probs} · goles ${goals} · ${lost
       ? `bajas: ${lost} de los goles esperados` : "sin bajas que cuenten"}`,
 
+    // ---------------------------------------------------------------- comparar cuotas
+    "price.title": "Comparar cuotas",
+    "price.avg": "Media",
+    "price.best": "Mejor",
+    "price.goals": (over, line) => `${over ? "Más" : "Menos"} de ${line}`,
+    "price.tag": (pick, min) => `${pick}: por debajo de la mínima (${min})`,
+    "price.ok": (pick, b365, min) => `<b>${pick}: llega a la mínima.</b> Bet365 paga ${b365} y hace falta ${min} para no perder a la larga.`,
+    "price.other": (pick, b365, min, best) => `<b>${pick}: en Bet365 no llega a la mínima.</b> Paga ${b365} y hace falta ${min} para no perder a la larga. La mejor cuota del mercado es ${best}.`,
+    "price.low": (pick, b365, min, best, compared) => `<b>${pick}: no llega a la mínima.</b> Hace falta ${min} para no perder a la larga. Bet365 paga ${b365}${compared ? ` y la mejor cuota del mercado es ${best}` : ""}.`,
+    "price.raw": " En los goles se usa la probabilidad del modelo sin corregir, que suele ser optimista.",
+    "price.note": "Cuotas recogidas por football-data.co.uk. Pueden haber cambiado, y la mejor puede ser de una casa que no opera en España: compruébala antes de apostar.",
+
     // ---------------------------------------------------------------- forma reciente
     "form.letter": { W: "V", D: "E", L: "D" },
     "form.result": { W: "victoria", D: "empate", L: "derrota" },
@@ -888,6 +900,18 @@ export const I18N = {
     "card.goalImpact": (v) => `−${v} goals`,
     "card.raw": (probs, goals, lost) => `Without absences: ${probs} · goals ${goals} · ${lost
       ? `absences: ${lost} of expected goals` : "no absences that count"}`,
+
+    // ---------------------------------------------------------------- compare odds
+    "price.title": "Compare odds",
+    "price.avg": "Average",
+    "price.best": "Best",
+    "price.goals": (over, line) => `${over ? "Over" : "Under"} ${line}`,
+    "price.tag": (pick, min) => `${pick}: below the minimum (${min})`,
+    "price.ok": (pick, b365, min) => `<b>${pick}: reaches the minimum.</b> Bet365 pays ${b365} and you need ${min} to break even in the long run.`,
+    "price.other": (pick, b365, min, best) => `<b>${pick}: below the minimum at Bet365.</b> It pays ${b365} and you need ${min} to break even in the long run. The best odds on the market are ${best}.`,
+    "price.low": (pick, b365, min, best, compared) => `<b>${pick}: below the minimum.</b> You need ${min} to break even in the long run. Bet365 pays ${b365}${compared ? ` and the best odds on the market are ${best}` : ""}.`,
+    "price.raw": " For goals this uses the model's uncorrected probability, which tends to be optimistic.",
+    "price.note": "Odds collected by football-data.co.uk. They may have changed, and the best may come from a bookmaker not available in Spain: check before betting.",
 
     // ---------------------------------------------------------------- recent form
     "form.letter": { W: "W", D: "D", L: "L" },
