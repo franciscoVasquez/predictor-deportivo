@@ -2,7 +2,7 @@
  "league": "NFL",
  "name": "NFL",
  "kind": "nfl",
- "generated_at": "2026-12-31T21:01:45Z",
+ "generated_at": "2027-01-01T03:17:49Z",
  "season": "2026",
  "simulations": 10000,
  "seed": 2026,
@@ -2633,6 +2633,299 @@
   },
   {
    "date": "2026-12-31",
+   "teams": {
+    "Buffalo Bills": {
+     "exp_points": 14.7662,
+     "position": 1,
+     "zones": {
+      "first_seed": 0.9905,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "Denver Broncos": {
+     "exp_points": 12.4294,
+     "position": 2,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.8674,
+      "playoffs": 1.0
+     }
+    },
+    "Jacksonville Jaguars": {
+     "exp_points": 12.6081,
+     "position": 3,
+     "zones": {
+      "first_seed": 0.0095,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "Cincinnati Bengals": {
+     "exp_points": 11.43,
+     "position": 4,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.9421,
+      "playoffs": 0.9968
+     }
+    },
+    "Kansas City Chiefs": {
+     "exp_points": 11.5975,
+     "position": 5,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.1326,
+      "playoffs": 0.9993
+     }
+    },
+    "Pittsburgh Steelers": {
+     "exp_points": 9.0201,
+     "position": 6,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0205,
+      "playoffs": 0.8262
+     }
+    },
+    "New England Patriots": {
+     "exp_points": 9.157,
+     "position": 7,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.8298
+     }
+    },
+    "Cleveland Browns": {
+     "exp_points": 8.9182,
+     "position": 8,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0374,
+      "playoffs": 0.3479
+     }
+    },
+    "New York Jets": {
+     "exp_points": 6.5217,
+     "position": 9,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Las Vegas Raiders": {
+     "exp_points": 6.6456,
+     "position": 10,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Houston Texans": {
+     "exp_points": 7.2556,
+     "position": 11,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Baltimore Ravens": {
+     "exp_points": 5.9351,
+     "position": 12,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Indianapolis Colts": {
+     "exp_points": 4.4885,
+     "position": 13,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Los Angeles Chargers": {
+     "exp_points": 3.494,
+     "position": 14,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Tennessee Titans": {
+     "exp_points": 3.5577,
+     "position": 15,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Miami Dolphins": {
+     "exp_points": 1.2853,
+     "position": 16,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "San Francisco 49ers": {
+     "exp_points": 14.8026,
+     "position": 1,
+     "zones": {
+      "first_seed": 0.8879,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "Chicago Bears": {
+     "exp_points": 13.0967,
+     "position": 2,
+     "zones": {
+      "first_seed": 0.0601,
+      "division": 0.5887,
+      "playoffs": 1.0
+     }
+    },
+    "Carolina Panthers": {
+     "exp_points": 10.2415,
+     "position": 3,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 1.0,
+      "playoffs": 1.0
+     }
+    },
+    "New York Giants": {
+     "exp_points": 9.0391,
+     "position": 4,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.7623,
+      "playoffs": 0.7623
+     }
+    },
+    "Detroit Lions": {
+     "exp_points": 13.0234,
+     "position": 5,
+     "zones": {
+      "first_seed": 0.052,
+      "division": 0.4113,
+      "playoffs": 1.0
+     }
+    },
+    "Minnesota Vikings": {
+     "exp_points": 11.1243,
+     "position": 6,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.9718
+     }
+    },
+    "Seattle Seahawks": {
+     "exp_points": 11.2104,
+     "position": 7,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.9654
+     }
+    },
+    "Los Angeles Rams": {
+     "exp_points": 9.0101,
+     "position": 8,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0282
+     }
+    },
+    "Green Bay Packers": {
+     "exp_points": 8.9491,
+     "position": 9,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0346
+     }
+    },
+    "Washington Commanders": {
+     "exp_points": 7.8778,
+     "position": 10,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.2377,
+      "playoffs": 0.2377
+     }
+    },
+    "Tampa Bay Buccaneers": {
+     "exp_points": 6.9803,
+     "position": 11,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "New Orleans Saints": {
+     "exp_points": 5.9458,
+     "position": 12,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Dallas Cowboys": {
+     "exp_points": 5.9422,
+     "position": 13,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Atlanta Falcons": {
+     "exp_points": 4.6119,
+     "position": 14,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Arizona Cardinals": {
+     "exp_points": 4.5632,
+     "position": 15,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    },
+    "Philadelphia Eagles": {
+     "exp_points": 4.4716,
+     "position": 16,
+     "zones": {
+      "first_seed": 0.0,
+      "division": 0.0,
+      "playoffs": 0.0
+     }
+    }
+   }
+  },
+  {
+   "date": "2027-01-01",
    "teams": {
     "Buffalo Bills": {
      "exp_points": 14.7662,

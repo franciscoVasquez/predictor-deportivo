@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2026-12-31T21:01:45Z",
+ "generated_at": "2027-01-01T03:17:49Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -43,10 +43,10 @@
    "home": "Leeds",
    "away": "Everton",
    "model": {
-    "home": 0.4921,
+    "home": 0.4922,
     "draw": 0.2901,
     "away": 0.2177,
-    "over15": 0.7018,
+    "over15": 0.7017,
     "over25": 0.4265,
     "over35": 0.2183,
     "xg_home": 1.4791,
@@ -69,15 +69,15 @@
     }
    },
    "value": {
-    "home": -0.0465,
-    "draw": 0.0227,
+    "home": -0.0464,
+    "draw": 0.0226,
     "away": 0.0238,
     "over25": -0.0449
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.4931,
+    "home": 0.4932,
     "draw": 0.2899,
     "away": 0.2169,
     "over15": 0.7017,
@@ -303,7 +303,7 @@
     },
     "cards": {
      "avg": 3.5,
-     "factor": 0.9769,
+     "factor": 0.977,
      "expected": 4.2838
     }
    }
@@ -314,14 +314,14 @@
    "home": "Brighton",
    "away": "Man United",
    "model": {
-    "home": 0.5443,
-    "draw": 0.242,
+    "home": 0.5444,
+    "draw": 0.2419,
     "away": 0.2137,
     "over15": 0.8257,
     "over25": 0.598,
     "over35": 0.3743,
-    "xg_home": 1.9383,
-    "xg_away": 1.1579,
+    "xg_home": 1.9382,
+    "xg_away": 1.1578,
     "top_score": "1-1"
    },
    "bet365": {
@@ -340,7 +340,7 @@
     }
    },
    "value": {
-    "home": 0.0151,
+    "home": 0.0152,
     "draw": 0.0097,
     "away": -0.0248,
     "over25": -0.0322
@@ -349,13 +349,13 @@
    "hit_prob": null,
    "model_raw": {
     "home": 0.5298,
-    "draw": 0.2451,
+    "draw": 0.245,
     "away": 0.2252,
     "over15": 0.8258,
     "over25": 0.598,
     "over35": 0.3743,
     "xg_home": 1.9062,
-    "xg_away": 1.19,
+    "xg_away": 1.1898,
     "top_score": "1-1"
    },
    "injury_adjustment": {
@@ -694,10 +694,10 @@
     "home": 0.9003,
     "draw": 0.0787,
     "away": 0.021,
-    "over15": 0.8987,
-    "over25": 0.7356,
-    "over35": 0.5321,
-    "xg_home": 3.3657,
+    "over15": 0.8986,
+    "over25": 0.7355,
+    "over35": 0.532,
+    "xg_home": 3.3654,
     "xg_away": 0.4634,
     "top_score": "3-0"
    },
@@ -728,10 +728,10 @@
     "home": 0.9032,
     "draw": 0.0769,
     "away": 0.0199,
-    "over15": 0.8986,
-    "over25": 0.7356,
-    "over35": 0.5321,
-    "xg_home": 3.3791,
+    "over15": 0.8985,
+    "over25": 0.7355,
+    "over35": 0.532,
+    "xg_home": 3.3788,
     "xg_away": 0.45,
     "top_score": "3-0"
    },
@@ -957,12 +957,12 @@
     "fouls": {
      "avg": 23.0,
      "factor": 1.0276,
-     "expected": 23.9692
+     "expected": 23.9689
     },
     "cards": {
      "avg": 3.9412,
-     "factor": 0.9717,
-     "expected": 4.1735
+     "factor": 0.9718,
+     "expected": 4.1736
     }
    }
   },
@@ -974,12 +974,12 @@
    "model": {
     "home": 0.633,
     "draw": 0.2182,
-    "away": 0.1487,
-    "over15": 0.8235,
-    "over25": 0.596,
+    "away": 0.1488,
+    "over15": 0.8234,
+    "over25": 0.5959,
     "over35": 0.3722,
-    "xg_home": 2.1311,
-    "xg_away": 0.9558,
+    "xg_home": 2.131,
+    "xg_away": 0.9557,
     "top_score": "2-0"
    },
    "bet365": {
@@ -999,21 +999,21 @@
    },
    "value": {
     "home": 0.0117,
-    "draw": 0.0052,
+    "draw": 0.0051,
     "away": -0.0168,
-    "over25": -0.0155
+    "over25": -0.0156
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.6044,
+    "home": 0.6045,
     "draw": 0.227,
     "away": 0.1686,
-    "over15": 0.8239,
-    "over25": 0.596,
+    "over15": 0.8238,
+    "over25": 0.5959,
     "over35": 0.3722,
-    "xg_home": 2.0667,
-    "xg_away": 1.0203,
+    "xg_home": 2.0666,
+    "xg_away": 1.0201,
     "top_score": "1-1"
    },
    "injury_adjustment": {
@@ -1327,7 +1327,7 @@
     "fouls": {
      "avg": 22.5833,
      "factor": 0.9956,
-     "expected": 22.2158
+     "expected": 22.2159
     },
     "cards": {
      "avg": 4.3333,
@@ -1345,11 +1345,11 @@
     "home": 0.8593,
     "draw": 0.1003,
     "away": 0.0404,
-    "over15": 0.9136,
-    "over25": 0.7631,
-    "over35": 0.5681,
-    "xg_home": 3.3141,
-    "xg_away": 0.6953,
+    "over15": 0.9135,
+    "over25": 0.763,
+    "over35": 0.568,
+    "xg_home": 3.3137,
+    "xg_away": 0.6952,
     "top_score": "3-0"
    },
    "bet365": {
@@ -1371,7 +1371,7 @@
     "home": 0.0712,
     "draw": -0.0412,
     "away": -0.0301,
-    "over25": 0.0466
+    "over25": 0.0465
    },
    "flag": "home",
    "hit_prob": 0.7952,
@@ -1381,9 +1381,9 @@
     "away": 0.0418,
     "over15": 0.9136,
     "over25": 0.7631,
-    "over35": 0.5681,
-    "xg_home": 3.303,
-    "xg_away": 0.7064,
+    "over35": 0.568,
+    "xg_home": 3.3027,
+    "xg_away": 0.7063,
     "top_score": "3-0"
    },
    "injury_adjustment": {
@@ -1692,12 +1692,12 @@
     "fouls": {
      "avg": 21.8036,
      "factor": 0.9888,
-     "expected": 22.7765
+     "expected": 22.7766
     },
     "cards": {
      "avg": 3.7857,
      "factor": 0.9523,
-     "expected": 3.8572
+     "expected": 3.8573
     }
    }
   },
@@ -1708,13 +1708,13 @@
    "away": "Fulham",
    "model": {
     "home": 0.4848,
-    "draw": 0.2851,
+    "draw": 0.285,
     "away": 0.2302,
-    "over15": 0.7243,
-    "over25": 0.4541,
-    "over35": 0.2407,
-    "xg_home": 1.5161,
-    "xg_away": 0.9759,
+    "over15": 0.7244,
+    "over25": 0.4543,
+    "over35": 0.2409,
+    "xg_home": 1.5165,
+    "xg_away": 0.9762,
     "top_score": "1-1"
    },
    "bet365": {
@@ -1734,21 +1734,21 @@
    },
    "value": {
     "home": -0.0231,
-    "draw": 0.0185,
-    "away": 0.0046,
-    "over25": -0.0173
+    "draw": 0.0184,
+    "away": 0.0047,
+    "over25": -0.0171
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.4678,
-    "draw": 0.2881,
+    "home": 0.4679,
+    "draw": 0.288,
     "away": 0.2441,
-    "over15": 0.7244,
-    "over25": 0.4541,
-    "over35": 0.2407,
-    "xg_home": 1.4827,
-    "xg_away": 1.0093,
+    "over15": 0.7245,
+    "over25": 0.4543,
+    "over35": 0.2409,
+    "xg_home": 1.483,
+    "xg_away": 1.0097,
     "top_score": "1-1"
    },
    "injury_adjustment": {
@@ -2017,7 +2017,7 @@
     "fouls": {
      "avg": 20.5567,
      "factor": 0.9698,
-     "expected": 22.3448
+     "expected": 22.3451
     },
     "cards": {
      "avg": 3.9381,
@@ -2032,14 +2032,14 @@
    "home": "Sunderland",
    "away": "Hull",
    "model": {
-    "home": 0.4388,
-    "draw": 0.3073,
-    "away": 0.254,
+    "home": 0.4389,
+    "draw": 0.3072,
+    "away": 0.2539,
     "over15": 0.6766,
     "over25": 0.3965,
-    "over35": 0.1949,
-    "xg_home": 1.3231,
-    "xg_away": 0.9487,
+    "over35": 0.195,
+    "xg_home": 1.3234,
+    "xg_away": 0.9485,
     "top_score": "1-1"
    },
    "bet365": {
@@ -2058,22 +2058,22 @@
     }
    },
    "value": {
-    "home": -0.0436,
-    "draw": 0.0224,
-    "away": 0.0213,
+    "home": -0.0435,
+    "draw": 0.0223,
+    "away": 0.0212,
     "over25": -0.0295
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.4345,
-    "draw": 0.3079,
+    "home": 0.4346,
+    "draw": 0.3078,
     "away": 0.2576,
     "over15": 0.6766,
     "over25": 0.3965,
-    "over35": 0.1949,
-    "xg_home": 1.315,
-    "xg_away": 0.9568,
+    "over35": 0.195,
+    "xg_home": 1.3153,
+    "xg_away": 0.9566,
     "top_score": "1-1"
    },
    "injury_adjustment": {
@@ -2429,13 +2429,13 @@
     "style": "lenient",
     "fouls": {
      "avg": 20.4133,
-     "factor": 0.948,
-     "expected": 22.011
+     "factor": 0.9481,
+     "expected": 22.0115
     },
     "cards": {
      "avg": 3.8533,
      "factor": 0.9349,
-     "expected": 4.2272
+     "expected": 4.2274
     }
    }
   },
@@ -2445,14 +2445,14 @@
    "home": "Bournemouth",
    "away": "Aston Villa",
    "model": {
-    "home": 0.4742,
-    "draw": 0.2589,
-    "away": 0.2668,
-    "over15": 0.8135,
-    "over25": 0.5781,
-    "over35": 0.3541,
-    "xg_home": 1.741,
-    "xg_away": 1.2648,
+    "home": 0.4747,
+    "draw": 0.2588,
+    "away": 0.2665,
+    "over15": 0.8136,
+    "over25": 0.5783,
+    "over35": 0.3543,
+    "xg_home": 1.7424,
+    "xg_away": 1.2644,
     "top_score": "1-1"
    },
    "bet365": {
@@ -2471,22 +2471,22 @@
     }
    },
    "value": {
-    "home": 0.0498,
-    "draw": 0.008,
-    "away": -0.0578,
-    "over25": -0.0155
+    "home": 0.0502,
+    "draw": 0.0078,
+    "away": -0.0581,
+    "over25": -0.0153
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.4796,
-    "draw": 0.2582,
-    "away": 0.2623,
-    "over15": 0.8134,
-    "over25": 0.5781,
-    "over35": 0.3541,
-    "xg_home": 1.7525,
-    "xg_away": 1.2533,
+    "home": 0.48,
+    "draw": 0.258,
+    "away": 0.262,
+    "over15": 0.8136,
+    "over25": 0.5783,
+    "over35": 0.3543,
+    "xg_home": 1.7539,
+    "xg_away": 1.2529,
     "top_score": "1-1"
    },
    "injury_adjustment": {
@@ -2754,7 +2754,7 @@
     "fouls": {
      "avg": 21.619,
      "factor": 0.9846,
-     "expected": 23.0897
+     "expected": 23.0898
     },
     "cards": {
      "avg": 3.9683,
@@ -2769,14 +2769,14 @@
    "home": "Chelsea",
    "away": "Newcastle",
    "model": {
-    "home": 0.5134,
-    "draw": 0.2387,
+    "home": 0.5135,
+    "draw": 0.2386,
     "away": 0.2479,
     "over15": 0.8539,
-    "over25": 0.644,
-    "over35": 0.4235,
-    "xg_home": 1.9791,
-    "xg_away": 1.3381,
+    "over25": 0.6442,
+    "over35": 0.4236,
+    "xg_home": 1.9797,
+    "xg_away": 1.3382,
     "top_score": "1-1"
    },
    "bet365": {
@@ -2795,22 +2795,22 @@
     }
    },
    "value": {
-    "home": -0.0408,
-    "draw": 0.013,
-    "away": 0.0279,
-    "over25": 0.0325
+    "home": -0.0407,
+    "draw": 0.0129,
+    "away": 0.0278,
+    "over25": 0.0327
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.5286,
-    "draw": 0.2359,
+    "home": 0.5288,
+    "draw": 0.2358,
     "away": 0.2354,
     "over15": 0.8538,
-    "over25": 0.644,
-    "over35": 0.4235,
-    "xg_home": 2.0138,
-    "xg_away": 1.3034,
+    "over25": 0.6442,
+    "over35": 0.4236,
+    "xg_home": 2.0145,
+    "xg_away": 1.3035,
     "top_score": "1-1"
    },
    "injury_adjustment": {
@@ -3084,7 +3084,7 @@
     "cards": {
      "avg": 3.844,
      "factor": 0.973,
-     "expected": 4.641
+     "expected": 4.6411
     }
    }
   },
@@ -3094,14 +3094,14 @@
    "home": "Man City",
    "away": "Tottenham",
    "model": {
-    "home": 0.6486,
-    "draw": 0.2146,
-    "away": 0.1368,
+    "home": 0.6483,
+    "draw": 0.2147,
+    "away": 0.137,
     "over15": 0.8174,
     "over25": 0.5868,
     "over35": 0.3628,
-    "xg_home": 2.1437,
-    "xg_away": 0.9011,
+    "xg_home": 2.1431,
+    "xg_away": 0.9017,
     "top_score": "2-0"
    },
    "bet365": {
@@ -3120,22 +3120,22 @@
     }
    },
    "value": {
-    "home": 0.0566,
-    "draw": -0.008,
-    "away": -0.0486,
+    "home": 0.0564,
+    "draw": -0.0079,
+    "away": -0.0485,
     "over25": -0.0247
    },
    "flag": null,
    "hit_prob": null,
    "model_raw": {
-    "home": 0.6385,
-    "draw": 0.218,
-    "away": 0.1435,
+    "home": 0.6382,
+    "draw": 0.2181,
+    "away": 0.1437,
     "over15": 0.8175,
     "over25": 0.5868,
     "over35": 0.3628,
-    "xg_home": 2.1207,
-    "xg_away": 0.924,
+    "xg_home": 2.1202,
+    "xg_away": 0.9246,
     "top_score": "2-0"
    },
    "injury_adjustment": {
@@ -3410,12 +3410,12 @@
     "fouls": {
      "avg": 23.3485,
      "factor": 1.0244,
-     "expected": 24.373
+     "expected": 24.3728
     },
     "cards": {
      "avg": 3.5152,
      "factor": 0.9273,
-     "expected": 4.0246
+     "expected": 4.0247
     }
    }
   }
