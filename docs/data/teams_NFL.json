@@ -2,7 +2,7 @@
  "league": "NFL",
  "name": "NFL",
  "kind": "nba",
- "generated_at": "2027-01-01T19:09:17Z",
+ "generated_at": "2027-01-01T21:27:34Z",
  "season": "2026",
  "teams": {
   "Arizona Cardinals": {
@@ -135,10 +135,10 @@
      "home": "Arizona Cardinals",
      "away": "Las Vegas Raiders",
      "model": {
-      "home": 0.4665,
-      "away": 0.5335
+      "home": 0.4368,
+      "away": 0.5632
      },
-     "spread": -1.014
+     "spread": -1.6
     },
     {
      "date": "2027-01-10",
@@ -146,10 +146,10 @@
      "home": "Arizona Cardinals",
      "away": "San Francisco 49ers",
      "model": {
-      "home": 0.0895,
-      "away": 0.9105
+      "home": 0.0821,
+      "away": 0.9179
      },
-     "spread": -17.5185
+     "spread": -15.1933
     }
    ],
    "injuries": [
@@ -161,15 +161,6 @@
      "return_date": "2027-02-15",
      "comment": "The Cardinals placed Gaines (ankle) on injured reserve Wednesday.",
      "share": 0.7717
-    },
-    {
-     "player": "Trey McBride",
-     "position": "TE",
-     "status": "Questionable",
-     "injury": "Knee",
-     "return_date": "2027-01-03",
-     "comment": "Cardinals coach Mike LaFleur said McBride (knee) will be a full practice participant Friday, according to Darren Urban of the Cardinals&#39; official site.",
-     "share": 0.888
     },
     {
      "player": "Andrew Wingard",
@@ -206,6 +197,15 @@
      "return_date": "2027-01-03",
      "comment": "Sweat (foot) has been ruled out for the remainder of Sunday's game against the Saints.",
      "share": 0.5873
+    },
+    {
+     "player": "Kedon Slovis",
+     "position": "QB",
+     "status": "Questionable",
+     "injury": "Chest",
+     "return_date": "2027-01-03",
+     "comment": "Slovis (chest) didn't practice Thursday, Zach Gershman of the Cardinals' official site reports.",
+     "share": 0.5733
     }
    ]
   },
@@ -339,10 +339,10 @@
      "home": "Atlanta Falcons",
      "away": "New Orleans Saints",
      "model": {
-      "home": 0.4772,
-      "away": 0.5228
+      "home": 0.4917,
+      "away": 0.5083
      },
-     "spread": -0.6904
+     "spread": -0.2081
     },
     {
      "date": "2027-01-10",
@@ -350,10 +350,10 @@
      "home": "Carolina Panthers",
      "away": "Atlanta Falcons",
      "model": {
-      "home": 0.8527,
-      "away": 0.1473
+      "home": 0.844,
+      "away": 0.156
      },
-     "spread": 13.2628
+     "spread": 10.6277
     }
    ],
    "injuries": [
@@ -365,24 +365,6 @@
      "return_date": "2027-01-10",
      "comment": "Head coach Kevin Stefanski said Wednesday that it's \"hard to say\" whether Penix will be reinstated from injured reserve ahead of the Falcons' Week 18 game versus the Panthers, Marc Raimondi of ESPN.com reports.",
      "impact": 3.913
-    },
-    {
-     "player": "Kendal Daniels",
-     "position": "LB",
-     "status": "Questionable",
-     "injury": "Achilles",
-     "return_date": "2027-01-03",
-     "comment": "Daniels was limited in practice Thursday due to an Achilles injury, Tori McElhaney of the Falcons' official site reports.",
-     "share": 0.812
-    },
-    {
-     "player": "Cameron Thomas",
-     "position": "DE",
-     "status": "Questionable",
-     "injury": "Groin",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.6507
     },
     {
      "player": "Gervon Dexter Sr.",
@@ -536,10 +518,10 @@
      "home": "Baltimore Ravens",
      "away": "Pittsburgh Steelers",
      "model": {
-      "home": 0.5871,
-      "away": 0.4129
+      "home": 0.6562,
+      "away": 0.3438
      },
-     "spread": 2.6598
+     "spread": 4.0677
     }
    ],
    "injuries": [
@@ -729,10 +711,10 @@
      "home": "Miami Dolphins",
      "away": "Buffalo Bills",
      "model": {
-      "home": 0.0835,
-      "away": 0.9165
+      "home": 0.0749,
+      "away": 0.9251
      },
-     "spread": -18.0933
+     "spread": -15.8228
     },
     {
      "date": "2027-01-10",
@@ -740,10 +722,10 @@
      "home": "Buffalo Bills",
      "away": "New York Jets",
      "model": {
-      "home": 0.8435,
-      "away": 0.1565
+      "home": 0.8475,
+      "away": 0.1525
      },
-     "spread": 12.7218
+     "spread": 10.797
     }
    ],
    "injuries": [
@@ -753,7 +735,7 @@
      "status": "Out",
      "injury": "Ankle",
      "return_date": "2027-01-10",
-     "comment": "out",
+     "comment": "Knox (ankle/knee) has been ruled out for Sunday's game against the Dolphins.",
      "share": 0.662
     },
     {
@@ -771,7 +753,7 @@
      "status": "Questionable",
      "injury": "Hip",
      "return_date": "2027-01-03",
-     "comment": "Kincaid (hip) was on the practice field Friday after missing Thursday's session, Joe Buscaglia of The Athletic reports.",
+     "comment": "Kincaid (hip) is listed as questionable for Sunday's game against the Dolphins, Joe Buscaglia of The Athletic reports.",
      "share": 0.5979
     }
    ]
@@ -906,10 +888,10 @@
      "home": "Carolina Panthers",
      "away": "Seattle Seahawks",
      "model": {
-      "home": 0.369,
-      "away": 0.631
+      "home": 0.3396,
+      "away": 0.6604
      },
-     "spread": -4.0512
+     "spread": -4.187
     },
     {
      "date": "2027-01-10",
@@ -917,10 +899,10 @@
      "home": "Carolina Panthers",
      "away": "Atlanta Falcons",
      "model": {
-      "home": 0.8527,
-      "away": 0.1473
+      "home": 0.844,
+      "away": 0.156
      },
-     "spread": 13.2628
+     "spread": 10.6277
     }
    ],
    "injuries": [
@@ -1083,10 +1065,10 @@
      "home": "Chicago Bears",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.5887,
-      "away": 0.4113
+      "home": 0.6154,
+      "away": 0.3846
      },
-     "spread": 2.7093
+     "spread": 2.9597
     },
     {
      "date": "2027-01-10",
@@ -1094,20 +1076,20 @@
      "home": "Minnesota Vikings",
      "away": "Chicago Bears",
      "model": {
-      "home": 0.4935,
-      "away": 0.5065
+      "home": 0.5299,
+      "away": 0.4701
      },
-     "spread": -0.1961
+     "spread": 0.7529
     }
    ],
    "injuries": [
     {
      "player": "Kyler Gordon",
      "position": "CB",
-     "status": "Doubtful",
+     "status": "Out",
      "injury": "Hamstring",
-     "return_date": "2027-01-03",
-     "comment": "Bears head coach Ben Johnson said Gordon (hamstring) won't practice Wednesday and \"is going to be a little bit longer\" than fellow defensive backs Coby Bryant (knee) and Clark Phillips (knee) in returning to game action, Chris Emma of 104.3 The Score Chicago reports.",
+     "return_date": "2027-01-10",
+     "comment": "out",
      "share": 0.518
     },
     {
@@ -1118,33 +1100,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.9967
-    },
-    {
-     "player": "Garrett Bradbury",
-     "position": "C",
-     "status": "Questionable",
-     "injury": "Elbow",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9921
-    },
-    {
-     "player": "Jonah Jackson",
-     "position": "G",
-     "status": "Questionable",
-     "injury": "Back",
-     "return_date": "2027-01-03",
-     "comment": "Jackson (Back) did not participate in Wednesday's practice.",
-     "share": 0.9553
-    },
-    {
-     "player": "Dillon Thieneman",
-     "position": "S",
-     "status": "Questionable",
-     "injury": "Hamstring",
-     "return_date": "2027-01-03",
-     "comment": "Thieneman (hamstring) was limited in practice Thursday.",
-     "share": 0.9467
     }
    ]
   },
@@ -1278,10 +1233,10 @@
      "home": "Cincinnati Bengals",
      "away": "Cleveland Browns",
      "model": {
-      "home": 0.7685,
-      "away": 0.2315
+      "home": 0.8235,
+      "away": 0.1765
      },
-     "spread": 9.0612
+     "spread": 9.6955
     }
    ],
    "injuries": [
@@ -1435,10 +1390,10 @@
      "home": "Cleveland Browns",
      "away": "Indianapolis Colts",
      "model": {
-      "home": 0.6819,
-      "away": 0.3181
+      "home": 0.6882,
+      "away": 0.3118
      },
-     "spread": 5.7587
+     "spread": 4.9824
     },
     {
      "date": "2027-01-10",
@@ -1446,10 +1401,10 @@
      "home": "Cincinnati Bengals",
      "away": "Cleveland Browns",
      "model": {
-      "home": 0.7685,
-      "away": 0.2315
+      "home": 0.8235,
+      "away": 0.1765
      },
-     "spread": 9.0612
+     "spread": 9.6955
     }
    ],
    "injuries": [
@@ -1472,15 +1427,6 @@
      "share": 0.6336
     },
     {
-     "player": "Elgton Jenkins",
-     "position": "C",
-     "status": "Questionable",
-     "injury": "Knee",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 1.0
-    },
-    {
      "player": "Grant Delpit",
      "position": "S",
      "status": "Questionable",
@@ -1488,24 +1434,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.9213
-    },
-    {
-     "player": "Tytus Howard",
-     "position": "OT",
-     "status": "Questionable",
-     "injury": "Knee",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9087
-    },
-    {
-     "player": "Ronnie Hickman",
-     "position": "S",
-     "status": "Questionable",
-     "injury": "Back",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9029
     }
    ]
   },
@@ -1639,10 +1567,10 @@
      "home": "Dallas Cowboys",
      "away": "New York Giants",
      "model": {
-      "home": 0.5966,
-      "away": 0.4034
+      "home": 0.6926,
+      "away": 0.3074
      },
-     "spread": 2.9564
+     "spread": 5.1141
     },
     {
      "date": "2027-01-10",
@@ -1650,10 +1578,10 @@
      "home": "Washington Commanders",
      "away": "Dallas Cowboys",
      "model": {
-      "home": 0.6529,
-      "away": 0.3471
+      "home": 0.5952,
+      "away": 0.4048
      },
-     "spread": 4.773
+     "spread": 2.4253
     }
    ],
    "injuries": [
@@ -1825,10 +1753,10 @@
      "home": "New England Patriots",
      "away": "Denver Broncos",
      "model": {
-      "home": 0.3583,
-      "away": 0.6417
+      "home": 0.3263,
+      "away": 0.6737
      },
-     "spread": -4.4011
+     "spread": -4.5644
     },
     {
      "date": "2027-01-10",
@@ -1836,10 +1764,10 @@
      "home": "Denver Broncos",
      "away": "Los Angeles Chargers",
      "model": {
-      "home": 0.7854,
-      "away": 0.2146
+      "home": 0.7977,
+      "away": 0.2023
      },
-     "spread": 9.8009
+     "spread": 8.6351
     }
    ],
    "injuries": [
@@ -1993,10 +1921,10 @@
      "home": "Chicago Bears",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.5887,
-      "away": 0.4113
+      "home": 0.6154,
+      "away": 0.3846
      },
-     "spread": 2.7093
+     "spread": 2.9597
     },
     {
      "date": "2027-01-10",
@@ -2004,10 +1932,10 @@
      "home": "Green Bay Packers",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.3814,
-      "away": 0.6186
+      "home": 0.4377,
+      "away": 0.5623
      },
-     "spread": -3.6512
+     "spread": -1.5775
     }
    ],
    "injuries": [
@@ -2035,7 +1963,7 @@
      "status": "Questionable",
      "injury": "Ankle",
      "return_date": "2027-01-03",
-     "comment": "Lions coach Dan Campbell said Friday that Gibbs (ankle) is good to go for Sunday's game against the Bears,Jeremy Reisman of PrideOfDetroit.com reports.",
+     "comment": "Gibbs (ankle) is listed as questionable for Sunday's game at Chicago.",
      "share": 0.7493
     },
     {
@@ -2179,10 +2107,10 @@
      "home": "Green Bay Packers",
      "away": "Houston Texans",
      "model": {
-      "home": 0.5531,
-      "away": 0.4469
+      "home": 0.5327,
+      "away": 0.4673
      },
-     "spread": 1.6107
+     "spread": 0.8236
     },
     {
      "date": "2027-01-10",
@@ -2190,10 +2118,10 @@
      "home": "Green Bay Packers",
      "away": "Detroit Lions",
      "model": {
-      "home": 0.3814,
-      "away": 0.6186
+      "home": 0.4377,
+      "away": 0.5623
      },
-     "spread": -3.6512
+     "spread": -1.5775
     }
    ],
    "injuries": [
@@ -2365,10 +2293,10 @@
      "home": "Green Bay Packers",
      "away": "Houston Texans",
      "model": {
-      "home": 0.5531,
-      "away": 0.4469
+      "home": 0.5327,
+      "away": 0.4673
      },
-     "spread": 1.6107
+     "spread": 0.8236
     },
     {
      "date": "2027-01-10",
@@ -2376,10 +2304,10 @@
      "home": "Houston Texans",
      "away": "Tennessee Titans",
      "model": {
-      "home": 0.8118,
-      "away": 0.1882
+      "home": 0.8484,
+      "away": 0.1516
      },
-     "spread": 11.04
+     "spread": 10.8392
     }
    ],
    "injuries": [
@@ -2416,7 +2344,7 @@
      "status": "Questionable",
      "injury": "Ankle",
      "return_date": "2027-01-04",
-     "comment": "Marks (ankle) was present for Friday's practice, Jonathan M. Alexander of the Houston Chronicle reports.",
+     "comment": "Marks (ankle) did not practice Friday, Jonathan M. Alexander of the Houston Chronicle reports.",
      "share": 0.57
     }
    ]
@@ -2551,10 +2479,10 @@
      "home": "Cleveland Browns",
      "away": "Indianapolis Colts",
      "model": {
-      "home": 0.6819,
-      "away": 0.3181
+      "home": 0.6882,
+      "away": 0.3118
      },
-     "spread": 5.7587
+     "spread": 4.9824
     },
     {
      "date": "2027-01-10",
@@ -2562,10 +2490,10 @@
      "home": "Indianapolis Colts",
      "away": "Jacksonville Jaguars",
      "model": {
-      "home": 0.1679,
-      "away": 0.8321
+      "home": 0.154,
+      "away": 0.846
      },
-     "spread": -12.0877
+     "spread": -10.721
     }
    ],
    "injuries": [
@@ -2586,15 +2514,6 @@
      "return_date": "2027-02-15",
      "comment": "The Colts placed Allen (hamstring) on injured reserve Tuesday.",
      "share": 0.6427
-    },
-    {
-     "player": "Justin Walley",
-     "position": "CB",
-     "status": "Questionable",
-     "injury": "Concussion",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.7492
     }
    ]
   },
@@ -2728,10 +2647,10 @@
      "home": "Jacksonville Jaguars",
      "away": "Washington Commanders",
      "model": {
-      "home": 0.7714,
-      "away": 0.2286
+      "home": 0.7854,
+      "away": 0.2146
      },
-     "spread": 9.1874
+     "spread": 8.1666
     },
     {
      "date": "2027-01-10",
@@ -2739,10 +2658,10 @@
      "home": "Indianapolis Colts",
      "away": "Jacksonville Jaguars",
      "model": {
-      "home": 0.1679,
-      "away": 0.8321
+      "home": 0.154,
+      "away": 0.846
      },
-     "spread": -12.0877
+     "spread": -10.721
     }
    ],
    "injuries": [
@@ -2905,10 +2824,10 @@
      "home": "Los Angeles Chargers",
      "away": "Kansas City Chiefs",
      "model": {
-      "home": 0.2892,
-      "away": 0.7108
+      "home": 0.2725,
+      "away": 0.7275
      },
-     "spread": -6.7932
+     "spread": -6.181
     },
     {
      "date": "2027-01-10",
@@ -2916,10 +2835,10 @@
      "home": "Kansas City Chiefs",
      "away": "Las Vegas Raiders",
      "model": {
-      "home": 0.8824,
-      "away": 0.1176
+      "home": 0.8905,
+      "away": 0.1095
      },
-     "spread": 15.2192
+     "spread": 13.19
     }
    ],
    "injuries": [
@@ -2929,7 +2848,7 @@
      "status": "Out",
      "injury": "Shoulder",
      "return_date": "2027-01-10",
-     "comment": "Worthy (shoulder) won't play Saturday against the Chargers.",
+     "comment": "Worthy (shoulder) won't play Sunday against the Chargers but isn't believed to have a serious injury, Ian Rapoport of NFL Network reports.",
      "share": 0.7447
     },
     {
@@ -3082,10 +3001,10 @@
      "home": "Arizona Cardinals",
      "away": "Las Vegas Raiders",
      "model": {
-      "home": 0.4665,
-      "away": 0.5335
+      "home": 0.4368,
+      "away": 0.5632
      },
-     "spread": -1.014
+     "spread": -1.6
     },
     {
      "date": "2027-01-10",
@@ -3093,10 +3012,10 @@
      "home": "Kansas City Chiefs",
      "away": "Las Vegas Raiders",
      "model": {
-      "home": 0.8824,
-      "away": 0.1176
+      "home": 0.8905,
+      "away": 0.1095
      },
-     "spread": 15.2192
+     "spread": 13.19
     }
    ],
    "injuries": [
@@ -3119,6 +3038,15 @@
      "share": 0.7879
     },
     {
+     "player": "Taron Johnson",
+     "position": "CB",
+     "status": "Out",
+     "injury": "Concussion",
+     "return_date": "2027-01-10",
+     "comment": "out",
+     "share": 0.712
+    },
+    {
      "player": "Jeremy Chinn",
      "position": "S",
      "status": "Questionable",
@@ -3137,22 +3065,13 @@
      "share": 0.8843
     },
     {
-     "player": "Taron Johnson",
-     "position": "CB",
+     "player": "Jalen Nailor",
+     "position": "WR",
      "status": "Questionable",
-     "injury": "Concussion",
-     "return_date": "2027-01-03",
-     "comment": "Johnson (concussion) has been ruled out for the remainder of Sunday's game against the Titans, Sam Warren of The Athletic reports.",
-     "share": 0.712
-    },
-    {
-     "player": "Adam Butler",
-     "position": "DT",
-     "status": "Questionable",
-     "injury": "Back",
+     "injury": "Illness",
      "return_date": "2027-01-03",
      "comment": "questionable",
-     "share": 0.5143
+     "share": 0.63
     }
    ]
   },
@@ -3286,10 +3205,10 @@
      "home": "Los Angeles Chargers",
      "away": "Kansas City Chiefs",
      "model": {
-      "home": 0.2892,
-      "away": 0.7108
+      "home": 0.2725,
+      "away": 0.7275
      },
-     "spread": -6.7932
+     "spread": -6.181
     },
     {
      "date": "2027-01-10",
@@ -3297,10 +3216,10 @@
      "home": "Denver Broncos",
      "away": "Los Angeles Chargers",
      "model": {
-      "home": 0.7854,
-      "away": 0.2146
+      "home": 0.7977,
+      "away": 0.2023
      },
-     "spread": 9.8009
+     "spread": 8.6351
     }
    ],
    "injuries": [
@@ -3454,10 +3373,10 @@
      "home": "Tampa Bay Buccaneers",
      "away": "Los Angeles Rams",
      "model": {
-      "home": 0.3973,
-      "away": 0.6027
+      "home": 0.4034,
+      "away": 0.5966
      },
-     "spread": -3.1464
+     "spread": -2.4623
     },
     {
      "date": "2027-01-10",
@@ -3465,39 +3384,21 @@
      "home": "Los Angeles Rams",
      "away": "Seattle Seahawks",
      "model": {
-      "home": 0.4193,
-      "away": 0.5807
+      "home": 0.429,
+      "away": 0.571
      },
-     "spread": -2.4588
+     "spread": -1.7989
     }
    ],
    "injuries": [
     {
-     "player": "Colby Parkinson",
-     "position": "TE",
-     "status": "Questionable",
-     "injury": "Hip",
-     "return_date": "2027-01-03",
-     "comment": "Parkinson (hip) didn't practice Thursday, Greg Beacham of the Associated Press reports.",
-     "share": 0.7085
-    },
-    {
      "player": "Myles Garrett",
      "position": "DE",
-     "status": "Questionable",
+     "status": "Out",
      "injury": "Knee",
-     "return_date": "2027-01-03",
-     "comment": "Garrett (knee) didn't take part in Thursday's practice.",
+     "return_date": "2027-01-10",
+     "comment": "Garrett (knee) has been ruled out for Sunday's game at Tampa Bay, Adam Caplan of SiriusXM NFL Radio reports.",
      "share": 0.5762
-    },
-    {
-     "player": "Emmanuel Forbes Jr.",
-     "position": "CB",
-     "status": "Questionable",
-     "injury": "Elbow",
-     "return_date": "2027-01-03",
-     "comment": "Forbes sustained a dislocated elbow in Friday's 20-13 loss to the Seahawks, Cameron DaSilva of Rams Wire reports.",
-     "share": 0.5485
     }
    ]
   },
@@ -3631,10 +3532,10 @@
      "home": "Miami Dolphins",
      "away": "Buffalo Bills",
      "model": {
-      "home": 0.0835,
-      "away": 0.9165
+      "home": 0.0749,
+      "away": 0.9251
      },
-     "spread": -18.0933
+     "spread": -15.8228
     },
     {
      "date": "2027-01-10",
@@ -3642,10 +3543,10 @@
      "home": "New England Patriots",
      "away": "Miami Dolphins",
      "model": {
-      "home": 0.796,
-      "away": 0.204
+      "home": 0.8047,
+      "away": 0.1953
      },
-     "spread": 10.2853
+     "spread": 8.9108
     }
    ],
    "injuries": [
@@ -3799,10 +3700,10 @@
      "home": "New York Jets",
      "away": "Minnesota Vikings",
      "model": {
-      "home": 0.3643,
-      "away": 0.6357
+      "home": 0.331,
+      "away": 0.669
      },
-     "spread": -4.206
+     "spread": -4.4302
     },
     {
      "date": "2027-01-10",
@@ -3810,13 +3711,22 @@
      "home": "Minnesota Vikings",
      "away": "Chicago Bears",
      "model": {
-      "home": 0.4935,
-      "away": 0.5065
+      "home": 0.5299,
+      "away": 0.4701
      },
-     "spread": -0.1961
+     "spread": 0.7529
     }
    ],
    "injuries": [
+    {
+     "player": "Joe Huber",
+     "position": "G",
+     "status": "Questionable",
+     "injury": "Knee",
+     "return_date": "2027-01-03",
+     "comment": "questionable",
+     "share": 0.9925
+    },
     {
      "player": "Christian Darrisaw",
      "position": "OT",
@@ -3825,33 +3735,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.9354
-    },
-    {
-     "player": "Jalen Redmond",
-     "position": "DT",
-     "status": "Questionable",
-     "injury": "Shoulder",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.828
-    },
-    {
-     "player": "James Pierre",
-     "position": "CB",
-     "status": "Questionable",
-     "injury": "Concussion",
-     "return_date": "2027-01-03",
-     "comment": "Pierre (concussion) was a full participant in Wednesday's practice.",
-     "share": 0.5886
-    },
-    {
-     "player": "Tyrion Ingram-Dawkins",
-     "position": "DE",
-     "status": "Questionable",
-     "injury": "Ankle",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.5829
     }
    ]
   },
@@ -3985,10 +3868,10 @@
      "home": "New England Patriots",
      "away": "Denver Broncos",
      "model": {
-      "home": 0.3583,
-      "away": 0.6417
+      "home": 0.3263,
+      "away": 0.6737
      },
-     "spread": -4.4011
+     "spread": -4.5644
     },
     {
      "date": "2027-01-10",
@@ -3996,10 +3879,10 @@
      "home": "New England Patriots",
      "away": "Miami Dolphins",
      "model": {
-      "home": 0.796,
-      "away": 0.204
+      "home": 0.8047,
+      "away": 0.1953
      },
-     "spread": 10.2853
+     "spread": 8.9108
     }
    ],
    "injuries": [
@@ -4180,10 +4063,10 @@
      "home": "Atlanta Falcons",
      "away": "New Orleans Saints",
      "model": {
-      "home": 0.4772,
-      "away": 0.5228
+      "home": 0.4917,
+      "away": 0.5083
      },
-     "spread": -0.6904
+     "spread": -0.2081
     },
     {
      "date": "2027-01-10",
@@ -4191,10 +4074,10 @@
      "home": "New Orleans Saints",
      "away": "Tampa Bay Buccaneers",
      "model": {
-      "home": 0.4237,
-      "away": 0.5763
+      "home": 0.3961,
+      "away": 0.6039
      },
-     "spread": -2.3228
+     "spread": -2.6548
     }
    ],
    "injuries": [
@@ -4215,15 +4098,6 @@
      "return_date": "2027-02-15",
      "comment": "The Saints placed Emerson (shin) on injured reserve Saturday, Katherine Terrell of ESPN.com reports.",
      "share": 0.57
-    },
-    {
-     "player": "David Edwards",
-     "position": "G",
-     "status": "Questionable",
-     "injury": "Elbow",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9993
     }
    ]
   },
@@ -4358,10 +4232,10 @@
      "home": "Dallas Cowboys",
      "away": "New York Giants",
      "model": {
-      "home": 0.5966,
-      "away": 0.4034
+      "home": 0.6926,
+      "away": 0.3074
      },
-     "spread": 2.9564
+     "spread": 5.1141
     },
     {
      "date": "2027-01-10",
@@ -4369,10 +4243,10 @@
      "home": "New York Giants",
      "away": "Philadelphia Eagles",
      "model": {
-      "home": 0.6207,
-      "away": 0.3793
+      "home": 0.5451,
+      "away": 0.4549
      },
-     "spread": 3.7205
+     "spread": 1.1391
     }
    ],
    "injuries": [
@@ -4562,10 +4436,10 @@
      "home": "New York Jets",
      "away": "Minnesota Vikings",
      "model": {
-      "home": 0.3643,
-      "away": 0.6357
+      "home": 0.331,
+      "away": 0.669
      },
-     "spread": -4.206
+     "spread": -4.4302
     },
     {
      "date": "2027-01-10",
@@ -4573,10 +4447,10 @@
      "home": "Buffalo Bills",
      "away": "New York Jets",
      "model": {
-      "home": 0.8435,
-      "away": 0.1565
+      "home": 0.8475,
+      "away": 0.1525
      },
-     "spread": 12.7218
+     "spread": 10.797
     }
    ],
    "injuries": [
@@ -4739,10 +4613,10 @@
      "home": "San Francisco 49ers",
      "away": "Philadelphia Eagles",
      "model": {
-      "home": 0.8876,
-      "away": 0.1124
+      "home": 0.8799,
+      "away": 0.1201
      },
-     "spread": 15.6093
+     "spread": 12.5329
     },
     {
      "date": "2027-01-10",
@@ -4750,13 +4624,22 @@
      "home": "New York Giants",
      "away": "Philadelphia Eagles",
      "model": {
-      "home": 0.6207,
-      "away": 0.3793
+      "home": 0.5451,
+      "away": 0.4549
      },
-     "spread": 3.7205
+     "spread": 1.1391
     }
    ],
    "injuries": [
+    {
+     "player": "DeVonta Smith",
+     "position": "WR",
+     "status": "Out",
+     "injury": "Calf",
+     "return_date": "2027-01-10",
+     "comment": "Smith wasn't spotted during the media-access portion of Friday's practice, Martin Frank of The Delaware News Journal reports.",
+     "share": 0.858
+    },
     {
      "player": "Jeremiah Trotter Jr.",
      "position": "LB",
@@ -4801,15 +4684,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.944
-    },
-    {
-     "player": "DeVonta Smith",
-     "position": "WR",
-     "status": "Questionable",
-     "injury": "Calf",
-     "return_date": "2027-01-03",
-     "comment": "Smith wasn't spotted during the media-access portion of Friday's practice, Martin Frank of The Delaware News Journal reports.",
-     "share": 0.858
     }
    ]
   },
@@ -4945,10 +4819,10 @@
      "home": "Tennessee Titans",
      "away": "Pittsburgh Steelers",
      "model": {
-      "home": 0.3808,
-      "away": 0.6192
+      "home": 0.4002,
+      "away": 0.5998
      },
-     "spread": -3.6723
+     "spread": -2.5463
     },
     {
      "date": "2027-01-10",
@@ -4956,10 +4830,10 @@
      "home": "Baltimore Ravens",
      "away": "Pittsburgh Steelers",
      "model": {
-      "home": 0.5871,
-      "away": 0.4129
+      "home": 0.6562,
+      "away": 0.3438
      },
-     "spread": 2.6598
+     "spread": 4.0677
     }
    ],
    "injuries": [
@@ -5113,10 +4987,10 @@
      "home": "San Francisco 49ers",
      "away": "Philadelphia Eagles",
      "model": {
-      "home": 0.8876,
-      "away": 0.1124
+      "home": 0.8799,
+      "away": 0.1201
      },
-     "spread": 15.6093
+     "spread": 12.5329
     },
     {
      "date": "2027-01-10",
@@ -5124,10 +4998,10 @@
      "home": "Arizona Cardinals",
      "away": "San Francisco 49ers",
      "model": {
-      "home": 0.0895,
-      "away": 0.9105
+      "home": 0.0821,
+      "away": 0.9179
      },
-     "spread": -17.5185
+     "spread": -15.1933
     }
    ],
    "injuries": [
@@ -5137,7 +5011,7 @@
      "status": "Doubtful",
      "injury": "Abdomen",
      "return_date": "2027-01-03",
-     "comment": "McCaffrey (kidney) is expected to miss Sunday's game against the Eagles, Ian Rapoport of NFL Network reports.",
+     "comment": "McCaffrey (abdomen) wasn't spotted during the portion of Friday's practice open to the media, Matt Barrows of The Athletic reports.",
      "share": 0.712
     },
     {
@@ -5317,10 +5191,10 @@
      "home": "Carolina Panthers",
      "away": "Seattle Seahawks",
      "model": {
-      "home": 0.369,
-      "away": 0.631
+      "home": 0.3396,
+      "away": 0.6604
      },
-     "spread": -4.0512
+     "spread": -4.187
     },
     {
      "date": "2027-01-10",
@@ -5328,10 +5202,10 @@
      "home": "Los Angeles Rams",
      "away": "Seattle Seahawks",
      "model": {
-      "home": 0.4193,
-      "away": 0.5807
+      "home": 0.429,
+      "away": 0.571
      },
-     "spread": -2.4588
+     "spread": -1.7989
     }
    ],
    "injuries": [
@@ -5512,10 +5386,10 @@
      "home": "Tampa Bay Buccaneers",
      "away": "Los Angeles Rams",
      "model": {
-      "home": 0.3973,
-      "away": 0.6027
+      "home": 0.4034,
+      "away": 0.5966
      },
-     "spread": -3.1464
+     "spread": -2.4623
     },
     {
      "date": "2027-01-10",
@@ -5523,13 +5397,22 @@
      "home": "New Orleans Saints",
      "away": "Tampa Bay Buccaneers",
      "model": {
-      "home": 0.4237,
-      "away": 0.5763
+      "home": 0.3961,
+      "away": 0.6039
      },
-     "spread": -2.3228
+     "spread": -2.6548
     }
    ],
    "injuries": [
+    {
+     "player": "Graham Barton",
+     "position": "C",
+     "status": "Out",
+     "injury": "Concussion",
+     "return_date": "2027-01-10",
+     "comment": "out",
+     "share": 1.0
+    },
     {
      "player": "Josiah Trotter",
      "position": "LB",
@@ -5538,6 +5421,15 @@
      "return_date": "2027-02-15",
      "comment": "The Buccaneers placed Trotter (knee - ACL) on injured reserve Wednesday, Scott Smith of the team's official site reports.",
      "share": 0.9
+    },
+    {
+     "player": "Jacob Parrish",
+     "position": "CB",
+     "status": "Out",
+     "injury": "Concussion",
+     "return_date": "2027-01-10",
+     "comment": "out",
+     "share": 0.8357
     },
     {
      "player": "Bucky Irving",
@@ -5556,15 +5448,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.9927
-    },
-    {
-     "player": "Jacob Parrish",
-     "position": "CB",
-     "status": "Questionable",
-     "injury": "Concussion",
-     "return_date": "2027-01-03",
-     "comment": "Parrish (concussion) was estimated as a nonparticipant in Wednesday's practice walkthrough.",
-     "share": 0.8357
     }
    ]
   },
@@ -5698,10 +5581,10 @@
      "home": "Tennessee Titans",
      "away": "Pittsburgh Steelers",
      "model": {
-      "home": 0.3808,
-      "away": 0.6192
+      "home": 0.4002,
+      "away": 0.5998
      },
-     "spread": -3.6723
+     "spread": -2.5463
     },
     {
      "date": "2027-01-10",
@@ -5709,13 +5592,22 @@
      "home": "Houston Texans",
      "away": "Tennessee Titans",
      "model": {
-      "home": 0.8118,
-      "away": 0.1882
+      "home": 0.8484,
+      "away": 0.1516
      },
-     "spread": 11.04
+     "spread": 10.8392
     }
    ],
    "injuries": [
+    {
+     "player": "Cor'Dale Flott",
+     "position": "CB",
+     "status": "Out",
+     "injury": "Concussion",
+     "return_date": "2027-01-10",
+     "comment": "out",
+     "share": 0.8608
+    },
     {
      "player": "Alontae Taylor",
      "position": "CB",
@@ -5742,15 +5634,6 @@
      "return_date": "2027-01-03",
      "comment": "questionable",
      "share": 0.9877
-    },
-    {
-     "player": "Cor'Dale Flott",
-     "position": "CB",
-     "status": "Questionable",
-     "injury": "Concussion",
-     "return_date": "2027-01-03",
-     "comment": "Flott (concussion) has been ruled out for the remainder of Sunday's game against the Raiders, Jim Wyatt of the Titans' official site reports.",
-     "share": 0.8608
     }
    ]
   },
@@ -5885,10 +5768,10 @@
      "home": "Jacksonville Jaguars",
      "away": "Washington Commanders",
      "model": {
-      "home": 0.7714,
-      "away": 0.2286
+      "home": 0.7854,
+      "away": 0.2146
      },
-     "spread": 9.1874
+     "spread": 8.1666
     },
     {
      "date": "2027-01-10",
@@ -5896,10 +5779,10 @@
      "home": "Washington Commanders",
      "away": "Dallas Cowboys",
      "model": {
-      "home": 0.6529,
-      "away": 0.3471
+      "home": 0.5952,
+      "away": 0.4048
      },
-     "spread": 4.773
+     "spread": 2.4253
     }
    ],
    "injuries": [

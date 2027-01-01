@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2027-01-01T19:09:17Z",
+ "generated_at": "2027-01-01T21:27:34Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -12,13 +12,14 @@
   "bye_bonus": 20.0,
   "qb_penalty": 90.0,
   "points": {
-   "time_decay_xi": 0.004,
-   "ridge": 40.0,
-   "window_days": 730
+   "time_decay_xi": 0.02,
+   "ridge": 4.0,
+   "window_days": 730,
+   "market_weight": 0.85
   },
   "win": {
-   "elo_weight": 1.0,
-   "prob_scale": 1.0
+   "elo_weight": 0.5,
+   "prob_scale": 1.2
   },
   "value_threshold": 0.1,
   "min_prob": 0.65,
@@ -54,25 +55,29 @@
     }
    },
    "model": {
-    "home": 0.7714,
-    "away": 0.2286,
-    "spread": 9.1874,
-    "spread_sd": 12.6121,
+    "home": 0.7854,
+    "away": 0.2146,
+    "spread": 8.1666,
+    "spread_sd": 12.6109,
     "elo_home": 1645.0281,
     "elo_away": 1483.7176,
+    "elo_only": {
+     "home": 0.7714,
+     "away": 0.2286
+    },
     "cover": {
-     "home": 0.5844,
-     "away": 0.4156,
-     "sd": 12.6121
+     "home": 0.5526,
+     "away": 0.4474,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 27.0,
-    "away": 17.8,
+    "home": 26.5,
+    "away": 18.3,
     "total": 44.8,
-    "sd": 13.4,
+    "sd": 13.6,
     "line": 43.5,
-    "over": 0.5396
+    "over": 0.5389
    },
    "market": {
     "odds": {
@@ -99,8 +104,8 @@
     }
    },
    "value": {
-    "home": 0.0288,
-    "away": -0.0288
+    "home": 0.0428,
+    "away": -0.0428
    },
    "flag": null,
    "injuries": {
@@ -216,53 +221,57 @@
     }
    },
    "model": {
-    "home": 0.2892,
-    "away": 0.7108,
-    "spread": -6.7932,
-    "spread_sd": 12.6121,
+    "home": 0.2725,
+    "away": 0.7275,
+    "spread": -6.181,
+    "spread_sd": 12.6109,
     "elo_home": 1393.5766,
     "elo_away": 1599.8208,
+    "elo_only": {
+     "home": 0.2892,
+     "away": 0.7108
+    },
     "cover": {
-     "home": 0.5223,
-     "away": 0.4777,
-     "sd": 12.6121
+     "home": 0.5267,
+     "away": 0.4733,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 17.6,
-    "away": 24.4,
-    "total": 42.0,
-    "sd": 13.4,
-    "line": 44.5,
-    "over": 0.4262
+    "home": 18.3,
+    "away": 24.5,
+    "total": 42.9,
+    "sd": 13.6,
+    "line": 43.5,
+    "over": 0.4814
    },
    "market": {
     "odds": {
-     "home": 4.16,
-     "away": 1.2506
+     "home": 4.11,
+     "away": 1.2551
     },
     "fair_prob": {
-     "home": 0.2145,
-     "away": 0.7855
+     "home": 0.2175,
+     "away": 0.7825
     }
    },
    "market_total": {
-    "line": 44.5,
+    "line": 43.5,
     "fair_prob": {
-     "over": 0.4814,
-     "under": 0.5186
+     "over": 0.5278,
+     "under": 0.4722
     }
    },
    "market_spread": {
-    "line": 7.5,
+    "line": 7.0,
     "fair_prob": {
-     "home": 0.5163,
-     "away": 0.4837
+     "home": 0.4861,
+     "away": 0.5139
     }
    },
    "value": {
-    "home": 0.0746,
-    "away": -0.0746
+    "home": 0.055,
+    "away": -0.055
    },
    "flag": null,
    "injuries": {
@@ -293,7 +302,7 @@
       "status": "Out",
       "injury": "Shoulder",
       "return_date": "2027-01-10",
-      "comment": "Worthy (shoulder) won't play Saturday against the Chargers.",
+      "comment": "Worthy (shoulder) won't play Sunday against the Chargers but isn't believed to have a serious injury, Ian Rapoport of NFL Network reports.",
       "share": 0.7447
      },
      {
@@ -342,25 +351,29 @@
     }
    },
    "model": {
-    "home": 0.0835,
-    "away": 0.9165,
-    "spread": -18.0933,
-    "spread_sd": 12.6121,
+    "home": 0.0749,
+    "away": 0.9251,
+    "spread": -15.8228,
+    "spread_sd": 12.6109,
     "elo_home": 1321.2097,
     "elo_away": 1697.3561,
+    "elo_only": {
+     "home": 0.0835,
+     "away": 0.9165
+    },
     "cover": {
-     "home": 0.4497,
-     "away": 0.5503,
-     "sd": 12.6121
+     "home": 0.5214,
+     "away": 0.4786,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 14.4,
-    "away": 32.5,
-    "total": 46.8,
-    "sd": 13.4,
+    "home": 14.7,
+    "away": 30.6,
+    "total": 45.3,
+    "sd": 13.6,
     "line": 44.5,
-    "over": 0.569
+    "over": 0.5241
    },
    "market": {
     "odds": {
@@ -387,8 +400,8 @@
     }
    },
    "value": {
-    "home": 0.0208,
-    "away": -0.0208
+    "home": 0.0121,
+    "away": -0.0121
    },
    "flag": null,
    "injuries": {
@@ -419,7 +432,7 @@
       "status": "Out",
       "injury": "Ankle",
       "return_date": "2027-01-10",
-      "comment": "out",
+      "comment": "Knox (ankle/knee) has been ruled out for Sunday's game against the Dolphins.",
       "share": 0.662
      },
      {
@@ -437,7 +450,7 @@
       "status": "Questionable",
       "injury": "Hip",
       "return_date": "2027-01-03",
-      "comment": "Kincaid (hip) was on the practice field Friday after missing Thursday's session, Joe Buscaglia of The Athletic reports.",
+      "comment": "Kincaid (hip) is listed as questionable for Sunday's game against the Dolphins, Joe Buscaglia of The Athletic reports.",
       "share": 0.5979
      }
     ]
@@ -468,34 +481,38 @@
     }
    },
    "model": {
-    "home": 0.6819,
-    "away": 0.3181,
-    "spread": 5.7587,
-    "spread_sd": 12.6121,
+    "home": 0.6882,
+    "away": 0.3118,
+    "spread": 4.9824,
+    "spread_sd": 12.6109,
     "elo_home": 1489.4619,
     "elo_away": 1407.0121,
+    "elo_only": {
+     "home": 0.6819,
+     "away": 0.3181
+    },
     "cover": {
-     "home": 0.4766,
-     "away": 0.5234,
-     "sd": 12.6121
+     "home": 0.4521,
+     "away": 0.5479,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 24.7,
-    "away": 18.9,
-    "total": 43.6,
-    "sd": 13.4,
+    "home": 21.0,
+    "away": 16.1,
+    "total": 37.1,
+    "sd": 13.6,
     "line": 41.5,
-    "over": 0.5619
+    "over": 0.3733
    },
    "market": {
     "odds": {
-     "home": 1.3289,
-     "away": 3.47
+     "home": 1.3436,
+     "away": 3.38
     },
     "fair_prob": {
-     "home": 0.7369,
-     "away": 0.2631
+     "home": 0.7287,
+     "away": 0.2713
     }
    },
    "market_total": {
@@ -513,8 +530,8 @@
     }
    },
    "value": {
-    "home": -0.0551,
-    "away": 0.0551
+    "home": -0.0406,
+    "away": 0.0406
    },
    "flag": null,
    "injuries": {
@@ -538,15 +555,6 @@
       "share": 0.6336
      },
      {
-      "player": "Elgton Jenkins",
-      "position": "C",
-      "status": "Questionable",
-      "injury": "Knee",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 1.0
-     },
-     {
       "player": "Grant Delpit",
       "position": "S",
       "status": "Questionable",
@@ -554,24 +562,6 @@
       "return_date": "2027-01-03",
       "comment": "questionable",
       "share": 0.9213
-     },
-     {
-      "player": "Tytus Howard",
-      "position": "OT",
-      "status": "Questionable",
-      "injury": "Knee",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.9087
-     },
-     {
-      "player": "Ronnie Hickman",
-      "position": "S",
-      "status": "Questionable",
-      "injury": "Back",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.9029
      }
     ],
     "away": [
@@ -592,15 +582,6 @@
       "return_date": "2027-02-15",
       "comment": "The Colts placed Allen (hamstring) on injured reserve Tuesday.",
       "share": 0.6427
-     },
-     {
-      "player": "Justin Walley",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.7492
      }
     ]
    }
@@ -630,34 +611,38 @@
     }
    },
    "model": {
-    "home": 0.3973,
-    "away": 0.6027,
-    "spread": -3.1464,
-    "spread_sd": 12.6121,
+    "home": 0.4034,
+    "away": 0.5966,
+    "spread": -2.4623,
+    "spread_sd": 12.6109,
     "elo_home": 1458.8907,
     "elo_away": 1581.2583,
+    "elo_only": {
+     "home": 0.3973,
+     "away": 0.6027
+    },
     "cover": {
-     "home": 0.5112,
-     "away": 0.4888,
-     "sd": 12.6121
+     "home": 0.5328,
+     "away": 0.4672,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 20.6,
-    "away": 23.7,
-    "total": 44.3,
-    "sd": 13.4,
+    "home": 19.9,
+    "away": 22.3,
+    "total": 42.2,
+    "sd": 13.6,
     "line": 40.5,
-    "over": 0.6125
+    "over": 0.5487
    },
    "market": {
     "odds": {
-     "home": 2.6,
-     "away": 1.5263
+     "home": 2.67,
+     "away": 1.5
     },
     "fair_prob": {
-     "home": 0.3621,
-     "away": 0.6379
+     "home": 0.351,
+     "away": 0.649
     }
    },
    "market_total": {
@@ -675,12 +660,21 @@
     }
    },
    "value": {
-    "home": 0.0352,
-    "away": -0.0352
+    "home": 0.0525,
+    "away": -0.0525
    },
    "flag": null,
    "injuries": {
     "home": [
+     {
+      "player": "Graham Barton",
+      "position": "C",
+      "status": "Out",
+      "injury": "Concussion",
+      "return_date": "2027-01-10",
+      "comment": "out",
+      "share": 1.0
+     },
      {
       "player": "Josiah Trotter",
       "position": "LB",
@@ -689,6 +683,15 @@
       "return_date": "2027-02-15",
       "comment": "The Buccaneers placed Trotter (knee - ACL) on injured reserve Wednesday, Scott Smith of the team's official site reports.",
       "share": 0.9
+     },
+     {
+      "player": "Jacob Parrish",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Concussion",
+      "return_date": "2027-01-10",
+      "comment": "out",
+      "share": 0.8357
      },
      {
       "player": "Bucky Irving",
@@ -707,44 +710,17 @@
       "return_date": "2027-01-03",
       "comment": "questionable",
       "share": 0.9927
-     },
-     {
-      "player": "Jacob Parrish",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "return_date": "2027-01-03",
-      "comment": "Parrish (concussion) was estimated as a nonparticipant in Wednesday's practice walkthrough.",
-      "share": 0.8357
      }
     ],
     "away": [
      {
-      "player": "Colby Parkinson",
-      "position": "TE",
-      "status": "Questionable",
-      "injury": "Hip",
-      "return_date": "2027-01-03",
-      "comment": "Parkinson (hip) didn't practice Thursday, Greg Beacham of the Associated Press reports.",
-      "share": 0.7085
-     },
-     {
       "player": "Myles Garrett",
       "position": "DE",
-      "status": "Questionable",
+      "status": "Out",
       "injury": "Knee",
-      "return_date": "2027-01-03",
-      "comment": "Garrett (knee) didn't take part in Thursday's practice.",
+      "return_date": "2027-01-10",
+      "comment": "Garrett (knee) has been ruled out for Sunday's game at Tampa Bay, Adam Caplan of SiriusXM NFL Radio reports.",
       "share": 0.5762
-     },
-     {
-      "player": "Emmanuel Forbes Jr.",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Elbow",
-      "return_date": "2027-01-03",
-      "comment": "Forbes sustained a dislocated elbow in Friday's 20-13 loss to the Seahawks, Cameron DaSilva of Rams Wire reports.",
-      "share": 0.5485
      }
     ]
    }
@@ -774,34 +750,38 @@
     }
    },
    "model": {
-    "home": 0.3643,
-    "away": 0.6357,
-    "spread": -4.206,
-    "spread_sd": 12.6121,
+    "home": 0.331,
+    "away": 0.669,
+    "spread": -4.4302,
+    "spread_sd": 12.6109,
     "elo_home": 1454.754,
     "elo_away": 1601.4921,
+    "elo_only": {
+     "home": 0.3643,
+     "away": 0.6357
+    },
     "cover": {
-     "home": 0.4777,
-     "away": 0.5223,
-     "sd": 12.6121
+     "home": 0.4706,
+     "away": 0.5294,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 18.3,
-    "away": 22.5,
-    "total": 40.8,
-    "sd": 13.4,
+    "home": 19.2,
+    "away": 23.7,
+    "total": 42.9,
+    "sd": 13.6,
     "line": 38.5,
-    "over": 0.5664
+    "over": 0.6272
    },
    "market": {
     "odds": {
-     "home": 2.62,
-     "away": 1.5155
+     "home": 2.59,
+     "away": 1.5291
     },
     "fair_prob": {
-     "home": 0.3581,
-     "away": 0.6419
+     "home": 0.3634,
+     "away": 0.6366
     }
    },
    "market_total": {
@@ -819,8 +799,8 @@
     }
    },
    "value": {
-    "home": 0.0062,
-    "away": -0.0062
+    "home": -0.0325,
+    "away": 0.0325
    },
    "flag": null,
    "injuries": {
@@ -855,6 +835,15 @@
     ],
     "away": [
      {
+      "player": "Joe Huber",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Knee",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.9925
+     },
+     {
       "player": "Christian Darrisaw",
       "position": "OT",
       "status": "Questionable",
@@ -862,33 +851,6 @@
       "return_date": "2027-01-03",
       "comment": "questionable",
       "share": 0.9354
-     },
-     {
-      "player": "Jalen Redmond",
-      "position": "DT",
-      "status": "Questionable",
-      "injury": "Shoulder",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.828
-     },
-     {
-      "player": "James Pierre",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "return_date": "2027-01-03",
-      "comment": "Pierre (concussion) was a full participant in Wednesday's practice.",
-      "share": 0.5886
-     },
-     {
-      "player": "Tyrion Ingram-Dawkins",
-      "position": "DE",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.5829
      }
     ]
    }
@@ -918,34 +880,38 @@
     }
    },
    "model": {
-    "home": 0.4772,
-    "away": 0.5228,
-    "spread": -0.6904,
-    "spread_sd": 12.6121,
+    "home": 0.4917,
+    "away": 0.5083,
+    "spread": -0.2081,
+    "spread_sd": 12.6109,
     "elo_home": 1379.5874,
     "elo_away": 1445.4659,
+    "elo_only": {
+     "home": 0.4772,
+     "away": 0.5228
+    },
     "cover": {
-     "home": 0.557,
-     "away": 0.443,
-     "sd": 12.6121
+     "home": 0.5721,
+     "away": 0.4279,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 22.5,
-    "away": 23.2,
-    "total": 45.7,
-    "sd": 13.4,
+    "home": 20.3,
+    "away": 20.5,
+    "total": 40.7,
+    "sd": 13.6,
     "line": 45.5,
-    "over": 0.5055
+    "over": 0.3631
    },
    "market": {
     "odds": {
-     "home": 2.12,
-     "away": 1.7576
+     "home": 2.11,
+     "away": 1.7634
     },
     "fair_prob": {
-     "home": 0.4504,
-     "away": 0.5496
+     "home": 0.4525,
+     "away": 0.5475
     }
    },
    "market_total": {
@@ -963,8 +929,8 @@
     }
    },
    "value": {
-    "home": 0.0268,
-    "away": -0.0268
+    "home": 0.0392,
+    "away": -0.0392
    },
    "flag": null,
    "injuries": {
@@ -977,24 +943,6 @@
       "return_date": "2027-01-10",
       "comment": "Head coach Kevin Stefanski said Wednesday that it's \"hard to say\" whether Penix will be reinstated from injured reserve ahead of the Falcons' Week 18 game versus the Panthers, Marc Raimondi of ESPN.com reports.",
       "impact": 3.913
-     },
-     {
-      "player": "Kendal Daniels",
-      "position": "LB",
-      "status": "Questionable",
-      "injury": "Achilles",
-      "return_date": "2027-01-03",
-      "comment": "Daniels was limited in practice Thursday due to an Achilles injury, Tori McElhaney of the Falcons' official site reports.",
-      "share": 0.812
-     },
-     {
-      "player": "Cameron Thomas",
-      "position": "DE",
-      "status": "Questionable",
-      "injury": "Groin",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.6507
      },
      {
       "player": "Gervon Dexter Sr.",
@@ -1033,15 +981,6 @@
       "return_date": "2027-02-15",
       "comment": "The Saints placed Emerson (shin) on injured reserve Saturday, Katherine Terrell of ESPN.com reports.",
       "share": 0.57
-     },
-     {
-      "player": "David Edwards",
-      "position": "G",
-      "status": "Questionable",
-      "injury": "Elbow",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.9993
      }
     ]
    }
@@ -1071,25 +1010,29 @@
     }
    },
    "model": {
-    "home": 0.5966,
-    "away": 0.4034,
-    "spread": 2.9564,
-    "spread_sd": 12.6121,
+    "home": 0.6926,
+    "away": 0.3074,
+    "spread": 5.1141,
+    "spread_sd": 12.6109,
     "elo_home": 1423.9381,
     "elo_away": 1495.9409,
+    "elo_only": {
+     "home": 0.5966,
+     "away": 0.4034
+    },
     "cover": {
-     "home": 0.4986,
-     "away": 0.5014,
-     "sd": 12.6121
+     "home": 0.5687,
+     "away": 0.4313,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 27.2,
-    "away": 24.2,
-    "total": 51.4,
-    "sd": 13.4,
+    "home": 27.3,
+    "away": 22.2,
+    "total": 49.4,
+    "sd": 13.6,
     "line": 53.5,
-    "over": 0.4368
+    "over": 0.3826
    },
    "market": {
     "odds": {
@@ -1116,8 +1059,8 @@
     }
    },
    "value": {
-    "home": 0.0032,
-    "away": -0.0032
+    "home": 0.0992,
+    "away": -0.0992
    },
    "flag": null,
    "injuries": {
@@ -1242,34 +1185,38 @@
     }
    },
    "model": {
-    "home": 0.3808,
-    "away": 0.6192,
-    "spread": -3.6723,
-    "spread_sd": 12.6121,
+    "home": 0.4002,
+    "away": 0.5998,
+    "spread": -2.5463,
+    "spread_sd": 12.6109,
     "elo_home": 1318.7473,
     "elo_away": 1543.211,
+    "elo_only": {
+     "home": 0.3808,
+     "away": 0.6192
+    },
     "cover": {
-     "home": 0.463,
-     "away": 0.537,
-     "sd": 12.6121
+     "home": 0.4985,
+     "away": 0.5015,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 19.5,
-    "away": 23.1,
-    "total": 42.6,
-    "sd": 13.4,
+    "home": 18.1,
+    "away": 20.6,
+    "total": 38.7,
+    "sd": 13.6,
     "line": 38.5,
-    "over": 0.6205
+    "over": 0.5063
    },
    "market": {
     "odds": {
-     "home": 2.24,
-     "away": 1.6803
+     "home": 2.23,
+     "away": 1.6849
     },
     "fair_prob": {
-     "home": 0.4241,
-     "away": 0.5759
+     "home": 0.426,
+     "away": 0.574
     }
    },
    "market_total": {
@@ -1287,12 +1234,21 @@
     }
    },
    "value": {
-    "home": -0.0434,
-    "away": 0.0434
+    "home": -0.0258,
+    "away": 0.0258
    },
    "flag": null,
    "injuries": {
     "home": [
+     {
+      "player": "Cor'Dale Flott",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Concussion",
+      "return_date": "2027-01-10",
+      "comment": "out",
+      "share": 0.8608
+     },
      {
       "player": "Alontae Taylor",
       "position": "CB",
@@ -1319,15 +1275,6 @@
       "return_date": "2027-01-03",
       "comment": "questionable",
       "share": 0.9877
-     },
-     {
-      "player": "Cor'Dale Flott",
-      "position": "CB",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "return_date": "2027-01-03",
-      "comment": "Flott (concussion) has been ruled out for the remainder of Sunday's game against the Raiders, Jim Wyatt of the Titans' official site reports.",
-      "share": 0.8608
      }
     ],
     "away": [
@@ -1377,34 +1324,38 @@
     }
    },
    "model": {
-    "home": 0.369,
-    "away": 0.631,
-    "spread": -4.0512,
-    "spread_sd": 12.6121,
+    "home": 0.3396,
+    "away": 0.6604,
+    "spread": -4.187,
+    "spread_sd": 12.6109,
     "elo_home": 1544.6324,
     "elo_away": 1687.8107,
+    "elo_only": {
+     "home": 0.369,
+     "away": 0.631
+    },
     "cover": {
-     "home": 0.4826,
-     "away": 0.5174,
-     "sd": 12.6121
+     "home": 0.4783,
+     "away": 0.5217,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 21.0,
-    "away": 25.1,
-    "total": 46.1,
-    "sd": 13.4,
+    "home": 21.1,
+    "away": 25.2,
+    "total": 46.3,
+    "sd": 13.6,
     "line": 45.5,
-    "over": 0.519
+    "over": 0.5232
    },
    "market": {
     "odds": {
      "home": 2.67,
-     "away": 1.5025
+     "away": 1.5
     },
     "fair_prob": {
-     "home": 0.3516,
-     "away": 0.6484
+     "home": 0.351,
+     "away": 0.649
     }
    },
    "market_total": {
@@ -1422,8 +1373,8 @@
     }
    },
    "value": {
-    "home": 0.0174,
-    "away": -0.0174
+    "home": -0.0114,
+    "away": 0.0114
    },
    "flag": null,
    "injuries": {
@@ -1530,34 +1481,38 @@
     }
    },
    "model": {
-    "home": 0.4665,
-    "away": 0.5335,
-    "spread": -1.014,
-    "spread_sd": 12.6121,
+    "home": 0.4368,
+    "away": 0.5632,
+    "spread": -1.6,
+    "spread_sd": 12.6109,
     "elo_home": 1316.4577,
     "elo_away": 1389.779,
+    "elo_only": {
+     "home": 0.4665,
+     "away": 0.5335
+    },
     "cover": {
-     "home": 0.6089,
-     "away": 0.3911,
-     "sd": 12.6121
+     "home": 0.5909,
+     "away": 0.4091,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 24.2,
-    "away": 25.2,
-    "total": 49.3,
-    "sd": 13.4,
+    "home": 21.2,
+    "away": 22.8,
+    "total": 44.0,
+    "sd": 13.6,
     "line": 46.5,
-    "over": 0.5832
+    "over": 0.4263
    },
    "market": {
     "odds": {
-     "home": 2.94,
-     "away": 1.4274
+     "home": 2.95,
+     "away": 1.4255
     },
     "fair_prob": {
-     "home": 0.3161,
-     "away": 0.6839
+     "home": 0.3151,
+     "away": 0.6849
     }
    },
    "market_total": {
@@ -1575,8 +1530,8 @@
     }
    },
    "value": {
-    "home": 0.1504,
-    "away": -0.1504
+    "home": 0.1217,
+    "away": -0.1217
    },
    "flag": null,
    "injuries": {
@@ -1589,15 +1544,6 @@
       "return_date": "2027-02-15",
       "comment": "The Cardinals placed Gaines (ankle) on injured reserve Wednesday.",
       "share": 0.7717
-     },
-     {
-      "player": "Trey McBride",
-      "position": "TE",
-      "status": "Questionable",
-      "injury": "Knee",
-      "return_date": "2027-01-03",
-      "comment": "Cardinals coach Mike LaFleur said McBride (knee) will be a full practice participant Friday, according to Darren Urban of the Cardinals&#39; official site.",
-      "share": 0.888
      },
      {
       "player": "Andrew Wingard",
@@ -1634,6 +1580,15 @@
       "return_date": "2027-01-03",
       "comment": "Sweat (foot) has been ruled out for the remainder of Sunday's game against the Saints.",
       "share": 0.5873
+     },
+     {
+      "player": "Kedon Slovis",
+      "position": "QB",
+      "status": "Questionable",
+      "injury": "Chest",
+      "return_date": "2027-01-03",
+      "comment": "Slovis (chest) didn't practice Thursday, Zach Gershman of the Cardinals' official site reports.",
+      "share": 0.5733
      }
     ],
     "away": [
@@ -1656,6 +1611,15 @@
       "share": 0.7879
      },
      {
+      "player": "Taron Johnson",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Concussion",
+      "return_date": "2027-01-10",
+      "comment": "out",
+      "share": 0.712
+     },
+     {
       "player": "Jeremy Chinn",
       "position": "S",
       "status": "Questionable",
@@ -1674,22 +1638,13 @@
       "share": 0.8843
      },
      {
-      "player": "Taron Johnson",
-      "position": "CB",
+      "player": "Jalen Nailor",
+      "position": "WR",
       "status": "Questionable",
-      "injury": "Concussion",
-      "return_date": "2027-01-03",
-      "comment": "Johnson (concussion) has been ruled out for the remainder of Sunday's game against the Titans, Sam Warren of The Athletic reports.",
-      "share": 0.712
-     },
-     {
-      "player": "Adam Butler",
-      "position": "DT",
-      "status": "Questionable",
-      "injury": "Back",
+      "injury": "Illness",
       "return_date": "2027-01-03",
       "comment": "questionable",
-      "share": 0.5143
+      "share": 0.63
      }
     ]
    }
@@ -1719,34 +1674,38 @@
     }
    },
    "model": {
-    "home": 0.5887,
-    "away": 0.4113,
-    "spread": 2.7093,
-    "spread_sd": 12.6121,
+    "home": 0.6154,
+    "away": 0.3846,
+    "spread": 2.9597,
+    "spread_sd": 12.6109,
     "elo_home": 1656.0028,
     "elo_away": 1643.69,
+    "elo_only": {
+     "home": 0.5887,
+     "away": 0.4113
+    },
     "cover": {
-     "home": 0.3939,
-     "away": 0.6061,
-     "sd": 12.6121
+     "home": 0.4018,
+     "away": 0.5982,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 25.9,
-    "away": 23.2,
-    "total": 49.2,
-    "sd": 13.4,
+    "home": 27.9,
+    "away": 25.0,
+    "total": 52.9,
+    "sd": 13.6,
     "line": 49.5,
-    "over": 0.4905
+    "over": 0.5976
    },
    "market": {
     "odds": {
-     "home": 1.4292,
+     "home": 1.4274,
      "away": 2.94
     },
     "fair_prob": {
-     "home": 0.6833,
-     "away": 0.3167
+     "home": 0.6839,
+     "away": 0.3161
     }
    },
    "market_total": {
@@ -1764,8 +1723,8 @@
     }
    },
    "value": {
-    "home": -0.0946,
-    "away": 0.0946
+    "home": -0.0684,
+    "away": 0.0684
    },
    "flag": null,
    "injuries": {
@@ -1773,10 +1732,10 @@
      {
       "player": "Kyler Gordon",
       "position": "CB",
-      "status": "Doubtful",
+      "status": "Out",
       "injury": "Hamstring",
-      "return_date": "2027-01-03",
-      "comment": "Bears head coach Ben Johnson said Gordon (hamstring) won't practice Wednesday and \"is going to be a little bit longer\" than fellow defensive backs Coby Bryant (knee) and Clark Phillips (knee) in returning to game action, Chris Emma of 104.3 The Score Chicago reports.",
+      "return_date": "2027-01-10",
+      "comment": "out",
       "share": 0.518
      },
      {
@@ -1787,33 +1746,6 @@
       "return_date": "2027-01-03",
       "comment": "questionable",
       "share": 0.9967
-     },
-     {
-      "player": "Garrett Bradbury",
-      "position": "C",
-      "status": "Questionable",
-      "injury": "Elbow",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.9921
-     },
-     {
-      "player": "Jonah Jackson",
-      "position": "G",
-      "status": "Questionable",
-      "injury": "Back",
-      "return_date": "2027-01-03",
-      "comment": "Jackson (Back) did not participate in Wednesday's practice.",
-      "share": 0.9553
-     },
-     {
-      "player": "Dillon Thieneman",
-      "position": "S",
-      "status": "Questionable",
-      "injury": "Hamstring",
-      "return_date": "2027-01-03",
-      "comment": "Thieneman (hamstring) was limited in practice Thursday.",
-      "share": 0.9467
      }
     ],
     "away": [
@@ -1841,7 +1773,7 @@
       "status": "Questionable",
       "injury": "Ankle",
       "return_date": "2027-01-03",
-      "comment": "Lions coach Dan Campbell said Friday that Gibbs (ankle) is good to go for Sunday's game against the Bears,Jeremy Reisman of PrideOfDetroit.com reports.",
+      "comment": "Gibbs (ankle) is listed as questionable for Sunday's game at Chicago.",
       "share": 0.7493
      },
      {
@@ -1881,41 +1813,45 @@
     }
    },
    "model": {
-    "home": 0.8876,
-    "away": 0.1124,
-    "spread": 15.6093,
-    "spread_sd": 12.6121,
+    "home": 0.8799,
+    "away": 0.1201,
+    "spread": 12.5329,
+    "spread_sd": 12.6109,
     "elo_home": 1679.3827,
     "elo_away": 1370.3683,
+    "elo_only": {
+     "home": 0.8876,
+     "away": 0.1124
+    },
     "cover": {
-     "home": 0.5035,
-     "away": 0.4965,
-     "sd": 12.6121
+     "home": 0.407,
+     "away": 0.593,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 30.8,
-    "away": 15.2,
-    "total": 46.0,
-    "sd": 13.4,
+    "home": 30.1,
+    "away": 17.6,
+    "total": 47.7,
+    "sd": 13.6,
     "line": 38.5,
-    "over": 0.7108
+    "over": 0.7497
    },
    "market": {
     "odds": {
-     "home": 1.0746,
-     "away": 9.1
+     "home": 1.0769,
+     "away": 8.9
     },
     "fair_prob": {
-     "home": 0.9207,
-     "away": 0.0793
+     "home": 0.9185,
+     "away": 0.0815
     }
    },
    "market_total": {
     "line": 38.5,
     "fair_prob": {
-     "over": 0.5093,
-     "under": 0.4907
+     "over": 0.4988,
+     "under": 0.5012
     }
    },
    "market_spread": {
@@ -1926,8 +1862,8 @@
     }
    },
    "value": {
-    "home": -0.0331,
-    "away": 0.0331
+    "home": -0.0386,
+    "away": 0.0386
    },
    "flag": null,
    "injuries": {
@@ -1938,7 +1874,7 @@
       "status": "Doubtful",
       "injury": "Abdomen",
       "return_date": "2027-01-03",
-      "comment": "McCaffrey (kidney) is expected to miss Sunday's game against the Eagles, Ian Rapoport of NFL Network reports.",
+      "comment": "McCaffrey (abdomen) wasn't spotted during the portion of Friday's practice open to the media, Matt Barrows of The Athletic reports.",
       "share": 0.712
      },
      {
@@ -1989,6 +1925,15 @@
     ],
     "away": [
      {
+      "player": "DeVonta Smith",
+      "position": "WR",
+      "status": "Out",
+      "injury": "Calf",
+      "return_date": "2027-01-10",
+      "comment": "Smith wasn't spotted during the media-access portion of Friday's practice, Martin Frank of The Delaware News Journal reports.",
+      "share": 0.858
+     },
+     {
       "player": "Jeremiah Trotter Jr.",
       "position": "LB",
       "status": "Injured Reserve",
@@ -2032,15 +1977,6 @@
       "return_date": "2027-01-03",
       "comment": "questionable",
       "share": 0.944
-     },
-     {
-      "player": "DeVonta Smith",
-      "position": "WR",
-      "status": "Questionable",
-      "injury": "Calf",
-      "return_date": "2027-01-03",
-      "comment": "Smith wasn't spotted during the media-access portion of Friday's practice, Martin Frank of The Delaware News Journal reports.",
-      "share": 0.858
      }
     ]
    }
@@ -2070,25 +2006,29 @@
     }
    },
    "model": {
-    "home": 0.3583,
-    "away": 0.6417,
-    "spread": -4.4011,
-    "spread_sd": 12.6121,
+    "home": 0.3263,
+    "away": 0.6737,
+    "spread": -4.5644,
+    "spread_sd": 12.6109,
     "elo_home": 1507.7718,
     "elo_away": 1568.998,
+    "elo_only": {
+     "home": 0.3583,
+     "away": 0.6417
+    },
     "cover": {
-     "home": 0.4401,
-     "away": 0.5599,
-     "sd": 12.6121
+     "home": 0.435,
+     "away": 0.565,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 20.0,
-    "away": 24.4,
-    "total": 44.5,
-    "sd": 13.4,
+    "home": 17.9,
+    "away": 22.5,
+    "total": 40.4,
+    "sd": 13.6,
     "line": 38.5,
-    "over": 0.6712
+    "over": 0.5569
    },
    "market": {
     "odds": {
@@ -2103,8 +2043,8 @@
    "market_total": {
     "line": 38.5,
     "fair_prob": {
-     "over": 0.5209,
-     "under": 0.4791
+     "over": 0.5128,
+     "under": 0.4872
     }
    },
    "market_spread": {
@@ -2115,8 +2055,8 @@
     }
    },
    "value": {
-    "home": -0.064,
-    "away": 0.064
+    "home": -0.0961,
+    "away": 0.0961
    },
    "flag": null,
    "injuries": {
@@ -2214,25 +2154,29 @@
     }
    },
    "model": {
-    "home": 0.5531,
-    "away": 0.4469,
-    "spread": 1.6107,
-    "spread_sd": 12.6121,
+    "home": 0.5327,
+    "away": 0.4673,
+    "spread": 0.8236,
+    "spread_sd": 12.6109,
     "elo_home": 1509.7132,
     "elo_away": 1522.6673,
+    "elo_only": {
+     "home": 0.5531,
+     "away": 0.4469
+    },
     "cover": {
-     "home": 0.4405,
-     "away": 0.5595,
-     "sd": 12.6121
+     "home": 0.416,
+     "away": 0.584,
+     "sd": 12.6109
     }
    },
    "points": {
-    "home": 22.8,
-    "away": 21.2,
-    "total": 44.1,
-    "sd": 13.4,
+    "home": 22.2,
+    "away": 21.3,
+    "total": 43.5,
+    "sd": 13.6,
     "line": 41.5,
-    "over": 0.5761
+    "over": 0.5591
    },
    "market": {
     "odds": {
@@ -2259,8 +2203,8 @@
     }
    },
    "value": {
-    "home": -0.0716,
-    "away": 0.0716
+    "home": -0.092,
+    "away": 0.092
    },
    "flag": null,
    "injuries": {
@@ -2336,7 +2280,7 @@
       "status": "Questionable",
       "injury": "Ankle",
       "return_date": "2027-01-04",
-      "comment": "Marks (ankle) was present for Friday's practice, Jonathan M. Alexander of the Houston Chronicle reports.",
+      "comment": "Marks (ankle) did not practice Friday, Jonathan M. Alexander of the Houston Chronicle reports.",
       "share": 0.57
      }
     ]
@@ -2369,25 +2313,29 @@
     }
    },
    "model": {
-    "home": 0.6703,
-    "away": 0.3297,
-    "spread": 5.3603,
-    "spread_sd": 12.6396,
+    "home": 0.6638,
+    "away": 0.3362,
+    "spread": 4.2825,
+    "spread_sd": 12.6337,
     "elo_home": 1547.7724,
     "elo_away": 1474.485,
+    "elo_only": {
+     "home": 0.6703,
+     "away": 0.3297
+    },
     "cover": {
-     "home": 0.3421,
-     "away": 0.6579,
-     "sd": 12.6396
+     "home": 0.3113,
+     "away": 0.6887,
+     "sd": 12.6337
     }
    },
    "points": {
-    "home": 27.4,
-    "away": 22.1,
-    "total": 49.5,
-    "sd": 13.4,
+    "home": 29.2,
+    "away": 24.9,
+    "total": 54.1,
+    "sd": 13.6,
     "line": 52.5,
-    "over": 0.4126
+    "over": 0.5459
    },
    "market": {
     "odds": {
@@ -2414,8 +2362,8 @@
     }
    },
    "value": {
-    "home": -0.1711,
-    "away": 0.1711
+    "home": -0.1776,
+    "away": 0.1776
    },
    "flag": null,
    "result": {
@@ -2449,25 +2397,29 @@
     }
    },
    "model": {
-    "home": 0.7409,
-    "away": 0.2591,
-    "spread": 7.9363,
-    "spread_sd": 12.647,
+    "home": 0.7514,
+    "away": 0.2486,
+    "spread": 6.9618,
+    "spread_sd": 12.6392,
     "elo_home": 1636.0826,
     "elo_away": 1503.5484,
+    "elo_only": {
+     "home": 0.7409,
+     "away": 0.2591
+    },
     "cover": {
-     "home": 0.5304,
-     "away": 0.4696,
-     "sd": 12.647
+     "home": 0.4988,
+     "away": 0.5012,
+     "sd": 12.6392
     }
    },
    "points": {
-    "home": 28.4,
-    "away": 20.5,
-    "total": 48.9,
-    "sd": 13.4,
+    "home": 29.2,
+    "away": 22.3,
+    "total": 51.5,
+    "sd": 13.6,
     "line": 50.5,
-    "over": 0.4534
+    "over": 0.5288
    },
    "market": {
     "odds": {
@@ -2494,8 +2446,8 @@
     }
    },
    "value": {
-    "home": -0.0264,
-    "away": 0.0264
+    "home": -0.016,
+    "away": 0.016
    },
    "flag": null,
    "result": {
@@ -2529,25 +2481,29 @@
     }
    },
    "model": {
-    "home": 0.2905,
-    "away": 0.7095,
-    "spread": -6.7435,
-    "spread_sd": 12.6004,
+    "home": 0.335,
+    "away": 0.665,
+    "spread": -4.3153,
+    "spread_sd": 12.5988,
     "elo_home": 1431.9324,
     "elo_away": 1637.0339,
+    "elo_only": {
+     "home": 0.2905,
+     "away": 0.7095
+    },
     "cover": {
-     "home": 0.3796,
-     "away": 0.6204,
-     "sd": 12.6004
+     "home": 0.4571,
+     "away": 0.5429,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 22.3,
-    "away": 29.0,
-    "total": 51.3,
-    "sd": 13.4,
+    "home": 23.8,
+    "away": 28.1,
+    "total": 51.9,
+    "sd": 13.6,
     "line": 57.5,
-    "over": 0.3225
+    "over": 0.3406
    },
    "market": {
     "odds": {
@@ -2574,10 +2530,10 @@
     }
    },
    "value": {
-    "home": -0.1077,
-    "away": 0.1077
+    "home": -0.0633,
+    "away": 0.0633
    },
-   "flag": "away",
+   "flag": null,
    "result": {
     "home_score": 24,
     "away_score": 30,
@@ -2609,25 +2565,29 @@
     }
    },
    "model": {
-    "home": 0.3749,
-    "away": 0.6251,
-    "spread": -3.8628,
-    "spread_sd": 12.6004,
+    "home": 0.4263,
+    "away": 0.5737,
+    "spread": -1.87,
+    "spread_sd": 12.5988,
     "elo_home": 1570.1793,
     "elo_away": 1709.0241,
+    "elo_only": {
+     "home": 0.3749,
+     "away": 0.6251
+    },
     "cover": {
-     "home": 0.4256,
-     "away": 0.5744,
-     "sd": 12.6004
+     "home": 0.4883,
+     "away": 0.5117,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 20.9,
+    "home": 22.8,
     "away": 24.7,
-    "total": 45.6,
-    "sd": 13.4,
+    "total": 47.5,
+    "sd": 13.6,
     "line": 47.5,
-    "over": 0.4444
+    "over": 0.5004
    },
    "market": {
     "odds": {
@@ -2654,8 +2614,8 @@
     }
    },
    "value": {
-    "home": -0.0938,
-    "away": 0.0938
+    "home": -0.0424,
+    "away": 0.0424
    },
    "flag": null,
    "result": {
@@ -2689,25 +2649,29 @@
     }
    },
    "model": {
-    "home": 0.5002,
-    "away": 0.4998,
-    "spread": 0.0049,
-    "spread_sd": 12.6004,
+    "home": 0.5371,
+    "away": 0.4629,
+    "spread": 0.9347,
+    "spread_sd": 12.5988,
     "elo_home": 1374.3201,
     "elo_away": 1334.2062,
+    "elo_only": {
+     "home": 0.5002,
+     "away": 0.4998
+    },
     "cover": {
-     "home": 0.4215,
-     "away": 0.5785,
-     "sd": 12.6004
+     "home": 0.4506,
+     "away": 0.5494,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 24.7,
-    "away": 24.7,
-    "total": 49.4,
-    "sd": 13.4,
+    "home": 23.1,
+    "away": 22.2,
+    "total": 45.3,
+    "sd": 13.6,
     "line": 52.5,
-    "over": 0.4087
+    "over": 0.2971
    },
    "market": {
     "odds": {
@@ -2734,8 +2698,8 @@
     }
    },
    "value": {
-    "home": -0.0663,
-    "away": 0.0663
+    "home": -0.0294,
+    "away": 0.0294
    },
    "flag": null,
    "result": {
@@ -2769,25 +2733,29 @@
     }
    },
    "model": {
-    "home": 0.3924,
-    "away": 0.6076,
-    "spread": -3.3024,
-    "spread_sd": 12.6004,
+    "home": 0.3553,
+    "away": 0.6447,
+    "spread": -3.7493,
+    "spread_sd": 12.5988,
     "elo_home": 1401.2611,
     "elo_away": 1437.2171,
+    "elo_only": {
+     "home": 0.3924,
+     "away": 0.6076
+    },
     "cover": {
-     "home": 0.4901,
-     "away": 0.5099,
-     "sd": 12.6004
+     "home": 0.4755,
+     "away": 0.5245,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 20.9,
-    "away": 24.2,
-    "total": 45.0,
-    "sd": 13.4,
+    "home": 19.0,
+    "away": 22.8,
+    "total": 41.8,
+    "sd": 13.6,
     "line": 40.5,
-    "over": 0.6318
+    "over": 0.5371
    },
    "market": {
     "odds": {
@@ -2814,8 +2782,8 @@
     }
    },
    "value": {
-    "home": 0.012,
-    "away": -0.012
+    "home": -0.0251,
+    "away": 0.0251
    },
    "flag": null,
    "result": {
@@ -2849,25 +2817,29 @@
     }
    },
    "model": {
-    "home": 0.4802,
-    "away": 0.5198,
-    "spread": -0.5985,
-    "spread_sd": 12.6004,
+    "home": 0.5344,
+    "away": 0.4656,
+    "spread": 0.8674,
+    "spread_sd": 12.5988,
     "elo_home": 1404.3802,
     "elo_away": 1558.1457,
+    "elo_only": {
+     "home": 0.4802,
+     "away": 0.5198
+    },
     "cover": {
-     "home": 0.4029,
-     "away": 0.5971,
-     "sd": 12.6004
+     "home": 0.4484,
+     "away": 0.5516,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 22.3,
-    "away": 22.9,
-    "total": 45.2,
-    "sd": 13.4,
+    "home": 20.7,
+    "away": 19.8,
+    "total": 40.5,
+    "sd": 13.6,
     "line": 41.5,
-    "over": 0.6092
+    "over": 0.471
    },
    "market": {
     "odds": {
@@ -2894,8 +2866,8 @@
     }
    },
    "value": {
-    "home": -0.0631,
-    "away": 0.0631
+    "home": -0.0089,
+    "away": 0.0089
    },
    "flag": null,
    "result": {
@@ -2929,25 +2901,29 @@
     }
    },
    "model": {
-    "home": 0.3607,
-    "away": 0.6393,
-    "spread": -4.324,
-    "spread_sd": 12.6004,
+    "home": 0.3204,
+    "away": 0.6796,
+    "spread": -4.7331,
+    "spread_sd": 12.5988,
     "elo_home": 1327.6667,
     "elo_away": 1387.1197,
+    "elo_only": {
+     "home": 0.3607,
+     "away": 0.6393
+    },
     "cover": {
-     "home": 0.5056,
-     "away": 0.4944,
-     "sd": 12.6004
+     "home": 0.4926,
+     "away": 0.5074,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 19.4,
-    "away": 23.7,
-    "total": 43.1,
-    "sd": 13.4,
+    "home": 16.7,
+    "away": 21.5,
+    "total": 38.2,
+    "sd": 13.6,
     "line": 42.5,
-    "over": 0.5169
+    "over": 0.376
    },
    "market": {
     "odds": {
@@ -2974,8 +2950,8 @@
     }
    },
    "value": {
-    "home": 0.0361,
-    "away": -0.0361
+    "home": -0.0042,
+    "away": 0.0042
    },
    "flag": null,
    "result": {
@@ -3009,25 +2985,29 @@
     }
    },
    "model": {
-    "home": 0.5198,
-    "away": 0.4802,
-    "spread": 0.5992,
-    "spread_sd": 12.6004,
+    "home": 0.5966,
+    "away": 0.4034,
+    "spread": 2.4621,
+    "spread_sd": 12.5988,
     "elo_home": 1463.8642,
     "elo_away": 1500.0828,
+    "elo_only": {
+     "home": 0.5198,
+     "away": 0.4802
+    },
     "cover": {
-     "home": 0.4221,
-     "away": 0.5779,
-     "sd": 12.6004
+     "home": 0.4824,
+     "away": 0.5176,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 22.1,
-    "away": 21.5,
-    "total": 43.6,
-    "sd": 13.4,
+    "home": 19.6,
+    "away": 17.1,
+    "total": 36.7,
+    "sd": 13.6,
     "line": 42.5,
-    "over": 0.5317
+    "over": 0.3353
    },
    "market": {
     "odds": {
@@ -3054,8 +3034,8 @@
     }
    },
    "value": {
-    "home": -0.0641,
-    "away": 0.0641
+    "home": 0.0126,
+    "away": -0.0126
    },
    "flag": null,
    "result": {
@@ -3089,25 +3069,29 @@
     }
    },
    "model": {
-    "home": 0.5002,
-    "away": 0.4998,
-    "spread": 0.0045,
-    "spread_sd": 12.6004,
+    "home": 0.4929,
+    "away": 0.5071,
+    "spread": -0.1797,
+    "spread_sd": 12.5988,
     "elo_home": 1563.974,
     "elo_away": 1523.8693,
+    "elo_only": {
+     "home": 0.5002,
+     "away": 0.4998
+    },
     "cover": {
-     "home": 0.5971,
-     "away": 0.4029,
-     "sd": 12.6004
+     "home": 0.5913,
+     "away": 0.4087,
+     "sd": 12.5988
     }
    },
    "points": {
-    "home": 23.2,
-    "away": 23.2,
-    "total": 46.4,
-    "sd": 13.4,
+    "home": 20.8,
+    "away": 21.0,
+    "total": 41.7,
+    "sd": 13.6,
     "line": 42.5,
-    "over": 0.614
+    "over": 0.4778
    },
    "market": {
     "odds": {
@@ -3134,8 +3118,8 @@
     }
    },
    "value": {
-    "home": 0.1197,
-    "away": -0.1197
+    "home": 0.1124,
+    "away": -0.1124
    },
    "flag": null,
    "result": {
