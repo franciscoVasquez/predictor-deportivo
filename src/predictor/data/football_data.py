@@ -69,6 +69,12 @@ OPTIONAL_COLUMNS: dict[str, str] = {
     "AR": "away_reds",
     "Referee": "referee",
 }
+# Precios de otras casas en fixtures.csv, para comparar antes de apostar: la mejor cuota y la media del mercado
+# (sin Betfair Exchange, que cobra comisión) y Bwin, la única con nombre en el fichero que opera en España.
+PRICE_SOURCES: dict[str, str] = {"best": "Max", "avg": "Avg", "bwin": "BW"}
+PRICE_SUFFIXES: dict[str, str] = {"H": "home", "D": "draw", "A": "away", ">2.5": "over25", "<2.5": "under25"}
+PRICE_COLUMNS: dict[str, str] = {f"{src}{suf}": f"{name}_{side}" for name, src in PRICE_SOURCES.items()
+                                 for suf, side in PRICE_SUFFIXES.items()}
 
 
 @dataclass(frozen=True)
@@ -179,7 +185,7 @@ def _standardize(df: pd.DataFrame, columns: Mapping[str, str], date_format: str,
         out[side] = out[side].astype(str).str.strip()
         if aliases:
             out[side] = out[side].replace(dict(aliases))
-    numeric = [c for c in out.columns if c.startswith(("b365", "home_", "away_"))]
+    numeric = [c for c in out.columns if c.startswith(("b365", "home_", "away_")) or c in PRICE_COLUMNS.values()]
     out[numeric] = out[numeric].apply(pd.to_numeric, errors="coerce")
     return out
 
@@ -208,7 +214,7 @@ def parse_fixtures(source: str | Path | bytes, leagues: tuple[str, ...] | list[s
     raw = read_csv(source, encoding)
     _check_columns(raw, REQUIRED_COLUMNS, "fixtures.csv")
     raw = raw[raw["Div"].isin(leagues)]
-    df = _standardize(raw, {**REQUIRED_COLUMNS, **OPTIONAL_COLUMNS}, date_format, aliases)
+    df = _standardize(raw, {**REQUIRED_COLUMNS, **OPTIONAL_COLUMNS, **PRICE_COLUMNS}, date_format, aliases)
     return df.sort_values(["date", "time", "home"], na_position="last").reset_index(drop=True)
 
 

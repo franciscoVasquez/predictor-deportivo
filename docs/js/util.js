@@ -1,4 +1,4 @@
-import { t, LANG, LOCALE } from "../i18n.js?v=25";
+import { t, LANG, LOCALE } from "../i18n.js?v=26";
 
 // Constantes, estado compartido de la web y formatos según el idioma (los textos están en i18n.js).
 
@@ -43,6 +43,8 @@ export const dec1 = (v) => (v == null ? "–" : decSep(v.toFixed(1)).replace(/[.
 export const seasonLabel = (s) => (typeof s === "number" ? `${s}/${String(s + 1).slice(2)}` : `20${s.slice(0, 2)}/${s.slice(2)}`);
 export const signed = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${decSep(Math.abs(v).toFixed(d))}`);
 export const int = (n) => n.toLocaleString(LOCALE());
+// Cuota redondeada hacia arriba al céntimo: la que hay que pedir para no quedarse corto.
+export const ceil2 = (v) => Math.ceil(v * 100 - 1e-6) / 100;
 export const LINE25 = () => dec(2.5, 1);
 export const joinAnd = (list) => list.join(` ${t("and")} `);
 

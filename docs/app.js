@@ -1,21 +1,21 @@
 // Punto de entrada (módulo ES, sin build). Cada pestaña se pinta en su módulo de js/; los textos están en
 // i18n.js y los formatos en js/util.js. Al cambiar cualquier .js o styles.css, subir ?v=N en TODOS los
 // import y en index.html a la vez.
-import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=25";
-import { clearFilter } from "./js/filters.js?v=25";
-import { toggleFav } from "./js/favorites.js?v=25";
-import { renderCompare } from "./js/compare.js?v=25";
-import { parseTeamRoute, renderTeam } from "./js/team.js?v=25";
-import { registerServiceWorker, renderOffline } from "./js/offline.js?v=25";
-import { renderLeague } from "./js/football.js?v=25";
-import { renderNBA } from "./js/nba.js?v=25";
-import { renderNFL } from "./js/nfl.js?v=25";
-import { renderPerf } from "./js/perf.js?v=25";
-import { renderStatus } from "./js/status.js?v=25";
-import { renderSummary, renderToday } from "./js/today.js?v=25";
-import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=25";
-import { renderVM } from "./js/vm.js?v=25";
-import { renderCalc } from "./js/calc.js?v=25";
+import { t, LANG, LOCALE, applyStaticTexts, I18N, setLanguage } from "./i18n.js?v=26";
+import { clearFilter } from "./js/filters.js?v=26";
+import { toggleFav } from "./js/favorites.js?v=26";
+import { renderCompare } from "./js/compare.js?v=26";
+import { parseTeamRoute, renderTeam } from "./js/team.js?v=26";
+import { registerServiceWorker, renderOffline } from "./js/offline.js?v=26";
+import { renderLeague } from "./js/football.js?v=26";
+import { renderNBA } from "./js/nba.js?v=26";
+import { renderNFL } from "./js/nfl.js?v=26";
+import { renderPerf } from "./js/perf.js?v=26";
+import { renderStatus } from "./js/status.js?v=26";
+import { renderSummary, renderToday } from "./js/today.js?v=26";
+import { DEFAULT_VIEW, LEAGUES, LEAGUE_SHORT, SOURCES, VIEWS, fetchJSON, savePref, state } from "./js/util.js?v=26";
+import { renderVM } from "./js/vm.js?v=26";
+import { renderCalc } from "./js/calc.js?v=26";
 
 // ------------------------------------------------------------------ navegación e idioma
 

@@ -11,6 +11,7 @@ from typing import Any, Mapping
 import numpy as np
 import pandas as pd
 
+from predictor.data.football_data import PRICE_SOURCES, PRICE_SUFFIXES
 from predictor.schema import validate
 
 PROB_DECIMALS = 4
@@ -52,6 +53,19 @@ def _with_impact(plist: list[dict[str, Any]], impact: Mapping[str, Any] | None) 
             for p in plist]
 
 
+def _prices(row: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """Cuotas de otras casas por resultado: {"best": {"home": 1.83, ...}, "avg": {...}, "bwin": {...}}.
+
+    Solo las fuentes con alguna cuota (Bwin no publica más/menos 2.5 en el fichero); {} si no hay ninguna.
+    """
+    out = {}
+    for name in PRICE_SOURCES:
+        odds = {side: row.get(f"{name}_{side}") for side in PRICE_SUFFIXES.values()}
+        if not all(pd.isna(v) for v in odds.values()):
+            out[name] = odds
+    return out
+
+
 def match_record(row: Mapping[str, Any],
                  injuries: Mapping[str, list[dict[str, Any]]] | None = None,
                  form: Mapping[str, dict[str, Any]] | None = None,
@@ -89,6 +103,9 @@ def match_record(row: Mapping[str, Any],
             "fair_prob": {**_triple(row, "fair_"), "over25": row.get("fair_over25")},
         }
         rec["value"] = {**_triple(row, "value_"), "over25": row.get("value_over25")}
+    prices = _prices(row)
+    if prices:
+        rec["prices"] = prices
     if "home_goals" in row and not pd.isna(row.get("home_goals")):
         rec["result"] = {"home_goals": int(row["home_goals"]), "away_goals": int(row["away_goals"]),
                          "outcome": OUTCOME_NAMES.get(row.get("result"))}

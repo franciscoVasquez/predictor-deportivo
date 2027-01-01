@@ -1,13 +1,14 @@
-import { t, LOCALE } from "../i18n.js?v=25";
-import { favFirst, hasFav, star } from "./favorites.js?v=25";
-import { teamLink } from "./team.js?v=25";
-import { calendarBlock } from "./calendar.js?v=25";
-import { bar, formPill, hitBadge, hitTitle } from "./football.js?v=25";
-import { bar2 } from "./nba.js?v=25";
-import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=25";
-import { nextNotice } from "./next.js?v=25";
-import { matchTypeTag } from "./style.js?v=25";
-import { statusBadge } from "./vm.js?v=25";
+import { t, LOCALE } from "../i18n.js?v=26";
+import { favFirst, hasFav, star } from "./favorites.js?v=26";
+import { teamLink } from "./team.js?v=26";
+import { calendarBlock } from "./calendar.js?v=26";
+import { bar, formPill, hitBadge, hitTitle } from "./football.js?v=26";
+import { priceTags } from "./prices.js?v=26";
+import { bar2 } from "./nba.js?v=26";
+import { LEAGUES, LEAGUE_SHORT, LINE25, OUTCOME_LABEL, COMP_NAMES, SOURCES, esc, formatTipoff, isUS, joinAnd, pct, pp, readPref, savePref, state } from "./util.js?v=26";
+import { nextNotice } from "./next.js?v=26";
+import { matchTypeTag } from "./style.js?v=26";
+import { statusBadge } from "./vm.js?v=26";
 
 // ------------------------------------------------------------------ resumen de cabecera
 
@@ -88,6 +89,7 @@ export function todayTags(it) {
     tags.push({ hot: false, html: `<span class="badge" title="${esc(m.hit_prob != null ? hitTitle(m) : t("today.badgeTitle"))}">${esc(hitBadge(m, side))}</span>` });
   }
   if (vm) tags.push({ hot: true, html: vmTag(code, m, vm) });
+  if (!isUS(code)) tags.push(...priceTags(code, m).map((html) => ({ hot: false, html })));
   if (m.injuries) {
     const h = injuryCount(m.injuries.home), a = injuryCount(m.injuries.away);
     const out = h.out + a.out;

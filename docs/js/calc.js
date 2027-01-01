@@ -2,9 +2,9 @@
 // cuota a partir de la que compensan. Una sola apuesta por partido: dos del mismo están relacionadas y sus
 // probabilidades no se multiplican. Goles: líneas publicadas en predictions_<liga>.json. NBA y NFL: cualquier
 // línea, con la misma normal que models/nba_points.py (p_over). Las selecciones se guardan en localStorage.
-import { t, LANG } from "../i18n.js?v=25";
-import { COMP_NAMES, SOURCES, dec, esc, formatDate, formatTipoff, int, isUS, num, pct, readPref, savePref, state } from "./util.js?v=25";
-import { kickoff, matchKey } from "./today.js?v=25";
+import { t, LANG } from "../i18n.js?v=26";
+import { COMP_NAMES, SOURCES, ceil2, dec, esc, formatDate, formatTipoff, int, isUS, num, pct, readPref, savePref, state } from "./util.js?v=26";
+import { kickoff, matchKey } from "./today.js?v=26";
 
 const GOAL_LINES = [1.5, 2.5, 3.5];
 const SPAN = { spread: 20, total: 30 };   // puntos a cada lado de lo esperado que se ofrecen en la lista de líneas
@@ -79,7 +79,6 @@ export function combine(ps, evMin) {
   return { p, fair: 1 / p, min: ceil2((1 + evMin) ** ps.length / p),
     stress: ps.reduce((a, b) => a * Math.max(b - STRESS, 0), 1) };
 }
-const ceil2 = (v) => Math.ceil(v * 100 - 1e-6) / 100;
 
 /** La regla de valor de la web: "good" (buena cuota y acierto probable), "unlikely" (no llega a ``minProb``),
  *  "review" (la cuota se aleja tanto del modelo que lo normal es que falle el modelo) o "bad". */

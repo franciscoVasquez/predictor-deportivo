@@ -98,6 +98,14 @@ def test_parse_fixtures_filters_leagues() -> None:
     assert fx["b365_over25"].notna().all()
 
 
+def test_parse_fixtures_reads_prices_of_other_houses() -> None:
+    csv = (b"Div,Date,Time,HomeTeam,AwayTeam,B365H,BWH,MaxH,AvgH,Max>2.5\n"
+           b"E0,21/08/2026,20:00,Arsenal,Chelsea,1.80,1.82,1.85,1.79,2.05\n")
+    fx = fd.parse_fixtures(csv, ["E0"]).iloc[0]
+    assert (fx["bwin_home"], fx["best_home"], fx["avg_home"], fx["best_over25"]) == (1.82, 1.85, 1.79, 2.05)
+    assert fx[["best_draw", "bwin_over25"]].isna().all()
+
+
 def test_drop_played_removes_played_and_past_matches() -> None:
     results = fd.parse_results(SEASON_CSV, "2627")
     fx = fd.parse_fixtures(FIXTURES_CSV, ["SP1", "E0"])

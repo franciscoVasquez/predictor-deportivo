@@ -50,6 +50,13 @@ def test_match_record_matches_documented_format() -> None:
     assert "result" not in rec
 
 
+def test_match_record_prices_only_from_houses_with_odds() -> None:
+    row = add_market(pd.DataFrame([fixture_row(best_home=2.3, best_draw=np.nan, avg_home=np.nan)]), value_threshold=0.05)
+    rec = match_record(row.iloc[0].to_dict())
+    assert rec["prices"] == {"best": {"home": 2.3, "draw": None, "away": None, "over25": None, "under25": None}}
+    assert "prices" not in match_record(add_market(pd.DataFrame([fixture_row()]), value_threshold=0.05).iloc[0].to_dict())
+
+
 def test_match_record_without_odds_and_with_result() -> None:
     row = fixture_row(b365_home=np.nan, b365_draw=np.nan, b365_away=np.nan,
                       home_goals=2, away_goals=1, result="H")

@@ -1,7 +1,7 @@
 // Cuándo vuelve cada competición (campo «next» de predictions_*.json): se enseña mientras no hay partidos
 // publicados, para que un parón no parezca una web sin actualizar.
-import { t, LOCALE } from "../i18n.js?v=25";
-import { COMP_NAMES, SOURCES, esc, state } from "./util.js?v=25";
+import { t, LOCALE } from "../i18n.js?v=26";
+import { COMP_NAMES, SOURCES, esc, state } from "./util.js?v=26";
 
 // null si hay partidos publicados, no se sabe la fecha o ya ha pasado (el JSON se ha quedado viejo).
 function nextOf(code) {
