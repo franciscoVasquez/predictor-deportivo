@@ -173,8 +173,10 @@ El listón realista es acercarse a Bet365, no superarlo. Documentar los resultad
   multiplican). Goles 1,5/2,5/3,5 salen de la matriz de marcadores (`over15`, `over25`, `over35`); en NBA y NFL, cualquier línea con la misma
   normal que `p_over` (`spread_sd`, `points.sd`): si cambia una, cambiar la otra. Fiabilidad: `lines_calibration` en `backtest_summary.json`.
 - Tabla de próximos partidos: probabilidades del modelo vs Bet365, con los partidos de "valor" resaltados.
-- Comparar cuotas (`js/prices.js`, solo fútbol): Bet365, Bwin, media y mejor del mercado (`prices` en el JSON, de `fixtures.csv`).
+- Comparar cuotas (`js/prices.js`, fútbol y NBA). Fútbol: Bet365, Bwin, media y mejor del mercado (`prices` en el JSON, de `fixtures.csv`).
   Los picks marcados cuya cuota en Bet365 es menor que 1 / `hit_prob` (la mínima para no perder) llevan un aviso; qué se marca no cambia.
+  NBA: `houses` en el JSON, las casas de `nba.odds.compare` (con Pinnacle, 10 como máximo: así cuestan lo mismo que una). Solo para comparar
+  precios: el valor y el histórico de cuotas siguen siendo de Pinnacle, y puntos y hándicap se comparan con la misma línea.
 - Página de rendimiento: métricas del backtest y gráfico de calibración.
 - Responsive (se consultará desde el móvil).
 - Aviso visible: proyecto estadístico, no asesoramiento de apuestas.

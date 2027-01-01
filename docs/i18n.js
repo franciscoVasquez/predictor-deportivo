@@ -96,6 +96,13 @@ export const I18N = {
     "price.other": (pick, b365, min, best) => `<b>${pick}: en Bet365 no llega a la mínima.</b> Paga ${b365} y hace falta ${min} para no perder a la larga. La mejor cuota del mercado es ${best}.`,
     "price.low": (pick, b365, min, best, compared) => `<b>${pick}: no llega a la mínima.</b> Hace falta ${min} para no perder a la larga. Bet365 paga ${b365}${compared ? ` y la mejor cuota del mercado es ${best}` : ""}.`,
     "price.raw": " En los goles se usa la probabilidad del modelo sin corregir, que suele ser optimista.",
+    "price.points": (over, line) => `${over ? "Más" : "Menos"} de ${line}`,
+    "price.nba.win": "Ganador",
+    "price.nba.total": "Puntos",
+    "price.nba.spread": "Hándicap",
+    "price.nba.ok": (pick, min, best, house) => `<b>${pick}: la cuota mínima es ${min}.</b> La que más paga de la lista es ${house}, a ${best}. Bet365 no está en ella: si te paga menos de ${min}, pierdes a la larga aunque la probabilidad del modelo sea correcta.`,
+    "price.nba.low": (pick, min, best, house) => `<b>${pick}: ninguna casa llega a la mínima.</b> Hace falta ${min} para no perder a la larga y la que más paga es ${house}, a ${best}.`,
+    "price.nba.note": "Cuotas de The Odds API. En verde, la mejor de cada columna; en pequeño, la línea de las casas que tienen otra. Pueden haber cambiado, y algunas son de la web de la casa en otro país: compruébala antes de apostar. La mínima usa la probabilidad del modelo sin corregir, que puede ser optimista.",
     "price.note": "Cuotas recogidas por football-data.co.uk. Pueden haber cambiado, y la mejor puede ser de una casa que no opera en España: compruébala antes de apostar.",
 
     // ---------------------------------------------------------------- forma reciente
@@ -911,6 +918,13 @@ export const I18N = {
     "price.other": (pick, b365, min, best) => `<b>${pick}: below the minimum at Bet365.</b> It pays ${b365} and you need ${min} to break even in the long run. The best odds on the market are ${best}.`,
     "price.low": (pick, b365, min, best, compared) => `<b>${pick}: below the minimum.</b> You need ${min} to break even in the long run. Bet365 pays ${b365}${compared ? ` and the best odds on the market are ${best}` : ""}.`,
     "price.raw": " For goals this uses the model's uncorrected probability, which tends to be optimistic.",
+    "price.points": (over, line) => `${over ? "Over" : "Under"} ${line}`,
+    "price.nba.win": "Winner",
+    "price.nba.total": "Points",
+    "price.nba.spread": "Handicap",
+    "price.nba.ok": (pick, min, best, house) => `<b>${pick}: the minimum odds are ${min}.</b> The best on the list is ${house}, at ${best}. Bet365 is not on it: if it pays less than ${min}, you lose in the long run even if the model's probability is right.`,
+    "price.nba.low": (pick, min, best, house) => `<b>${pick}: no bookmaker reaches the minimum.</b> You need ${min} to break even in the long run and the best is ${house}, at ${best}.`,
+    "price.nba.note": "Odds from The Odds API. In green, the best in each column; in small print, the line of bookmakers that use a different one. They may have changed, and some are from the bookmaker's site in another country: check before betting. The minimum uses the model's uncorrected probability, which may be optimistic.",
     "price.note": "Odds collected by football-data.co.uk. They may have changed, and the best may come from a bookmaker not available in Spain: check before betting.",
 
     // ---------------------------------------------------------------- recent form

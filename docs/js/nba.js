@@ -1,14 +1,15 @@
-import { t } from "../i18n.js?v=26";
-import { hasFav, star } from "./favorites.js?v=26";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=26";
-import { teamLink } from "./team.js?v=26";
-import { standingsBlock } from "./standings.js?v=26";
-import { styleLine, stylesBlock } from "./style.js?v=26";
-import { emptyLeague } from "./next.js?v=26";
-import { calendarBlock } from "./calendar.js?v=26";
-import { bar } from "./football.js?v=26";
-import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=26";
-import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=26";
+import { t } from "../i18n.js?v=27";
+import { hasFav, star } from "./favorites.js?v=27";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=27";
+import { teamLink } from "./team.js?v=27";
+import { standingsBlock } from "./standings.js?v=27";
+import { styleLine, stylesBlock } from "./style.js?v=27";
+import { emptyLeague } from "./next.js?v=27";
+import { calendarBlock } from "./calendar.js?v=27";
+import { nbaPriceTags, nbaPricesBlock } from "./prices.js?v=27";
+import { bar } from "./football.js?v=27";
+import { kickoff, matchKey, nick, vmHot, vmTag } from "./today.js?v=27";
+import { PCT, dec, dec1, esc, formatDate, formatTipoff, joinAnd, longDate, num, pct, pp, sideText, signed, state } from "./util.js?v=27";
 
 // ------------------------------------------------------------------ NBA
 
@@ -53,6 +54,7 @@ export function injuriesBlock(m, shortName = true, fmtImpact = pointsImpact) {
 export function nbaCard(m, code = "NBA") {
   const flag = m.flag;
   const vm = vmHot(code, m);
+  const low = code === "NBA" ? nbaPriceTags(m) : [];
   const fair = m.pinnacle?.fair_prob;
   const when = m.tipoff ? formatTipoff(m.tipoff) : formatDate(m.date);
   const model = m.model.elo_only ? t("model") : "Elo";
@@ -76,6 +78,7 @@ export function nbaCard(m, code = "NBA") {
     <article class="card${flag || vm ? " flagged" : ""}${hasFav(code, m) ? " fav-match" : ""}" data-match="${esc(matchKey(m))}">
       <div class="card-top"><span class="muted small">${esc(when)}${m.postseason ? ` · ${t("nba.playoffs")}` : ""}</span>${badge}</div>
       ${vm ? `<div class="card-vm">${vmTag(code, m, vm)}</div>` : ""}
+      ${low.length ? `<div class="card-vm">${low.join(" ")}</div>` : ""}
       <div class="teams">${star(code, m.home)}${teamLink(code, m.home)}<span class="vs">vs</span>${teamLink(code, m.away)}${star(code, m.away)}</div>
       <div class="prob-row"><span class="label">${model}</span>${bar2(m.model)}</div>
       ${fair ? `<div class="prob-row"><span class="label">Pinnacle*</span>${bar2(fair)}</div>` : ""}
@@ -87,6 +90,7 @@ export function nbaCard(m, code = "NBA") {
         ${coverFact(m)}
       </div>
       ${values}
+      ${code === "NBA" ? nbaPricesBlock(m) : ""}
       ${adjusted}
       ${styleLine(code, m, (x) => nick("NBA", x))}
       ${injuriesBlock(m)}

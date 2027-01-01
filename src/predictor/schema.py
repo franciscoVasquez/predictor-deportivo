@@ -133,6 +133,8 @@ _NBA_MATCH = {
     "pinnacle": Opt({"odds": {"home": NUM, "away": NUM}, "fair_prob": {"home": NUM, "away": NUM}}),
     "value": Opt({"home": NUM, "away": NUM}),
     "flag": Opt(str),
+    "houses?": [{"name": str, "win": {"home": NUM, "away": NUM},
+                 "total?": {"line": NUM, "over": NUM, "under": NUM}, "spread?": {"line": NUM, "home": NUM, "away": NUM}}],
     "result?": {"home_score": int, "away_score": int, "outcome": str},
     "injuries?": {"home": [{"player": str}], "away": [{"player": str}]},
 }

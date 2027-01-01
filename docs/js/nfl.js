@@ -1,13 +1,13 @@
-import { t } from "../i18n.js?v=26";
-import { hasFav, star } from "./favorites.js?v=26";
-import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=26";
-import { teamLink } from "./team.js?v=26";
-import { emptyLeague } from "./next.js?v=26";
-import { calendarBlock } from "./calendar.js?v=26";
-import { standingsBlock } from "./standings.js?v=26";
-import { bar2, injuriesBlock, spreadText } from "./nba.js?v=26";
-import { kickoff, matchKey, nick } from "./today.js?v=26";
-import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=26";
+import { t } from "../i18n.js?v=27";
+import { hasFav, star } from "./favorites.js?v=27";
+import { applyFilter, bindToolbar, setCount, toolbar } from "./filters.js?v=27";
+import { teamLink } from "./team.js?v=27";
+import { emptyLeague } from "./next.js?v=27";
+import { calendarBlock } from "./calendar.js?v=27";
+import { standingsBlock } from "./standings.js?v=27";
+import { bar2, injuriesBlock, spreadText } from "./nba.js?v=27";
+import { kickoff, matchKey, nick } from "./today.js?v=27";
+import { dec, esc, formatDate, formatTipoff, joinAnd, num, pct, pp, sideText, signed, state } from "./util.js?v=27";
 
 // ------------------------------------------------------------------ NFL
 

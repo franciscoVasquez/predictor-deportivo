@@ -501,6 +501,10 @@ nba:
     # Bet365 no está disponible para la NBA en The Odds API; la referencia es Pinnacle (región eu).
     url: "https://api.the-odds-api.com/v4/sports/basketball_nba/odds/"
     bookmaker: "pinnacle"
+    # Otras casas para comparar cuotas en la web. Se piden en la misma consulta y no cuestan más: la API cobra por
+    # cada grupo de 10 casas, así que con la de referencia no pueden pasar de 10. Sin Bet365 ni Bwin (la API no
+    # las da) ni Betfair (es de intercambio: cobra comisión aparte y su cuota no es comparable).
+    compare: [williamhill, sport888, betsson, marathonbet, winamax_fr, winamax_de, codere_it, unibet_fr, tipico_de]
     # Ganador (h2h), puntos totales (totals) y hándicap (spreads). Cada mercado cuesta 1 crédito
     # por llamada: 3 por ejecución × 3 ejecuciones al día (update.yml) ≈ 280 al mes de los 500 gratis.
     # El 20-dic-2026 quedaban 456 y se habían usado 44 en el mes (2 créditos × 2 ejecuciones al día).
