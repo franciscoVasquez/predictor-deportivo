@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T13:46:20Z",
+ "generated_at": "2027-01-01T19:09:17Z",
  "warn_hours": 30.0,
  "alert_hours": 48.0,
  "sources": {
   "football_data": {
    "name": "football-data.co.uk",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
@@ -22,8 +22,8 @@
   "espn_form": {
    "name": "ESPN (forma del fútbol)",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {}
@@ -31,19 +31,19 @@
   "fpl": {
    "name": "Fantasy Premier League",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
-    "injuries": 106
+    "injuries": 107
    }
   },
   "balldontlie": {
    "name": "balldontlie",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
@@ -53,32 +53,33 @@
   "odds_api": {
    "name": "The Odds API",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
     "events": 6,
-    "credits_remaining": 494,
-    "credits_used": 6
+    "credits_remaining": 491,
+    "credits_used": 9,
+    "credits_last": 3
    }
   },
   "espn_injuries": {
    "name": "ESPN (bajas NBA)",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
-    "injuries": 126
+    "injuries": 130
    }
   },
   "espn_players": {
    "name": "ESPN (jugadores NBA)",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
@@ -88,8 +89,8 @@
   "nflverse": {
    "name": "nflverse (NFL)",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
@@ -99,19 +100,19 @@
   "espn_nfl_injuries": {
    "name": "ESPN (bajas NFL)",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {
-    "injuries": 274
+    "injuries": 271
    }
   },
   "hoopr": {
    "name": "hoopR (tiros de la NBA)",
    "ok": true,
-   "last_attempt": "2027-01-01T13:46:20Z",
-   "last_success": "2027-01-01T13:46:20Z",
+   "last_attempt": "2027-01-01T19:09:17Z",
+   "last_success": "2027-01-01T19:09:17Z",
    "error": null,
    "lag": null,
    "info": {

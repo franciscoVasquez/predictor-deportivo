@@ -1,7 +1,7 @@
 {
  "league": "NBA",
  "name": "NBA",
- "generated_at": "2027-01-01T13:46:20Z",
+ "generated_at": "2027-01-01T19:09:17Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -32,7 +32,7 @@
  "reference": "Pinnacle",
  "odds_since": "2026-12-04",
  "injuries_source": "ESPN",
- "injuries_updated": "2027-01-01T13:48:06Z",
+ "injuries_updated": "2027-01-01T19:11:06Z",
  "injury_adjustment": {
   "source": "ESPN",
   "points_per_game_score": 0.4,
@@ -47,8 +47,8 @@
   "offense_share": 0.75,
   "market_gap": {
    "games": 6,
-   "elo": 0.0651,
-   "elo_injuries": 0.0595
+   "elo": 0.0676,
+   "elo_injuries": 0.0536
   }
  },
  "matches": [
@@ -59,17 +59,17 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.1244,
-    "away": 0.8756,
-    "spread": -14.6719,
+    "home": 0.1882,
+    "away": 0.8118,
+    "spread": -10.9919,
     "spread_sd": 14.8329,
     "elo_home": 1358.3981,
     "elo_away": 1735.7139,
     "b2b_home": false,
     "b2b_away": true,
     "cover": {
-     "home": 0.4539,
-     "away": 0.5461,
+     "home": 0.5278,
+     "away": 0.4722,
      "sd": 14.8329
     },
     "elo_only": {
@@ -78,53 +78,53 @@
     }
    },
    "points": {
-    "home": 101.9,
-    "away": 116.5,
-    "total": 218.4,
+    "home": 102.8,
+    "away": 113.8,
+    "total": 216.6,
     "sd": 18.8,
-    "line": 218.0,
-    "over": 0.5086,
+    "line": 217.0,
+    "over": 0.4904,
     "total_no_injuries": 220.2
    },
    "injury_points": {
     "home": 2.55,
-    "away": 1.03
+    "away": 4.71
    },
    "pinnacle": {
     "odds": {
-     "home": 5.68,
-     "away": 1.16
+     "home": 5.1,
+     "away": 1.2
     },
     "fair_prob": {
-     "home": 0.1498,
-     "away": 0.8502
+     "home": 0.1764,
+     "away": 0.8236
     }
    },
    "value": {
-    "home": -0.0253,
-    "away": 0.0253
+    "home": 0.0118,
+    "away": -0.0118
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 218.0,
+    "line": 217.0,
     "odds": {
-     "over": 1.94,
-     "under": 1.93
+     "over": 1.93,
+     "under": 1.95
     },
     "fair_prob": {
-     "over": 0.4986,
-     "under": 0.5014
+     "over": 0.5027,
+     "under": 0.4973
     }
    },
    "pinnacle_spread": {
-    "line": 13.0,
+    "line": 12.0,
     "odds": {
-     "home": 1.93,
-     "away": 1.96
+     "home": 1.95,
+     "away": 1.95
     },
     "fair_prob": {
-     "home": 0.504,
-     "away": 0.496
+     "home": 0.5,
+     "away": 0.5
     }
    },
    "injuries": {
@@ -226,25 +226,158 @@
       "comment": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets."
      },
      {
+      "player": "Julian Champagnie",
+      "position": "F",
+      "status": "Out",
+      "injury": "Rest",
+      "return_date": "2027-01-03",
+      "comment": "Champagnie is out for Friday's game against the Wizards due to rest.",
+      "impact": 0.64
+     },
+     {
       "player": "Keldon Johnson",
       "position": "F",
       "status": "Out",
       "injury": "Hamstring",
       "return_date": "2027-01-06",
-      "comment": "Johnson (hamstring) won't play Thursday against the Hornets.",
+      "comment": "Johnson (hamstring) is out for Friday's game against the Wizards.",
       "impact": 0.0
+     },
+     {
+      "player": "Stephon Castle",
+      "position": "G",
+      "status": "Out",
+      "injury": "Rest",
+      "return_date": "2027-01-03",
+      "comment": "Castle is out for Friday's game against the Wizards due to rest.",
+      "impact": 3.04
      },
      {
       "player": "Maliq Brown",
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Lower Leg",
-      "return_date": "2026-12-31",
+      "return_date": "2027-01-03",
       "comment": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
       "impact": 0.0
      }
     ]
-   }
+   },
+   "houses": [
+    {
+     "name": "William Hill",
+     "win": {
+      "home": 5.2,
+      "away": 1.15
+     },
+     "total": {
+      "line": 217.5,
+      "over": 1.95,
+      "under": 1.8
+     },
+     "spread": {
+      "line": 11.5,
+      "home": 2.0,
+      "away": 1.73
+     }
+    },
+    {
+     "name": "888sport",
+     "win": {
+      "home": 5.2,
+      "away": 1.15
+     },
+     "total": {
+      "line": 217.5,
+      "over": 1.95,
+      "under": 1.8
+     },
+     "spread": {
+      "line": 11.5,
+      "home": 2.0,
+      "away": 1.73
+     }
+    },
+    {
+     "name": "Betsson",
+     "win": {
+      "home": 4.6,
+      "away": 1.17
+     },
+     "total": {
+      "line": 216.5,
+      "over": 1.86,
+      "under": 1.9
+     }
+    },
+    {
+     "name": "Marathon Bet",
+     "win": {
+      "home": 5.0,
+      "away": 1.17
+     },
+     "total": {
+      "line": 216.5,
+      "over": 1.86,
+      "under": 1.91
+     },
+     "spread": {
+      "line": 11.5,
+      "home": 1.88,
+      "away": 1.88
+     }
+    },
+    {
+     "name": "Winamax (FR)",
+     "win": {
+      "home": 5.0,
+      "away": 1.17
+     }
+    },
+    {
+     "name": "Winamax (DE)",
+     "win": {
+      "home": 5.3,
+      "away": 1.18
+     }
+    },
+    {
+     "name": "Codere (IT)",
+     "win": {
+      "home": 5.2,
+      "away": 1.17
+     },
+     "total": {
+      "line": 216.5,
+      "over": 1.84,
+      "under": 1.9
+     }
+    },
+    {
+     "name": "Unibet (FR)",
+     "win": {
+      "home": 4.75,
+      "away": 1.15
+     }
+    },
+    {
+     "name": "Tipico",
+     "win": {
+      "home": 5.0,
+      "away": 1.16
+     },
+     "total": {
+      "line": 216.5,
+      "over": 1.83,
+      "under": 1.87
+     },
+     "spread": {
+      "line": 12.5,
+      "home": 1.85,
+      "away": 1.85
+     }
+    }
+   ]
   },
   {
    "date": "2027-01-01",
@@ -262,8 +395,8 @@
     "b2b_home": false,
     "b2b_away": true,
     "cover": {
-     "home": 0.4845,
-     "away": 0.5155,
+     "home": 0.5121,
+     "away": 0.4879,
      "sd": 14.8329
     },
     "elo_only": {
@@ -276,8 +409,8 @@
     "away": 100.8,
     "total": 209.0,
     "sd": 18.8,
-    "line": 210.5,
-    "over": 0.4686,
+    "line": 212.0,
+    "over": 0.4356,
     "total_no_injuries": 212.4
    },
    "injury_points": {
@@ -286,21 +419,21 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.35,
-     "away": 3.38
+     "home": 1.4,
+     "away": 3.1
     },
     "fair_prob": {
-     "home": 0.7265,
-     "away": 0.2735
+     "home": 0.6994,
+     "away": 0.3006
     }
    },
    "value": {
-    "home": 0.0024,
-    "away": -0.0024
+    "home": 0.0295,
+    "away": -0.0295
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 210.5,
+    "line": 212.0,
     "odds": {
      "over": 1.91,
      "under": 1.96
@@ -311,14 +444,14 @@
     }
    },
    "pinnacle_spread": {
-    "line": -8.0,
+    "line": -7.0,
     "odds": {
-     "home": 2.01,
-     "away": 1.88
+     "home": 1.98,
+     "away": 1.91
     },
     "fair_prob": {
-     "home": 0.4826,
-     "away": 0.5174
+     "home": 0.4906,
+     "away": 0.5094
     }
    },
    "injuries": {
@@ -355,7 +488,7 @@
       "position": "C",
       "status": "Day-To-Day",
       "injury": "Knee",
-      "return_date": "2026-12-31",
+      "return_date": "2027-01-02",
       "comment": "Onyenso agreed to a two-way contract with the Pistons on Thursday."
      }
     ],
@@ -412,7 +545,122 @@
       "impact": 0.37
      }
     ]
-   }
+   },
+   "houses": [
+    {
+     "name": "William Hill",
+     "win": {
+      "home": 1.36,
+      "away": 3.1
+     },
+     "total": {
+      "line": 211.5,
+      "over": 1.95,
+      "under": 1.8
+     },
+     "spread": {
+      "line": -7.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "888sport",
+     "win": {
+      "home": 1.36,
+      "away": 3.1
+     },
+     "total": {
+      "line": 211.5,
+      "over": 1.95,
+      "under": 1.8
+     },
+     "spread": {
+      "line": -7.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "Betsson",
+     "win": {
+      "home": 1.38,
+      "away": 2.9
+     },
+     "total": {
+      "line": 212.5,
+      "over": 1.86,
+      "under": 1.9
+     }
+    },
+    {
+     "name": "Marathon Bet",
+     "win": {
+      "home": 1.38,
+      "away": 3.02
+     },
+     "total": {
+      "line": 211.5,
+      "over": 1.87,
+      "under": 1.9
+     },
+     "spread": {
+      "line": -6.5,
+      "home": 1.87,
+      "away": 1.88
+     }
+    },
+    {
+     "name": "Winamax (FR)",
+     "win": {
+      "home": 1.35,
+      "away": 3.15
+     }
+    },
+    {
+     "name": "Winamax (DE)",
+     "win": {
+      "home": 1.37,
+      "away": 3.3
+     }
+    },
+    {
+     "name": "Codere (IT)",
+     "win": {
+      "home": 1.4,
+      "away": 2.95
+     },
+     "total": {
+      "line": 211.5,
+      "over": 1.9,
+      "under": 1.84
+     }
+    },
+    {
+     "name": "Unibet (FR)",
+     "win": {
+      "home": 1.37,
+      "away": 2.85
+     }
+    },
+    {
+     "name": "Tipico",
+     "win": {
+      "home": 1.35,
+      "away": 3.1
+     },
+     "total": {
+      "line": 212.5,
+      "over": 1.87,
+      "under": 1.83
+     },
+     "spread": {
+      "line": -6.5,
+      "home": 1.75,
+      "away": 1.95
+     }
+    }
+   ]
   },
   {
    "date": "2027-01-01",
@@ -421,17 +669,17 @@
    "away": "LA Clippers",
    "postseason": false,
    "model": {
-    "home": 0.6572,
-    "away": 0.3428,
-    "spread": 4.8955,
+    "home": 0.7214,
+    "away": 0.2786,
+    "spread": 7.1555,
     "spread_sd": 14.8329,
     "elo_home": 1463.4706,
     "elo_away": 1339.9196,
     "b2b_home": false,
     "b2b_away": true,
     "cover": {
-     "home": 0.3882,
-     "away": 0.6118,
+     "home": 0.4372,
+     "away": 0.5628,
      "sd": 14.8329
     },
     "elo_only": {
@@ -440,46 +688,46 @@
     }
    },
    "points": {
-    "home": 112.3,
-    "away": 107.4,
-    "total": 219.7,
+    "home": 112.9,
+    "away": 105.7,
+    "total": 218.6,
     "sd": 18.8,
-    "line": 219.0,
-    "over": 0.5157,
+    "line": 218.0,
+    "over": 0.5129,
     "total_no_injuries": 222.1
    },
    "injury_points": {
     "home": 4.79,
-    "away": 0.0
+    "away": 2.26
    },
    "pinnacle": {
     "odds": {
-     "home": 1.29,
-     "away": 3.82
+     "home": 1.27,
+     "away": 3.98
     },
     "fair_prob": {
-     "home": 0.7616,
-     "away": 0.2384
+     "home": 0.7734,
+     "away": 0.2266
     }
    },
    "value": {
-    "home": -0.1043,
-    "away": 0.1043
+    "home": -0.052,
+    "away": 0.052
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 219.0,
+    "line": 218.0,
     "odds": {
-     "over": 1.92,
-     "under": 1.95
+     "over": 1.94,
+     "under": 1.93
     },
     "fair_prob": {
-     "over": 0.5041,
-     "under": 0.4959
+     "over": 0.4986,
+     "under": 0.5014
     }
    },
    "pinnacle_spread": {
-    "line": -9.0,
+    "line": -9.5,
     "odds": {
      "home": 1.94,
      "away": 1.94
@@ -539,6 +787,15 @@
     ],
     "away": [
      {
+      "player": "Baba Miller",
+      "position": "F",
+      "status": "Out",
+      "injury": "Foot",
+      "return_date": "2027-01-03",
+      "comment": "Miller (foot) is out for Friday's game against Toronto.",
+      "impact": 0.0
+     },
+     {
       "player": "Bradley Beal",
       "position": "G",
       "status": "Out",
@@ -547,24 +804,139 @@
       "comment": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
      },
      {
+      "player": "Darius Garland",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports.",
+      "impact": 2.26
+     },
+     {
       "player": "Jordan Miller",
       "position": "G",
       "status": "Out",
       "injury": "Shoulder",
       "return_date": "2027-03-02",
       "comment": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-     },
-     {
-      "player": "Baba Miller",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Foot",
-      "return_date": "2027-01-01",
-      "comment": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",
-      "impact": 0.0
      }
     ]
-   }
+   },
+   "houses": [
+    {
+     "name": "William Hill",
+     "win": {
+      "home": 1.25,
+      "away": 4.0
+     },
+     "total": {
+      "line": 218.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": -9.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "888sport",
+     "win": {
+      "home": 1.25,
+      "away": 4.0
+     },
+     "total": {
+      "line": 218.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": -9.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "Betsson",
+     "win": {
+      "home": 1.24,
+      "away": 3.7
+     },
+     "total": {
+      "line": 218.5,
+      "over": 1.86,
+      "under": 1.9
+     }
+    },
+    {
+     "name": "Marathon Bet",
+     "win": {
+      "home": 1.24,
+      "away": 4.05
+     },
+     "total": {
+      "line": 218.5,
+      "over": 1.88,
+      "under": 1.89
+     },
+     "spread": {
+      "line": -9.5,
+      "home": 1.88,
+      "away": 1.87
+     }
+    },
+    {
+     "name": "Winamax (FR)",
+     "win": {
+      "home": 1.26,
+      "away": 3.8
+     }
+    },
+    {
+     "name": "Winamax (DE)",
+     "win": {
+      "home": 1.28,
+      "away": 4.0
+     }
+    },
+    {
+     "name": "Codere (IT)",
+     "win": {
+      "home": 1.27,
+      "away": 3.85
+     },
+     "total": {
+      "line": 218.5,
+      "over": 1.87,
+      "under": 1.86
+     }
+    },
+    {
+     "name": "Unibet (FR)",
+     "win": {
+      "home": 1.25,
+      "away": 3.6
+     }
+    },
+    {
+     "name": "Tipico",
+     "win": {
+      "home": 1.25,
+      "away": 3.8
+     },
+     "total": {
+      "line": 217.5,
+      "over": 1.83,
+      "under": 1.87
+     },
+     "spread": {
+      "line": -9.5,
+      "home": 1.9,
+      "away": 1.8
+     }
+    }
+   ]
   },
   {
    "date": "2027-01-01",
@@ -582,8 +954,8 @@
     "b2b_home": true,
     "b2b_away": false,
     "cover": {
-     "home": 0.4786,
-     "away": 0.5214,
+     "home": 0.5323,
+     "away": 0.4677,
      "sd": 14.8329
     },
     "elo_only": {
@@ -596,8 +968,8 @@
     "away": 119.1,
     "total": 225.9,
     "sd": 18.8,
-    "line": 228.0,
-    "over": 0.4544,
+    "line": 230.0,
+    "over": 0.4116,
     "total_no_injuries": 227.2
    },
    "injury_points": {
@@ -606,39 +978,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 5.17,
-     "away": 1.18
+     "home": 6.01,
+     "away": 1.15
     },
     "fair_prob": {
-     "home": 0.1657,
-     "away": 0.8343
+     "home": 0.1414,
+     "away": 0.8586
     }
    },
    "value": {
-    "home": -0.0025,
-    "away": 0.0025
+    "home": 0.0217,
+    "away": -0.0217
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 228.0,
+    "line": 230.0,
     "odds": {
-     "over": 1.9,
-     "under": 1.97
+     "over": 1.97,
+     "under": 1.9
     },
     "fair_prob": {
-     "over": 0.5095,
-     "under": 0.4905
+     "over": 0.4905,
+     "under": 0.5095
     }
    },
    "pinnacle_spread": {
-    "line": 11.5,
+    "line": 13.5,
     "odds": {
-     "home": 1.96,
-     "away": 1.93
+     "home": 1.93,
+     "away": 1.96
     },
     "fair_prob": {
-     "home": 0.496,
-     "away": 0.504
+     "home": 0.504,
+     "away": 0.496
     }
    },
    "injuries": {
@@ -657,8 +1029,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Abdomen",
-      "return_date": "2027-01-01",
-      "comment": "Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.",
+      "return_date": "2027-01-03",
+      "comment": "Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.",
       "impact": 0.69
      },
      {
@@ -708,7 +1080,122 @@
       "impact": 0.58
      }
     ]
-   }
+   },
+   "houses": [
+    {
+     "name": "William Hill",
+     "win": {
+      "home": 6.0,
+      "away": 1.12
+     },
+     "total": {
+      "line": 229.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": 13.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "888sport",
+     "win": {
+      "home": 6.0,
+      "away": 1.12
+     },
+     "total": {
+      "line": 229.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": 13.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "Betsson",
+     "win": {
+      "home": 5.5,
+      "away": 1.13
+     },
+     "total": {
+      "line": 229.5,
+      "over": 1.83,
+      "under": 1.93
+     }
+    },
+    {
+     "name": "Marathon Bet",
+     "win": {
+      "home": 6.1,
+      "away": 1.12
+     },
+     "total": {
+      "line": 229.5,
+      "over": 1.88,
+      "under": 1.89
+     },
+     "spread": {
+      "line": 13.5,
+      "home": 1.86,
+      "away": 1.89
+     }
+    },
+    {
+     "name": "Winamax (FR)",
+     "win": {
+      "home": 5.8,
+      "away": 1.13
+     }
+    },
+    {
+     "name": "Winamax (DE)",
+     "win": {
+      "home": 6.0,
+      "away": 1.15
+     }
+    },
+    {
+     "name": "Codere (IT)",
+     "win": {
+      "home": 6.2,
+      "away": 1.13
+     },
+     "total": {
+      "line": 229.5,
+      "over": 1.86,
+      "under": 1.88
+     }
+    },
+    {
+     "name": "Unibet (FR)",
+     "win": {
+      "home": 5.5,
+      "away": 1.11
+     }
+    },
+    {
+     "name": "Tipico",
+     "win": {
+      "home": 5.7,
+      "away": 1.13
+     },
+     "total": {
+      "line": 228.5,
+      "over": 1.77,
+      "under": 1.93
+     },
+     "spread": {
+      "line": 13.5,
+      "home": 1.9,
+      "away": 1.8
+     }
+    }
+   ]
   },
   {
    "date": "2027-01-01",
@@ -726,8 +1213,8 @@
     "b2b_home": false,
     "b2b_away": false,
     "cover": {
-     "home": 0.3576,
-     "away": 0.6424,
+     "home": 0.3933,
+     "away": 0.6067,
      "sd": 14.8329
     },
     "elo_only": {
@@ -740,8 +1227,8 @@
     "away": 107.7,
     "total": 224.5,
     "sd": 18.8,
-    "line": 221.0,
-    "over": 0.5759,
+    "line": 219.0,
+    "over": 0.618,
     "total_no_injuries": 227.4
    },
    "injury_points": {
@@ -750,39 +1237,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 1.13,
-     "away": 6.88
+     "home": 1.15,
+     "away": 6.16
     },
     "fair_prob": {
-     "home": 0.8761,
-     "away": 0.1239
+     "home": 0.8598,
+     "away": 0.1402
     }
    },
    "value": {
-    "home": -0.106,
-    "away": 0.106
+    "home": -0.0898,
+    "away": 0.0898
    },
    "flag": null,
    "pinnacle_total": {
-    "line": 221.0,
+    "line": 219.0,
     "odds": {
-     "over": 1.93,
-     "under": 1.96
+     "over": 1.9,
+     "under": 1.99
     },
     "fair_prob": {
-     "over": 0.504,
-     "under": 0.496
+     "over": 0.5121,
+     "under": 0.4879
     }
    },
    "pinnacle_spread": {
-    "line": -14.5,
+    "line": -13.0,
     "odds": {
-     "home": 1.96,
-     "away": 1.94
+     "home": 1.93,
+     "away": 1.97
     },
     "fair_prob": {
-     "home": 0.4973,
-     "away": 0.5027
+     "home": 0.5053,
+     "away": 0.4947
     }
    },
    "injuries": {
@@ -794,6 +1281,15 @@
       "injury": "Hamstring",
       "return_date": "2027-01-02",
       "comment": "Phillips was recalled from the G League's Rio Grande Valley Vipers on Wednesday, Varun Shankar of the Houston Chronicle reports.",
+      "impact": 0.0
+     },
+     {
+      "player": "Marcus Smart",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Illness",
+      "return_date": "2027-01-01",
+      "comment": "Smart is questionable for Friday's game against the Mavericks due to an illness.",
       "impact": 0.0
      },
      {
@@ -879,7 +1375,122 @@
       "impact": 0.44
      }
     ]
-   }
+   },
+   "houses": [
+    {
+     "name": "William Hill",
+     "win": {
+      "home": 1.11,
+      "away": 6.5
+     },
+     "total": {
+      "line": 219.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": -13.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "888sport",
+     "win": {
+      "home": 1.11,
+      "away": 6.5
+     },
+     "total": {
+      "line": 219.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": -13.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "Betsson",
+     "win": {
+      "home": 1.12,
+      "away": 5.75
+     },
+     "total": {
+      "line": 219.5,
+      "over": 1.88,
+      "under": 1.88
+     }
+    },
+    {
+     "name": "Marathon Bet",
+     "win": {
+      "home": 1.15,
+      "away": 5.4
+     },
+     "total": {
+      "line": 219.5,
+      "over": 1.91,
+      "under": 1.86
+     },
+     "spread": {
+      "line": -13.5,
+      "home": 1.97,
+      "away": 1.79
+     }
+    },
+    {
+     "name": "Winamax (FR)",
+     "win": {
+      "home": 1.13,
+      "away": 6.0
+     }
+    },
+    {
+     "name": "Winamax (DE)",
+     "win": {
+      "home": 1.14,
+      "away": 6.25
+     }
+    },
+    {
+     "name": "Codere (IT)",
+     "win": {
+      "home": 1.13,
+      "away": 5.8
+     },
+     "total": {
+      "line": 219.5,
+      "over": 1.85,
+      "under": 1.86
+     }
+    },
+    {
+     "name": "Unibet (FR)",
+     "win": {
+      "home": 1.12,
+      "away": 5.4
+     }
+    },
+    {
+     "name": "Tipico",
+     "win": {
+      "home": 1.15,
+      "away": 5.3
+     },
+     "total": {
+      "line": 219.5,
+      "over": 1.87,
+      "under": 1.83
+     },
+     "spread": {
+      "line": -13.5,
+      "home": 1.83,
+      "away": 1.87
+     }
+    }
+   ]
   },
   {
    "date": "2027-01-01",
@@ -911,8 +1522,8 @@
     "away": 118.8,
     "total": 222.3,
     "sd": 18.8,
-    "line": 226.5,
-    "over": 0.4123,
+    "line": 225.5,
+    "over": 0.4332,
     "total_no_injuries": 225.2
    },
    "injury_points": {
@@ -921,39 +1532,39 @@
    },
    "pinnacle": {
     "odds": {
-     "home": 3.91,
+     "home": 3.89,
      "away": 1.28
     },
     "fair_prob": {
-     "home": 0.2323,
-     "away": 0.7677
+     "home": 0.2327,
+     "away": 0.7673
     }
    },
    "value": {
-    "home": -0.1163,
-    "away": 0.1163
+    "home": -0.1168,
+    "away": 0.1168
    },
    "flag": "away",
    "pinnacle_total": {
-    "line": 226.5,
+    "line": 225.5,
     "odds": {
      "over": 1.93,
-     "under": 1.94
+     "under": 1.93
     },
     "fair_prob": {
-     "over": 0.5014,
-     "under": 0.4986
+     "over": 0.5,
+     "under": 0.5
     }
    },
    "pinnacle_spread": {
     "line": 8.5,
     "odds": {
-     "home": 1.97,
-     "away": 1.92
+     "home": 1.96,
+     "away": 1.93
     },
     "fair_prob": {
-     "home": 0.4933,
-     "away": 0.5067
+     "home": 0.496,
+     "away": 0.504
     }
    },
    "injuries": {
@@ -1050,7 +1661,122 @@
       "impact": 0.0
      }
     ]
-   }
+   },
+   "houses": [
+    {
+     "name": "William Hill",
+     "win": {
+      "home": 4.0,
+      "away": 1.25
+     },
+     "total": {
+      "line": 225.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": 9.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "888sport",
+     "win": {
+      "home": 4.0,
+      "away": 1.25
+     },
+     "total": {
+      "line": 225.5,
+      "over": 1.91,
+      "under": 1.91
+     },
+     "spread": {
+      "line": 9.5,
+      "home": 1.91,
+      "away": 1.91
+     }
+    },
+    {
+     "name": "Betsson",
+     "win": {
+      "home": 3.7,
+      "away": 1.24
+     },
+     "total": {
+      "line": 225.5,
+      "over": 1.9,
+      "under": 1.86
+     }
+    },
+    {
+     "name": "Marathon Bet",
+     "win": {
+      "home": 3.36,
+      "away": 1.32
+     },
+     "total": {
+      "line": 225.5,
+      "over": 1.91,
+      "under": 1.86
+     },
+     "spread": {
+      "line": 8.5,
+      "home": 1.79,
+      "away": 1.97
+     }
+    },
+    {
+     "name": "Winamax (FR)",
+     "win": {
+      "home": 3.9,
+      "away": 1.25
+     }
+    },
+    {
+     "name": "Winamax (DE)",
+     "win": {
+      "home": 4.0,
+      "away": 1.27
+     }
+    },
+    {
+     "name": "Codere (IT)",
+     "win": {
+      "home": 3.85,
+      "away": 1.25
+     },
+     "total": {
+      "line": 225.5,
+      "over": 1.84,
+      "under": 1.86
+     }
+    },
+    {
+     "name": "Unibet (FR)",
+     "win": {
+      "home": 3.7,
+      "away": 1.24
+     }
+    },
+    {
+     "name": "Tipico",
+     "win": {
+      "home": 3.4,
+      "away": 1.3
+     },
+     "total": {
+      "line": 224.5,
+      "over": 1.83,
+      "under": 1.87
+     },
+     "spread": {
+      "line": 7.5,
+      "home": 1.87,
+      "away": 1.83
+     }
+    }
+   ]
   },
   {
    "date": "2027-01-02",
@@ -1135,6 +1861,15 @@
       "injury": "Back",
       "return_date": "2027-01-06",
       "comment": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
+     },
+     {
+      "player": "Ernest Udeh Jr.",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Personal",
+      "return_date": "2027-01-02",
+      "comment": null,
+      "impact": 0.0
      }
     ]
    }
@@ -1876,9 +2611,9 @@
    "away": "Brooklyn Nets",
    "postseason": false,
    "model": {
-    "home": 0.4791,
-    "away": 0.5209,
-    "spread": -0.6296,
+    "home": 0.5233,
+    "away": 0.4767,
+    "spread": 0.7004,
     "spread_sd": 14.8329,
     "elo_home": 1465.4468,
     "elo_away": 1411.2114,
@@ -1890,16 +2625,16 @@
     }
    },
    "points": {
-    "home": 110.9,
-    "away": 111.6,
-    "total": 222.5,
+    "home": 111.9,
+    "away": 111.2,
+    "total": 223.2,
     "sd": 18.8,
     "line": null,
     "over": null,
     "total_no_injuries": 225.4
    },
    "injury_points": {
-    "home": 5.33,
+    "home": 4.0,
     "away": 0.42
    },
    "pinnacle": null,
@@ -1932,15 +2667,6 @@
       "injury": "Knee",
       "return_date": "2027-01-15",
       "comment": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks."
-     },
-     {
-      "player": "Anthony Davis",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Not Injury Related",
-      "return_date": "2027-01-02",
-      "comment": "Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",
-      "impact": 1.33
      },
      {
       "player": "Gary Payton II",
@@ -2147,7 +2873,7 @@
       "position": "G",
       "status": "Day-To-Day",
       "injury": "Ankle",
-      "return_date": "2026-12-31",
+      "return_date": "2027-01-06",
       "comment": "Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two rebounds over eight minutes during Thursday's 118-109 victory over the Jazz.",
       "impact": 0.0
      }
@@ -2291,7 +3017,7 @@
       "position": "C",
       "status": "Day-To-Day",
       "injury": "Knee",
-      "return_date": "2026-12-31",
+      "return_date": "2027-01-02",
       "comment": "Onyenso agreed to a two-way contract with the Pistons on Thursday."
      }
     ]
@@ -2349,8 +3075,8 @@
       "position": "F",
       "status": "Out",
       "injury": "Abdomen",
-      "return_date": "2027-01-01",
-      "comment": "Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.",
+      "return_date": "2027-01-03",
+      "comment": "Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.",
       "impact": 0.69
      },
      {
@@ -2672,9 +3398,9 @@
    "away": "LA Clippers",
    "postseason": false,
    "model": {
-    "home": 0.504,
-    "away": 0.496,
-    "spread": 0.1195,
+    "home": 0.5784,
+    "away": 0.4216,
+    "spread": 2.3795,
     "spread_sd": 14.8329,
     "elo_home": 1358.3981,
     "elo_away": 1339.9196,
@@ -2686,9 +3412,9 @@
     }
    },
    "points": {
-    "home": 113.3,
-    "away": 113.2,
-    "total": 226.5,
+    "home": 113.9,
+    "away": 111.5,
+    "total": 225.4,
     "sd": 18.8,
     "line": null,
     "over": null,
@@ -2696,7 +3422,7 @@
    },
    "injury_points": {
     "home": 2.55,
-    "away": 0.0
+    "away": 2.26
    },
    "pinnacle": null,
    "value": null,
@@ -2783,6 +3509,15 @@
     ],
     "away": [
      {
+      "player": "Baba Miller",
+      "position": "F",
+      "status": "Out",
+      "injury": "Foot",
+      "return_date": "2027-01-03",
+      "comment": "Miller (foot) is out for Friday's game against Toronto.",
+      "impact": 0.0
+     },
+     {
       "player": "Bradley Beal",
       "position": "G",
       "status": "Out",
@@ -2791,21 +3526,21 @@
       "comment": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
      },
      {
+      "player": "Darius Garland",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "return_date": "2027-01-03",
+      "comment": "Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports.",
+      "impact": 2.26
+     },
+     {
       "player": "Jordan Miller",
       "position": "G",
       "status": "Out",
       "injury": "Shoulder",
       "return_date": "2027-03-02",
       "comment": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-     },
-     {
-      "player": "Baba Miller",
-      "position": "F",
-      "status": "Day-To-Day",
-      "injury": "Foot",
-      "return_date": "2027-01-01",
-      "comment": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",
-      "impact": 0.0
      }
     ]
    }
@@ -2858,6 +3593,15 @@
       "impact": 0.0
      },
      {
+      "player": "Marcus Smart",
+      "position": "G",
+      "status": "Day-To-Day",
+      "injury": "Illness",
+      "return_date": "2027-01-01",
+      "comment": "Smart is questionable for Friday's game against the Mavericks due to an illness.",
+      "impact": 0.0
+     },
+     {
       "player": "Tari Eason",
       "position": "F",
       "status": "Day-To-Day",
@@ -2884,6 +3628,15 @@
       "injury": "Back",
       "return_date": "2027-01-06",
       "comment": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
+     },
+     {
+      "player": "Ernest Udeh Jr.",
+      "position": "C",
+      "status": "Day-To-Day",
+      "injury": "Personal",
+      "return_date": "2027-01-02",
+      "comment": null,
+      "impact": 0.0
      }
     ]
    }
@@ -2895,9 +3648,9 @@
    "away": "San Antonio Spurs",
    "postseason": false,
    "model": {
-    "home": 0.2307,
-    "away": 0.7693,
-    "spread": -9.0574,
+    "home": 0.3285,
+    "away": 0.6715,
+    "spread": -5.3774,
     "spread_sd": 14.8329,
     "elo_home": 1597.3465,
     "elo_away": 1735.7139,
@@ -2909,9 +3662,9 @@
     }
    },
    "points": {
-    "home": 102.9,
-    "away": 112.0,
-    "total": 214.9,
+    "home": 103.8,
+    "away": 109.2,
+    "total": 213.0,
     "sd": 18.8,
     "line": null,
     "over": null,
@@ -2919,7 +3672,7 @@
    },
    "injury_points": {
     "home": 3.67,
-    "away": 1.03
+    "away": 4.71
    },
    "pinnacle": null,
    "value": null,
@@ -3000,20 +3753,38 @@
       "comment": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets."
      },
      {
+      "player": "Julian Champagnie",
+      "position": "F",
+      "status": "Out",
+      "injury": "Rest",
+      "return_date": "2027-01-03",
+      "comment": "Champagnie is out for Friday's game against the Wizards due to rest.",
+      "impact": 0.64
+     },
+     {
       "player": "Keldon Johnson",
       "position": "F",
       "status": "Out",
       "injury": "Hamstring",
       "return_date": "2027-01-06",
-      "comment": "Johnson (hamstring) won't play Thursday against the Hornets.",
+      "comment": "Johnson (hamstring) is out for Friday's game against the Wizards.",
       "impact": 0.0
+     },
+     {
+      "player": "Stephon Castle",
+      "position": "G",
+      "status": "Out",
+      "injury": "Rest",
+      "return_date": "2027-01-03",
+      "comment": "Castle is out for Friday's game against the Wizards due to rest.",
+      "impact": 3.04
      },
      {
       "player": "Maliq Brown",
       "position": "F",
       "status": "Day-To-Day",
       "injury": "Lower Leg",
-      "return_date": "2026-12-31",
+      "return_date": "2027-01-03",
       "comment": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",
       "impact": 0.0
      }

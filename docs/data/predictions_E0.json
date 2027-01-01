@@ -1,7 +1,7 @@
 {
  "league": "E0",
  "name": "Premier League",
- "generated_at": "2027-01-01T13:46:20Z",
+ "generated_at": "2027-01-01T19:09:17Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -28,7 +28,7 @@
   "market_gap": {
    "matches": 10,
    "model": 0.0284,
-   "model_injuries": 0.0292
+   "model_injuries": 0.0291
   }
  },
  "form_source": "ESPN",
@@ -76,6 +76,29 @@
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 1.83,
+     "draw": 3.6,
+     "away": 4.9,
+     "over25": 2.05,
+     "under25": 1.8
+    },
+    "avg": {
+     "home": 1.79,
+     "draw": 3.5,
+     "away": 4.5,
+     "over25": 2.01,
+     "under25": 1.75
+    },
+    "bwin": {
+     "home": 1.82,
+     "draw": 3.5,
+     "away": 4.4,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.4932,
     "draw": 0.2899,
@@ -347,6 +370,29 @@
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 1.84,
+     "draw": 4.1,
+     "away": 4.1,
+     "over25": 1.54,
+     "under25": 2.6
+    },
+    "avg": {
+     "home": 1.8,
+     "draw": 3.97,
+     "away": 3.87,
+     "over25": 1.5,
+     "under25": 2.49
+    },
+    "bwin": {
+     "home": 1.83,
+     "draw": 4.0,
+     "away": 3.9,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.5298,
     "draw": 0.245,
@@ -691,14 +737,14 @@
    "home": "Arsenal",
    "away": "Ipswich",
    "model": {
-    "home": 0.9003,
-    "draw": 0.0787,
-    "away": 0.021,
+    "home": 0.9005,
+    "draw": 0.0786,
+    "away": 0.0209,
     "over15": 0.8986,
     "over25": 0.7355,
     "over35": 0.532,
-    "xg_home": 3.3654,
-    "xg_away": 0.4634,
+    "xg_home": 3.3664,
+    "xg_away": 0.4624,
     "top_score": "3-0"
    },
    "bet365": {
@@ -717,13 +763,36 @@
     }
    },
    "value": {
-    "home": 0.0572,
-    "draw": -0.0255,
-    "away": -0.0316,
+    "home": 0.0574,
+    "draw": -0.0257,
+    "away": -0.0317,
     "over25": 0.0652
    },
    "flag": "home",
    "hit_prob": 0.8488,
+   "prices": {
+    "best": {
+     "home": 1.18,
+     "draw": 8.0,
+     "away": 16.5,
+     "over25": 1.45,
+     "under25": 3.0
+    },
+    "avg": {
+     "home": 1.16,
+     "draw": 7.61,
+     "away": 14.19,
+     "over25": 1.41,
+     "under25": 2.79
+    },
+    "bwin": {
+     "home": 1.16,
+     "draw": 7.75,
+     "away": 12.5,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.9032,
     "draw": 0.0769,
@@ -737,7 +806,7 @@
    },
    "injury_adjustment": {
     "home": 0.0421,
-    "away": 0.0098
+    "away": 0.0121
    },
    "injuries": {
     "home": [
@@ -773,10 +842,10 @@
       "player": "Lukić",
       "position": "MED",
       "status": "Doubtful",
-      "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0023
+      "injury": "Hamstring injury",
+      "comment": "Hamstring injury - 50% chance of playing",
+      "chance": 50.0,
+      "impact": 0.0046
      }
     ]
    },
@@ -1005,6 +1074,29 @@
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 1.61,
+     "draw": 4.4,
+     "away": 5.5,
+     "over25": 1.58,
+     "under25": 2.4
+    },
+    "avg": {
+     "home": 1.58,
+     "draw": 4.29,
+     "away": 5.06,
+     "over25": 1.54,
+     "under25": 2.36
+    },
+    "bwin": {
+     "home": 1.61,
+     "draw": 4.33,
+     "away": 4.8,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.6045,
     "draw": 0.227,
@@ -1342,14 +1434,14 @@
    "home": "Liverpool",
    "away": "Coventry",
    "model": {
-    "home": 0.8593,
-    "draw": 0.1003,
-    "away": 0.0404,
+    "home": 0.8588,
+    "draw": 0.1005,
+    "away": 0.0407,
     "over15": 0.9135,
-    "over25": 0.763,
+    "over25": 0.7631,
     "over35": 0.568,
-    "xg_home": 3.3137,
-    "xg_away": 0.6952,
+    "xg_home": 3.3118,
+    "xg_away": 0.6971,
     "top_score": "3-0"
    },
    "bet365": {
@@ -1368,13 +1460,36 @@
     }
    },
    "value": {
-    "home": 0.0712,
-    "draw": -0.0412,
-    "away": -0.0301,
+    "home": 0.0707,
+    "draw": -0.0409,
+    "away": -0.0298,
     "over25": 0.0465
    },
    "flag": "home",
-   "hit_prob": 0.7952,
+   "hit_prob": 0.7951,
+   "prices": {
+    "best": {
+     "home": 1.25,
+     "draw": 7.0,
+     "away": 12.5,
+     "over25": 1.36,
+     "under25": 3.3
+    },
+    "avg": {
+     "home": 1.22,
+     "draw": 6.6,
+     "away": 10.23,
+     "over25": 1.33,
+     "under25": 3.21
+    },
+    "bwin": {
+     "home": 1.23,
+     "draw": 7.0,
+     "away": 8.75,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.8564,
     "draw": 0.1018,
@@ -1387,7 +1502,7 @@
     "top_score": "3-0"
    },
    "injury_adjustment": {
-    "home": 0.0341,
+    "home": 0.0373,
     "away": 0.0524
    },
    "injuries": {
@@ -1417,15 +1532,6 @@
       "chance": null
      },
      {
-      "player": "Gravenberch",
-      "position": "MED",
-      "status": "Out",
-      "injury": "Foot injury",
-      "comment": "Foot injury - Unknown return date",
-      "chance": null,
-      "impact": 0.0029
-     },
-     {
       "player": "Jaros",
       "position": "POR",
       "status": "Out",
@@ -1452,6 +1558,24 @@
       "impact": 0.0095
      },
      {
+      "player": "Gravenberch",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Foot injury",
+      "comment": "Foot injury - 50% chance of playing",
+      "chance": 50.0,
+      "impact": 0.0014
+     },
+     {
+      "player": "Kerkez",
+      "position": "DEF",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0,
+      "impact": 0.002
+     },
+     {
       "player": "Munoz",
       "position": "MED",
       "status": "Doubtful",
@@ -1465,9 +1589,9 @@
       "position": "DEF",
       "status": "Doubtful",
       "injury": "Knee injury",
-      "comment": "Knee injury - 50% chance of playing",
-      "chance": 50.0,
-      "impact": 0.0053
+      "comment": "Knee injury - 25% chance of playing",
+      "chance": 25.0,
+      "impact": 0.008
      }
     ],
     "away": [
@@ -1740,6 +1864,29 @@
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 1.93,
+     "draw": 3.6,
+     "away": 4.33,
+     "over25": 2.0,
+     "under25": 1.85
+    },
+    "avg": {
+     "home": 1.88,
+     "draw": 3.49,
+     "away": 4.06,
+     "over25": 1.95,
+     "under25": 1.79
+    },
+    "bwin": {
+     "home": 1.9,
+     "draw": 3.5,
+     "away": 4.0,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.4679,
     "draw": 0.288,
@@ -1796,8 +1943,8 @@
       "player": "Ndoye",
       "position": "MED",
       "status": "Doubtful",
-      "injury": "Thigh injury",
-      "comment": "Thigh injury - 25% chance of playing",
+      "injury": "Hip injury",
+      "comment": "Hip injury - 25% chance of playing",
       "chance": 25.0,
       "impact": 0.0478
      }
@@ -2032,14 +2179,14 @@
    "home": "Sunderland",
    "away": "Hull",
    "model": {
-    "home": 0.4389,
+    "home": 0.4391,
     "draw": 0.3072,
-    "away": 0.2539,
+    "away": 0.2537,
     "over15": 0.6766,
     "over25": 0.3965,
     "over35": 0.195,
-    "xg_home": 1.3234,
-    "xg_away": 0.9485,
+    "xg_home": 1.3238,
+    "xg_away": 0.9481,
     "top_score": "1-1"
    },
    "bet365": {
@@ -2058,13 +2205,36 @@
     }
    },
    "value": {
-    "home": -0.0435,
+    "home": -0.0433,
     "draw": 0.0223,
-    "away": 0.0212,
+    "away": 0.021,
     "over25": -0.0295
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 2.0,
+     "draw": 3.4,
+     "away": 4.1,
+     "over25": 2.25,
+     "under25": 1.67
+    },
+    "avg": {
+     "home": 1.99,
+     "draw": 3.28,
+     "away": 3.84,
+     "over25": 2.18,
+     "under25": 1.64
+    },
+    "bwin": {
+     "home": 2.0,
+     "draw": 3.25,
+     "away": 3.9,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.4346,
     "draw": 0.3078,
@@ -2077,8 +2247,8 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.1277,
-    "away": 0.1404
+    "home": 0.1201,
+    "away": 0.1336
    },
    "injuries": {
     "home": [
@@ -2098,15 +2268,6 @@
       "injury": "Ankle injury",
       "comment": "Ankle injury - Unknown return date",
       "chance": null
-     },
-     {
-      "player": "Mundle",
-      "position": "MED",
-      "status": "Out",
-      "injury": "Knee injury",
-      "comment": "Knee injury - Expected back 2 Jan",
-      "chance": null,
-      "impact": 0.0024
      },
      {
       "player": "Talbi",
@@ -2158,18 +2319,27 @@
       "position": "DEF",
       "status": "Doubtful",
       "injury": "Muscular injury",
-      "comment": "Muscular injury - 25% chance of playing",
-      "chance": 25.0,
-      "impact": 0.0122
+      "comment": "Muscular injury - 50% chance of playing",
+      "chance": 50.0,
+      "impact": 0.0081
+     },
+     {
+      "player": "Mundle",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Knee injury",
+      "comment": "Knee injury - 50% chance of playing",
+      "chance": 50.0,
+      "impact": 0.0012
      },
      {
       "player": "Rigg",
       "position": "MED",
       "status": "Doubtful",
       "injury": "Unspecified injury",
-      "comment": "Unspecified injury - 50% chance of playing",
-      "chance": 50.0,
-      "impact": 0.0046
+      "comment": "Unspecified injury - 75% chance of playing",
+      "chance": 75.0,
+      "impact": 0.0023
      }
     ],
     "away": [
@@ -2218,15 +2388,6 @@
       "impact": 0.0002
      },
      {
-      "player": "Stroud",
-      "position": "MED",
-      "status": "Out",
-      "injury": "Calf injury",
-      "comment": "Calf injury - Unknown return date",
-      "chance": null,
-      "impact": 0.0092
-     },
-     {
       "player": "Targett",
       "position": "DEF",
       "status": "Out",
@@ -2235,21 +2396,21 @@
       "chance": null
      },
      {
-      "player": "Coyle",
-      "position": "DEF",
-      "status": "Doubtful",
-      "injury": "Concussion",
-      "comment": "Concussion - 75% chance of playing",
-      "chance": 75.0,
-      "impact": 0.0022
-     },
-     {
       "player": "Gyabi",
       "position": "MED",
       "status": "Doubtful",
       "injury": "Thigh injury",
       "comment": "Thigh injury - 75% chance of playing",
       "chance": 75.0
+     },
+     {
+      "player": "Stroud",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Calf injury",
+      "comment": "Calf injury - 50% chance of playing",
+      "chance": 50.0,
+      "impact": 0.0046
      }
     ]
    },
@@ -2445,14 +2606,14 @@
    "home": "Bournemouth",
    "away": "Aston Villa",
    "model": {
-    "home": 0.4747,
-    "draw": 0.2588,
-    "away": 0.2665,
+    "home": 0.4734,
+    "draw": 0.259,
+    "away": 0.2676,
     "over15": 0.8136,
     "over25": 0.5783,
     "over35": 0.3543,
-    "xg_home": 1.7424,
-    "xg_away": 1.2644,
+    "xg_home": 1.7396,
+    "xg_away": 1.2672,
     "top_score": "1-1"
    },
    "bet365": {
@@ -2471,13 +2632,36 @@
     }
    },
    "value": {
-    "home": 0.0502,
-    "draw": 0.0078,
-    "away": -0.0581,
+    "home": 0.049,
+    "draw": 0.008,
+    "away": -0.057,
     "over25": -0.0153
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 2.3,
+     "draw": 3.75,
+     "away": 3.0,
+     "over25": 1.62,
+     "under25": 2.38
+    },
+    "avg": {
+     "home": 2.26,
+     "draw": 3.63,
+     "away": 2.88,
+     "over25": 1.58,
+     "under25": 2.3
+    },
+    "bwin": {
+     "home": 2.3,
+     "draw": 3.6,
+     "away": 2.9,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.48,
     "draw": 0.258,
@@ -2490,7 +2674,7 @@
     "top_score": "1-1"
    },
    "injury_adjustment": {
-    "home": 0.035,
+    "home": 0.0386,
     "away": 0.0197
    },
    "injuries": {
@@ -2528,6 +2712,15 @@
       "injury": "Hamstring injury",
       "comment": "Hamstring injury - Unknown return date",
       "chance": null
+     },
+     {
+      "player": "Adli",
+      "position": "MED",
+      "status": "Doubtful",
+      "injury": "Illness",
+      "comment": "Illness - 75% chance of playing",
+      "chance": 75.0,
+      "impact": 0.0036
      },
      {
       "player": "Hill",
@@ -2802,6 +2995,29 @@
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 1.8,
+     "draw": 4.1,
+     "away": 4.3,
+     "over25": 1.58,
+     "under25": 2.4
+    },
+    "avg": {
+     "home": 1.76,
+     "draw": 3.96,
+     "away": 4.11,
+     "over25": 1.54,
+     "under25": 2.38
+    },
+    "bwin": {
+     "home": 1.78,
+     "draw": 3.9,
+     "away": 4.1,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.5288,
     "draw": 0.2358,
@@ -3127,6 +3343,29 @@
    },
    "flag": null,
    "hit_prob": null,
+   "prices": {
+    "best": {
+     "home": 1.7,
+     "draw": 4.25,
+     "away": 5.0,
+     "over25": 1.6,
+     "under25": 2.45
+    },
+    "avg": {
+     "home": 1.65,
+     "draw": 4.14,
+     "away": 4.59,
+     "over25": 1.55,
+     "under25": 2.36
+    },
+    "bwin": {
+     "home": 1.68,
+     "draw": 4.1,
+     "away": 4.6,
+     "over25": null,
+     "under25": null
+    }
+   },
    "model_raw": {
     "home": 0.6382,
     "draw": 0.2181,

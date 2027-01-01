@@ -2,7 +2,7 @@
  "league": "E0",
  "name": "Premier League",
  "kind": "football",
- "generated_at": "2027-01-01T13:46:20Z",
+ "generated_at": "2027-01-01T19:09:17Z",
  "season": "2627",
  "teams": {
   "Arsenal": {
@@ -190,9 +190,9 @@
      "home": "Arsenal",
      "away": "Ipswich",
      "model": {
-      "home": 0.9003,
-      "draw": 0.0787,
-      "away": 0.021
+      "home": 0.9005,
+      "draw": 0.0786,
+      "away": 0.0209
      },
      "bet365": {
       "home": 0.8431,
@@ -398,9 +398,9 @@
      "home": "Bournemouth",
      "away": "Aston Villa",
      "model": {
-      "home": 0.4747,
-      "draw": 0.2588,
-      "away": 0.2665
+      "home": 0.4734,
+      "draw": 0.259,
+      "away": 0.2676
      },
      "bet365": {
       "home": 0.4245,
@@ -630,9 +630,9 @@
      "home": "Bournemouth",
      "away": "Aston Villa",
      "model": {
-      "home": 0.4747,
-      "draw": 0.2588,
-      "away": 0.2665
+      "home": 0.4734,
+      "draw": 0.259,
+      "away": 0.2676
      },
      "bet365": {
       "home": 0.4245,
@@ -674,6 +674,14 @@
      "injury": "Hamstring injury",
      "comment": "Hamstring injury - Unknown return date",
      "chance": null
+    },
+    {
+     "player": "Adli",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Illness",
+     "comment": "Illness - 75% chance of playing",
+     "chance": 75.0
     },
     {
      "player": "Hill",
@@ -1614,9 +1622,9 @@
      "home": "Liverpool",
      "away": "Coventry",
      "model": {
-      "home": 0.8593,
-      "draw": 0.1003,
-      "away": 0.0404
+      "home": 0.8588,
+      "draw": 0.1005,
+      "away": 0.0407
      },
      "bet365": {
       "home": 0.7881,
@@ -2558,9 +2566,9 @@
      "home": "Sunderland",
      "away": "Hull",
      "model": {
-      "home": 0.4389,
+      "home": 0.4391,
       "draw": 0.3072,
-      "away": 0.2539
+      "away": 0.2537
      },
      "bet365": {
       "home": 0.4824,
@@ -2612,14 +2620,6 @@
      "chance": null
     },
     {
-     "player": "Stroud",
-     "position": "MED",
-     "status": "Out",
-     "injury": "Calf injury",
-     "comment": "Calf injury - Unknown return date",
-     "chance": null
-    },
-    {
      "player": "Targett",
      "position": "DEF",
      "status": "Out",
@@ -2628,20 +2628,20 @@
      "chance": null
     },
     {
-     "player": "Coyle",
-     "position": "DEF",
-     "status": "Doubtful",
-     "injury": "Concussion",
-     "comment": "Concussion - 75% chance of playing",
-     "chance": 75.0
-    },
-    {
      "player": "Gyabi",
      "position": "MED",
      "status": "Doubtful",
      "injury": "Thigh injury",
      "comment": "Thigh injury - 75% chance of playing",
      "chance": 75.0
+    },
+    {
+     "player": "Stroud",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Calf injury",
+     "comment": "Calf injury - 50% chance of playing",
+     "chance": 50.0
     }
    ]
   },
@@ -2830,9 +2830,9 @@
      "home": "Arsenal",
      "away": "Ipswich",
      "model": {
-      "home": 0.9003,
-      "draw": 0.0787,
-      "away": 0.021
+      "home": 0.9005,
+      "draw": 0.0786,
+      "away": 0.0209
      },
      "bet365": {
       "home": 0.8431,
@@ -2863,9 +2863,9 @@
      "player": "Lukić",
      "position": "MED",
      "status": "Doubtful",
-     "injury": "Unspecified injury",
-     "comment": "Unspecified injury - 75% chance of playing",
-     "chance": 75.0
+     "injury": "Hamstring injury",
+     "comment": "Hamstring injury - 50% chance of playing",
+     "chance": 50.0
     }
    ]
   },
@@ -3270,9 +3270,9 @@
      "home": "Liverpool",
      "away": "Coventry",
      "model": {
-      "home": 0.8593,
-      "draw": 0.1003,
-      "away": 0.0404
+      "home": 0.8588,
+      "draw": 0.1005,
+      "away": 0.0407
      },
      "bet365": {
       "home": 0.7881,
@@ -3308,14 +3308,6 @@
      "chance": null
     },
     {
-     "player": "Gravenberch",
-     "position": "MED",
-     "status": "Out",
-     "injury": "Foot injury",
-     "comment": "Foot injury - Unknown return date",
-     "chance": null
-    },
-    {
      "player": "Jaros",
      "position": "POR",
      "status": "Out",
@@ -3340,6 +3332,22 @@
      "chance": 75.0
     },
     {
+     "player": "Gravenberch",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Foot injury",
+     "comment": "Foot injury - 50% chance of playing",
+     "chance": 50.0
+    },
+    {
+     "player": "Kerkez",
+     "position": "DEF",
+     "status": "Doubtful",
+     "injury": "Illness",
+     "comment": "Illness - 75% chance of playing",
+     "chance": 75.0
+    },
+    {
      "player": "Munoz",
      "position": "MED",
      "status": "Doubtful",
@@ -3352,8 +3360,8 @@
      "position": "DEF",
      "status": "Doubtful",
      "injury": "Knee injury",
-     "comment": "Knee injury - 50% chance of playing",
-     "chance": 50.0
+     "comment": "Knee injury - 25% chance of playing",
+     "chance": 25.0
     }
    ]
   },
@@ -4295,8 +4303,8 @@
      "player": "Ndoye",
      "position": "MED",
      "status": "Doubtful",
-     "injury": "Thigh injury",
-     "comment": "Thigh injury - 25% chance of playing",
+     "injury": "Hip injury",
+     "comment": "Hip injury - 25% chance of playing",
      "chance": 25.0
     }
    ]
@@ -4486,9 +4494,9 @@
      "home": "Sunderland",
      "away": "Hull",
      "model": {
-      "home": 0.4389,
+      "home": 0.4391,
       "draw": 0.3072,
-      "away": 0.2539
+      "away": 0.2537
      },
      "bet365": {
       "home": 0.4824,
@@ -4513,14 +4521,6 @@
      "status": "Out",
      "injury": "Ankle injury",
      "comment": "Ankle injury - Unknown return date",
-     "chance": null
-    },
-    {
-     "player": "Mundle",
-     "position": "MED",
-     "status": "Out",
-     "injury": "Knee injury",
-     "comment": "Knee injury - Expected back 2 Jan",
      "chance": null
     },
     {
@@ -4568,16 +4568,24 @@
      "position": "DEF",
      "status": "Doubtful",
      "injury": "Muscular injury",
-     "comment": "Muscular injury - 25% chance of playing",
-     "chance": 25.0
+     "comment": "Muscular injury - 50% chance of playing",
+     "chance": 50.0
+    },
+    {
+     "player": "Mundle",
+     "position": "MED",
+     "status": "Doubtful",
+     "injury": "Knee injury",
+     "comment": "Knee injury - 50% chance of playing",
+     "chance": 50.0
     },
     {
      "player": "Rigg",
      "position": "MED",
      "status": "Doubtful",
      "injury": "Unspecified injury",
-     "comment": "Unspecified injury - 50% chance of playing",
-     "chance": 50.0
+     "comment": "Unspecified injury - 75% chance of playing",
+     "chance": 75.0
     }
    ]
   },
