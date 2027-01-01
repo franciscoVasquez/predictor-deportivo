@@ -48,6 +48,10 @@ perder a la larga (1 / probabilidad de acertar). En las 622 marcadas de 2023-27,
 en el 80 %. Con la mejor cuota el ROI pasa de +0,7 % a +3,3 % (± 2,8, dentro del ruido). El aviso sirve para no aceptar
 un mal precio, no para elegir picks: los que no llegaban no acertaron menos.
 
+Las de la **NBA** comparan Pinnacle con otras casas (`nba.odds.compare`: William Hill, 888sport, Betsson, Winamax...) y dicen la cuota
+mínima del pick marcado. Se piden en la misma consulta a The Odds API: hasta 10 casas cuestan lo mismo que una. Bet365 no
+está en la API. Puntos y hándicap solo se comparan entre casas con la misma línea. El valor se sigue calculando contra Pinnacle.
+
 El Elo de los próximos partidos NBA se ajusta por las bajas (`src/predictor/nba_injuries.py`): con las
 bajas y las estadísticas de la temporada de cada jugador de ESPN (JSON sin clave, no oficial), cada baja
 resta puntos según su Game Score por encima de un suplente, la probabilidad de que no juegue y la parte de

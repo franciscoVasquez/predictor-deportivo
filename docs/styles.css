@@ -467,7 +467,9 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .prices details p { padding: 0; margin: .35rem 0 0; border: 0; background: none; font-size: .75rem; }
 .prices summary { cursor: pointer; font-weight: 600; }
 .prices .pick { background: var(--surface-2); font-weight: 700; }
-.prices .best td { color: var(--value); }
+.prices .best td, .prices .top { color: var(--value); }
+.prices td small { display: block; font-weight: 400; }
+.prices table + table { margin-top: .5rem; }
 .tag-low { border-color: var(--neg); color: var(--neg); font-weight: 600; }
 .values.raw-model { margin-top: .2rem; }
 

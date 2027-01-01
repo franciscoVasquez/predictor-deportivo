@@ -4,6 +4,9 @@ Plan gratuito: 500 créditos/mes; cada llamada a ``/odds`` cuesta mercados × re
 (aquí ganador, puntos totales y hándicap × 1 grupo de casas = 3 créditos). Bet365 no está disponible para la NBA,
 así que la referencia es Pinnacle. El histórico de cuotas es de pago: por eso cada
 consulta se guarda en ``odds_history.csv`` para comparar con el modelo más adelante.
+
+En la misma consulta se piden otras casas (``compare``) para la comparación de cuotas de la web: hasta 10 casas
+cuestan lo mismo que una. No se guardan en el histórico.
 """
 
 from __future__ import annotations
@@ -17,6 +20,8 @@ import pandas as pd
 import requests
 
 log = logging.getLogger(__name__)
+
+MAX_BOOKMAKERS = 10  # la API cobra por cada grupo de 10 casas
 
 HttpGet = Callable[..., requests.Response]
 
@@ -40,6 +45,17 @@ class OddsSettings:
     timeout: float = 30.0
     history_path: Path | None = None
     team_aliases: Mapping[str, str] | None = None
+    compare: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if len(self.bookmakers) > MAX_BOOKMAKERS:
+            raise ValueError(f"nba.odds: {len(self.bookmakers)} casas; con más de {MAX_BOOKMAKERS} cada consulta "
+                             "cuesta el doble de créditos")
+
+    @property
+    def bookmakers(self) -> list[str]:
+        """La casa de referencia y las de comparación, sin repetir."""
+        return list(dict.fromkeys([self.bookmaker, *self.compare]))
 
     @classmethod
     def from_config(cls, cfg: Mapping[str, Any], root: Path | None = None) -> "OddsSettings":
@@ -48,20 +64,29 @@ class OddsSettings:
         if root is not None and not hist.is_absolute():
             hist = root / hist
         return cls(url=o["url"], bookmaker=o["bookmaker"], market=o.get("market", "h2h"),
-                   history_path=hist, team_aliases=cfg["nba"].get("team_aliases") or {})
+                   history_path=hist, team_aliases=cfg["nba"].get("team_aliases") or {},
+                   compare=tuple(o.get("compare") or ()))
 
 
 def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requests.get,
                usage: dict[str, int] | None = None) -> list[dict]:
-    """Eventos NBA próximos con las cuotas de ``settings.market`` de la casa configurada.
+    """Eventos NBA próximos con las cuotas de ``settings.market`` de las casas configuradas.
+
+    Si la API no acepta la lista (422, p. ej. una casa que han retirado), se repite solo con la de
+    referencia: la comparación de cuotas no puede dejar a la NBA sin Pinnacle.
 
     Si se pasa ``usage``, se rellena con los créditos restantes y usados del mes (cabeceras
     x-requests-remaining / x-requests-used), cuando la respuesta los trae.
     """
-    params = {"apiKey": api_key, "bookmakers": settings.bookmaker, "markets": settings.market,
+    params = {"apiKey": api_key, "bookmakers": ",".join(settings.bookmakers), "markets": settings.market,
               "oddsFormat": "decimal", "dateFormat": "iso"}
     try:
         resp = http_get(settings.url, params=params, timeout=settings.timeout)
+        if resp.status_code == 422 and len(settings.bookmakers) > 1:
+            log.warning("The Odds API no acepta la lista de casas (%s): se pide solo %s", resp.text[:200],
+                        settings.bookmaker)
+            params["bookmakers"] = settings.bookmaker
+            resp = http_get(settings.url, params=params, timeout=settings.timeout)
     except requests.RequestException as exc:
         raise OddsApiError(f"No se pudo conectar con The Odds API: {exc}") from exc
     if resp.status_code == 401:
@@ -75,7 +100,8 @@ def fetch_odds(settings: OddsSettings, api_key: str, *, http_get: HttpGet = requ
         log.info("The Odds API: quedan %s créditos este mes (usados %s)",
                  remaining, resp.headers.get("x-requests-used"))
     if usage is not None:
-        for key, header in (("credits_remaining", "x-requests-remaining"), ("credits_used", "x-requests-used")):
+        for key, header in (("credits_remaining", "x-requests-remaining"), ("credits_used", "x-requests-used"),
+                            ("credits_last", "x-requests-last")):
             try:
                 usage[key] = int(float(resp.headers[header]))
             except (KeyError, TypeError, ValueError):
@@ -107,6 +133,8 @@ def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.T
             if market is None:
                 continue
             prices = {o["name"]: float(o["price"]) for o in market["outcomes"]}
+            if "Draw" in prices:  # ganador sin prórroga (1/X/2): no es la misma apuesta
+                continue
             total = _totals(book["markets"])
             spread = _spreads(book["markets"], home, away)
             rows.append({**total, **spread, "event_id": ev["id"], "commence_time": ev["commence_time"],
@@ -126,6 +154,24 @@ def parse_odds(events: list[Mapping[str, Any]], bookmaker: str, fetched_at: pd.T
     if started.any():
         log.info("The Odds API: %d eventos ya empezados descartados (cuotas en directo)", int(started.sum()))
     return df[~started].dropna(subset=["odds_home", "odds_away"]).reset_index(drop=True)
+
+
+def parse_houses(events: list[Mapping[str, Any]], settings: OddsSettings, fetched_at: pd.Timestamp) -> pd.DataFrame:
+    """Cuotas de las casas de ``compare``, una fila por evento y casa (columnas de ``parse_odds`` y ``name``).
+
+    Son un extra de la web: una casa con formato inesperado se salta con un aviso.
+    """
+    names = {b.get("key"): b.get("title") or b.get("key") for ev in events for b in ev.get("bookmakers") or []}
+    parts = []
+    for key in settings.compare:
+        try:
+            df = parse_odds(events, key, fetched_at, settings.team_aliases)
+        except OddsApiError as exc:
+            log.warning("Comparación de cuotas sin %s: %s", key, exc)
+            continue
+        if len(df):
+            parts.append(df.assign(name=names[key]))
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=[*ODDS_COLUMNS, "name"])
 
 
 def _totals(markets: list[Mapping[str, Any]]) -> dict[str, float | None]:

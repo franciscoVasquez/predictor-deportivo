@@ -231,6 +231,51 @@ def test_value_pick_below_the_minimum_odds_is_highlighted(browser, server, b365,
     page.context.close()
 
 
+@pytest.mark.parametrize("best, kind, text", [
+    (1.30, "ok", "la cuota mínima es 1,25. La que más paga de la lista es William Hill, a 1,30"),
+    (1.24, "low", "ninguna casa llega a la mínima"),
+    (None, "low", "la que más paga es Pinnacle, a 1,20"),        # JSON anterior, sin otras casas
+])
+def test_nba_pick_compares_houses(browser, server, best, kind, text):
+    """P = 0,80 necesita 1,25. El hándicap solo se compara con la misma línea."""
+    data = json.loads((DOCS / "data" / "predictions_NBA.json").read_text(encoding="utf-8"))
+    vm = json.loads((DOCS / "data" / "value_matrix.json").read_text(encoding="utf-8"))
+    sides = {"home": "Utah Jazz", "away": "Boston Celtics"}
+    match = {"date": "2027-01-10", "tipoff": "2027-01-11T00:00:00Z", **sides, "postseason": False,
+             "model": {"home": 0.2, "away": 0.8, "spread": -11.0, "spread_sd": 14.0, "elo_home": 1400, "elo_away": 1700, "b2b_home": False, "b2b_away": False},
+             "points": None, "pinnacle": {"odds": {"home": 4.5, "away": 1.20}, "fair_prob": {"home": 0.21, "away": 0.79}},
+             "pinnacle_spread": {"line": 8.5, "odds": {"home": 1.95, "away": 1.90}, "fair_prob": {"home": 0.49, "away": 0.51}},
+             "value": {"home": -0.01, "away": 0.01}, "flag": "away"}
+    if best:
+        match["houses"] = [
+            {"name": "William Hill", "win": {"home": 4.2, "away": best}, "spread": {"line": 8.5, "home": 1.87, "away": 1.95}},
+            {"name": "Betsson", "win": {"home": 4.0, "away": 1.19}, "spread": {"line": 7.5, "home": 1.80, "away": 2.05}}]
+    data["matches"] = [match]
+    vm["nba"]["moneyline"], vm["nba"]["totals"] = [], []
+    vm["nba"]["spreads"] = [{"date": match["date"], **sides, "market": "spread", "line": 8.5, "pick": "away",
+                             "status": "VALOR", "projection": {"spread": -11.0, "sd": 14.0}, "odds": {"home": 1.95, "away": 1.90},
+                             "margin": 0.04, "p_model": {"home": 0.34, "away": 0.66}, "p_fair": {"home": 0.49, "away": 0.51},
+                             "ev": {"home": -0.34, "away": 0.25}, "edge": 0.15, "stake": 0.02}]
+    page, problems = open_page(browser, server, width=390)
+    page.route("**/data/predictions_NBA.json", lambda r: r.fulfill(json=data))
+    page.route("**/data/value_matrix.json", lambda r: r.fulfill(json=vm))
+    page.clock.set_fixed_time("2027-01-10T20:00:00Z")
+    page.reload()
+    page.wait_for_selector("#view-hoy .badge")
+    assert page.locator("#view-hoy .tag-low").count() == (1 if kind == "low" else 0)
+    page.click("[role=tab][data-view='NBA']")
+    notes = " ".join(page.inner_text("#view-NBA .prices").split())
+    assert text in notes
+    # Betsson paga 2,05, pero por otra línea: la mejor a −8,5 es la de William Hill (o la de Pinnacle si está sola)
+    assert f"Celtics -8,5: la cuota mínima es 1,52. La que más paga de la lista es {'William Hill, a 1,95' if best else 'Pinnacle, a 1,90'}" in notes
+    assert page.locator("#view-NBA .prices table").count() == (2 if best else 0)
+    if best:
+        assert page.locator("#view-NBA .prices small").all_inner_texts() == ["+7,5", "-7,5"]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert problems == []
+    page.context.close()
+
+
 @pytest.mark.parametrize("width", [1280, 390])
 def test_details_link_highlights_the_match(browser, server, width):
     """«Detalle» en Hoy lleva a la tarjeta del partido, resaltada si la matriz de valor lo marca."""

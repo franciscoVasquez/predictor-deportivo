@@ -421,12 +421,19 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     status.ok("balldontlie", games=len(games))
 
     o = odds_api.OddsSettings.from_config(cfg, root=ROOT)
+    houses: pd.DataFrame | None = None
     try:
         usage: dict[str, int] = {}
         events = odds_api.fetch_odds(o, require_key("ODDS_API_KEY"), usage=usage)
         snap = odds_api.parse_odds(events, o.bookmaker, pd.Timestamp(now), o.team_aliases)
         odds_history = odds_api.append_history(snap, o.history_path)
+        houses = odds_api.parse_houses(events, o, pd.Timestamp(now))
         status.ok("odds_api", events=len(snap), **usage)
+        log.info("NBA: cuotas de otras casas para comparar: %s",
+                 houses["name"].value_counts().to_dict() or "ninguna")
+        if usage.get("credits_last", 0) > len(o.market.split(",")):
+            warn(f"The Odds API ha cobrado {usage['credits_last']} créditos por una consulta (se esperaban "
+                 f"{len(o.market.split(','))}): revisar nba.odds.compare")
         log.info("NBA: %d eventos con cuotas de %s guardados (%d en el histórico)",
                  len(snap), o.bookmaker, len(odds_history))
     except (MissingApiKeyError, odds_api.OddsApiError) as exc:
@@ -468,7 +475,7 @@ def run_nba(cfg: dict[str, Any], now: datetime, out_dir: Path, status: StatusTra
     preds = nba_inj.attach_history(preds, nba_inj.read_history(adj.history_path), win, adj.total_factor)
     run_nba_extras(cfg, preds, injuries, win, model, now, out_dir)
     payload = nba_payload(model_info, upcoming, recent, odds_history, now, injuries, injuries_updated,
-                          impacts, adj_info)
+                          impacts, adj_info, houses)
     payload["next"] = next_from_games(games, now, int(cfg["breaks"]["min_gap_days"]["NBA"]))
     write_json(out_dir / "predictions_NBA.json", payload)
     log.info("NBA: %d próximos partidos exportados", len(upcoming))

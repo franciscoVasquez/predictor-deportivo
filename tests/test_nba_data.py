@@ -282,3 +282,47 @@ def test_old_history_without_opening_columns_stays_without_opening(tmp_path):
     hist = oa.append_history(oa.parse_odds([ev], "pinnacle", pd.Timestamp("2026-12-05T08:00Z")), path)
     legacy, new = hist[hist.event_id != "e9"].iloc[0], hist[hist.event_id == "e9"].iloc[0]
     assert pd.isna(legacy.open_odds_home) and new.open_odds_home == new.odds_home
+
+
+def _house(key, home, away, line=None):
+    markets = [{"key": "h2h", "outcomes": [{"name": "Boston Celtics", "price": home}, {"name": "Los Angeles Clippers", "price": away}]}]
+    if line is not None:
+        markets.append({"key": "totals", "outcomes": [{"name": "Over", "price": 1.9, "point": line}, {"name": "Under", "price": 1.9, "point": line}]})
+    return {"key": key, "title": key.title(), "markets": markets}
+
+
+def test_compare_houses_share_one_request_and_never_exceed_ten():
+    s = oa.OddsSettings(url="u", bookmaker="pinnacle", compare=("williamhill", "pinnacle", "betsson"))
+    assert s.bookmakers == ["pinnacle", "williamhill", "betsson"]
+    with pytest.raises(ValueError, match="doble"):
+        oa.OddsSettings(url="u", bookmaker="pinnacle", compare=tuple(f"h{i}" for i in range(10)))
+    seen, usage = [], {}
+
+    def get(url, params, timeout):
+        seen.append(params["bookmakers"])
+        if "," in params["bookmakers"]:
+            return Resp(422)
+        return Resp(payload=EVENTS, headers={"x-requests-last": "3"})
+    # Una casa retirada no deja a la NBA sin Pinnacle
+    assert len(oa.fetch_odds(s, "K", http_get=get, usage=usage)) == 2
+    assert seen == ["pinnacle,williamhill,betsson", "pinnacle"] and usage == {"credits_last": 3}
+
+
+def test_configured_houses_fit_in_the_free_group():
+    from predictor.config import load_config
+    assert len(oa.OddsSettings.from_config(load_config()).bookmakers) <= oa.MAX_BOOKMAKERS
+
+
+def test_parse_houses_skips_broken_ones_and_records_them_by_game():
+    from predictor.nba_forecast import houses_by_game
+    broken = {"key": "betsson", "markets": [{"key": "h2h", "outcomes": [{"name": "Boston Celtics"}]}]}
+    three_way = _house("sport888", 1.6, 2.9)
+    three_way["markets"][0]["outcomes"].append({"name": "Draw", "price": 15.0})
+    ev = {**EVENTS[0], "bookmakers": [_house("pinnacle", 1.5, 2.7), _house("williamhill", 1.55, 2.6, 228.5), broken, three_way]}
+    s = oa.OddsSettings(url="u", bookmaker="pinnacle", compare=("williamhill", "betsson", "sport888", "tipico_de"),
+                        team_aliases={"Los Angeles Clippers": "LA Clippers"})
+    now = pd.Timestamp("2026-12-04T12:00Z")
+    games = houses_by_game(oa.parse_houses([ev], s, now))
+    assert games == {(pd.Timestamp("2026-12-04"), "Boston Celtics", "LA Clippers"): [
+        {"name": "Williamhill", "win": {"home": 1.55, "away": 2.6}, "total": {"line": 228.5, "over": 1.9, "under": 1.9}}]}
+    assert houses_by_game(oa.parse_houses(EVENTS, s, now)) == {} == houses_by_game(None)
