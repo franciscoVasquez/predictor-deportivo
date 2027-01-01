@@ -2,11 +2,11 @@
  "league": "NFL",
  "name": "NFL",
  "kind": "nfl",
- "generated_at": "2027-01-01T03:17:49Z",
+ "generated_at": "2027-01-01T13:46:20Z",
  "season": "2026",
  "simulations": 10000,
  "seed": 2026,
- "remaining": 32,
+ "remaining": 31,
  "zones": [
   {
    "key": "first_seed",
@@ -35,12 +35,12 @@
     "lost": 2,
     "pct": 0.8667,
     "point_diff": 119,
-    "exp_wins": 14.7662,
-    "exp_losses": 2.2338,
-    "exp_position": 1.0095,
+    "exp_wins": 14.7641,
+    "exp_losses": 2.2359,
+    "exp_position": 1.0078,
     "positions": [
-     0.9905,
-     0.0095,
+     0.9922,
+     0.0078,
      0.0,
      0.0,
      0.0,
@@ -57,7 +57,7 @@
      0.0
     ],
     "zones": {
-     "first_seed": 0.9905,
+     "first_seed": 0.9922,
      "division": 1.0,
      "playoffs": 1.0
     }
@@ -71,15 +71,15 @@
     "lost": 4,
     "pct": 0.7333,
     "point_diff": 34,
-    "exp_wins": 12.4294,
-    "exp_losses": 4.5706,
-    "exp_position": 2.8971,
+    "exp_wins": 12.4306,
+    "exp_losses": 4.5694,
+    "exp_position": 2.9996,
     "positions": [
      0.0,
-     0.5582,
-     0.1191,
-     0.1901,
-     0.1326,
+     0.5312,
+     0.0631,
+     0.2806,
+     0.1251,
      0.0,
      0.0,
      0.0,
@@ -94,7 +94,7 @@
     ],
     "zones": {
      "first_seed": 0.0,
-     "division": 0.8674,
+     "division": 0.8749,
      "playoffs": 1.0
     }
    },
@@ -107,14 +107,14 @@
     "lost": 4,
     "pct": 0.7333,
     "point_diff": 149,
-    "exp_wins": 12.6081,
-    "exp_losses": 4.3919,
-    "exp_position": 2.5801,
+    "exp_wins": 12.6064,
+    "exp_losses": 4.3936,
+    "exp_position": 2.5671,
     "positions": [
-     0.0095,
-     0.4195,
-     0.5524,
-     0.0186,
+     0.0078,
+     0.4458,
+     0.5179,
+     0.0285,
      0.0,
      0.0,
      0.0,
@@ -129,7 +129,7 @@
      0.0
     ],
     "zones": {
-     "first_seed": 0.0095,
+     "first_seed": 0.0078,
      "division": 1.0,
      "playoffs": 1.0
     }
@@ -138,23 +138,23 @@
     "team": "Cincinnati Bengals",
     "division": "North",
     "position": 4,
-    "won": 10,
+    "won": 11,
     "tied": 0,
     "lost": 5,
-    "pct": 0.6667,
-    "point_diff": 79,
-    "exp_wins": 11.43,
-    "exp_losses": 5.57,
-    "exp_position": 3.862,
+    "pct": 0.6875,
+    "point_diff": 86,
+    "exp_wins": 11.7636,
+    "exp_losses": 5.2364,
+    "exp_position": 3.586,
     "positions": [
      0.0,
-     0.0097,
-     0.2632,
-     0.6692,
-     0.0009,
-     0.0305,
-     0.0233,
-     0.0032,
+     0.014,
+     0.386,
+     0.6,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -166,8 +166,8 @@
     ],
     "zones": {
      "first_seed": 0.0,
-     "division": 0.9421,
-     "playoffs": 0.9968
+     "division": 1.0,
+     "playoffs": 1.0
     }
    },
    {
@@ -179,17 +179,17 @@
     "lost": 5,
     "pct": 0.6667,
     "point_diff": 110,
-    "exp_wins": 11.5975,
-    "exp_losses": 5.4025,
-    "exp_position": 4.818,
+    "exp_wins": 11.5833,
+    "exp_losses": 5.4167,
+    "exp_position": 4.8679,
     "positions": [
      0.0,
-     0.0031,
-     0.0653,
-     0.0642,
-     0.8505,
-     0.0124,
-     0.0038,
+     0.0012,
+     0.033,
+     0.0909,
+     0.8532,
+     0.0157,
+     0.0053,
      0.0007,
      0.0,
      0.0,
@@ -202,7 +202,7 @@
     ],
     "zones": {
      "first_seed": 0.0,
-     "division": 0.1326,
+     "division": 0.1251,
      "playoffs": 0.9993
     }
    },
@@ -215,54 +215,18 @@
     "lost": 6,
     "pct": 0.5667,
     "point_diff": 10,
-    "exp_wins": 9.0201,
-    "exp_losses": 6.9799,
-    "exp_position": 6.5552,
-    "positions": [
-     0.0,
-     0.0,
-     0.0,
-     0.0205,
-     0.0074,
-     0.5423,
-     0.256,
-     0.1738,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "zones": {
-     "first_seed": 0.0,
-     "division": 0.0205,
-     "playoffs": 0.8262
-    }
-   },
-   {
-    "team": "New England Patriots",
-    "division": "East",
-    "position": 7,
-    "won": 8,
-    "tied": 0,
-    "lost": 7,
-    "pct": 0.5333,
-    "point_diff": -26,
-    "exp_wins": 9.157,
-    "exp_losses": 7.843,
-    "exp_position": 6.8314,
+    "exp_wins": 9.0317,
+    "exp_losses": 6.9683,
+    "exp_position": 6.5889,
     "positions": [
      0.0,
      0.0,
      0.0,
      0.0,
-     0.0058,
-     0.3272,
-     0.4968,
-     0.1702,
+     0.0098,
+     0.5677,
+     0.2463,
+     0.1762,
      0.0,
      0.0,
      0.0,
@@ -275,7 +239,43 @@
     "zones": {
      "first_seed": 0.0,
      "division": 0.0,
-     "playoffs": 0.8298
+     "playoffs": 0.8238
+    }
+   },
+   {
+    "team": "New England Patriots",
+    "division": "East",
+    "position": 7,
+    "won": 8,
+    "tied": 0,
+    "lost": 7,
+    "pct": 0.5333,
+    "point_diff": -26,
+    "exp_wins": 9.1599,
+    "exp_losses": 7.8401,
+    "exp_position": 6.8371,
+    "positions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0091,
+     0.315,
+     0.5056,
+     0.1703,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zones": {
+     "first_seed": 0.0,
+     "division": 0.0,
+     "playoffs": 0.8297
     }
    },
    {
@@ -287,21 +287,21 @@
     "lost": 7,
     "pct": 0.5333,
     "point_diff": -15,
-    "exp_wins": 8.9182,
-    "exp_losses": 8.0818,
-    "exp_position": 7.4823,
+    "exp_wins": 8.9167,
+    "exp_losses": 8.0833,
+    "exp_position": 7.5753,
     "positions": [
      0.0,
      0.0,
      0.0,
-     0.0374,
+     0.0,
      0.0028,
-     0.0876,
-     0.2201,
-     0.6235,
-     0.022,
-     0.0062,
-     0.0004,
+     0.1016,
+     0.2428,
+     0.6271,
+     0.0217,
+     0.004,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -310,8 +310,8 @@
     ],
     "zones": {
      "first_seed": 0.0,
-     "division": 0.0374,
-     "playoffs": 0.3479
+     "division": 0.0,
+     "playoffs": 0.3472
     }
    },
    {
@@ -323,9 +323,9 @@
     "lost": 9,
     "pct": 0.4,
     "point_diff": 7,
-    "exp_wins": 6.5217,
-    "exp_losses": 10.4783,
-    "exp_position": 10.9998,
+    "exp_wins": 6.522,
+    "exp_losses": 10.478,
+    "exp_position": 10.8367,
     "positions": [
      0.0,
      0.0,
@@ -334,11 +334,11 @@
      0.0,
      0.0,
      0.0,
-     0.0136,
-     0.0963,
-     0.1582,
-     0.3405,
-     0.3914,
+     0.0115,
+     0.1143,
+     0.1813,
+     0.4118,
+     0.2811,
      0.0,
      0.0,
      0.0,
@@ -359,9 +359,9 @@
     "lost": 9,
     "pct": 0.4,
     "point_diff": -67,
-    "exp_wins": 6.6456,
-    "exp_losses": 10.3544,
-    "exp_position": 10.4472,
+    "exp_wins": 6.6497,
+    "exp_losses": 10.3503,
+    "exp_position": 10.272,
     "positions": [
      0.0,
      0.0,
@@ -370,11 +370,11 @@
      0.0,
      0.0,
      0.0,
-     0.0091,
-     0.1299,
-     0.4039,
-     0.3189,
-     0.1382,
+     0.0106,
+     0.1533,
+     0.4921,
+     0.2415,
+     0.1025,
      0.0,
      0.0,
      0.0,
@@ -395,9 +395,9 @@
     "lost": 9,
     "pct": 0.4,
     "point_diff": 32,
-    "exp_wins": 7.2556,
-    "exp_losses": 9.7444,
-    "exp_position": 9.5857,
+    "exp_wins": 7.2507,
+    "exp_losses": 9.7493,
+    "exp_position": 9.4767,
     "positions": [
      0.0,
      0.0,
@@ -406,11 +406,11 @@
      0.0,
      0.0,
      0.0,
-     0.0059,
-     0.6268,
-     0.2195,
-     0.0713,
-     0.0765,
+     0.0036,
+     0.6982,
+     0.1753,
+     0.0637,
+     0.0592,
      0.0,
      0.0,
      0.0,
@@ -428,12 +428,12 @@
     "position": 12,
     "won": 5,
     "tied": 1,
-    "lost": 9,
-    "pct": 0.3667,
-    "point_diff": -53,
-    "exp_wins": 5.9351,
-    "exp_losses": 10.0649,
-    "exp_position": 10.9457,
+    "lost": 10,
+    "pct": 0.3438,
+    "point_diff": -60,
+    "exp_wins": 5.5834,
+    "exp_losses": 10.4166,
+    "exp_position": 11.4087,
     "positions": [
      0.0,
      0.0,
@@ -443,11 +443,11 @@
      0.0,
      0.0,
      0.0,
-     0.125,
-     0.2122,
-     0.2689,
-     0.3799,
-     0.014,
+     0.0125,
+     0.1473,
+     0.283,
+     0.5334,
+     0.0238,
      0.0,
      0.0,
      0.0
@@ -467,9 +467,9 @@
     "lost": 11,
     "pct": 0.2667,
     "point_diff": -87,
-    "exp_wins": 4.4885,
-    "exp_losses": 12.5115,
-    "exp_position": 13.5565,
+    "exp_wins": 4.4873,
+    "exp_losses": 12.5127,
+    "exp_position": 13.5658,
     "positions": [
      0.0,
      0.0,
@@ -482,10 +482,10 @@
      0.0,
      0.0,
      0.0,
-     0.014,
-     0.5417,
-     0.3181,
-     0.1262,
+     0.0238,
+     0.5142,
+     0.3344,
+     0.1276,
      0.0
     ],
     "zones": {
@@ -503,9 +503,9 @@
     "lost": 12,
     "pct": 0.2,
     "point_diff": -116,
-    "exp_wins": 3.494,
-    "exp_losses": 13.506,
-    "exp_position": 14.0323,
+    "exp_wins": 3.5073,
+    "exp_losses": 13.4927,
+    "exp_position": 14.034,
     "positions": [
      0.0,
      0.0,
@@ -519,9 +519,9 @@
      0.0,
      0.0,
      0.0,
-     0.2494,
-     0.4689,
-     0.2817,
+     0.2591,
+     0.4478,
+     0.2931,
      0.0
     ],
     "zones": {
@@ -539,9 +539,9 @@
     "lost": 12,
     "pct": 0.2,
     "point_diff": -110,
-    "exp_wins": 3.5577,
-    "exp_losses": 13.4423,
-    "exp_position": 14.4058,
+    "exp_wins": 3.5721,
+    "exp_losses": 13.4279,
+    "exp_position": 14.3842,
     "positions": [
      0.0,
      0.0,
@@ -555,10 +555,10 @@
      0.0,
      0.0,
      0.0,
-     0.1949,
-     0.213,
-     0.5835,
-     0.0086
+     0.2029,
+     0.2178,
+     0.5715,
+     0.0078
     ],
     "zones": {
      "first_seed": 0.0,
@@ -575,9 +575,9 @@
     "lost": 14,
     "pct": 0.0667,
     "point_diff": -164,
-    "exp_wins": 1.2853,
-    "exp_losses": 15.7147,
-    "exp_position": 15.9914,
+    "exp_wins": 1.2827,
+    "exp_losses": 15.7173,
+    "exp_position": 15.9922,
     "positions": [
      0.0,
      0.0,
@@ -593,8 +593,8 @@
      0.0,
      0.0,
      0.0,
-     0.0086,
-     0.9914
+     0.0078,
+     0.9922
     ],
     "zones": {
      "first_seed": 0.0,
@@ -613,12 +613,12 @@
     "lost": 2,
     "pct": 0.8667,
     "point_diff": 137,
-    "exp_wins": 14.8026,
-    "exp_losses": 2.1974,
-    "exp_position": 1.1121,
+    "exp_wins": 14.7966,
+    "exp_losses": 2.2034,
+    "exp_position": 1.1126,
     "positions": [
-     0.8879,
-     0.1121,
+     0.8874,
+     0.1126,
      0.0,
      0.0,
      0.0,
@@ -635,7 +635,7 @@
      0.0
     ],
     "zones": {
-     "first_seed": 0.8879,
+     "first_seed": 0.8874,
      "division": 1.0,
      "playoffs": 1.0
     }
@@ -649,16 +649,16 @@
     "lost": 3,
     "pct": 0.8,
     "point_diff": 89,
-    "exp_wins": 13.0967,
-    "exp_losses": 3.9033,
-    "exp_position": 3.303,
+    "exp_wins": 13.085,
+    "exp_losses": 3.915,
+    "exp_position": 3.3371,
     "positions": [
-     0.0601,
-     0.5286,
+     0.058,
+     0.5213,
      0.0,
      0.0,
-     0.2821,
-     0.1292,
+     0.2877,
+     0.133,
      0.0,
      0.0,
      0.0,
@@ -671,8 +671,8 @@
      0.0
     ],
     "zones": {
-     "first_seed": 0.0601,
-     "division": 0.5887,
+     "first_seed": 0.058,
+     "division": 0.5793,
      "playoffs": 1.0
     }
    },
@@ -685,14 +685,14 @@
     "lost": 6,
     "pct": 0.6,
     "point_diff": 42,
-    "exp_wins": 10.2415,
-    "exp_losses": 6.7585,
-    "exp_position": 3.2211,
+    "exp_wins": 10.2232,
+    "exp_losses": 6.7768,
+    "exp_position": 3.2219,
     "positions": [
      0.0,
      0.0,
-     0.7789,
-     0.2211,
+     0.7781,
+     0.2219,
      0.0,
      0.0,
      0.0,
@@ -721,20 +721,20 @@
     "lost": 6,
     "pct": 0.5667,
     "point_diff": -21,
-    "exp_wins": 9.0391,
-    "exp_losses": 6.9609,
-    "exp_position": 5.0175,
+    "exp_wins": 9.0165,
+    "exp_losses": 6.9835,
+    "exp_position": 5.0594,
     "positions": [
      0.0,
      0.0,
-     0.2116,
-     0.5507,
+     0.2118,
+     0.5422,
      0.0,
      0.0,
      0.0,
-     0.0562,
-     0.0847,
-     0.0968,
+     0.0575,
+     0.0898,
+     0.0987,
      0.0,
      0.0,
      0.0,
@@ -744,8 +744,8 @@
     ],
     "zones": {
      "first_seed": 0.0,
-     "division": 0.7623,
-     "playoffs": 0.7623
+     "division": 0.754,
+     "playoffs": 0.754
     }
    },
    {
@@ -757,16 +757,16 @@
     "lost": 3,
     "pct": 0.8,
     "point_diff": 89,
-    "exp_wins": 13.0234,
-    "exp_losses": 3.9766,
-    "exp_position": 3.7985,
+    "exp_wins": 13.0344,
+    "exp_losses": 3.9656,
+    "exp_position": 3.763,
     "positions": [
-     0.052,
-     0.3593,
+     0.0546,
+     0.3661,
      0.0,
      0.0,
-     0.5043,
-     0.0844,
+     0.4996,
+     0.0797,
      0.0,
      0.0,
      0.0,
@@ -779,8 +779,8 @@
      0.0
     ],
     "zones": {
-     "first_seed": 0.052,
-     "division": 0.4113,
+     "first_seed": 0.0546,
+     "division": 0.4207,
      "playoffs": 1.0
     }
    },
@@ -793,18 +793,18 @@
     "lost": 5,
     "pct": 0.6667,
     "point_diff": 43,
-    "exp_wins": 11.1243,
-    "exp_losses": 5.8757,
-    "exp_position": 6.267,
+    "exp_wins": 11.126,
+    "exp_losses": 5.874,
+    "exp_position": 6.2645,
     "positions": [
      0.0,
      0.0,
      0.0,
      0.0,
-     0.1292,
-     0.5028,
-     0.3398,
-     0.0282,
+     0.133,
+     0.4997,
+     0.3371,
+     0.0302,
      0.0,
      0.0,
      0.0,
@@ -817,7 +817,7 @@
     "zones": {
      "first_seed": 0.0,
      "division": 0.0,
-     "playoffs": 0.9718
+     "playoffs": 0.9698
     }
    },
    {
@@ -829,17 +829,17 @@
     "lost": 5,
     "pct": 0.6667,
     "point_diff": 114,
-    "exp_wins": 11.2104,
-    "exp_losses": 5.7896,
-    "exp_position": 6.5822,
+    "exp_wins": 11.2006,
+    "exp_losses": 5.7994,
+    "exp_position": 6.5876,
     "positions": [
      0.0,
      0.0,
      0.0,
      0.0,
-     0.0844,
-     0.2836,
-     0.5974,
+     0.0797,
+     0.2876,
+     0.5981,
      0.0346,
      0.0,
      0.0,
@@ -865,9 +865,9 @@
     "lost": 7,
     "pct": 0.5333,
     "point_diff": 52,
-    "exp_wins": 9.0101,
-    "exp_losses": 7.9899,
-    "exp_position": 8.6467,
+    "exp_wins": 9.022,
+    "exp_losses": 7.978,
+    "exp_position": 8.6352,
     "positions": [
      0.0,
      0.0,
@@ -875,11 +875,11 @@
      0.0,
      0.0,
      0.0,
-     0.0282,
-     0.5582,
-     0.224,
-     0.1179,
-     0.0717,
+     0.0302,
+     0.5709,
+     0.208,
+     0.1153,
+     0.0756,
      0.0,
      0.0,
      0.0,
@@ -889,7 +889,7 @@
     "zones": {
      "first_seed": 0.0,
      "division": 0.0,
-     "playoffs": 0.0282
+     "playoffs": 0.0302
     }
    },
    {
@@ -901,9 +901,9 @@
     "lost": 7,
     "pct": 0.5333,
     "point_diff": 21,
-    "exp_wins": 8.9491,
-    "exp_losses": 8.0509,
-    "exp_position": 8.9499,
+    "exp_wins": 8.9484,
+    "exp_losses": 8.0516,
+    "exp_position": 8.9566,
     "positions": [
      0.0,
      0.0,
@@ -912,10 +912,10 @@
      0.0,
      0.0,
      0.0346,
-     0.2605,
-     0.4502,
-     0.2298,
-     0.0249,
+     0.2495,
+     0.4641,
+     0.2283,
+     0.0235,
      0.0,
      0.0,
      0.0,
@@ -937,21 +937,21 @@
     "lost": 7,
     "pct": 0.5,
     "point_diff": -13,
-    "exp_wins": 7.8778,
-    "exp_losses": 8.1222,
-    "exp_position": 8.3319,
+    "exp_wins": 7.8897,
+    "exp_losses": 8.1103,
+    "exp_position": 8.2954,
     "positions": [
      0.0,
      0.0,
-     0.0095,
-     0.2282,
+     0.0101,
+     0.2359,
      0.0,
      0.0,
      0.0,
-     0.0523,
-     0.1896,
-     0.4586,
-     0.0618,
+     0.0475,
+     0.1861,
+     0.4578,
+     0.0626,
      0.0,
      0.0,
      0.0,
@@ -960,8 +960,8 @@
     ],
     "zones": {
      "first_seed": 0.0,
-     "division": 0.2377,
-     "playoffs": 0.2377
+     "division": 0.246,
+     "playoffs": 0.246
     }
    },
    {
@@ -973,9 +973,9 @@
     "lost": 9,
     "pct": 0.4,
     "point_diff": 10,
-    "exp_wins": 6.9803,
-    "exp_losses": 10.0197,
-    "exp_position": 11.164,
+    "exp_wins": 6.9857,
+    "exp_losses": 10.0143,
+    "exp_position": 11.1467,
     "positions": [
      0.0,
      0.0,
@@ -984,13 +984,13 @@
      0.0,
      0.0,
      0.0,
-     0.01,
-     0.0515,
-     0.0969,
-     0.5109,
-     0.2715,
-     0.0552,
-     0.004,
+     0.0098,
+     0.052,
+     0.0999,
+     0.5185,
+     0.2633,
+     0.0528,
+     0.0037,
      0.0,
      0.0
     ],
@@ -1009,9 +1009,9 @@
     "lost": 10,
     "pct": 0.3333,
     "point_diff": -45,
-    "exp_wins": 5.9458,
-    "exp_losses": 11.0542,
-    "exp_position": 12.3745,
+    "exp_wins": 5.9349,
+    "exp_losses": 11.0651,
+    "exp_position": 12.4122,
     "positions": [
      0.0,
      0.0,
@@ -1023,12 +1023,12 @@
      0.0,
      0.0,
      0.0,
-     0.3051,
-     0.3098,
-     0.1545,
-     0.1693,
-     0.0587,
-     0.0026
+     0.2929,
+     0.3124,
+     0.1596,
+     0.1629,
+     0.0691,
+     0.0031
     ],
     "zones": {
      "first_seed": 0.0,
@@ -1045,9 +1045,9 @@
     "lost": 10,
     "pct": 0.3333,
     "point_diff": -15,
-    "exp_wins": 5.9422,
-    "exp_losses": 11.0578,
-    "exp_position": 13.0784,
+    "exp_wins": 5.9362,
+    "exp_losses": 11.0638,
+    "exp_position": 13.0879,
     "positions": [
      0.0,
      0.0,
@@ -1059,12 +1059,12 @@
      0.0,
      0.0,
      0.0,
-     0.0243,
-     0.2853,
-     0.4289,
+     0.0245,
+     0.2851,
+     0.4249,
      0.138,
-     0.0962,
-     0.0273
+     0.0985,
+     0.029
     ],
     "zones": {
      "first_seed": 0.0,
@@ -1081,9 +1081,9 @@
     "lost": 11,
     "pct": 0.2667,
     "point_diff": -109,
-    "exp_wins": 4.6119,
-    "exp_losses": 12.3881,
-    "exp_position": 13.9943,
+    "exp_wins": 4.6336,
+    "exp_losses": 12.3664,
+    "exp_position": 13.9641,
     "positions": [
      0.0,
      0.0,
@@ -1096,11 +1096,11 @@
      0.0,
      0.0,
      0.0,
-     0.1076,
-     0.2412,
-     0.3053,
-     0.2411,
-     0.1048
+     0.1141,
+     0.2448,
+     0.3051,
+     0.2349,
+     0.1011
     ],
     "zones": {
      "first_seed": 0.0,
@@ -1117,9 +1117,9 @@
     "lost": 11,
     "pct": 0.2667,
     "point_diff": -187,
-    "exp_wins": 4.5632,
-    "exp_losses": 12.4368,
-    "exp_position": 14.8004,
+    "exp_wins": 4.5585,
+    "exp_losses": 12.4415,
+    "exp_position": 14.8316,
     "positions": [
      0.0,
      0.0,
@@ -1131,12 +1131,12 @@
      0.0,
      0.0,
      0.0,
-     0.0006,
-     0.0164,
-     0.0796,
-     0.2229,
-     0.4464,
-     0.2341
+     0.0008,
+     0.0161,
+     0.0767,
+     0.2152,
+     0.4395,
+     0.2517
     ],
     "zones": {
      "first_seed": 0.0,
@@ -1153,9 +1153,9 @@
     "lost": 11,
     "pct": 0.2667,
     "point_diff": -109,
-    "exp_wins": 4.4716,
-    "exp_losses": 12.5284,
-    "exp_position": 15.3585,
+    "exp_wins": 4.4972,
+    "exp_losses": 12.5028,
+    "exp_position": 15.3242,
     "positions": [
      0.0,
      0.0,
@@ -1167,12 +1167,12 @@
      0.0,
      0.0,
      0.0,
-     0.0007,
-     0.0094,
-     0.0406,
-     0.1605,
-     0.1576,
-     0.6312
+     0.0016,
+     0.009,
+     0.0412,
+     0.1751,
+     0.158,
+     0.6151
     ],
     "zones": {
      "first_seed": 0.0,
@@ -1192,12 +1192,12 @@
    "lost": 2,
    "pct": 0.8667,
    "point_diff": 119,
-   "exp_wins": 14.7662,
-   "exp_losses": 2.2338,
-   "exp_position": 1.0095,
+   "exp_wins": 14.7641,
+   "exp_losses": 2.2359,
+   "exp_position": 1.0078,
    "positions": [
-    0.9905,
-    0.0095,
+    0.9922,
+    0.0078,
     0.0,
     0.0,
     0.0,
@@ -1214,7 +1214,7 @@
     0.0
    ],
    "zones": {
-    "first_seed": 0.9905,
+    "first_seed": 0.9922,
     "division": 1.0,
     "playoffs": 1.0
    }
@@ -1228,15 +1228,15 @@
    "lost": 4,
    "pct": 0.7333,
    "point_diff": 34,
-   "exp_wins": 12.4294,
-   "exp_losses": 4.5706,
-   "exp_position": 2.8971,
+   "exp_wins": 12.4306,
+   "exp_losses": 4.5694,
+   "exp_position": 2.9996,
    "positions": [
     0.0,
-    0.5582,
-    0.1191,
-    0.1901,
-    0.1326,
+    0.5312,
+    0.0631,
+    0.2806,
+    0.1251,
     0.0,
     0.0,
     0.0,
@@ -1251,7 +1251,7 @@
    ],
    "zones": {
     "first_seed": 0.0,
-    "division": 0.8674,
+    "division": 0.8749,
     "playoffs": 1.0
    }
   },
@@ -1264,14 +1264,14 @@
    "lost": 4,
    "pct": 0.7333,
    "point_diff": 149,
-   "exp_wins": 12.6081,
-   "exp_losses": 4.3919,
-   "exp_position": 2.5801,
+   "exp_wins": 12.6064,
+   "exp_losses": 4.3936,
+   "exp_position": 2.5671,
    "positions": [
-    0.0095,
-    0.4195,
-    0.5524,
-    0.0186,
+    0.0078,
+    0.4458,
+    0.5179,
+    0.0285,
     0.0,
     0.0,
     0.0,
@@ -1286,7 +1286,7 @@
     0.0
    ],
    "zones": {
-    "first_seed": 0.0095,
+    "first_seed": 0.0078,
     "division": 1.0,
     "playoffs": 1.0
    }
@@ -1295,23 +1295,23 @@
    "team": "Cincinnati Bengals",
    "division": "North",
    "position": 4,
-   "won": 10,
+   "won": 11,
    "tied": 0,
    "lost": 5,
-   "pct": 0.6667,
-   "point_diff": 79,
-   "exp_wins": 11.43,
-   "exp_losses": 5.57,
-   "exp_position": 3.862,
+   "pct": 0.6875,
+   "point_diff": 86,
+   "exp_wins": 11.7636,
+   "exp_losses": 5.2364,
+   "exp_position": 3.586,
    "positions": [
     0.0,
-    0.0097,
-    0.2632,
-    0.6692,
-    0.0009,
-    0.0305,
-    0.0233,
-    0.0032,
+    0.014,
+    0.386,
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1323,8 +1323,8 @@
    ],
    "zones": {
     "first_seed": 0.0,
-    "division": 0.9421,
-    "playoffs": 0.9968
+    "division": 1.0,
+    "playoffs": 1.0
    }
   },
   {
@@ -1336,17 +1336,17 @@
    "lost": 5,
    "pct": 0.6667,
    "point_diff": 110,
-   "exp_wins": 11.5975,
-   "exp_losses": 5.4025,
-   "exp_position": 4.818,
+   "exp_wins": 11.5833,
+   "exp_losses": 5.4167,
+   "exp_position": 4.8679,
    "positions": [
     0.0,
-    0.0031,
-    0.0653,
-    0.0642,
-    0.8505,
-    0.0124,
-    0.0038,
+    0.0012,
+    0.033,
+    0.0909,
+    0.8532,
+    0.0157,
+    0.0053,
     0.0007,
     0.0,
     0.0,
@@ -1359,7 +1359,7 @@
    ],
    "zones": {
     "first_seed": 0.0,
-    "division": 0.1326,
+    "division": 0.1251,
     "playoffs": 0.9993
    }
   },
@@ -1372,54 +1372,18 @@
    "lost": 6,
    "pct": 0.5667,
    "point_diff": 10,
-   "exp_wins": 9.0201,
-   "exp_losses": 6.9799,
-   "exp_position": 6.5552,
-   "positions": [
-    0.0,
-    0.0,
-    0.0,
-    0.0205,
-    0.0074,
-    0.5423,
-    0.256,
-    0.1738,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "zones": {
-    "first_seed": 0.0,
-    "division": 0.0205,
-    "playoffs": 0.8262
-   }
-  },
-  {
-   "team": "New England Patriots",
-   "division": "East",
-   "position": 7,
-   "won": 8,
-   "tied": 0,
-   "lost": 7,
-   "pct": 0.5333,
-   "point_diff": -26,
-   "exp_wins": 9.157,
-   "exp_losses": 7.843,
-   "exp_position": 6.8314,
+   "exp_wins": 9.0317,
+   "exp_losses": 6.9683,
+   "exp_position": 6.5889,
    "positions": [
     0.0,
     0.0,
     0.0,
     0.0,
-    0.0058,
-    0.3272,
-    0.4968,
-    0.1702,
+    0.0098,
+    0.5677,
+    0.2463,
+    0.1762,
     0.0,
     0.0,
     0.0,
@@ -1432,7 +1396,43 @@
    "zones": {
     "first_seed": 0.0,
     "division": 0.0,
-    "playoffs": 0.8298
+    "playoffs": 0.8238
+   }
+  },
+  {
+   "team": "New England Patriots",
+   "division": "East",
+   "position": 7,
+   "won": 8,
+   "tied": 0,
+   "lost": 7,
+   "pct": 0.5333,
+   "point_diff": -26,
+   "exp_wins": 9.1599,
+   "exp_losses": 7.8401,
+   "exp_position": 6.8371,
+   "positions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0091,
+    0.315,
+    0.5056,
+    0.1703,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "first_seed": 0.0,
+    "division": 0.0,
+    "playoffs": 0.8297
    }
   },
   {
@@ -1444,21 +1444,21 @@
    "lost": 7,
    "pct": 0.5333,
    "point_diff": -15,
-   "exp_wins": 8.9182,
-   "exp_losses": 8.0818,
-   "exp_position": 7.4823,
+   "exp_wins": 8.9167,
+   "exp_losses": 8.0833,
+   "exp_position": 7.5753,
    "positions": [
     0.0,
     0.0,
     0.0,
-    0.0374,
+    0.0,
     0.0028,
-    0.0876,
-    0.2201,
-    0.6235,
-    0.022,
-    0.0062,
-    0.0004,
+    0.1016,
+    0.2428,
+    0.6271,
+    0.0217,
+    0.004,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1467,8 +1467,8 @@
    ],
    "zones": {
     "first_seed": 0.0,
-    "division": 0.0374,
-    "playoffs": 0.3479
+    "division": 0.0,
+    "playoffs": 0.3472
    }
   },
   {
@@ -1480,9 +1480,9 @@
    "lost": 9,
    "pct": 0.4,
    "point_diff": 7,
-   "exp_wins": 6.5217,
-   "exp_losses": 10.4783,
-   "exp_position": 10.9998,
+   "exp_wins": 6.522,
+   "exp_losses": 10.478,
+   "exp_position": 10.8367,
    "positions": [
     0.0,
     0.0,
@@ -1491,11 +1491,11 @@
     0.0,
     0.0,
     0.0,
-    0.0136,
-    0.0963,
-    0.1582,
-    0.3405,
-    0.3914,
+    0.0115,
+    0.1143,
+    0.1813,
+    0.4118,
+    0.2811,
     0.0,
     0.0,
     0.0,
@@ -1516,9 +1516,9 @@
    "lost": 9,
    "pct": 0.4,
    "point_diff": -67,
-   "exp_wins": 6.6456,
-   "exp_losses": 10.3544,
-   "exp_position": 10.4472,
+   "exp_wins": 6.6497,
+   "exp_losses": 10.3503,
+   "exp_position": 10.272,
    "positions": [
     0.0,
     0.0,
@@ -1527,11 +1527,11 @@
     0.0,
     0.0,
     0.0,
-    0.0091,
-    0.1299,
-    0.4039,
-    0.3189,
-    0.1382,
+    0.0106,
+    0.1533,
+    0.4921,
+    0.2415,
+    0.1025,
     0.0,
     0.0,
     0.0,
@@ -1552,9 +1552,9 @@
    "lost": 9,
    "pct": 0.4,
    "point_diff": 32,
-   "exp_wins": 7.2556,
-   "exp_losses": 9.7444,
-   "exp_position": 9.5857,
+   "exp_wins": 7.2507,
+   "exp_losses": 9.7493,
+   "exp_position": 9.4767,
    "positions": [
     0.0,
     0.0,
@@ -1563,11 +1563,11 @@
     0.0,
     0.0,
     0.0,
-    0.0059,
-    0.6268,
-    0.2195,
-    0.0713,
-    0.0765,
+    0.0036,
+    0.6982,
+    0.1753,
+    0.0637,
+    0.0592,
     0.0,
     0.0,
     0.0,
@@ -1585,12 +1585,12 @@
    "position": 12,
    "won": 5,
    "tied": 1,
-   "lost": 9,
-   "pct": 0.3667,
-   "point_diff": -53,
-   "exp_wins": 5.9351,
-   "exp_losses": 10.0649,
-   "exp_position": 10.9457,
+   "lost": 10,
+   "pct": 0.3438,
+   "point_diff": -60,
+   "exp_wins": 5.5834,
+   "exp_losses": 10.4166,
+   "exp_position": 11.4087,
    "positions": [
     0.0,
     0.0,
@@ -1600,11 +1600,11 @@
     0.0,
     0.0,
     0.0,
-    0.125,
-    0.2122,
-    0.2689,
-    0.3799,
-    0.014,
+    0.0125,
+    0.1473,
+    0.283,
+    0.5334,
+    0.0238,
     0.0,
     0.0,
     0.0
@@ -1624,9 +1624,9 @@
    "lost": 11,
    "pct": 0.2667,
    "point_diff": -87,
-   "exp_wins": 4.4885,
-   "exp_losses": 12.5115,
-   "exp_position": 13.5565,
+   "exp_wins": 4.4873,
+   "exp_losses": 12.5127,
+   "exp_position": 13.5658,
    "positions": [
     0.0,
     0.0,
@@ -1639,10 +1639,10 @@
     0.0,
     0.0,
     0.0,
-    0.014,
-    0.5417,
-    0.3181,
-    0.1262,
+    0.0238,
+    0.5142,
+    0.3344,
+    0.1276,
     0.0
    ],
    "zones": {
@@ -1660,9 +1660,9 @@
    "lost": 12,
    "pct": 0.2,
    "point_diff": -116,
-   "exp_wins": 3.494,
-   "exp_losses": 13.506,
-   "exp_position": 14.0323,
+   "exp_wins": 3.5073,
+   "exp_losses": 13.4927,
+   "exp_position": 14.034,
    "positions": [
     0.0,
     0.0,
@@ -1676,9 +1676,9 @@
     0.0,
     0.0,
     0.0,
-    0.2494,
-    0.4689,
-    0.2817,
+    0.2591,
+    0.4478,
+    0.2931,
     0.0
    ],
    "zones": {
@@ -1696,9 +1696,9 @@
    "lost": 12,
    "pct": 0.2,
    "point_diff": -110,
-   "exp_wins": 3.5577,
-   "exp_losses": 13.4423,
-   "exp_position": 14.4058,
+   "exp_wins": 3.5721,
+   "exp_losses": 13.4279,
+   "exp_position": 14.3842,
    "positions": [
     0.0,
     0.0,
@@ -1712,10 +1712,10 @@
     0.0,
     0.0,
     0.0,
-    0.1949,
-    0.213,
-    0.5835,
-    0.0086
+    0.2029,
+    0.2178,
+    0.5715,
+    0.0078
    ],
    "zones": {
     "first_seed": 0.0,
@@ -1732,9 +1732,9 @@
    "lost": 14,
    "pct": 0.0667,
    "point_diff": -164,
-   "exp_wins": 1.2853,
-   "exp_losses": 15.7147,
-   "exp_position": 15.9914,
+   "exp_wins": 1.2827,
+   "exp_losses": 15.7173,
+   "exp_position": 15.9922,
    "positions": [
     0.0,
     0.0,
@@ -1750,8 +1750,8 @@
     0.0,
     0.0,
     0.0,
-    0.0086,
-    0.9914
+    0.0078,
+    0.9922
    ],
    "zones": {
     "first_seed": 0.0,
@@ -1768,12 +1768,12 @@
    "lost": 2,
    "pct": 0.8667,
    "point_diff": 137,
-   "exp_wins": 14.8026,
-   "exp_losses": 2.1974,
-   "exp_position": 1.1121,
+   "exp_wins": 14.7966,
+   "exp_losses": 2.2034,
+   "exp_position": 1.1126,
    "positions": [
-    0.8879,
-    0.1121,
+    0.8874,
+    0.1126,
     0.0,
     0.0,
     0.0,
@@ -1790,7 +1790,7 @@
     0.0
    ],
    "zones": {
-    "first_seed": 0.8879,
+    "first_seed": 0.8874,
     "division": 1.0,
     "playoffs": 1.0
    }
@@ -1804,16 +1804,16 @@
    "lost": 3,
    "pct": 0.8,
    "point_diff": 89,
-   "exp_wins": 13.0967,
-   "exp_losses": 3.9033,
-   "exp_position": 3.303,
+   "exp_wins": 13.085,
+   "exp_losses": 3.915,
+   "exp_position": 3.3371,
    "positions": [
-    0.0601,
-    0.5286,
+    0.058,
+    0.5213,
     0.0,
     0.0,
-    0.2821,
-    0.1292,
+    0.2877,
+    0.133,
     0.0,
     0.0,
     0.0,
@@ -1826,8 +1826,8 @@
     0.0
    ],
    "zones": {
-    "first_seed": 0.0601,
-    "division": 0.5887,
+    "first_seed": 0.058,
+    "division": 0.5793,
     "playoffs": 1.0
    }
   },
@@ -1840,14 +1840,14 @@
    "lost": 6,
    "pct": 0.6,
    "point_diff": 42,
-   "exp_wins": 10.2415,
-   "exp_losses": 6.7585,
-   "exp_position": 3.2211,
+   "exp_wins": 10.2232,
+   "exp_losses": 6.7768,
+   "exp_position": 3.2219,
    "positions": [
     0.0,
     0.0,
-    0.7789,
-    0.2211,
+    0.7781,
+    0.2219,
     0.0,
     0.0,
     0.0,
@@ -1876,20 +1876,20 @@
    "lost": 6,
    "pct": 0.5667,
    "point_diff": -21,
-   "exp_wins": 9.0391,
-   "exp_losses": 6.9609,
-   "exp_position": 5.0175,
+   "exp_wins": 9.0165,
+   "exp_losses": 6.9835,
+   "exp_position": 5.0594,
    "positions": [
     0.0,
     0.0,
-    0.2116,
-    0.5507,
+    0.2118,
+    0.5422,
     0.0,
     0.0,
     0.0,
-    0.0562,
-    0.0847,
-    0.0968,
+    0.0575,
+    0.0898,
+    0.0987,
     0.0,
     0.0,
     0.0,
@@ -1899,8 +1899,8 @@
    ],
    "zones": {
     "first_seed": 0.0,
-    "division": 0.7623,
-    "playoffs": 0.7623
+    "division": 0.754,
+    "playoffs": 0.754
    }
   },
   {
@@ -1912,16 +1912,16 @@
    "lost": 3,
    "pct": 0.8,
    "point_diff": 89,
-   "exp_wins": 13.0234,
-   "exp_losses": 3.9766,
-   "exp_position": 3.7985,
+   "exp_wins": 13.0344,
+   "exp_losses": 3.9656,
+   "exp_position": 3.763,
    "positions": [
-    0.052,
-    0.3593,
+    0.0546,
+    0.3661,
     0.0,
     0.0,
-    0.5043,
-    0.0844,
+    0.4996,
+    0.0797,
     0.0,
     0.0,
     0.0,
@@ -1934,8 +1934,8 @@
     0.0
    ],
    "zones": {
-    "first_seed": 0.052,
-    "division": 0.4113,
+    "first_seed": 0.0546,
+    "division": 0.4207,
     "playoffs": 1.0
    }
   },
@@ -1948,18 +1948,18 @@
    "lost": 5,
    "pct": 0.6667,
    "point_diff": 43,
-   "exp_wins": 11.1243,
-   "exp_losses": 5.8757,
-   "exp_position": 6.267,
+   "exp_wins": 11.126,
+   "exp_losses": 5.874,
+   "exp_position": 6.2645,
    "positions": [
     0.0,
     0.0,
     0.0,
     0.0,
-    0.1292,
-    0.5028,
-    0.3398,
-    0.0282,
+    0.133,
+    0.4997,
+    0.3371,
+    0.0302,
     0.0,
     0.0,
     0.0,
@@ -1972,7 +1972,7 @@
    "zones": {
     "first_seed": 0.0,
     "division": 0.0,
-    "playoffs": 0.9718
+    "playoffs": 0.9698
    }
   },
   {
@@ -1984,17 +1984,17 @@
    "lost": 5,
    "pct": 0.6667,
    "point_diff": 114,
-   "exp_wins": 11.2104,
-   "exp_losses": 5.7896,
-   "exp_position": 6.5822,
+   "exp_wins": 11.2006,
+   "exp_losses": 5.7994,
+   "exp_position": 6.5876,
    "positions": [
     0.0,
     0.0,
     0.0,
     0.0,
-    0.0844,
-    0.2836,
-    0.5974,
+    0.0797,
+    0.2876,
+    0.5981,
     0.0346,
     0.0,
     0.0,
@@ -2020,9 +2020,9 @@
    "lost": 7,
    "pct": 0.5333,
    "point_diff": 52,
-   "exp_wins": 9.0101,
-   "exp_losses": 7.9899,
-   "exp_position": 8.6467,
+   "exp_wins": 9.022,
+   "exp_losses": 7.978,
+   "exp_position": 8.6352,
    "positions": [
     0.0,
     0.0,
@@ -2030,11 +2030,11 @@
     0.0,
     0.0,
     0.0,
-    0.0282,
-    0.5582,
-    0.224,
-    0.1179,
-    0.0717,
+    0.0302,
+    0.5709,
+    0.208,
+    0.1153,
+    0.0756,
     0.0,
     0.0,
     0.0,
@@ -2044,7 +2044,7 @@
    "zones": {
     "first_seed": 0.0,
     "division": 0.0,
-    "playoffs": 0.0282
+    "playoffs": 0.0302
    }
   },
   {
@@ -2056,9 +2056,9 @@
    "lost": 7,
    "pct": 0.5333,
    "point_diff": 21,
-   "exp_wins": 8.9491,
-   "exp_losses": 8.0509,
-   "exp_position": 8.9499,
+   "exp_wins": 8.9484,
+   "exp_losses": 8.0516,
+   "exp_position": 8.9566,
    "positions": [
     0.0,
     0.0,
@@ -2067,10 +2067,10 @@
     0.0,
     0.0,
     0.0346,
-    0.2605,
-    0.4502,
-    0.2298,
-    0.0249,
+    0.2495,
+    0.4641,
+    0.2283,
+    0.0235,
     0.0,
     0.0,
     0.0,
@@ -2092,21 +2092,21 @@
    "lost": 7,
    "pct": 0.5,
    "point_diff": -13,
-   "exp_wins": 7.8778,
-   "exp_losses": 8.1222,
-   "exp_position": 8.3319,
+   "exp_wins": 7.8897,
+   "exp_losses": 8.1103,
+   "exp_position": 8.2954,
    "positions": [
     0.0,
     0.0,
-    0.0095,
-    0.2282,
+    0.0101,
+    0.2359,
     0.0,
     0.0,
     0.0,
-    0.0523,
-    0.1896,
-    0.4586,
-    0.0618,
+    0.0475,
+    0.1861,
+    0.4578,
+    0.0626,
     0.0,
     0.0,
     0.0,
@@ -2115,8 +2115,8 @@
    ],
    "zones": {
     "first_seed": 0.0,
-    "division": 0.2377,
-    "playoffs": 0.2377
+    "division": 0.246,
+    "playoffs": 0.246
    }
   },
   {
@@ -2128,9 +2128,9 @@
    "lost": 9,
    "pct": 0.4,
    "point_diff": 10,
-   "exp_wins": 6.9803,
-   "exp_losses": 10.0197,
-   "exp_position": 11.164,
+   "exp_wins": 6.9857,
+   "exp_losses": 10.0143,
+   "exp_position": 11.1467,
    "positions": [
     0.0,
     0.0,
@@ -2139,13 +2139,13 @@
     0.0,
     0.0,
     0.0,
-    0.01,
-    0.0515,
-    0.0969,
-    0.5109,
-    0.2715,
-    0.0552,
-    0.004,
+    0.0098,
+    0.052,
+    0.0999,
+    0.5185,
+    0.2633,
+    0.0528,
+    0.0037,
     0.0,
     0.0
    ],
@@ -2164,9 +2164,9 @@
    "lost": 10,
    "pct": 0.3333,
    "point_diff": -45,
-   "exp_wins": 5.9458,
-   "exp_losses": 11.0542,
-   "exp_position": 12.3745,
+   "exp_wins": 5.9349,
+   "exp_losses": 11.0651,
+   "exp_position": 12.4122,
    "positions": [
     0.0,
     0.0,
@@ -2178,12 +2178,12 @@
     0.0,
     0.0,
     0.0,
-    0.3051,
-    0.3098,
-    0.1545,
-    0.1693,
-    0.0587,
-    0.0026
+    0.2929,
+    0.3124,
+    0.1596,
+    0.1629,
+    0.0691,
+    0.0031
    ],
    "zones": {
     "first_seed": 0.0,
@@ -2200,9 +2200,9 @@
    "lost": 10,
    "pct": 0.3333,
    "point_diff": -15,
-   "exp_wins": 5.9422,
-   "exp_losses": 11.0578,
-   "exp_position": 13.0784,
+   "exp_wins": 5.9362,
+   "exp_losses": 11.0638,
+   "exp_position": 13.0879,
    "positions": [
     0.0,
     0.0,
@@ -2214,12 +2214,12 @@
     0.0,
     0.0,
     0.0,
-    0.0243,
-    0.2853,
-    0.4289,
+    0.0245,
+    0.2851,
+    0.4249,
     0.138,
-    0.0962,
-    0.0273
+    0.0985,
+    0.029
    ],
    "zones": {
     "first_seed": 0.0,
@@ -2236,9 +2236,9 @@
    "lost": 11,
    "pct": 0.2667,
    "point_diff": -109,
-   "exp_wins": 4.6119,
-   "exp_losses": 12.3881,
-   "exp_position": 13.9943,
+   "exp_wins": 4.6336,
+   "exp_losses": 12.3664,
+   "exp_position": 13.9641,
    "positions": [
     0.0,
     0.0,
@@ -2251,11 +2251,11 @@
     0.0,
     0.0,
     0.0,
-    0.1076,
-    0.2412,
-    0.3053,
-    0.2411,
-    0.1048
+    0.1141,
+    0.2448,
+    0.3051,
+    0.2349,
+    0.1011
    ],
    "zones": {
     "first_seed": 0.0,
@@ -2272,9 +2272,9 @@
    "lost": 11,
    "pct": 0.2667,
    "point_diff": -187,
-   "exp_wins": 4.5632,
-   "exp_losses": 12.4368,
-   "exp_position": 14.8004,
+   "exp_wins": 4.5585,
+   "exp_losses": 12.4415,
+   "exp_position": 14.8316,
    "positions": [
     0.0,
     0.0,
@@ -2286,12 +2286,12 @@
     0.0,
     0.0,
     0.0,
-    0.0006,
-    0.0164,
-    0.0796,
-    0.2229,
-    0.4464,
-    0.2341
+    0.0008,
+    0.0161,
+    0.0767,
+    0.2152,
+    0.4395,
+    0.2517
    ],
    "zones": {
     "first_seed": 0.0,
@@ -2308,9 +2308,9 @@
    "lost": 11,
    "pct": 0.2667,
    "point_diff": -109,
-   "exp_wins": 4.4716,
-   "exp_losses": 12.5284,
-   "exp_position": 15.3585,
+   "exp_wins": 4.4972,
+   "exp_losses": 12.5028,
+   "exp_position": 15.3242,
    "positions": [
     0.0,
     0.0,
@@ -2322,12 +2322,12 @@
     0.0,
     0.0,
     0.0,
-    0.0007,
-    0.0094,
-    0.0406,
-    0.1605,
-    0.1576,
-    0.6312
+    0.0016,
+    0.009,
+    0.0412,
+    0.1751,
+    0.158,
+    0.6151
    ],
    "zones": {
     "first_seed": 0.0,
@@ -2928,79 +2928,79 @@
    "date": "2027-01-01",
    "teams": {
     "Buffalo Bills": {
-     "exp_points": 14.7662,
+     "exp_points": 14.7641,
      "position": 1,
      "zones": {
-      "first_seed": 0.9905,
+      "first_seed": 0.9922,
       "division": 1.0,
       "playoffs": 1.0
      }
     },
     "Denver Broncos": {
-     "exp_points": 12.4294,
+     "exp_points": 12.4306,
      "position": 2,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.8674,
+      "division": 0.8749,
       "playoffs": 1.0
      }
     },
     "Jacksonville Jaguars": {
-     "exp_points": 12.6081,
+     "exp_points": 12.6064,
      "position": 3,
      "zones": {
-      "first_seed": 0.0095,
+      "first_seed": 0.0078,
       "division": 1.0,
       "playoffs": 1.0
      }
     },
     "Cincinnati Bengals": {
-     "exp_points": 11.43,
+     "exp_points": 11.7636,
      "position": 4,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.9421,
-      "playoffs": 0.9968
+      "division": 1.0,
+      "playoffs": 1.0
      }
     },
     "Kansas City Chiefs": {
-     "exp_points": 11.5975,
+     "exp_points": 11.5833,
      "position": 5,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.1326,
+      "division": 0.1251,
       "playoffs": 0.9993
      }
     },
     "Pittsburgh Steelers": {
-     "exp_points": 9.0201,
+     "exp_points": 9.0317,
      "position": 6,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.0205,
-      "playoffs": 0.8262
+      "division": 0.0,
+      "playoffs": 0.8238
      }
     },
     "New England Patriots": {
-     "exp_points": 9.157,
+     "exp_points": 9.1599,
      "position": 7,
      "zones": {
       "first_seed": 0.0,
       "division": 0.0,
-      "playoffs": 0.8298
+      "playoffs": 0.8297
      }
     },
     "Cleveland Browns": {
-     "exp_points": 8.9182,
+     "exp_points": 8.9167,
      "position": 8,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.0374,
-      "playoffs": 0.3479
+      "division": 0.0,
+      "playoffs": 0.3472
      }
     },
     "New York Jets": {
-     "exp_points": 6.5217,
+     "exp_points": 6.522,
      "position": 9,
      "zones": {
       "first_seed": 0.0,
@@ -3009,7 +3009,7 @@
      }
     },
     "Las Vegas Raiders": {
-     "exp_points": 6.6456,
+     "exp_points": 6.6497,
      "position": 10,
      "zones": {
       "first_seed": 0.0,
@@ -3018,7 +3018,7 @@
      }
     },
     "Houston Texans": {
-     "exp_points": 7.2556,
+     "exp_points": 7.2507,
      "position": 11,
      "zones": {
       "first_seed": 0.0,
@@ -3027,7 +3027,7 @@
      }
     },
     "Baltimore Ravens": {
-     "exp_points": 5.9351,
+     "exp_points": 5.5834,
      "position": 12,
      "zones": {
       "first_seed": 0.0,
@@ -3036,7 +3036,7 @@
      }
     },
     "Indianapolis Colts": {
-     "exp_points": 4.4885,
+     "exp_points": 4.4873,
      "position": 13,
      "zones": {
       "first_seed": 0.0,
@@ -3045,7 +3045,7 @@
      }
     },
     "Los Angeles Chargers": {
-     "exp_points": 3.494,
+     "exp_points": 3.5073,
      "position": 14,
      "zones": {
       "first_seed": 0.0,
@@ -3054,7 +3054,7 @@
      }
     },
     "Tennessee Titans": {
-     "exp_points": 3.5577,
+     "exp_points": 3.5721,
      "position": 15,
      "zones": {
       "first_seed": 0.0,
@@ -3063,7 +3063,7 @@
      }
     },
     "Miami Dolphins": {
-     "exp_points": 1.2853,
+     "exp_points": 1.2827,
      "position": 16,
      "zones": {
       "first_seed": 0.0,
@@ -3072,25 +3072,25 @@
      }
     },
     "San Francisco 49ers": {
-     "exp_points": 14.8026,
+     "exp_points": 14.7966,
      "position": 1,
      "zones": {
-      "first_seed": 0.8879,
+      "first_seed": 0.8874,
       "division": 1.0,
       "playoffs": 1.0
      }
     },
     "Chicago Bears": {
-     "exp_points": 13.0967,
+     "exp_points": 13.085,
      "position": 2,
      "zones": {
-      "first_seed": 0.0601,
-      "division": 0.5887,
+      "first_seed": 0.058,
+      "division": 0.5793,
       "playoffs": 1.0
      }
     },
     "Carolina Panthers": {
-     "exp_points": 10.2415,
+     "exp_points": 10.2232,
      "position": 3,
      "zones": {
       "first_seed": 0.0,
@@ -3099,34 +3099,34 @@
      }
     },
     "New York Giants": {
-     "exp_points": 9.0391,
+     "exp_points": 9.0165,
      "position": 4,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.7623,
-      "playoffs": 0.7623
+      "division": 0.754,
+      "playoffs": 0.754
      }
     },
     "Detroit Lions": {
-     "exp_points": 13.0234,
+     "exp_points": 13.0344,
      "position": 5,
      "zones": {
-      "first_seed": 0.052,
-      "division": 0.4113,
+      "first_seed": 0.0546,
+      "division": 0.4207,
       "playoffs": 1.0
      }
     },
     "Minnesota Vikings": {
-     "exp_points": 11.1243,
+     "exp_points": 11.126,
      "position": 6,
      "zones": {
       "first_seed": 0.0,
       "division": 0.0,
-      "playoffs": 0.9718
+      "playoffs": 0.9698
      }
     },
     "Seattle Seahawks": {
-     "exp_points": 11.2104,
+     "exp_points": 11.2006,
      "position": 7,
      "zones": {
       "first_seed": 0.0,
@@ -3135,16 +3135,16 @@
      }
     },
     "Los Angeles Rams": {
-     "exp_points": 9.0101,
+     "exp_points": 9.022,
      "position": 8,
      "zones": {
       "first_seed": 0.0,
       "division": 0.0,
-      "playoffs": 0.0282
+      "playoffs": 0.0302
      }
     },
     "Green Bay Packers": {
-     "exp_points": 8.9491,
+     "exp_points": 8.9484,
      "position": 9,
      "zones": {
       "first_seed": 0.0,
@@ -3153,16 +3153,16 @@
      }
     },
     "Washington Commanders": {
-     "exp_points": 7.8778,
+     "exp_points": 7.8897,
      "position": 10,
      "zones": {
       "first_seed": 0.0,
-      "division": 0.2377,
-      "playoffs": 0.2377
+      "division": 0.246,
+      "playoffs": 0.246
      }
     },
     "Tampa Bay Buccaneers": {
-     "exp_points": 6.9803,
+     "exp_points": 6.9857,
      "position": 11,
      "zones": {
       "first_seed": 0.0,
@@ -3171,7 +3171,7 @@
      }
     },
     "New Orleans Saints": {
-     "exp_points": 5.9458,
+     "exp_points": 5.9349,
      "position": 12,
      "zones": {
       "first_seed": 0.0,
@@ -3180,7 +3180,7 @@
      }
     },
     "Dallas Cowboys": {
-     "exp_points": 5.9422,
+     "exp_points": 5.9362,
      "position": 13,
      "zones": {
       "first_seed": 0.0,
@@ -3189,7 +3189,7 @@
      }
     },
     "Atlanta Falcons": {
-     "exp_points": 4.6119,
+     "exp_points": 4.6336,
      "position": 14,
      "zones": {
       "first_seed": 0.0,
@@ -3198,7 +3198,7 @@
      }
     },
     "Arizona Cardinals": {
-     "exp_points": 4.5632,
+     "exp_points": 4.5585,
      "position": 15,
      "zones": {
       "first_seed": 0.0,
@@ -3207,7 +3207,7 @@
      }
     },
     "Philadelphia Eagles": {
-     "exp_points": 4.4716,
+     "exp_points": 4.4972,
      "position": 16,
      "zones": {
       "first_seed": 0.0,

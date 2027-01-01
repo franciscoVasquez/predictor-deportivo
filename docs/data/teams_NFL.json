@@ -2,7 +2,7 @@
  "league": "NFL",
  "name": "NFL",
  "kind": "nba",
- "generated_at": "2027-01-01T03:17:49Z",
+ "generated_at": "2027-01-01T13:46:20Z",
  "season": "2026",
  "teams": {
   "Arizona Cardinals": {
@@ -415,22 +415,22 @@
   },
   "Baltimore Ravens": {
    "name": "Baltimore Ravens",
-   "elo": 1474.5,
+   "elo": 1464.4,
    "rank_elo": 20,
    "stats": {
-    "played": 15,
+    "played": 16,
     "wins": 5,
-    "losses": 9,
+    "losses": 10,
     "ties": 1,
-    "points_for": 22.2,
-    "points_against": 25.73,
+    "points_for": 22.69,
+    "points_against": 26.44,
     "home": [
      2,
      5
     ],
     "away": [
      3,
-     4,
+     5,
      1
     ],
     "last10": [
@@ -440,13 +440,22 @@
     ]
    },
    "form": [
+    "L",
     "W",
     "D",
-    "L",
     "L",
     "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-31",
+     "opponent": "Cincinnati Bengals",
+     "venue": "A",
+     "points_for": 30,
+     "points_against": 37,
+     "result": "L",
+     "postseason": false
+    },
     {
      "date": "2026-12-27",
      "opponent": "Cleveland Browns",
@@ -527,39 +536,19 @@
      "points_against": 35,
      "result": "L",
      "postseason": false
-    },
-    {
-     "date": "2026-10-18",
-     "opponent": "Cleveland Browns",
-     "venue": "A",
-     "points_for": 10,
-     "points_against": 13,
-     "result": "L",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-31",
-     "tipoff": "2027-01-01T01:15:00Z",
-     "home": "Cincinnati Bengals",
-     "away": "Baltimore Ravens",
-     "model": {
-      "home": 0.6703,
-      "away": 0.3297
-     },
-     "spread": 5.3603
-    },
     {
      "date": "2027-01-10",
      "tipoff": "2027-01-10T18:00:00Z",
      "home": "Baltimore Ravens",
      "away": "Pittsburgh Steelers",
      "model": {
-      "home": 0.6012,
-      "away": 0.3988
+      "home": 0.5871,
+      "away": 0.4129
      },
-     "spread": 3.0989
+     "spread": 2.6598
     }
    ],
    "injuries": [
@@ -607,6 +596,15 @@
      "return_date": "2027-02-15",
      "comment": "Coach Jesse Minter said Tuesday that Green (foot) will undergo surgery and should have an \"easy recovery\" during the offseason, Jamison Hensley of ESPN.com reports.",
      "share": 0.5614
+    },
+    {
+     "player": "Nate Wiggins",
+     "position": "CB",
+     "status": "Questionable",
+     "injury": "Knee",
+     "return_date": "2027-01-10",
+     "comment": "Wiggins (knee) was on crutches in Baltimore's locker room following Thursday's overtime loss to Cincinnati, Jonas Shaffer of TheBaltimoreBanner.com reports.",
+     "share": 0.9169
     }
    ]
   },
@@ -1161,17 +1159,17 @@
   },
   "Cincinnati Bengals": {
    "name": "Cincinnati Bengals",
-   "elo": 1547.8,
+   "elo": 1557.9,
    "rank_elo": 11,
    "stats": {
-    "played": 15,
-    "wins": 10,
+    "played": 16,
+    "wins": 11,
     "losses": 5,
     "ties": 0,
-    "points_for": 27.87,
-    "points_against": 22.6,
+    "points_for": 28.44,
+    "points_against": 23.06,
     "home": [
-     5,
+     6,
      1
     ],
     "away": [
@@ -1185,12 +1183,21 @@
    },
    "form": [
     "W",
-    "L",
     "W",
     "L",
-    "W"
+    "W",
+    "L"
    ],
    "recent": [
+    {
+     "date": "2026-12-31",
+     "opponent": "Baltimore Ravens",
+     "venue": "H",
+     "points_for": 37,
+     "points_against": 30,
+     "result": "W",
+     "postseason": false
+    },
     {
      "date": "2026-12-26",
      "opponent": "Indianapolis Colts",
@@ -1271,39 +1278,19 @@
      "points_against": 36,
      "result": "W",
      "postseason": false
-    },
-    {
-     "date": "2026-10-25",
-     "opponent": "Baltimore Ravens",
-     "venue": "A",
-     "points_for": 35,
-     "points_against": 13,
-     "result": "W",
-     "postseason": false
     }
    ],
    "upcoming": [
-    {
-     "date": "2026-12-31",
-     "tipoff": "2027-01-01T01:15:00Z",
-     "home": "Cincinnati Bengals",
-     "away": "Baltimore Ravens",
-     "model": {
-      "home": 0.6703,
-      "away": 0.3297
-     },
-     "spread": 5.3603
-    },
     {
      "date": "2027-01-10",
      "tipoff": "2027-01-10T18:00:00Z",
      "home": "Cincinnati Bengals",
      "away": "Cleveland Browns",
      "model": {
-      "home": 0.758,
-      "away": 0.242
+      "home": 0.7685,
+      "away": 0.2315
      },
-     "spread": 8.6222
+     "spread": 9.0612
     }
    ],
    "injuries": [
@@ -1322,8 +1309,8 @@
      "status": "Out",
      "injury": "Concussion",
      "return_date": "2027-01-10",
-     "comment": "Cook (concussion) has been ruled out for the remainder of Thursday's matchup against the Bengals.",
-     "share": 0.9214
+     "comment": "Cook is being evaluated for a possible concussion and is questionable to return to Thursday's Week 17 battle against Baltimore.",
+     "share": 0.8753
     }
    ]
   },
@@ -1468,10 +1455,10 @@
      "home": "Cincinnati Bengals",
      "away": "Cleveland Browns",
      "model": {
-      "home": 0.758,
-      "away": 0.242
+      "home": 0.7685,
+      "away": 0.2315
      },
-     "spread": 8.6222
+     "spread": 9.0612
     }
    ],
    "injuries": [
@@ -2610,15 +2597,6 @@
      "share": 0.6427
     },
     {
-     "player": "Tanor Bortolini",
-     "position": "C",
-     "status": "Questionable",
-     "injury": "Ankle",
-     "return_date": "2027-01-03",
-     "comment": "questionable",
-     "share": 0.9753
-    },
-    {
      "player": "Justin Walley",
      "position": "CB",
      "status": "Questionable",
@@ -3175,6 +3153,15 @@
      "return_date": "2027-01-03",
      "comment": "Johnson (concussion) has been ruled out for the remainder of Sunday's game against the Titans, Sam Warren of The Athletic reports.",
      "share": 0.712
+    },
+    {
+     "player": "Adam Butler",
+     "position": "DT",
+     "status": "Questionable",
+     "injury": "Back",
+     "return_date": "2027-01-03",
+     "comment": "questionable",
+     "share": 0.5143
     }
    ]
   },
@@ -4978,10 +4965,10 @@
      "home": "Baltimore Ravens",
      "away": "Pittsburgh Steelers",
      "model": {
-      "home": 0.6012,
-      "away": 0.3988
+      "home": 0.5871,
+      "away": 0.4129
      },
-     "spread": 3.0989
+     "spread": 2.6598
     }
    ],
    "injuries": [
@@ -5213,7 +5200,7 @@
      "status": "Questionable",
      "injury": "Knee",
      "return_date": "2027-01-03",
-     "comment": "questionable",
+     "comment": "Green (knee) was limited in practice Thursday.",
      "share": 0.916
     },
     {
@@ -5789,7 +5776,7 @@
      "status": "Questionable",
      "injury": "Ankle",
      "return_date": "2027-01-03",
-     "comment": "Tate (ankle) didn't practice Thursday, Jim Wyatt of the Titans' official site reports.",
+     "comment": "Tate (ankle) plans to work on the side during Thursday's practice, Terry McCormick of TitanInsider.com reports.",
      "share": 0.7808
     }
    ]
@@ -6305,9 +6292,9 @@
    -0.5709
   ],
   "Arizona Cardinals|Baltimore Ravens": [
-   0.3494,
-   0.6506,
-   -4.6968
+   0.3627,
+   0.6373,
+   -4.2578
   ],
   "Arizona Cardinals|Buffalo Bills": [
    0.1296,
@@ -6325,9 +6312,9 @@
    -12.5889
   ],
   "Arizona Cardinals|Cincinnati Bengals": [
-   0.2604,
-   0.7396,
-   -7.8833
+   0.2494,
+   0.7506,
+   -8.3223
   ],
   "Arizona Cardinals|Cleveland Browns": [
    0.33,
@@ -6460,9 +6447,9 @@
    4.9187
   ],
   "Atlanta Falcons|Baltimore Ravens": [
-   0.4357,
-   0.5643,
-   -1.9521
+   0.4501,
+   0.5499,
+   -1.513
   ],
   "Atlanta Falcons|Buffalo Bills": [
    0.1763,
@@ -6480,9 +6467,9 @@
    -9.8441
   ],
   "Atlanta Falcons|Cincinnati Bengals": [
-   0.3362,
-   0.6638,
-   -5.1385
+   0.3233,
+   0.6767,
+   -5.5775
   ],
   "Atlanta Falcons|Cleveland Browns": [
    0.4147,
@@ -6610,159 +6597,159 @@
    -2.3535
   ],
   "Baltimore Ravens|Arizona Cardinals": [
-   0.7681,
-   0.2319,
-   9.0447
+   0.7576,
+   0.2424,
+   8.6056
   ],
   "Baltimore Ravens|Atlanta Falcons": [
-   0.6972,
-   0.3028,
-   6.2999
+   0.6848,
+   0.3152,
+   5.8609
   ],
   "Baltimore Ravens|Buffalo Bills": [
-   0.2699,
-   0.7301,
-   -7.5161
+   0.2586,
+   0.7414,
+   -7.9552
   ],
   "Baltimore Ravens|Carolina Panthers": [
-   0.471,
-   0.529,
-   -0.876
+   0.4566,
+   0.5434,
+   -1.315
   ],
   "Baltimore Ravens|Chicago Bears": [
-   0.3193,
-   0.6807,
-   -5.7182
+   0.3068,
+   0.6932,
+   -6.1572
   ],
   "Baltimore Ravens|Cincinnati Bengals": [
-   0.4665,
-   0.5335,
-   -1.0125
+   0.4377,
+   0.5623,
+   -1.8906
   ],
   "Baltimore Ravens|Cleveland Browns": [
-   0.5502,
-   0.4498,
-   1.5227
+   0.5358,
+   0.4642,
+   1.0837
   ],
   "Baltimore Ravens|Dallas Cowboys": [
-   0.6408,
-   0.3592,
-   4.3716
+   0.6273,
+   0.3727,
+   3.9326
   ],
   "Baltimore Ravens|Denver Broncos": [
-   0.4363,
-   0.5637,
-   -1.9353
+   0.422,
+   0.578,
+   -2.3744
   ],
   "Baltimore Ravens|Detroit Lions": [
-   0.3349,
-   0.6651,
-   -5.1828
+   0.3221,
+   0.6779,
+   -5.6219
   ],
   "Baltimore Ravens|Green Bay Packers": [
-   0.5212,
-   0.4788,
-   0.6423
+   0.5067,
+   0.4933,
+   0.2032
   ],
   "Baltimore Ravens|Houston Texans": [
-   0.5026,
-   0.4974,
-   0.079
+   0.4881,
+   0.5119,
+   -0.36
   ],
   "Baltimore Ravens|Indianapolis Colts": [
-   0.6629,
-   0.3371,
-   5.1075
+   0.6498,
+   0.3502,
+   4.6685
   ],
   "Baltimore Ravens|Jacksonville Jaguars": [
-   0.3332,
-   0.6668,
-   -5.241
+   0.3204,
+   0.6796,
+   -5.68
   ],
   "Baltimore Ravens|Kansas City Chiefs": [
-   0.3933,
-   0.6067,
-   -3.2755
+   0.3795,
+   0.6205,
+   -3.7145
   ],
   "Baltimore Ravens|Las Vegas Raiders": [
-   0.6847,
-   0.3153,
-   5.8568
+   0.672,
+   0.328,
+   5.4178
   ],
   "Baltimore Ravens|Los Angeles Chargers": [
-   0.68,
-   0.32,
-   5.6917
+   0.6672,
+   0.3328,
+   5.2526
   ],
   "Baltimore Ravens|Los Angeles Rams": [
-   0.419,
-   0.581,
-   -2.4684
+   0.4049,
+   0.5951,
+   -2.9074
   ],
   "Baltimore Ravens|Miami Dolphins": [
-   0.7632,
-   0.2368,
-   8.8381
+   0.7525,
+   0.2475,
+   8.399
   ],
   "Baltimore Ravens|Minnesota Vikings": [
-   0.391,
-   0.609,
-   -3.3481
+   0.3772,
+   0.6228,
+   -3.7872
   ],
   "Baltimore Ravens|New England Patriots": [
-   0.524,
-   0.476,
-   0.7267
+   0.5095,
+   0.4905,
+   0.2876
   ],
   "Baltimore Ravens|New Orleans Saints": [
-   0.6118,
-   0.3882,
-   3.4356
+   0.5979,
+   0.4021,
+   2.9966
   ],
   "Baltimore Ravens|New York Giants": [
-   0.541,
-   0.459,
-   1.241
+   0.5265,
+   0.4735,
+   0.802
   ],
   "Baltimore Ravens|New York Jets": [
-   0.599,
-   0.401,
-   3.0318
+   0.585,
+   0.415,
+   2.5928
   ],
   "Baltimore Ravens|Philadelphia Eagles": [
-   0.7083,
-   0.2917,
-   6.7007
+   0.6962,
+   0.3038,
+   6.2617
   ],
   "Baltimore Ravens|Pittsburgh Steelers": [
-   0.4731,
-   0.5269,
-   -0.8142
+   0.4586,
+   0.5414,
+   -1.2532
   ],
   "Baltimore Ravens|San Francisco 49ers": [
-   0.2908,
-   0.7092,
-   -6.7347
+   0.2789,
+   0.7211,
+   -7.1737
   ],
   "Baltimore Ravens|Seattle Seahawks": [
-   0.2809,
-   0.7191,
-   -7.1011
+   0.2693,
+   0.7307,
+   -7.5401
   ],
   "Baltimore Ravens|Tampa Bay Buccaneers": [
-   0.5933,
-   0.4067,
-   2.8519
+   0.5792,
+   0.4208,
+   2.4129
   ],
   "Baltimore Ravens|Tennessee Titans": [
-   0.7657,
-   0.2343,
-   8.9451
+   0.7551,
+   0.2449,
+   8.5061
   ],
   "Baltimore Ravens|Washington Commanders": [
-   0.5584,
-   0.4416,
-   1.7725
+   0.544,
+   0.456,
+   1.3335
   ],
   "Buffalo Bills|Arizona Cardinals": [
    0.9228,
@@ -6775,9 +6762,9 @@
    15.9899
   ],
   "Buffalo Bills|Baltimore Ravens": [
-   0.8279,
-   0.1721,
-   11.864
+   0.836,
+   0.164,
+   12.303
   ],
   "Buffalo Bills|Carolina Panthers": [
    0.7626,
@@ -6790,9 +6777,9 @@
    3.9719
   ],
   "Buffalo Bills|Cincinnati Bengals": [
-   0.7593,
-   0.2407,
-   8.6776
+   0.7485,
+   0.2515,
+   8.2385
   ],
   "Buffalo Bills|Cleveland Browns": [
    0.8153,
@@ -6930,9 +6917,9 @@
    9.3498
   ],
   "Carolina Panthers|Baltimore Ravens": [
-   0.6663,
-   0.3337,
-   5.2238
+   0.6791,
+   0.3209,
+   5.6628
   ],
   "Carolina Panthers|Buffalo Bills": [
    0.3563,
@@ -6945,9 +6932,9 @@
    -2.6683
   ],
   "Carolina Panthers|Cincinnati Bengals": [
-   0.567,
-   0.433,
-   2.0374
+   0.5527,
+   0.4473,
+   1.5984
   ],
   "Carolina Panthers|Cleveland Browns": [
    0.6469,
@@ -7085,9 +7072,9 @@
    14.192
   ],
   "Chicago Bears|Baltimore Ravens": [
-   0.7913,
-   0.2087,
-   10.066
+   0.8007,
+   0.1993,
+   10.505
   ],
   "Chicago Bears|Buffalo Bills": [
    0.5124,
@@ -7100,9 +7087,9 @@
    7.0161
   ],
   "Chicago Bears|Cincinnati Bengals": [
-   0.7132,
-   0.2868,
-   6.8796
+   0.7011,
+   0.2989,
+   6.4406
   ],
   "Chicago Bears|Cleveland Browns": [
    0.7767,
@@ -7230,159 +7217,159 @@
    9.6646
   ],
   "Cincinnati Bengals|Arizona Cardinals": [
-   0.8347,
-   0.1653,
-   12.2311
+   0.8426,
+   0.1574,
+   12.6701
   ],
   "Cincinnati Bengals|Atlanta Falcons": [
-   0.7783,
-   0.2217,
-   9.4863
+   0.7882,
+   0.2118,
+   9.9253
   ],
   "Cincinnati Bengals|Baltimore Ravens": [
-   0.6703,
-   0.3297,
-   5.3603
+   0.6955,
+   0.3045,
+   6.2384
   ],
   "Cincinnati Bengals|Buffalo Bills": [
-   0.3605,
-   0.6395,
-   -4.3297
+   0.374,
+   0.626,
+   -3.8907
   ],
   "Cincinnati Bengals|Carolina Panthers": [
-   0.5759,
-   0.4241,
-   2.3104
+   0.59,
+   0.41,
+   2.7495
   ],
   "Cincinnati Bengals|Chicago Bears": [
-   0.417,
-   0.583,
-   -2.5318
+   0.4312,
+   0.5688,
+   -2.0927
   ],
   "Cincinnati Bengals|Cleveland Browns": [
-   0.651,
-   0.349,
-   4.7092
+   0.6641,
+   0.3359,
+   5.1482
   ],
   "Cincinnati Bengals|Dallas Cowboys": [
-   0.7312,
-   0.2688,
-   7.558
+   0.7425,
+   0.2575,
+   7.997
   ],
   "Cincinnati Bengals|Denver Broncos": [
-   0.5413,
-   0.4587,
-   1.2511
+   0.5557,
+   0.4443,
+   1.6901
   ],
   "Cincinnati Bengals|Detroit Lions": [
-   0.4343,
-   0.5657,
-   -1.9964
+   0.4486,
+   0.5514,
+   -1.5574
   ],
   "Cincinnati Bengals|Green Bay Packers": [
-   0.6241,
-   0.3759,
-   3.8287
+   0.6376,
+   0.3624,
+   4.2677
   ],
   "Cincinnati Bengals|Houston Texans": [
-   0.6064,
-   0.3936,
-   3.2654
+   0.6202,
+   0.3798,
+   3.7045
   ],
   "Cincinnati Bengals|Indianapolis Colts": [
-   0.7499,
-   0.2501,
-   8.2939
+   0.7606,
+   0.2394,
+   8.733
   ],
   "Cincinnati Bengals|Jacksonville Jaguars": [
-   0.4324,
-   0.5676,
-   -2.0546
+   0.4467,
+   0.5533,
+   -1.6156
   ],
   "Cincinnati Bengals|Kansas City Chiefs": [
-   0.4971,
-   0.5029,
-   -0.0891
+   0.5116,
+   0.4884,
+   0.35
   ],
   "Cincinnati Bengals|Las Vegas Raiders": [
-   0.768,
-   0.232,
-   9.0432
+   0.7782,
+   0.2218,
+   9.4822
   ],
   "Cincinnati Bengals|Los Angeles Chargers": [
-   0.7641,
-   0.2359,
-   8.8781
+   0.7744,
+   0.2256,
+   9.3171
   ],
   "Cincinnati Bengals|Los Angeles Rams": [
-   0.5237,
-   0.4763,
-   0.718
+   0.5382,
+   0.4618,
+   1.157
   ],
   "Cincinnati Bengals|Miami Dolphins": [
-   0.8309,
-   0.1691,
-   12.0245
+   0.8389,
+   0.1611,
+   12.4635
   ],
   "Cincinnati Bengals|Minnesota Vikings": [
-   0.4946,
-   0.5054,
-   -0.1617
+   0.5092,
+   0.4908,
+   0.2773
   ],
   "Cincinnati Bengals|New England Patriots": [
-   0.6267,
-   0.3733,
-   3.9131
+   0.6402,
+   0.3598,
+   4.3521
   ],
   "Cincinnati Bengals|New Orleans Saints": [
-   0.7061,
-   0.2939,
-   6.622
+   0.7181,
+   0.2819,
+   7.061
   ],
   "Cincinnati Bengals|New York Giants": [
-   0.6425,
-   0.3575,
-   4.4275
+   0.6557,
+   0.3443,
+   4.8665
   ],
   "Cincinnati Bengals|New York Jets": [
-   0.6949,
-   0.3051,
-   6.2182
+   0.7071,
+   0.2929,
+   6.6572
   ],
   "Cincinnati Bengals|Philadelphia Eagles": [
-   0.7874,
-   0.2126,
-   9.8871
+   0.7969,
+   0.2031,
+   10.3262
   ],
   "Cincinnati Bengals|Pittsburgh Steelers": [
-   0.5779,
-   0.4221,
-   2.3722
+   0.592,
+   0.408,
+   2.8113
   ],
   "Cincinnati Bengals|San Francisco 49ers": [
-   0.3847,
-   0.6153,
-   -3.5483
+   0.3985,
+   0.6015,
+   -3.1092
   ],
   "Cincinnati Bengals|Seattle Seahawks": [
-   0.3732,
-   0.6268,
-   -3.9147
+   0.3869,
+   0.6131,
+   -3.4757
   ],
   "Cincinnati Bengals|Tampa Bay Buccaneers": [
-   0.6899,
-   0.3101,
-   6.0383
+   0.7022,
+   0.2978,
+   6.4774
   ],
   "Cincinnati Bengals|Tennessee Titans": [
-   0.8329,
-   0.1671,
-   12.1315
+   0.8408,
+   0.1592,
+   12.5706
   ],
   "Cincinnati Bengals|Washington Commanders": [
-   0.6585,
-   0.3415,
-   4.9589
+   0.6714,
+   0.3286,
+   5.3979
   ],
   "Cleveland Browns|Arizona Cardinals": [
    0.7831,
@@ -7395,9 +7382,9 @@
    6.9511
   ],
   "Cleveland Browns|Baltimore Ravens": [
-   0.5924,
-   0.4076,
-   2.8251
+   0.6064,
+   0.3936,
+   3.2641
   ],
   "Cleveland Browns|Buffalo Bills": [
    0.2872,
@@ -7415,9 +7402,9 @@
    -5.067
   ],
   "Cleveland Browns|Cincinnati Bengals": [
-   0.488,
-   0.512,
-   -0.3613
+   0.4735,
+   0.5265,
+   -0.8004
   ],
   "Cleveland Browns|Dallas Cowboys": [
    0.6604,
@@ -7550,9 +7537,9 @@
    4.1022
   ],
   "Dallas Cowboys|Baltimore Ravens": [
-   0.4992,
-   0.5008,
-   -0.0238
+   0.5137,
+   0.4863,
+   0.4153
   ],
   "Dallas Cowboys|Buffalo Bills": [
    0.2165,
@@ -7570,9 +7557,9 @@
    -7.9159
   ],
   "Dallas Cowboys|Cincinnati Bengals": [
-   0.3953,
-   0.6047,
-   -3.2102
+   0.3815,
+   0.6185,
+   -3.6492
   ],
   "Dallas Cowboys|Cleveland Browns": [
    0.4777,
@@ -7705,9 +7692,9 @@
    10.4092
   ],
   "Denver Broncos|Baltimore Ravens": [
-   0.6968,
-   0.3032,
-   6.2832
+   0.7089,
+   0.2911,
+   6.7222
   ],
   "Denver Broncos|Buffalo Bills": [
    0.3891,
@@ -7725,9 +7712,9 @@
    -1.6089
   ],
   "Denver Broncos|Cincinnati Bengals": [
-   0.6011,
-   0.3989,
-   3.0968
+   0.5871,
+   0.4129,
+   2.6577
   ],
   "Denver Broncos|Cleveland Browns": [
    0.6782,
@@ -7860,9 +7847,9 @@
    13.6566
   ],
   "Detroit Lions|Baltimore Ravens": [
-   0.7793,
-   0.2207,
-   9.5307
+   0.7892,
+   0.2108,
+   9.9697
   ],
   "Detroit Lions|Buffalo Bills": [
    0.4947,
@@ -7880,9 +7867,9 @@
    1.6386
   ],
   "Detroit Lions|Cincinnati Bengals": [
-   0.6985,
-   0.3015,
-   6.3442
+   0.6861,
+   0.3139,
+   5.9052
   ],
   "Detroit Lions|Cleveland Browns": [
    0.7642,
@@ -8015,9 +8002,9 @@
    7.8316
   ],
   "Green Bay Packers|Baltimore Ravens": [
-   0.6203,
-   0.3797,
-   3.7056
+   0.6338,
+   0.3662,
+   4.1446
   ],
   "Green Bay Packers|Buffalo Bills": [
    0.3117,
@@ -8035,9 +8022,9 @@
    -4.1865
   ],
   "Green Bay Packers|Cincinnati Bengals": [
-   0.5172,
-   0.4828,
-   0.5192
+   0.5027,
+   0.4973,
+   0.0801
   ],
   "Green Bay Packers|Cleveland Browns": [
    0.5997,
@@ -8170,9 +8157,9 @@
    8.3948
   ],
   "Houston Texans|Baltimore Ravens": [
-   0.6377,
-   0.3623,
-   4.2688
+   0.651,
+   0.349,
+   4.7078
   ],
   "Houston Texans|Buffalo Bills": [
    0.3279,
@@ -8190,9 +8177,9 @@
    -3.6233
   ],
   "Houston Texans|Cincinnati Bengals": [
-   0.5358,
-   0.4642,
-   1.0824
+   0.5213,
+   0.4787,
+   0.6434
   ],
   "Houston Texans|Cleveland Browns": [
    0.6175,
@@ -8325,9 +8312,9 @@
    3.3663
   ],
   "Indianapolis Colts|Baltimore Ravens": [
-   0.4749,
-   0.5251,
-   -0.7597
+   0.4894,
+   0.5106,
+   -0.3207
   ],
   "Indianapolis Colts|Buffalo Bills": [
    0.2004,
@@ -8345,9 +8332,9 @@
    -8.6518
   ],
   "Indianapolis Colts|Cincinnati Bengals": [
-   0.3723,
-   0.6277,
-   -3.9461
+   0.3588,
+   0.6412,
+   -4.3851
   ],
   "Indianapolis Colts|Cleveland Browns": [
    0.4534,
@@ -8480,9 +8467,9 @@
    13.7148
   ],
   "Jacksonville Jaguars|Baltimore Ravens": [
-   0.7807,
-   0.2193,
-   9.5888
+   0.7905,
+   0.2095,
+   10.0279
   ],
   "Jacksonville Jaguars|Buffalo Bills": [
    0.4966,
@@ -8500,9 +8487,9 @@
    1.6968
   ],
   "Jacksonville Jaguars|Cincinnati Bengals": [
-   0.7001,
-   0.2999,
-   6.4024
+   0.6877,
+   0.3123,
+   5.9634
   ],
   "Jacksonville Jaguars|Cleveland Browns": [
    0.7655,
@@ -8635,9 +8622,9 @@
    11.7493
   ],
   "Kansas City Chiefs|Baltimore Ravens": [
-   0.7329,
-   0.2671,
-   7.6233
+   0.7441,
+   0.2559,
+   8.0623
   ],
   "Kansas City Chiefs|Buffalo Bills": [
    0.432,
@@ -8655,9 +8642,9 @@
    -0.2688
   ],
   "Kansas City Chiefs|Cincinnati Bengals": [
-   0.6428,
-   0.3572,
-   4.4369
+   0.6293,
+   0.3707,
+   3.9979
   ],
   "Kansas City Chiefs|Cleveland Browns": [
    0.7157,
@@ -8790,9 +8777,9 @@
    2.617
   ],
   "Las Vegas Raiders|Baltimore Ravens": [
-   0.4502,
-   0.5498,
-   -1.509
+   0.4646,
+   0.5354,
+   -1.0699
   ],
   "Las Vegas Raiders|Buffalo Bills": [
    0.185,
@@ -8810,9 +8797,9 @@
    -9.401
   ],
   "Las Vegas Raiders|Cincinnati Bengals": [
-   0.3494,
-   0.6506,
-   -4.6954
+   0.3363,
+   0.6637,
+   -5.1344
   ],
   "Las Vegas Raiders|Cleveland Browns": [
    0.429,
@@ -8945,9 +8932,9 @@
    2.7821
   ],
   "Los Angeles Chargers|Baltimore Ravens": [
-   0.4556,
-   0.5444,
-   -1.3438
+   0.4701,
+   0.5299,
+   -0.9048
   ],
   "Los Angeles Chargers|Buffalo Bills": [
    0.1883,
@@ -8965,9 +8952,9 @@
    -9.2359
   ],
   "Los Angeles Chargers|Cincinnati Bengals": [
-   0.3544,
-   0.6456,
-   -4.5303
+   0.3412,
+   0.6588,
+   -4.9693
   ],
   "Los Angeles Chargers|Cleveland Browns": [
    0.4343,
@@ -9100,9 +9087,9 @@
    10.9422
   ],
   "Los Angeles Rams|Baltimore Ravens": [
-   0.7115,
-   0.2885,
-   6.8162
+   0.7232,
+   0.2768,
+   7.2553
   ],
   "Los Angeles Rams|Buffalo Bills": [
    0.406,
@@ -9120,9 +9107,9 @@
    -1.0758
   ],
   "Los Angeles Rams|Cincinnati Bengals": [
-   0.6179,
-   0.3821,
-   3.6298
+   0.6041,
+   0.3959,
+   3.1908
   ],
   "Los Angeles Rams|Cleveland Browns": [
    0.6934,
@@ -9255,9 +9242,9 @@
    -0.3642
   ],
   "Miami Dolphins|Baltimore Ravens": [
-   0.3556,
-   0.6444,
-   -4.4902
+   0.369,
+   0.631,
+   -4.0512
   ],
   "Miami Dolphins|Buffalo Bills": [
    0.1327,
@@ -9275,9 +9262,9 @@
    -12.3823
   ],
   "Miami Dolphins|Cincinnati Bengals": [
-   0.2657,
-   0.7343,
-   -7.6766
+   0.2545,
+   0.7455,
+   -8.1157
   ],
   "Miami Dolphins|Cleveland Browns": [
    0.3361,
@@ -9410,9 +9397,9 @@
    11.8219
   ],
   "Minnesota Vikings|Baltimore Ravens": [
-   0.7348,
-   0.2652,
-   7.696
+   0.7459,
+   0.2541,
+   8.135
   ],
   "Minnesota Vikings|Buffalo Bills": [
    0.4344,
@@ -9430,9 +9417,9 @@
    -0.1961
   ],
   "Minnesota Vikings|Cincinnati Bengals": [
-   0.645,
-   0.355,
-   4.5096
+   0.6316,
+   0.3684,
+   4.0705
   ],
   "Minnesota Vikings|Cleveland Browns": [
    0.7176,
@@ -9565,9 +9552,9 @@
    7.7471
   ],
   "New England Patriots|Baltimore Ravens": [
-   0.6176,
-   0.3824,
-   3.6212
+   0.6312,
+   0.3688,
+   4.0602
   ],
   "New England Patriots|Buffalo Bills": [
    0.3093,
@@ -9585,9 +9572,9 @@
    -4.2709
   ],
   "New England Patriots|Cincinnati Bengals": [
-   0.5144,
-   0.4856,
-   0.4348
+   0.4999,
+   0.5001,
+   -0.0043
   ],
   "New England Patriots|Cleveland Browns": [
    0.5971,
@@ -9720,9 +9707,9 @@
    5.0382
   ],
   "New Orleans Saints|Baltimore Ravens": [
-   0.5302,
-   0.4698,
-   0.9122
+   0.5446,
+   0.4554,
+   1.3512
   ],
   "New Orleans Saints|Buffalo Bills": [
    0.2383,
@@ -9740,9 +9727,9 @@
    -6.9799
   ],
   "New Orleans Saints|Cincinnati Bengals": [
-   0.4253,
-   0.5747,
-   -2.2742
+   0.4111,
+   0.5889,
+   -2.7132
   ],
   "New Orleans Saints|Cleveland Browns": [
    0.5086,
@@ -9875,9 +9862,9 @@
    7.2328
   ],
   "New York Giants|Baltimore Ravens": [
-   0.6014,
-   0.3986,
-   3.1068
+   0.6153,
+   0.3847,
+   3.5458
   ],
   "New York Giants|Buffalo Bills": [
    0.2949,
@@ -9895,9 +9882,9 @@
    -4.7853
   ],
   "New York Giants|Cincinnati Bengals": [
-   0.4974,
-   0.5026,
-   -0.0796
+   0.4828,
+   0.5172,
+   -0.5187
   ],
   "New York Giants|Cleveland Browns": [
    0.5806,
@@ -10030,9 +10017,9 @@
    5.442
   ],
   "New York Jets|Baltimore Ravens": [
-   0.5435,
-   0.4565,
-   1.316
+   0.5578,
+   0.4422,
+   1.7551
   ],
   "New York Jets|Buffalo Bills": [
    0.2481,
@@ -10050,9 +10037,9 @@
    -6.576
   ],
   "New York Jets|Cincinnati Bengals": [
-   0.4384,
-   0.5616,
-   -1.8704
+   0.4241,
+   0.5759,
+   -2.3094
   ],
   "New York Jets|Cleveland Browns": [
    0.522,
@@ -10185,9 +10172,9 @@
    1.7731
   ],
   "Philadelphia Eagles|Baltimore Ravens": [
-   0.4227,
-   0.5773,
-   -2.3529
+   0.437,
+   0.563,
+   -1.9139
   ],
   "Philadelphia Eagles|Buffalo Bills": [
    0.1688,
@@ -10205,9 +10192,9 @@
    -10.245
   ],
   "Philadelphia Eagles|Cincinnati Bengals": [
-   0.3244,
-   0.6756,
-   -5.5393
+   0.3118,
+   0.6882,
+   -5.9783
   ],
   "Philadelphia Eagles|Cleveland Browns": [
    0.4019,
@@ -10340,9 +10327,9 @@
    9.288
   ],
   "Pittsburgh Steelers|Baltimore Ravens": [
-   0.6645,
-   0.3355,
-   5.162
+   0.6773,
+   0.3227,
+   5.601
   ],
   "Pittsburgh Steelers|Buffalo Bills": [
    0.3545,
@@ -10360,9 +10347,9 @@
    -2.7301
   ],
   "Pittsburgh Steelers|Cincinnati Bengals": [
-   0.565,
-   0.435,
-   1.9756
+   0.5507,
+   0.4493,
+   1.5366
   ],
   "Pittsburgh Steelers|Cleveland Browns": [
    0.645,
@@ -10495,9 +10482,9 @@
    15.2085
   ],
   "San Francisco 49ers|Baltimore Ravens": [
-   0.8126,
-   0.1874,
-   11.0825
+   0.8213,
+   0.1787,
+   11.5215
   ],
   "San Francisco 49ers|Buffalo Bills": [
    0.546,
@@ -10515,9 +10502,9 @@
    3.1904
   ],
   "San Francisco 49ers|Cincinnati Bengals": [
-   0.7399,
-   0.2601,
-   7.8961
+   0.7286,
+   0.2714,
+   7.4571
   ],
   "San Francisco 49ers|Cleveland Browns": [
    0.7992,
@@ -10650,9 +10637,9 @@
    15.5749
   ],
   "Seattle Seahawks|Baltimore Ravens": [
-   0.8199,
-   0.1801,
-   11.4489
+   0.8283,
+   0.1717,
+   11.888
   ],
   "Seattle Seahawks|Buffalo Bills": [
    0.558,
@@ -10670,9 +10657,9 @@
    3.5569
   ],
   "Seattle Seahawks|Cincinnati Bengals": [
-   0.7491,
-   0.2509,
-   8.2625
+   0.738,
+   0.262,
+   7.8235
   ],
   "Seattle Seahawks|Cleveland Browns": [
    0.8068,
@@ -10805,9 +10792,9 @@
    5.6219
   ],
   "Tampa Bay Buccaneers|Baltimore Ravens": [
-   0.5494,
-   0.4506,
-   1.4959
+   0.5637,
+   0.4363,
+   1.9349
   ],
   "Tampa Bay Buccaneers|Buffalo Bills": [
    0.2526,
@@ -10825,9 +10812,9 @@
    -6.3962
   ],
   "Tampa Bay Buccaneers|Cincinnati Bengals": [
-   0.4443,
-   0.5557,
-   -1.6905
+   0.43,
+   0.57,
+   -2.1295
   ],
   "Tampa Bay Buccaneers|Cleveland Browns": [
    0.5279,
@@ -10960,9 +10947,9 @@
    -0.4713
   ],
   "Tennessee Titans|Baltimore Ravens": [
-   0.3524,
-   0.6476,
-   -4.5973
+   0.3657,
+   0.6343,
+   -4.1583
   ],
   "Tennessee Titans|Buffalo Bills": [
    0.1311,
@@ -10980,9 +10967,9 @@
    -12.4894
   ],
   "Tennessee Titans|Cincinnati Bengals": [
-   0.263,
-   0.737,
-   -7.7837
+   0.2519,
+   0.7481,
+   -8.2227
   ],
   "Tennessee Titans|Cleveland Browns": [
    0.3329,
@@ -11115,9 +11102,9 @@
    6.7013
   ],
   "Washington Commanders|Baltimore Ravens": [
-   0.5844,
-   0.4156,
-   2.5753
+   0.5985,
+   0.4015,
+   3.0144
   ],
   "Washington Commanders|Buffalo Bills": [
    0.2805,
@@ -11135,9 +11122,9 @@
    -5.3167
   ],
   "Washington Commanders|Cincinnati Bengals": [
-   0.4798,
-   0.5202,
-   -0.6111
+   0.4653,
+   0.5347,
+   -1.0501
   ],
   "Washington Commanders|Cleveland Browns": [
    0.5633,
@@ -18925,6 +18912,13 @@
    "New York Giants",
    17,
    10
+  ],
+  [
+   "2026-12-31",
+   "Cincinnati Bengals",
+   "Baltimore Ravens",
+   37,
+   30
   ]
  ]
 }

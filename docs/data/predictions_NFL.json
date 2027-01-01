@@ -1,7 +1,7 @@
 {
  "league": "NFL",
  "name": "NFL",
- "generated_at": "2027-01-01T03:17:49Z",
+ "generated_at": "2027-01-01T13:46:20Z",
  "model": "elo",
  "model_params": {
   "type": "elo",
@@ -30,150 +30,6 @@
  "injuries_source": "ESPN",
  "matches": [
   {
-   "date": "2026-12-31",
-   "tipoff": "2027-01-01T01:15:00Z",
-   "home": "Cincinnati Bengals",
-   "away": "Baltimore Ravens",
-   "week": 17,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "qb": {
-    "home": {
-     "name": "Joe Burrow",
-     "backup": false,
-     "usual": "Joe Burrow"
-    },
-    "away": {
-     "name": "Jacoby Brissett",
-     "backup": false,
-     "usual": "Lamar Jackson"
-    }
-   },
-   "model": {
-    "home": 0.6703,
-    "away": 0.3297,
-    "spread": 5.3603,
-    "spread_sd": 12.6396,
-    "elo_home": 1547.7724,
-    "elo_away": 1474.485,
-    "cover": {
-     "home": 0.3421,
-     "away": 0.6579,
-     "sd": 12.6396
-    }
-   },
-   "points": {
-    "home": 27.4,
-    "away": 22.1,
-    "total": 49.5,
-    "sd": 13.4,
-    "line": 52.5,
-    "over": 0.4126
-   },
-   "market": {
-    "odds": {
-     "home": 1.1706,
-     "away": 5.37
-    },
-    "fair_prob": {
-     "home": 0.8414,
-     "away": 0.1586
-    }
-   },
-   "market_total": {
-    "line": 52.5,
-    "fair_prob": {
-     "over": 0.4884,
-     "under": 0.5116
-    }
-   },
-   "market_spread": {
-    "line": -10.5,
-    "fair_prob": {
-     "home": 0.5209,
-     "away": 0.4791
-    }
-   },
-   "value": {
-    "home": -0.1711,
-    "away": 0.1711
-   },
-   "flag": null,
-   "injuries": {
-    "home": [
-     {
-      "player": "Dalton Risner",
-      "position": "G",
-      "status": "Out",
-      "injury": "Knee",
-      "return_date": "2027-01-10",
-      "comment": "Risner was hospitalized Tuesday and underwent a procedure to treat an infection in his left knee, Charlie Clifford of WLWT News 5 Cincinnati reports.",
-      "share": 0.9392
-     },
-     {
-      "player": "Bryan Cook",
-      "position": "S",
-      "status": "Out",
-      "injury": "Concussion",
-      "return_date": "2027-01-10",
-      "comment": "Cook (concussion) has been ruled out for the remainder of Thursday's matchup against the Bengals.",
-      "share": 0.9214
-     }
-    ],
-    "away": [
-     {
-      "player": "Ronnie Stanley",
-      "position": "OT",
-      "status": "Out",
-      "injury": "Ankle",
-      "return_date": "2027-01-10",
-      "comment": "Stanley (ankle) has been ruled out for Thursday's game against the Bengals.",
-      "share": 0.9307
-     },
-     {
-      "player": "Kyle Hamilton",
-      "position": "S",
-      "status": "Out",
-      "injury": "Groin",
-      "return_date": "2027-01-10",
-      "comment": "inactive",
-      "share": 0.9147
-     },
-     {
-      "player": "Jaylinn Hawkins",
-      "position": "S",
-      "status": "Injured Reserve",
-      "injury": "Back",
-      "return_date": "2027-02-15",
-      "comment": "The Ravens placed Hawkins (back) on injured reserve Tuesday.",
-      "share": 0.7975
-     },
-     {
-      "player": "Marlon Humphrey",
-      "position": "CB",
-      "status": "Out",
-      "injury": "Neck",
-      "return_date": "2027-01-10",
-      "comment": "inactive",
-      "share": 0.7471
-     },
-     {
-      "player": "Mike Green",
-      "position": "LB",
-      "status": "Injured Reserve",
-      "injury": "Foot",
-      "return_date": "2027-02-15",
-      "comment": "Coach Jesse Minter said Tuesday that Green (foot) will undergo surgery and should have an \"easy recovery\" during the offseason, Jamison Hensley of ESPN.com reports.",
-      "share": 0.5614
-     }
-    ]
-   }
-  },
-  {
    "date": "2027-01-02",
    "tipoff": "2027-01-02T21:30:00Z",
    "home": "Jacksonville Jaguars",
@@ -201,13 +57,13 @@
     "home": 0.7714,
     "away": 0.2286,
     "spread": 9.1874,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1645.0281,
     "elo_away": 1483.7176,
     "cover": {
-     "home": 0.5842,
-     "away": 0.4158,
-     "sd": 12.6396
+     "home": 0.5844,
+     "away": 0.4156,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -220,12 +76,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.3175,
-     "away": 3.55
+     "home": 1.3378,
+     "away": 3.41
     },
     "fair_prob": {
-     "home": 0.7436,
-     "away": 0.2564
+     "home": 0.7318,
+     "away": 0.2682
     }
    },
    "market_total": {
@@ -243,8 +99,8 @@
     }
    },
    "value": {
-    "home": 0.0278,
-    "away": -0.0278
+    "home": 0.0396,
+    "away": -0.0396
    },
    "flag": null,
    "injuries": {
@@ -363,13 +219,13 @@
     "home": 0.2892,
     "away": 0.7108,
     "spread": -6.7932,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1393.5766,
     "elo_away": 1599.8208,
     "cover": {
      "home": 0.5223,
      "away": 0.4777,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -382,12 +238,12 @@
    },
    "market": {
     "odds": {
-     "home": 4.22,
-     "away": 1.2445
+     "home": 4.24,
+     "away": 1.2433
     },
     "fair_prob": {
-     "home": 0.2107,
-     "away": 0.7893
+     "home": 0.2098,
+     "away": 0.7902
     }
    },
    "market_total": {
@@ -405,8 +261,8 @@
     }
    },
    "value": {
-    "home": 0.0785,
-    "away": -0.0785
+    "home": 0.0794,
+    "away": -0.0794
    },
    "flag": null,
    "injuries": {
@@ -489,13 +345,13 @@
     "home": 0.0835,
     "away": 0.9165,
     "spread": -18.0933,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1321.2097,
     "elo_away": 1697.3561,
     "cover": {
-     "home": 0.4498,
-     "away": 0.5502,
-     "sd": 12.6396
+     "home": 0.4497,
+     "away": 0.5503,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -504,16 +360,16 @@
     "total": 46.8,
     "sd": 13.4,
     "line": 44.5,
-    "over": 0.5691
+    "over": 0.569
    },
    "market": {
     "odds": {
-     "home": 10.3,
-     "away": 1.0602
+     "home": 10.8,
+     "away": 1.0543
     },
     "fair_prob": {
-     "home": 0.0659,
-     "away": 0.9341
+     "home": 0.0605,
+     "away": 0.9395
     }
    },
    "market_total": {
@@ -531,8 +387,8 @@
     }
    },
    "value": {
-    "home": 0.0176,
-    "away": -0.0176
+    "home": 0.023,
+    "away": -0.023
    },
    "flag": null,
    "injuries": {
@@ -615,13 +471,13 @@
     "home": 0.6819,
     "away": 0.3181,
     "spread": 5.7587,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1489.4619,
     "elo_away": 1407.0121,
     "cover": {
      "home": 0.4766,
      "away": 0.5234,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -738,15 +594,6 @@
       "share": 0.6427
      },
      {
-      "player": "Tanor Bortolini",
-      "position": "C",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "return_date": "2027-01-03",
-      "comment": "questionable",
-      "share": 0.9753
-     },
-     {
       "player": "Justin Walley",
       "position": "CB",
       "status": "Questionable",
@@ -786,13 +633,13 @@
     "home": 0.3973,
     "away": 0.6027,
     "spread": -3.1464,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1458.8907,
     "elo_away": 1581.2583,
     "cover": {
      "home": 0.5112,
      "away": 0.4888,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -801,16 +648,16 @@
     "total": 44.3,
     "sd": 13.4,
     "line": 40.5,
-    "over": 0.6126
+    "over": 0.6125
    },
    "market": {
     "odds": {
-     "home": 2.62,
-     "away": 1.5181
+     "home": 2.66,
+     "away": 1.5025
     },
     "fair_prob": {
-     "home": 0.3588,
-     "away": 0.6412
+     "home": 0.3522,
+     "away": 0.6478
     }
    },
    "market_total": {
@@ -828,8 +675,8 @@
     }
    },
    "value": {
-    "home": 0.0386,
-    "away": -0.0386
+    "home": 0.0451,
+    "away": -0.0451
    },
    "flag": null,
    "injuries": {
@@ -930,13 +777,13 @@
     "home": 0.3643,
     "away": 0.6357,
     "spread": -4.206,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1454.754,
     "elo_away": 1601.4921,
     "cover": {
      "home": 0.4777,
      "away": 0.5223,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -945,16 +792,16 @@
     "total": 40.8,
     "sd": 13.4,
     "line": 38.5,
-    "over": 0.5665
+    "over": 0.5664
    },
    "market": {
     "odds": {
-     "home": 2.63,
+     "home": 2.62,
      "away": 1.5155
     },
     "fair_prob": {
-     "home": 0.3574,
-     "away": 0.6426
+     "home": 0.3581,
+     "away": 0.6419
     }
    },
    "market_total": {
@@ -972,8 +819,8 @@
     }
    },
    "value": {
-    "home": 0.0068,
-    "away": -0.0068
+    "home": 0.0062,
+    "away": -0.0062
    },
    "flag": null,
    "injuries": {
@@ -1074,13 +921,13 @@
     "home": 0.4772,
     "away": 0.5228,
     "spread": -0.6904,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1379.5874,
     "elo_away": 1445.4659,
     "cover": {
-     "home": 0.5569,
-     "away": 0.4431,
-     "sd": 12.6396
+     "home": 0.557,
+     "away": 0.443,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -1236,13 +1083,13 @@
     "home": 0.5966,
     "away": 0.4034,
     "spread": 2.9564,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1423.9381,
     "elo_away": 1495.9409,
     "cover": {
      "home": 0.4986,
      "away": 0.5014,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -1251,16 +1098,16 @@
     "total": 51.4,
     "sd": 13.4,
     "line": 53.5,
-    "over": 0.4367
+    "over": 0.4368
    },
    "market": {
     "odds": {
-     "home": 1.6135,
+     "home": 1.6173,
      "away": 2.37
     },
     "fair_prob": {
-     "home": 0.6009,
-     "away": 0.3991
+     "home": 0.6001,
+     "away": 0.3999
     }
    },
    "market_total": {
@@ -1278,8 +1125,8 @@
     }
    },
    "value": {
-    "home": -0.0043,
-    "away": 0.0043
+    "home": -0.0035,
+    "away": 0.0035
    },
    "flag": null,
    "injuries": {
@@ -1407,13 +1254,13 @@
     "home": 0.3808,
     "away": 0.6192,
     "spread": -3.6723,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1318.7473,
     "elo_away": 1543.211,
     "cover": {
-     "home": 0.4631,
-     "away": 0.5369,
-     "sd": 12.6396
+     "home": 0.463,
+     "away": 0.537,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -1422,16 +1269,16 @@
     "total": 42.6,
     "sd": 13.4,
     "line": 38.5,
-    "over": 0.6206
+    "over": 0.6205
    },
    "market": {
     "odds": {
-     "home": 2.23,
+     "home": 2.24,
      "away": 1.6849
     },
     "fair_prob": {
-     "home": 0.426,
-     "away": 0.574
+     "home": 0.425,
+     "away": 0.575
     }
    },
    "market_total": {
@@ -1449,8 +1296,8 @@
     }
    },
    "value": {
-    "home": -0.0452,
-    "away": 0.0452
+    "home": -0.0443,
+    "away": 0.0443
    },
    "flag": null,
    "injuries": {
@@ -1488,7 +1335,7 @@
       "status": "Questionable",
       "injury": "Ankle",
       "return_date": "2027-01-03",
-      "comment": "Tate (ankle) didn't practice Thursday, Jim Wyatt of the Titans' official site reports.",
+      "comment": "Tate (ankle) plans to work on the side during Thursday's practice, Terry McCormick of TitanInsider.com reports.",
       "share": 0.7808
      }
     ],
@@ -1560,13 +1407,13 @@
     "home": 0.369,
     "away": 0.631,
     "spread": -4.0512,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1544.6324,
     "elo_away": 1687.8107,
     "cover": {
      "home": 0.4826,
      "away": 0.5174,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -1713,13 +1560,13 @@
     "home": 0.4665,
     "away": 0.5335,
     "spread": -1.014,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1316.4577,
     "elo_away": 1389.779,
     "cover": {
-     "home": 0.6087,
-     "away": 0.3913,
-     "sd": 12.6396
+     "home": 0.6089,
+     "away": 0.3911,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -1732,12 +1579,12 @@
    },
    "market": {
     "odds": {
-     "home": 2.98,
-     "away": 1.4167
+     "home": 2.92,
+     "away": 1.4329
     },
     "fair_prob": {
-     "home": 0.311,
-     "away": 0.689
+     "home": 0.3187,
+     "away": 0.6813
     }
    },
    "market_total": {
@@ -1755,8 +1602,8 @@
     }
    },
    "value": {
-    "home": 0.1555,
-    "away": -0.1555
+    "home": 0.1478,
+    "away": -0.1478
    },
    "flag": null,
    "injuries": {
@@ -1861,6 +1708,15 @@
       "return_date": "2027-01-03",
       "comment": "Johnson (concussion) has been ruled out for the remainder of Sunday's game against the Titans, Sam Warren of The Athletic reports.",
       "share": 0.712
+     },
+     {
+      "player": "Adam Butler",
+      "position": "DT",
+      "status": "Questionable",
+      "injury": "Back",
+      "return_date": "2027-01-03",
+      "comment": "questionable",
+      "share": 0.5143
      }
     ]
    }
@@ -1893,13 +1749,13 @@
     "home": 0.5887,
     "away": 0.4113,
     "spread": 2.7093,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1656.0028,
     "elo_away": 1643.69,
     "cover": {
-     "home": 0.4126,
-     "away": 0.5874,
-     "sd": 12.6396
+     "home": 0.4124,
+     "away": 0.5876,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -1912,12 +1768,12 @@
    },
    "market": {
     "odds": {
-     "home": 1.4219,
-     "away": 2.97
+     "home": 1.4292,
+     "away": 2.94
     },
     "fair_prob": {
-     "home": 0.6869,
-     "away": 0.3131
+     "home": 0.6833,
+     "away": 0.3167
     }
    },
    "market_total": {
@@ -1930,13 +1786,13 @@
    "market_spread": {
     "line": -5.5,
     "fair_prob": {
-     "home": 0.5105,
-     "away": 0.4895
+     "home": 0.5139,
+     "away": 0.4861
     }
    },
    "value": {
-    "home": -0.0982,
-    "away": 0.0982
+    "home": -0.0946,
+    "away": 0.0946
    },
    "flag": null,
    "injuries": {
@@ -2055,13 +1911,13 @@
     "home": 0.8876,
     "away": 0.1124,
     "spread": 15.6093,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1679.3827,
     "elo_away": 1370.3683,
     "cover": {
      "home": 0.5035,
      "away": 0.4965,
-     "sd": 12.6396
+     "sd": 12.6121
     }
    },
    "points": {
@@ -2070,16 +1926,16 @@
     "total": 46.0,
     "sd": 13.4,
     "line": 38.5,
-    "over": 0.711
+    "over": 0.7108
    },
    "market": {
     "odds": {
-     "home": 1.0735,
-     "away": 9.2
+     "home": 1.0746,
+     "away": 9.1
     },
     "fair_prob": {
-     "home": 0.9218,
-     "away": 0.0782
+     "home": 0.9207,
+     "away": 0.0793
     }
    },
    "market_total": {
@@ -2097,8 +1953,8 @@
     }
    },
    "value": {
-    "home": -0.0341,
-    "away": 0.0341
+    "home": -0.0331,
+    "away": 0.0331
    },
    "flag": null,
    "injuries": {
@@ -2145,7 +2001,7 @@
       "status": "Questionable",
       "injury": "Knee",
       "return_date": "2027-01-03",
-      "comment": "questionable",
+      "comment": "Green (knee) was limited in practice Thursday.",
       "share": 0.916
      },
      {
@@ -2244,13 +2100,13 @@
     "home": 0.3583,
     "away": 0.6417,
     "spread": -4.4011,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1507.7718,
     "elo_away": 1568.998,
     "cover": {
-     "home": 0.4402,
-     "away": 0.5598,
-     "sd": 12.6396
+     "home": 0.4401,
+     "away": 0.5599,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -2259,16 +2115,16 @@
     "total": 44.5,
     "sd": 13.4,
     "line": 38.5,
-    "over": 0.6713
+    "over": 0.6712
    },
    "market": {
     "odds": {
-     "home": 2.2,
-     "away": 1.7042
+     "home": 2.25,
+     "away": 1.6757
     },
     "fair_prob": {
-     "home": 0.4326,
-     "away": 0.5674
+     "home": 0.4223,
+     "away": 0.5777
     }
    },
    "market_total": {
@@ -2286,8 +2142,8 @@
     }
    },
    "value": {
-    "home": -0.0743,
-    "away": 0.0743
+    "home": -0.064,
+    "away": 0.064
    },
    "flag": null,
    "injuries": {
@@ -2388,13 +2244,13 @@
     "home": 0.5531,
     "away": 0.4469,
     "spread": 1.6107,
-    "spread_sd": 12.6396,
+    "spread_sd": 12.6121,
     "elo_home": 1509.7132,
     "elo_away": 1522.6673,
     "cover": {
-     "home": 0.4406,
-     "away": 0.5594,
-     "sd": 12.6396
+     "home": 0.4405,
+     "away": 0.5595,
+     "sd": 12.6121
     }
    },
    "points": {
@@ -2515,6 +2371,86 @@
   }
  ],
  "recent": [
+  {
+   "date": "2026-12-31",
+   "tipoff": "2027-01-01T01:15:00Z",
+   "home": "Cincinnati Bengals",
+   "away": "Baltimore Ravens",
+   "week": 17,
+   "postseason": false,
+   "neutral": false,
+   "bye": {
+    "home": false,
+    "away": false
+   },
+   "qb": {
+    "home": {
+     "name": "Joe Burrow",
+     "backup": false,
+     "usual": "Joe Burrow"
+    },
+    "away": {
+     "name": "Jacoby Brissett",
+     "backup": false,
+     "usual": "Lamar Jackson"
+    }
+   },
+   "model": {
+    "home": 0.6703,
+    "away": 0.3297,
+    "spread": 5.3603,
+    "spread_sd": 12.6396,
+    "elo_home": 1547.7724,
+    "elo_away": 1474.485,
+    "cover": {
+     "home": 0.3421,
+     "away": 0.6579,
+     "sd": 12.6396
+    }
+   },
+   "points": {
+    "home": 27.4,
+    "away": 22.1,
+    "total": 49.5,
+    "sd": 13.4,
+    "line": 52.5,
+    "over": 0.4126
+   },
+   "market": {
+    "odds": {
+     "home": 1.1706,
+     "away": 5.37
+    },
+    "fair_prob": {
+     "home": 0.8414,
+     "away": 0.1586
+    }
+   },
+   "market_total": {
+    "line": 52.5,
+    "fair_prob": {
+     "over": 0.4884,
+     "under": 0.5116
+    }
+   },
+   "market_spread": {
+    "line": -10.5,
+    "fair_prob": {
+     "home": 0.5209,
+     "away": 0.4791
+    }
+   },
+   "value": {
+    "home": -0.1711,
+    "away": 0.1711
+   },
+   "flag": null,
+   "result": {
+    "home_score": 37,
+    "away_score": 30,
+    "outcome": "home"
+   }
+  },
   {
    "date": "2026-12-28",
    "tipoff": "2026-12-29T01:15:00Z",
@@ -3233,86 +3169,6 @@
     "home_score": 6,
     "away_score": 16,
     "outcome": "away"
-   }
-  },
-  {
-   "date": "2026-12-27",
-   "tipoff": "2026-12-27T18:00:00Z",
-   "home": "New Orleans Saints",
-   "away": "Arizona Cardinals",
-   "week": 16,
-   "postseason": false,
-   "neutral": false,
-   "bye": {
-    "home": false,
-    "away": false
-   },
-   "qb": {
-    "home": {
-     "name": "Spencer Rattler",
-     "backup": true,
-     "usual": "Tyler Shough"
-    },
-    "away": {
-     "name": "Kedon Slovis",
-     "backup": true,
-     "usual": "Jacoby Brissett"
-    }
-   },
-   "model": {
-    "home": 0.6857,
-    "away": 0.3143,
-    "spread": 5.8921,
-    "spread_sd": 12.6004,
-    "elo_home": 1423.7207,
-    "elo_away": 1338.2029,
-    "cover": {
-     "home": 0.4492,
-     "away": 0.5508,
-     "sd": 12.6004
-    }
-   },
-   "points": {
-    "home": 26.9,
-    "away": 21.0,
-    "total": 48.0,
-    "sd": 13.4,
-    "line": 44.5,
-    "over": 0.6028
-   },
-   "market": {
-    "odds": {
-     "home": 1.2725,
-     "away": 3.93
-    },
-    "fair_prob": {
-     "home": 0.7713,
-     "away": 0.2287
-    }
-   },
-   "market_total": {
-    "line": 44.5,
-    "fair_prob": {
-     "over": 0.4895,
-     "under": 0.5105
-    }
-   },
-   "market_spread": {
-    "line": -7.5,
-    "fair_prob": {
-     "home": 0.5035,
-     "away": 0.4965
-    }
-   },
-   "value": {
-    "home": -0.0856,
-    "away": 0.0856
-   },
-   "flag": null,
-   "result": {
-    "home_score": 41,
-    "away_score": 16,
-    "outcome": "home"
    }
   }
  ],
