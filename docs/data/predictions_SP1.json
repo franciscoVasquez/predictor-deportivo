@@ -1,7 +1,7 @@
 {
  "league": "SP1",
  "name": "LaLiga",
- "generated_at": "2027-01-01T21:27:34Z",
+ "generated_at": "2027-01-02T02:57:07Z",
  "model": "dixon-coles",
  "model_params": {
   "type": "dixon-coles",
@@ -44,8 +44,8 @@
     "over15": 0.793,
     "over25": 0.5495,
     "over35": 0.326,
-    "xg_home": 1.0466,
-    "xg_away": 1.8337,
+    "xg_home": 1.0467,
+    "xg_away": 1.8336,
     "top_score": "1-1"
    },
    "bet365": {
@@ -64,9 +64,9 @@
     }
    },
    "value": {
-    "home": 0.0192,
+    "home": 0.0193,
     "draw": 0.0167,
-    "away": -0.0359,
+    "away": -0.036,
     "over25": -0.0028
    },
    "flag": null,
@@ -271,12 +271,12 @@
     "fouls": {
      "avg": 23.75,
      "factor": 0.991,
-     "expected": 24.1775
+     "expected": 24.1777
     },
     "cards": {
      "avg": 3.75,
-     "factor": 0.9685,
-     "expected": 4.3949
+     "factor": 0.9686,
+     "expected": 4.395
     }
    }
   },
@@ -289,11 +289,11 @@
     "home": 0.3887,
     "draw": 0.2884,
     "away": 0.323,
-    "over15": 0.7445,
+    "over15": 0.7446,
     "over25": 0.4808,
-    "over35": 0.2633,
-    "xg_home": 1.3686,
-    "xg_away": 1.2283,
+    "over35": 0.2634,
+    "xg_home": 1.3687,
+    "xg_away": 1.2284,
     "top_score": "1-1"
    },
    "bet365": {
@@ -315,7 +315,7 @@
     "home": 0.0235,
     "draw": 0.0044,
     "away": -0.0279,
-    "over25": 0.0093
+    "over25": 0.0094
    },
    "flag": null,
    "hit_prob": null,
@@ -520,14 +520,14 @@
    "home": "Sociedad",
    "away": "Osasuna",
    "model": {
-    "home": 0.5742,
+    "home": 0.5741,
     "draw": 0.2407,
     "away": 0.1852,
     "over15": 0.7999,
     "over25": 0.56,
     "over35": 0.3362,
     "xg_home": 1.9145,
-    "xg_away": 1.0113,
+    "xg_away": 1.0115,
     "top_score": "1-1"
    },
    "bet365": {
@@ -546,7 +546,7 @@
     }
    },
    "value": {
-    "home": -0.0332,
+    "home": -0.0333,
     "draw": 0.0294,
     "away": 0.0038,
     "over25": -0.0336
@@ -754,14 +754,14 @@
    "home": "Espanol",
    "away": "Barcelona",
    "model": {
-    "home": 0.0618,
+    "home": 0.0619,
     "draw": 0.1265,
-    "away": 0.8117,
-    "over15": 0.9004,
+    "away": 0.8116,
+    "over15": 0.9003,
     "over25": 0.7358,
-    "over35": 0.5325,
-    "xg_home": 0.7978,
-    "xg_away": 3.0321,
+    "over35": 0.5324,
+    "xg_home": 0.798,
+    "xg_away": 3.0316,
     "top_score": "0-3"
    },
    "bet365": {
@@ -781,8 +781,8 @@
    },
    "value": {
     "home": -0.0046,
-    "draw": 0.0355,
-    "away": -0.0309,
+    "draw": 0.0356,
+    "away": -0.031,
     "over25": -0.024
    },
    "flag": null,
@@ -980,12 +980,12 @@
     "fouls": {
      "avg": 26.4941,
      "factor": 1.0345,
-     "expected": 25.2418
+     "expected": 25.2414
     },
     "cards": {
      "avg": 3.8235,
      "factor": 0.9014,
-     "expected": 4.1007
+     "expected": 4.1009
     }
    }
   },
@@ -1000,9 +1000,9 @@
     "away": 0.2514,
     "over15": 0.8201,
     "over25": 0.5899,
-    "over35": 0.3659,
+    "over35": 0.366,
     "xg_home": 1.8151,
-    "xg_away": 1.2437,
+    "xg_away": 1.2438,
     "top_score": "1-1"
    },
    "bet365": {
@@ -1229,14 +1229,14 @@
    "home": "Real Madrid",
    "away": "Getafe",
    "model": {
-    "home": 0.8848,
+    "home": 0.8847,
     "draw": 0.0906,
     "away": 0.0247,
     "over15": 0.8773,
-    "over25": 0.6957,
+    "over25": 0.6956,
     "over35": 0.4828,
-    "xg_home": 3.1412,
-    "xg_away": 0.4506,
+    "xg_home": 3.1408,
+    "xg_away": 0.4508,
     "top_score": "3-0"
    },
    "bet365": {
@@ -1255,10 +1255,10 @@
     }
    },
    "value": {
-    "home": -0.0218,
+    "home": -0.0219,
     "draw": 0.0253,
     "away": -0.0035,
-    "over25": -0.0386
+    "over25": -0.0387
    },
    "flag": null,
    "hit_prob": null,
@@ -1463,14 +1463,14 @@
    "home": "Malaga",
    "away": "Elche",
    "model": {
-    "home": 0.3611,
+    "home": 0.361,
     "draw": 0.2797,
     "away": 0.3593,
     "over15": 0.7723,
     "over25": 0.5184,
     "over35": 0.2968,
-    "xg_home": 1.3767,
-    "xg_away": 1.3728,
+    "xg_home": 1.3766,
+    "xg_away": 1.3729,
     "top_score": "1-1"
    },
    "bet365": {
@@ -1489,7 +1489,7 @@
     }
    },
    "value": {
-    "home": -0.012,
+    "home": -0.0121,
     "draw": 0.0041,
     "away": 0.008,
     "over25": -0.0339
@@ -1697,7 +1697,7 @@
    "home": "Santander",
    "away": "Ath Bilbao",
    "model": {
-    "home": 0.2059,
+    "home": 0.206,
     "draw": 0.2326,
     "away": 0.5614,
     "over15": 0.8376,
@@ -1937,7 +1937,7 @@
     "over15": 0.7134,
     "over25": 0.4421,
     "over35": 0.2308,
-    "xg_home": 1.5348,
+    "xg_home": 1.535,
     "xg_away": 0.9104,
     "top_score": "1-1"
    },
@@ -1960,7 +1960,7 @@
     "home": 0.0017,
     "draw": 0.0067,
     "away": -0.0084,
-    "over25": -0.0294
+    "over25": -0.0293
    },
    "flag": null,
    "hit_prob": null,
@@ -2170,9 +2170,9 @@
     "away": 0.2149,
     "over15": 0.8116,
     "over25": 0.5772,
-    "over35": 0.3531,
-    "xg_home": 1.8781,
-    "xg_away": 1.1236,
+    "over35": 0.3532,
+    "xg_home": 1.878,
+    "xg_away": 1.1237,
     "top_score": "1-1"
    },
    "bet365": {
@@ -2191,9 +2191,9 @@
     }
    },
    "value": {
-    "home": -0.0311,
+    "home": -0.0312,
     "draw": 0.0087,
-    "away": 0.0224,
+    "away": 0.0225,
     "over25": -0.0164
    },
    "flag": null,
